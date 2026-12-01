@@ -8663,6 +8663,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-toniebox2": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-toniebox2.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-tovala": {
     "name": null,
     "hidden": false,
