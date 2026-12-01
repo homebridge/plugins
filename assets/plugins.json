@@ -8375,6 +8375,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-tapo-alarm-buttons": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-tapo-camera": {
     "name": null,
     "hidden": false,
