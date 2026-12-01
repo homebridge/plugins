@@ -9006,7 +9006,7 @@
   "homebridge-v2c-trydan": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-v2c-trydan.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
