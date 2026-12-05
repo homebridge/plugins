@@ -4039,6 +4039,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-health-monitor": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-health-monitor.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-heurespleines-heurescreuses": {
     "name": null,
     "hidden": false,
