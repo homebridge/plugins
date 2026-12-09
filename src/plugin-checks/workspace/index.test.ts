@@ -1,3 +1,7 @@
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import process from 'node:process'
 
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -39,5 +43,101 @@ describe('validateBugsUrl', () => {
     checker.validateBugsUrl({})
 
     expect(checker.failed).toEqual(['Package JSON: `bugs.url` missing'])
+  })
+})
+
+describe('disk write monitor', () => {
+  // Runs a snippet under the runtime monitor script (as Homebridge is run in the checks)
+  // and returns the paths it reported as written outside the storage directory, once
+  // each, as the checker reports them (appendFileSync also goes through writeFileSync).
+  function reportedWrites(snippet: string): string[] {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'disk-monitor-')))
+    try {
+      const storage = join(root, 'storage')
+      const outside = join(root, 'outside')
+      const monitor = join(root, 'http-monitor.js')
+      writeFileSync(monitor, checker.createHttpMonitoringScript())
+      mkdirSync(storage)
+      mkdirSync(outside)
+
+      const result = spawnSync(process.execPath, ['-r', monitor, '-e', snippet], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          HB_STORAGE_PATH: storage,
+          HTTP_MONITOR_LOG: join(storage, 'http-requests.json'),
+          STORAGE: storage,
+          OUTSIDE: outside,
+          // Keep the system temp dir out of the way, as it is allowed by the monitor
+          TMPDIR: storage,
+        },
+      })
+      expect(result.status, result.stderr).toBe(0)
+
+      let writes: Array<{ path: string }> = []
+      try {
+        writes = JSON.parse(readFileSync(join(storage, 'http-requests-writes.json'), 'utf8'))
+      } catch {
+        // No writes outside the storage directory were reported
+      }
+      return [
+        ...new Set(writes.map(w => w.path.replace(root, '<root>'))),
+      ]
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it('does not report a write through a descriptor opened inside the storage directory', () => {
+    // Homebridge's StorageService saves the accessory cache this way on shutdown, which
+    // used to be reported as a write to <test-area>/<fd>
+    const writes = reportedWrites(`
+      const fs = require('fs')
+      const path = require('path')
+      const fd = fs.openSync(path.join(process.env.STORAGE, 'cachedAccessories.tmp'), 'w')
+      fs.writeFileSync(fd, '[]')
+      fs.closeSync(fd)
+      fs.writeFileSync(1, '')
+    `)
+
+    expect(writes).toEqual([])
+  })
+
+  it('still reports writes through descriptors and file handles opened outside the storage directory', () => {
+    const writes = reportedWrites(`
+      const fs = require('fs')
+      const fsp = require('fs/promises')
+      const path = require('path')
+      const out = process.env.OUTSIDE
+      const fd = fs.openSync(path.join(out, 'sync.json'), 'w')
+      fs.writeFileSync(fd, 'x')
+      fs.closeSync(fd)
+      fs.open(path.join(out, 'callback.json'), 'w', (err, cbFd) => {
+        if (err) throw err
+        fs.appendFileSync(cbFd, 'x')
+        fs.closeSync(cbFd)
+        fsp.open(path.join(out, 'promise.json'), 'w').then(async (handle) => {
+          await fsp.writeFile(handle, 'x')
+          await handle.close()
+        })
+      })
+    `)
+
+    expect(writes).toEqual([
+      '<root>/outside/sync.json',
+      '<root>/outside/callback.json',
+      '<root>/outside/promise.json',
+    ])
+  })
+
+  it('still reports a write to a path outside the storage directory', () => {
+    const writes = reportedWrites(`
+      require('fs').writeFileSync(require('path').join(process.env.OUTSIDE, 'plain.json'), 'x')
+    `)
+
+    expect(writes).toEqual(['<root>/outside/plain.json'])
   })
 })
