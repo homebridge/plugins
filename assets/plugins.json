@@ -5779,6 +5779,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-nanoleaf-scene-bridge": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-narwal-freo": {
     "name": null,
     "hidden": false,
