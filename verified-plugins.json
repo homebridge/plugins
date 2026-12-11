@@ -660,6 +660,7 @@
   "homebridge-switcher-platform",
   "homebridge-synology-monitor",
   "homebridge-tadiran-ac",
+  "homebridge-tado-x-heating-override-switch",
   "homebridge-tapo-alarm-buttons",
   "homebridge-tapo-camera",
   "homebridge-tasmota",
