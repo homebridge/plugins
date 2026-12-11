@@ -4591,6 +4591,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-itwinkle-tree": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-jablotron": {
     "name": null,
     "hidden": false,
