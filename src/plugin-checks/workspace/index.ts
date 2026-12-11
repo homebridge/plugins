@@ -3244,10 +3244,72 @@ const allowedRoots = [process.env.HB_STORAGE_PATH || '', os.tmpdir(), '/tmp']
   .filter(Boolean)
   .map(function (p) { try { return path.resolve(p); } catch (e) { return p; } });
 
+// Writes can target an open file descriptor (or a FileHandle) instead of a path.
+// Homebridge's own StorageService does this when it saves the accessory cache on
+// shutdown. Remember which path each descriptor was opened for, so the write is
+// checked against that path instead of the number being read as a relative file
+// name (which reported paths like <test-area>/19). Descriptors with no known path,
+// such as stdout, are skipped.
+const fdPaths = new Map();
+
+function rememberFd(fd, target) {
+  try {
+    if (typeof fd !== 'number') return;
+    const raw = typeof target === 'string' ? target : (target && target.toString ? target.toString() : '');
+    if (!raw || raw.indexOf('://') !== -1) {
+      fdPaths.delete(fd);
+      return;
+    }
+    fdPaths.set(fd, path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw));
+  } catch (e) {}
+}
+
+function descriptorOf(target) {
+  if (typeof target === 'number') return target;
+  if (target && typeof target === 'object' && typeof target.fd === 'number') return target.fd;
+  return null;
+}
+
+if (typeof fs.openSync === 'function') {
+  const origOpenSync = fs.openSync;
+  fs.openSync = function (p) {
+    const fd = origOpenSync.apply(this, arguments);
+    rememberFd(fd, p);
+    return fd;
+  };
+}
+
+if (typeof fs.open === 'function') {
+  const origOpen = fs.open;
+  fs.open = function (p) {
+    const args = Array.prototype.slice.call(arguments);
+    const callback = args[args.length - 1];
+    if (typeof callback === 'function') {
+      args[args.length - 1] = function (err, fd) {
+        if (!err) rememberFd(fd, p);
+        return callback.apply(this, arguments);
+      };
+    }
+    return origOpen.apply(this, args);
+  };
+}
+
+['close', 'closeSync'].forEach(function (m) {
+  if (typeof fs[m] !== 'function') return;
+  const orig = fs[m];
+  fs[m] = function (fd) {
+    fdPaths.delete(fd);
+    return orig.apply(this, arguments);
+  };
+});
+
 function recordWrite(target, operation) {
   try {
-    if (!target) return;
-    const raw = typeof target === 'string' ? target : (target && target.toString ? target.toString() : '');
+    if (target === undefined || target === null || target === '') return;
+    const fd = descriptorOf(target);
+    const raw = fd !== null
+      ? (fdPaths.get(fd) || '')
+      : (typeof target === 'string' ? target : (target && target.toString ? target.toString() : ''));
     if (!raw || raw.indexOf('://') !== -1) return;
     const abs = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
     for (let i = 0; i < allowedRoots.length; i++) {
@@ -3277,6 +3339,15 @@ function recordWrite(target, operation) {
 
 try {
   const fsp = require('fs/promises');
+  if (typeof fsp.open === 'function') {
+    const origOpenP = fsp.open;
+    fsp.open = function (p) {
+      return origOpenP.apply(this, arguments).then(function (handle) {
+        rememberFd(handle && handle.fd, p);
+        return handle;
+      });
+    };
+  }
   ['writeFile', 'appendFile', 'mkdir'].forEach(function (m) {
     if (typeof fsp[m] !== 'function') return;
     const origp = fsp[m];
