@@ -3,9 +3,9 @@
  */
 
 /* eslint-disable no-console */
+import type { Buffer } from 'node:buffer'
 import type { ChildProcess } from 'node:child_process'
 
-import { Buffer } from 'node:buffer'
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
@@ -76,12 +76,6 @@ interface NPMPackageInfo {
   }>
 }
 
-interface GitHubRepo {
-  private: boolean
-  archived: boolean
-  has_issues: boolean
-}
-
 interface ConfigSchema {
   pluginAlias?: string
   pluginType?: string
@@ -102,6 +96,14 @@ interface TestResults {
   version: string
   detailedFailures?: DetailedFailure[]
   httpRequests?: HttpRequest[]
+  // Which GitHub repository the action should check. The checks themselves run
+  // outside this container, so no token is ever handed to the plugin's code
+  gitHub?: {
+    author: string
+    repo: string
+    directory: string
+    npmVersion: string
+  }
 }
 
 interface DetailedFailure {
@@ -155,12 +157,10 @@ export class CheckHomebridgePlugin {
     URLS: {
       NODE_DIST: 'https://nodejs.org/dist/index.json',
       NPM_REGISTRY: 'https://registry.npmjs.org',
-      GITHUB_API: 'https://api.github.com',
     },
     HEADERS: {
       USER_AGENT: 'Homebridge Plugin Checks',
       NPM_ACCEPT: 'application/vnd.npm.install-v1+json',
-      GITHUB_ACCEPT: 'application/vnd.github+json',
     },
     REQUIRED_KEYWORD: 'homebridge-plugin',
     TRANSPORT_KEYWORDS: ['supports-hap', 'supports-matter'],
@@ -242,10 +242,6 @@ export class CheckHomebridgePlugin {
         method: () => this.testNpmPackage(),
       },
       {
-        name: 'Tested GitHub Version Sync',
-        method: () => this.testGitHubVersionSync(),
-      },
-      {
         name: 'Tested Config Schema',
         method: () => this.testConfigSchema(),
       },
@@ -280,14 +276,6 @@ export class CheckHomebridgePlugin {
       console.log('Tested Runtime Behavior', this.failed.length)
     } else {
       console.log(`Skipping runtime tests due to ${this.failed.length} static test failures`)
-    }
-
-    // GitHub repo test is conditional
-    if (this.gitHubRepo && this.gitHubAuthor) {
-      await this.testGitHubRepo()
-      console.log('Tested GitHub Repository', this.failed.length)
-    } else {
-      console.log('Skipped Testing GitHub Repository')
     }
   }
 
@@ -675,149 +663,6 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  private gitHubApiHeaders(): Record<string, string> {
-    const headers: Record<string, string> = {
-      'User-Agent': CheckHomebridgePlugin.CONSTANTS.HEADERS.USER_AGENT,
-      'Accept': CheckHomebridgePlugin.CONSTANTS.HEADERS.GITHUB_ACCEPT,
-    }
-    if (process.env.GITHUB_TOKEN) {
-      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-    }
-    return headers
-  }
-
-  private describeGitHubApiError(statusCode: number): string {
-    return statusCode === 403 || statusCode === 429
-      ? `GitHub API returned HTTP ${statusCode} (rate limited or forbidden) - this is not a problem with the plugin, please run the checks again later`
-      : `GitHub API returned HTTP ${statusCode}`
-  }
-
-  private async testGitHubRepo(): Promise<void> {
-    try {
-      const repoUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.GITHUB_API}/repos/${this.gitHubAuthor}/${this.gitHubRepo}`
-      const { statusCode, body } = await request(repoUrl, {
-        headers: this.gitHubApiHeaders(),
-      })
-
-      if (statusCode !== 200) {
-        await body.text()
-        this.failed.push(`GitHub Repo: could not request information as ${this.describeGitHubApiError(statusCode)}`)
-        return
-      }
-
-      const repoData = await body.json() as GitHubRepo
-
-      this.validateRepoStatus(repoData)
-      await this.validateRepoReleases()
-    } catch (e) {
-      console.error(e)
-      this.failed.push(`GitHub Repo: could not request information as ${this.handleError(e)}`)
-    }
-  }
-
-  private validateRepoStatus(repoData: GitHubRepo): void {
-    // Check visibility
-    if (repoData.private) {
-      this.failed.push('GitHub Repo: should not be private')
-    } else {
-      this.passed.push('GitHub Repo: repository is public')
-    }
-
-    // Check archived status
-    if (repoData.archived) {
-      this.failed.push('GitHub Repo: should not be archived')
-    } else {
-      this.passed.push('GitHub Repo: repository is not archived')
-    }
-
-    // Check issues enabled
-    if (repoData.has_issues) {
-      this.passed.push('GitHub Repo: issues are enabled')
-    } else {
-      this.failed.push('GitHub Repo: should have issues enabled')
-    }
-  }
-
-  private async validateRepoReleases(): Promise<void> {
-    try {
-      const releasesUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.GITHUB_API}/repos/${this.gitHubAuthor}/${this.gitHubRepo}/releases`
-      const { statusCode, body } = await request(releasesUrl, {
-        headers: this.gitHubApiHeaders(),
-      })
-
-      if (statusCode !== 200) {
-        await body.text()
-        this.failed.push(`GitHub Repo: could not check releases as ${this.describeGitHubApiError(statusCode)}`)
-        return
-      }
-
-      const releaseData = await body.json() as any[]
-
-      if (releaseData.length > 0) {
-        this.passed.push('GitHub Repo: contains releases')
-      } else {
-        this.failed.push('GitHub Repo: should contain releases')
-      }
-    } catch (e) {
-      this.failed.push(`GitHub Repo: could not check releases as ${this.handleError(e)}`)
-    }
-  }
-
-  private async validateGitHubPackageJsonVersion(): Promise<void> {
-    try {
-      const packageJsonUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.GITHUB_API}/repos/${this.gitHubAuthor}/${this.gitHubRepo}/contents/${this.gitHubDirectory}package.json`
-      const { statusCode, body } = await request(packageJsonUrl, {
-        headers: this.gitHubApiHeaders(),
-      })
-
-      if (statusCode === 404) {
-        await body.text()
-        this.failed.push('GitHub Repo: package.json file not found')
-        return
-      }
-
-      if (statusCode !== 200) {
-        await body.text()
-        this.failed.push(`GitHub Repo: could not retrieve package.json content as ${this.describeGitHubApiError(statusCode)}`)
-        return
-      }
-
-      const packageJsonData = await body.json() as any
-
-      // Check if content exists
-      if (!packageJsonData.content) {
-        this.failed.push('GitHub Repo: could not retrieve package.json content from GitHub API')
-        return
-      }
-
-      // Decode the base64 content
-      const packageJsonContent = Buffer.from(packageJsonData.content, 'base64').toString()
-      const gitHubPackageJson = JSON.parse(packageJsonContent) as PackageJSON
-
-      if (!gitHubPackageJson.version) {
-        this.failed.push('GitHub Repo: package.json does not contain a version property')
-        return
-      }
-
-      // Get NPM latest version from our already fetched data
-      const npmVersion = this.npmLatestVersion
-      const githubVersion = gitHubPackageJson.version
-
-      if (!npmVersion) {
-        this.failed.push('GitHub Repo: NPM version not available for comparison')
-        return
-      }
-
-      if (npmVersion === githubVersion) {
-        this.passed.push(`GitHub Repo: version in package.json (v${githubVersion}) matches NPM version (v${npmVersion})`)
-      } else {
-        this.failed.push(`GitHub Repo: version mismatch - NPM has v${npmVersion} but GitHub package.json has v${githubVersion}`)
-      }
-    } catch (e) {
-      this.failed.push(`GitHub Repo: could not check package.json version as ${this.handleError(e)}`)
-    }
-  }
-
   private async testNpmPackage(): Promise<void> {
     try {
       const npmUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.NPM_REGISTRY}/${encodeURIComponent(this.packageName).replace(RE_ENCODED_AT, '@')}`
@@ -840,23 +685,6 @@ export class CheckHomebridgePlugin {
     } catch (e) {
       this.failed.push(`NPM Package: could not request information as ${this.handleError(e)}`)
     }
-  }
-
-  private async testGitHubVersionSync(): Promise<void> {
-    // Only run this test if we have GitHub repo information
-    if (!this.gitHubRepo || !this.gitHubAuthor) {
-      console.log('Skipped Testing GitHub Version Sync')
-      return
-    }
-
-    // Skip version sync test if NPM version is not available (package might not be published yet)
-    if (!this.npmLatestVersion) {
-      this.passed.push('GitHub Repo: version sync check skipped (package not yet published to NPM)')
-      console.log('Skipped GitHub version sync - package not published to NPM')
-      return
-    }
-
-    await this.validateGitHubPackageJsonVersion()
   }
 
   private async testConfigSchema(): Promise<void> {
@@ -1391,6 +1219,14 @@ export class CheckHomebridgePlugin {
       version: this.packageVersion,
       detailedFailures: this.detailedFailures,
       httpRequests: this.allHttpRequests,
+      gitHub: this.gitHubRepo && this.gitHubAuthor
+        ? {
+            author: this.gitHubAuthor,
+            repo: this.gitHubRepo,
+            directory: this.gitHubDirectory,
+            npmVersion: this.npmLatestVersion || '',
+          }
+        : undefined,
     }
 
     try {

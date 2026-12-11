@@ -11,6 +11,8 @@ import { debug, getInput } from '@actions/core'
 import { getOctokit } from '@actions/github'
 import fs from 'fs-extra'
 
+import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
+
 const __dirname = import.meta.dirname
 
 interface CheckResults {
@@ -31,6 +33,7 @@ interface CheckResults {
     timestamp: string
     scenario: string
   }>
+  gitHub?: unknown
 }
 
 class PluginChecks {
@@ -260,8 +263,6 @@ class PluginChecks {
         '--rm',
         '-e',
         `HOMEBRIDGE_PLUGIN_NAME=${this.pluginName}`,
-        '-e',
-        `GITHUB_TOKEN=${getInput('token')}`,
         '-v',
         `${resultsPath}:/results`,
         PluginChecks.DOCKER_IMAGE_NAME,
@@ -284,6 +285,19 @@ class PluginChecks {
         this.version = checksJson.version
         this.detailedFailures = checksJson.detailedFailures || []
         this.httpRequests = checksJson.httpRequests || []
+
+        // The GitHub checks need the token, so they run here rather than in
+        // the container, where the plugin's code could have read it
+        if (checksJson.gitHub !== undefined) {
+          const target = parseGitHubRepoTarget(checksJson.gitHub)
+          if (target) {
+            const gitHub = await checkGitHubRepo(target, getInput('token'))
+            this.passed.push(...gitHub.passed)
+            this.failed.push(...gitHub.failed)
+          } else {
+            this.failed.push('GitHub Repo: could not check the repository as its details were not understood')
+          }
+        }
       } else {
         this.failed.push('Invalid JSON results format')
       }

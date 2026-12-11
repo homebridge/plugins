@@ -1,0 +1,163 @@
+import { Buffer } from 'node:buffer'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { describe, expect, it } from 'vitest'
+
+import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
+
+const here = import.meta.dirname
+
+/**
+ * The container installs and runs the plugin being checked, so anything in its
+ * environment is readable by that plugin. The workflow token can write to
+ * issues, so a plugin could have posted as the bot or changed its own result.
+ */
+describe('the plugin container', () => {
+  it('is never given the workflow token', () => {
+    const action = readFileSync(join(here, 'index.ts'), 'utf8')
+    const container = readFileSync(join(here, 'workspace', 'index.ts'), 'utf8')
+
+    expect(action).not.toMatch(/GITHUB_TOKEN/)
+    expect(container).not.toMatch(/GITHUB_TOKEN/)
+  })
+})
+
+function reply(status: number, body: unknown = {}) {
+  return {
+    status,
+    json: async () => body,
+    text: async () => JSON.stringify(body),
+  }
+}
+
+function fakeGitHub(routes: Record<string, ReturnType<typeof reply>>) {
+  const calls: Array<{ url: string, headers: Record<string, string> }> = []
+  const fetcher = async (url: string, init: { headers: Record<string, string> }) => {
+    calls.push({ url, headers: init.headers })
+    return routes[url] ?? reply(404)
+  }
+  return { calls, fetcher }
+}
+
+const target = {
+  author: 'owner',
+  repo: 'homebridge-example',
+  directory: '',
+  npmVersion: '1.2.3',
+}
+const base = 'https://api.github.com/repos/owner/homebridge-example'
+function packageJson(version: string) {
+  return reply(200, {
+    content: Buffer.from(JSON.stringify({ version })).toString('base64'),
+  })
+}
+
+describe('checking the github repository from the action', () => {
+  it('passes a healthy repository and sends the token only to the github api', async () => {
+    const { calls, fetcher } = fakeGitHub({
+      [`${base}/contents/package.json`]: packageJson('1.2.3'),
+      [base]: reply(200, { private: false, archived: false, has_issues: true }),
+      [`${base}/releases`]: reply(200, [
+        { tag_name: 'v1.2.3' },
+      ]),
+    })
+
+    const result = await checkGitHubRepo(target, 'secret', fetcher)
+
+    expect(result.failed).toEqual([])
+    expect(result.passed).toEqual([
+      'GitHub Repo: version in package.json (v1.2.3) matches NPM version (v1.2.3)',
+      'GitHub Repo: repository is public',
+      'GitHub Repo: repository is not archived',
+      'GitHub Repo: issues are enabled',
+      'GitHub Repo: contains releases',
+    ])
+    expect(calls.every(call => call.url.startsWith('https://api.github.com/'))).toBe(true)
+    expect(calls.every(call => call.headers.Authorization === 'Bearer secret')).toBe(true)
+  })
+
+  it('reports a version mismatch, a private repo, no issues and no releases', async () => {
+    const { fetcher } = fakeGitHub({
+      [`${base}/contents/package.json`]: packageJson('1.2.2'),
+      [base]: reply(200, { private: true, archived: true, has_issues: false }),
+      [`${base}/releases`]: reply(200, []),
+    })
+
+    const result = await checkGitHubRepo(target, 'secret', fetcher)
+
+    expect(result.failed).toEqual([
+      'GitHub Repo: version mismatch - NPM has v1.2.3 but GitHub package.json has v1.2.2',
+      'GitHub Repo: should not be private',
+      'GitHub Repo: should not be archived',
+      'GitHub Repo: should have issues enabled',
+      'GitHub Repo: should contain releases',
+    ])
+  })
+
+  it('reads package.json from a monorepo directory', async () => {
+    const { calls, fetcher } = fakeGitHub({
+      [`${base}/contents/packages/plugin/package.json`]: packageJson('1.2.3'),
+    })
+
+    const result = await checkGitHubRepo({ ...target, directory: 'packages/plugin/' }, 'secret', fetcher)
+
+    expect(calls[0].url).toBe(`${base}/contents/packages/plugin/package.json`)
+    expect(result.passed[0]).toMatch(/matches NPM version/)
+  })
+
+  it('says a rate limit is not the plugin\'s fault', async () => {
+    const { fetcher } = fakeGitHub({
+      [`${base}/contents/package.json`]: reply(403),
+      [base]: reply(429),
+    })
+
+    const result = await checkGitHubRepo(target, 'secret', fetcher)
+
+    expect(result.failed).toEqual([
+      'GitHub Repo: could not retrieve package.json content as GitHub API returned HTTP 403 (rate limited or forbidden) - this is not a problem with the plugin, please run the checks again later',
+      'GitHub Repo: could not request information as GitHub API returned HTTP 429 (rate limited or forbidden) - this is not a problem with the plugin, please run the checks again later',
+    ])
+  })
+
+  it('skips the version check for a package not yet on npm', async () => {
+    const { calls, fetcher } = fakeGitHub({})
+
+    const result = await checkGitHubRepo({ ...target, npmVersion: '' }, 'secret', fetcher)
+
+    expect(result.passed[0]).toBe('GitHub Repo: version sync check skipped (package not yet published to NPM)')
+    expect(calls.some(call => call.url.includes('/contents/'))).toBe(false)
+  })
+})
+
+describe('reading the repository details the container reports', () => {
+  it('accepts an owner, repo and directory', () => {
+    expect(parseGitHubRepoTarget({ ...target, directory: 'packages/plugin/' })).toEqual({ ...target, directory: 'packages/plugin/' })
+  })
+
+  it.each([
+    [
+      'an owner that climbs out of the path',
+      { ...target, author: '..' },
+    ],
+    [
+      'a repo with a slash in it',
+      { ...target, repo: 'a/b' },
+    ],
+    [
+      'a directory that climbs out',
+      { ...target, directory: '../../orgs/homebridge/' },
+    ],
+    [
+      'a query string',
+      { ...target, repo: 'x?per_page=100' },
+    ],
+    [
+      'a missing version',
+      { author: 'owner', repo: 'r', directory: '' },
+    ],
+    ['something that is not an object', 'owner/repo'],
+  ])('refuses %s', (_name, value) => {
+    expect(parseGitHubRepoTarget(value)).toBeNull()
+  })
+})
