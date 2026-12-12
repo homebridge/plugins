@@ -4891,6 +4891,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-ledup": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-ledup.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-legrand-radiant": {
     "name": null,
     "hidden": false,
