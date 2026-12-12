@@ -9371,6 +9371,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-whatsapp-israel-hebrew": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-winix-purifiers": {
     "name": null,
     "hidden": false,
