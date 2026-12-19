@@ -874,7 +874,7 @@
   "@pellebot/homebridge-fritz-platform-hb2": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-fritz-platform-hb2.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,

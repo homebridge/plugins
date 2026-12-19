@@ -39,6 +39,7 @@
   "@homebridge-plugins/homebridge-tuya": "icons/homebridge-tuya.png",
   "@homebridge-plugins/homebridge-wemo": "icons/homebridge-wemo.png",
   "@mdjhnson/homebridge-yoto": "icons/homebridge-yoto.png",
+  "@pellebot/homebridge-fritz-platform-hb2": "icons/homebridge-fritz-platform-hb2.png",
   "@pietrolubini/homebridge-ecoflow": "icons/homebridge-ecoflow.png",
   "@prasad-edlabadkar/homebridge-wiser": "icons/homebridge-wiser.png",
   "@prasad.edlabadkar/homebridge-smarteefi": "icons/homebridge-smarteefi.png",
