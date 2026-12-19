@@ -551,6 +551,7 @@
   "homebridge-prosegur",
   "homebridge-prusa-connect-camera",
   "homebridge-prusa-link",
+  "homebridge-pulse8-appletv-cec",
   "homebridge-purpleair",
   "homebridge-purpleair-sensor",
   "homebridge-pushover-notification",
