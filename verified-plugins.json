@@ -420,6 +420,7 @@
   "homebridge-messenger",
   "homebridge-mhacwifi1-lan",
   "homebridge-mhi-wfrac",
+  "homebridge-mi-desk-lamp-miio",
   "homebridge-mi-humidifier",
   "homebridge-mi-hygrothermograph-hb2",
   "homebridge-midea-platform",
