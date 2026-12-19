@@ -66,6 +66,7 @@
   "@o-lukas/homebridge-smartthings-tv",
   "@oblongmedulla/homebridge-pawport",
   "@omarshahine/homebridge-eight-sleep",
+  "@pellebot/homebridge-fritz-platform-hb2",
   "@pietrolubini/homebridge-ecoflow",
   "@prasad-edlabadkar/homebridge-wiser",
   "@prasad.edlabadkar/homebridge-smarteefi",
