@@ -4582,7 +4582,7 @@
   "homebridge-intuis-energy": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-intuis-energy.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
