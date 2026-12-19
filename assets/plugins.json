@@ -8642,7 +8642,7 @@
   "homebridge-teltocharge": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-teltocharge.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
