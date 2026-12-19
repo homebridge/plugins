@@ -9319,6 +9319,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-watts-home": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-weather-noaa": {
     "name": null,
     "hidden": false,

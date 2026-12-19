@@ -732,6 +732,7 @@
   "homebridge-washingmachine-pow",
   "homebridge-wattbox",
   "homebridge-wattbox-ip",
+  "homebridge-watts-home",
   "homebridge-weather-noaa",
   "homebridge-weather-plus",
   "homebridge-weatherflow-tempest",
