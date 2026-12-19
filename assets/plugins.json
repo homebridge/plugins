@@ -59,6 +59,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@blckdvc/homebridge-diagral-eone": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "@boozilla/homebridge-shome": {
     "name": null,
     "hidden": false,

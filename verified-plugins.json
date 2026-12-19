@@ -4,6 +4,7 @@
   "@350d/homebridge-seam",
   "@atdr/homebridge-philipsair-platform",
   "@balansse/homebridge-vivint",
+  "@blckdvc/homebridge-diagral-eone",
   "@boozilla/homebridge-shome",
   "@busse/homebridge-pluggit",
   "@cecnic1989/homebridge-frigidaire-dehumidifier",
