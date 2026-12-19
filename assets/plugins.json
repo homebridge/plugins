@@ -5267,6 +5267,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-lutron-homeworks-qs": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-luxtronik2": {
     "name": null,
     "hidden": false,

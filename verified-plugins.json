@@ -412,6 +412,7 @@
   "homebridge-loxone-control",
   "homebridge-loxone-proxy",
   "homebridge-luftdaten",
+  "homebridge-lutron-homeworks-qs",
   "homebridge-luxtronik2",
   "homebridge-m2m",
   "homebridge-magic-home-pro",
