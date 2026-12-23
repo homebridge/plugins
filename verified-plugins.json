@@ -82,6 +82,7 @@
   "@switchbot/homebridge-switchbot",
   "@toharush/homebridge-redalert",
   "@tplnet/homebridge-heos-multiroom-audio",
+  "@tplnet/homebridge-tahoma",
   "@ubreu/homebridge-helios-kwl",
   "@ubreu/homebridge-ibricks",
   "@vandubois/homebridge-virtual-switch",

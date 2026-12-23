@@ -50,6 +50,7 @@
   "@switchbot/homebridge-switchbot": "icons/homebridge-switchbot.png",
   "@toharush/homebridge-redalert": "icons/homebridge-redalert.png",
   "@tplnet/homebridge-heos-multiroom-audio": "icons/homebridge-heos-multiroom-audio.png",
+  "@tplnet/homebridge-tahoma": "icons/homebridge-tahoma.png",
   "@vandubois/homebridge-virtual-switch": "icons/homebridge-virtual-switch.png",
   "homebridge-actron-neo": "icons/homebridge-actron-neo.png",
   "homebridge-adb": "icons/homebridge-adb.png",
