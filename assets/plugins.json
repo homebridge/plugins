@@ -4063,6 +4063,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-harvest-pod": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-harvia-sauna": {
     "name": null,
     "hidden": false,
