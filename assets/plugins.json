@@ -5167,6 +5167,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-lightwave-trv": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-lightwave-trv.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-linak": {
     "name": null,
     "hidden": false,
