@@ -163,6 +163,8 @@ export class CheckHomebridgePlugin {
       USER_AGENT: 'Homebridge Plugin Checks',
       NPM_ACCEPT: 'application/vnd.npm.install-v1+json',
     },
+    // The Node versions a plugin must support, as listed on the Verified-Plugins wiki page
+    NODE_MAJORS: [22, 24, 26],
     REQUIRED_KEYWORD: 'homebridge-plugin',
     TRANSPORT_KEYWORDS: ['supports-hap', 'supports-matter'],
     FORBIDDEN_SCRIPTS: ['preinstall', 'install', 'postinstall'],
@@ -475,19 +477,13 @@ export class CheckHomebridgePlugin {
       })
       const versionList = await body.json() as NodeVersion[]
 
-      const latest22 = versionList.find(x => x.version.startsWith('v22'))?.version
-      const latest24 = versionList.find(x => x.version.startsWith('v24'))?.version
-
-      if (latest22 && satisfies(latest22, nodeVersion)) {
-        this.passed.push('Package JSON: `engines.node` property is compatible with Node 22')
-      } else {
-        this.failed.push('Package JSON: `engines.node` property is not compatible with Node 22')
-      }
-
-      if (latest24 && satisfies(latest24, nodeVersion)) {
-        this.passed.push('Package JSON: `engines.node` property is compatible with Node 24')
-      } else {
-        this.failed.push('Package JSON: `engines.node` property is not compatible with Node 24')
+      for (const major of CheckHomebridgePlugin.CONSTANTS.NODE_MAJORS) {
+        const latest = versionList.find(x => x.version.startsWith(`v${major}.`))?.version
+        if (latest && satisfies(latest, nodeVersion)) {
+          this.passed.push(`Package JSON: \`engines.node\` property is compatible with Node ${major}`)
+        } else {
+          this.failed.push(`Package JSON: \`engines.node\` property is not compatible with Node ${major}`)
+        }
       }
     } catch (e) {
       this.failed.push(`Package JSON: failed to check Node compatibility as ${this.handleError(e)}`)

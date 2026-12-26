@@ -4,9 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 
-import { beforeEach, describe, expect, it } from 'vitest'
+import { request } from 'undici'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CheckHomebridgePlugin } from './index.ts'
+
+vi.mock('undici', () => ({
+  request: vi.fn(),
+}))
 
 describe('validateBugsUrl', () => {
   let checker: any
@@ -43,6 +48,38 @@ describe('validateBugsUrl', () => {
     checker.validateBugsUrl({})
 
     expect(checker.failed).toEqual(['Package JSON: `bugs.url` missing'])
+  })
+})
+
+describe('validateNodeVersion', () => {
+  let checker: any
+
+  beforeEach(() => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    checker = new CheckHomebridgePlugin()
+    vi.mocked(request).mockResolvedValue({
+      body: {
+        json: async () => [
+          'v26.13.0',
+          'v24.18.0',
+          'v22.23.0',
+          'v20.20.0',
+        ].map(version => ({ version })),
+      },
+    } as any)
+  })
+
+  it('passes a plugin that supports every required Node version', async () => {
+    await checker.validateNodeVersion('^22.12.0 || ^24.0.0 || ^26.0.0')
+
+    expect(checker.failed).toEqual([])
+    expect(checker.passed).toHaveLength(3)
+  })
+
+  it('fails a plugin that does not allow Node 26', async () => {
+    await checker.validateNodeVersion('^22.12.0 || ^24.0.0')
+
+    expect(checker.failed).toEqual(['Package JSON: `engines.node` property is not compatible with Node 26'])
   })
 })
 
