@@ -8,5 +8,6 @@
     "removeComments": true,
     "sourceMap": true,
     "esModuleInterop": true
-  }
+  },
+  "include": ["index.ts"]
 }

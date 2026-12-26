@@ -8,6 +8,8 @@ import { Octokit } from '@octokit/core'
 import axios from 'axios'
 import fs from 'fs-extra'
 
+import { RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
+
 const __dirname = import.meta.dirname
 
 const execFileAsync = util.promisify(execFile)
@@ -54,6 +56,12 @@ class PluginTarballs {
 
   private newReleases!: Release[] // [scoped, unscoped-am, unscoped-nz]
   private oldReleases!: Release[] // [unscoped, scoped]
+
+  // What each new release holds right now, by release id. `release.assets` stays as it was
+  // at the start of the run, as the download statistics need the assets we delete too
+  private liveAssets = new Map<number, Release['assets']>()
+
+  private uploadsFailed = 0
 
   private workDir = path.join(__dirname, 'work')
 
@@ -147,6 +155,12 @@ class PluginTarballs {
       await this.removeOldAssets()
       await this.updateRelease()
       await this.generateDownloadStats()
+
+      // Everything else has been done by now, so fail the job to make sure this gets noticed
+      if (this.uploadsFailed > 0) {
+        console.error(`Failed to upload the bundles for ${this.uploadsFailed} plugins, see above.`)
+        process.exitCode = 1
+      }
     } catch (e) {
       console.error('Error', (e as Error).message, e)
       process.exit(1)
@@ -307,8 +321,8 @@ class PluginTarballs {
           return dateB - dateA
         })
 
-        // Keep the two most recent versions' assets (the README documents
-        // that the two most recent versions of a plugin are retained)
+        // Keep the two most recent versions' assets. The older of the two
+        // can still be removed later on, if the release runs out of room
         versionGroups.splice(0, 2)
 
         // Delete assets for older versions
@@ -345,6 +359,9 @@ class PluginTarballs {
       findRelease(this.targetNewUnscopedAM),
       findRelease(this.targetNewUnscopedNZ),
     ]
+    for (const release of this.newReleases) {
+      this.liveAssets.set(release.id, [...release.assets])
+    }
 
     this.oldReleases = [
       findRelease(this.targetOldUnscoped),
@@ -542,6 +559,26 @@ class PluginTarballs {
   }
 
   /**
+   * Make sure a release can take more assets, removing the oldest replaced bundles if needed
+   */
+  private async makeRoom(release: Release, needed: number): Promise<boolean> {
+    const assetCount = () => (this.liveAssets.get(release.id)?.length ?? 0) + needed
+
+    while (assetCount() > RELEASE_ASSET_LIMIT - RELEASE_ASSET_HEADROOM) {
+      const before = assetCount()
+      for (const asset of selectBundleToRemove(this.liveAssets.get(release.id) ?? [])) {
+        await this.deleteAsset(asset)
+      }
+      // Nothing left to remove, or GitHub would not delete it
+      if (assetCount() === before) {
+        break
+      }
+    }
+
+    return assetCount() <= RELEASE_ASSET_LIMIT
+  }
+
+  /**
    * Upload assets to the new GitHub releases
    */
   private async uploadAssets(): Promise<void> {
@@ -554,14 +591,23 @@ class PluginTarballs {
         continue
       }
 
-      let allAssetsUploaded = true
+      let uploadError = ''
       let rateLimitExhausted = false
 
+      const release = this.getNewReleaseForPlugin(plugin.name)
+
+      if (!await this.makeRoom(release, 2)) {
+        uploadError = `the ${release.tag_name} release is full`
+        console.error(`Failed to upload ${plugin.name}: ${uploadError}`)
+      }
+
       for (const assetType of ['tar.gz', 'sha256']) {
+        if (uploadError) {
+          break
+        }
+
         const assetName = this.pluginAssetName(plugin, assetType)
         const assetPath = path.join(this.workDir, assetName)
-
-        const release = this.getNewReleaseForPlugin(plugin.name)
 
         const existingAsset = release.assets.find(x => x.name === assetName)
         if (existingAsset) {
@@ -584,6 +630,7 @@ class PluginTarballs {
             data: fileBuffer,
           })
 
+          this.liveAssets.get(release.id)?.push(response.data)
           console.log(`Uploaded ${assetName} to ${release.tag_name}`)
 
           // Handle rate limit of GitHub API - 1000 requests per hour in GitHub Actions.
@@ -591,14 +638,17 @@ class PluginTarballs {
             rateLimitExhausted = true
           }
         } catch (e) {
-          allAssetsUploaded = false
-          console.error('Failed to upload asset:', assetName, (e as Error).message)
+          uploadError = (e as Error).message
+          console.error('Failed to upload asset:', assetName, uploadError)
         }
       }
 
       // Only note the plugin update as successful once both the tarball and
       // its checksum have been uploaded
-      if (allAssetsUploaded) {
+      if (uploadError) {
+        this.uploadsFailed += 1
+        this.pluginsNotProcessed.push({ plugin, error: uploadError })
+      } else {
         this.pluginsSuccessfullyUpdated.push(plugin)
       }
 
@@ -686,8 +736,12 @@ class PluginTarballs {
           // Remove the previously newest asset (last item in array), preventing it from being deleted
           assetsToRemove.pop()
 
+          const live = this.liveAssets.get(release.id)
           for (const asset of assetsToRemove) {
-            await this.deleteAsset(asset)
+            // It may have been removed already, to make room
+            if (!live || live.some(x => x.id === asset.id)) {
+              await this.deleteAsset(asset)
+            }
           }
         }
       }
@@ -707,6 +761,9 @@ class PluginTarballs {
         repo: this.githubProjectRepo,
         asset_id: asset.id,
       })
+      for (const [releaseId, assets] of this.liveAssets) {
+        this.liveAssets.set(releaseId, assets.filter(x => x.id !== asset.id))
+      }
       console.log(`Purged ${asset.name}...`)
     } catch (e) {
       console.error('Failed to delete asset:', asset.name, (e as Error).message)

@@ -152,7 +152,7 @@ Plugins that require updates are then:
 3. then a `.sha256` checksum file is generated for the bundle;
 4. finally the resulting tarball and checksum file are uploaded to [this repo](https://github.com/homebridge/plugins/releases/tag/v1.0.0).
 
-The two most recent versions of a plugin are retained in [this repo](https://github.com/homebridge/plugins/releases/tag/v1.0.0), older versions are purged automatically.
+The most recent version of a plugin is always retained in [this repo](https://github.com/homebridge/plugins/releases). The version before it is also retained while there is room, as GitHub limits how many files a release can hold. Older versions are purged automatically.
 
 ### How Plugins Are Installed Via Bundles
 
