@@ -31,7 +31,7 @@
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
     "@octokit/core": "^7.0.8",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "fs-extra": "^11.4.1"
   },
   "devDependencies": {
@@ -45,7 +45,7 @@
   },
   "overrides": {
     "micromark-extension-math": {
-      "katex": "^0.19.1"
+      "katex": "^0.19.2"
     },
     "oxfmt": {
       "tinypool": "^2.2.0"
