@@ -46,6 +46,46 @@ describe('validateBugsUrl', () => {
   })
 })
 
+describe('testCodeSafety', () => {
+  // The manual review flags for a plugin with this source code
+  async function flagsFor(source: string): Promise<string> {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = mkdtempSync(join(tmpdir(), 'code-safety-'))
+    try {
+      const pluginPath = join(root, 'node_modules', 'homebridge-example')
+      mkdirSync(pluginPath, { recursive: true })
+      writeFileSync(join(pluginPath, 'index.js'), source)
+      checker.testPath = root
+      checker.packageName = 'homebridge-example'
+      await checker.testCodeSafety()
+      return JSON.stringify(checker.manualReview)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it.each([
+    'if (process.env.DEBUG) {}',
+    'const { DEBUG } = process.env',
+    'const mode = import.meta.env.MODE',
+    'spawn(cmd, { env: options?.env })',
+    'const debug = getProcess().env.DEBUG',
+  ])('does not report an env property as an environment file: %s', async (source) => {
+    expect(await flagsFor(source)).not.toContain('accesses environment files')
+  })
+
+  it.each([
+    'readFileSync(\'.env\')',
+    'readFileSync(join(home, ".env.local"))',
+    // eslint-disable-next-line no-template-curly-in-string
+    'readFileSync(`${home}/.env`)',
+    'readFileSync("../.env")',
+  ])('still reports an environment file: %s', async (source) => {
+    expect(await flagsFor(source)).toContain('accesses environment files')
+  })
+})
+
 describe('disk write monitor', () => {
   // Runs a snippet under the runtime monitor script (as Homebridge is run in the checks)
   // and returns the paths it reported as written outside the storage directory, once

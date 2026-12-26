@@ -30,7 +30,8 @@ const RE_SSH_DIR = /\.ssh[/\\]/
 const RE_AWS_DIR = /\.aws[/\\]/
 const RE_ID_RSA = /id_rsa/
 const RE_PRIVATE_KEY = /private[_\-]?key/i
-const RE_DOT_ENV = /\.env/
+// An `.env` file, not the `env` property of an object such as `process.env` or `import.meta.env`
+const RE_DOT_ENV = /(?<![\w$)\]?])\.env(?![\w$])/
 const RE_ETC_PASSWD = /\/etc\/passwd/
 const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
 const RE_EXIT_CODE = /Code: (\d+)/
