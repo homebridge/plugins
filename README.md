@@ -150,7 +150,9 @@ Plugins that require updates are then:
 1. Installed using `npm` in a clean work directory, post install scripts are disabled;
 2. then a `.tar.gz` bundle is created for the plugin, including all its dependencies;
 3. then a `.sha256` checksum file is generated for the bundle;
-4. finally the resulting tarball and checksum file are uploaded to [this repo](https://github.com/homebridge/plugins/releases/tag/v1.0.0).
+4. finally the resulting tarball and checksum file are uploaded to [this repo](https://github.com/homebridge/plugins/releases).
+
+There is one release per letter, using the first letter of the plugin name without the scope and the `homebridge-` prefix. For example, `homebridge-example` and `@scope/homebridge-example` are both in the `bundles-e` release. Names which start with anything else are in `bundles-other`. The `v1` and `v2` releases are for older versions of the Homebridge UI.
 
 The most recent version of a plugin is always retained in [this repo](https://github.com/homebridge/plugins/releases). The version before it is also retained while there is room, as GitHub limits how many files a release can hold. Older versions are purged automatically.
 
@@ -183,9 +185,9 @@ If at any step, the process fails, the Homebridge UI will fall back to using `np
 
 This project may impact the download stats for plugins provided by the NPM registry.
 
-As such download stats are available via the [download-statistics.json](https://github.com/homebridge/plugins/releases/download/v1.0.0/download-statistics.json) file. This file contains the total downloads from this repo for each verified plugin, as well as the download count for each version (including old versions that have been purged).
+As such download stats are available via the `download-statistics.json` file in each release, for example [this one](https://github.com/homebridge/plugins/releases/download/v2.0.0-1/download-statistics.json). Each file contains the total downloads from that release for each plugin in it, as well as the download count for each version (including old versions that have been purged).
 
-The `download-statistics.json` file is updated every 24 hours.
+The `download-statistics.json` files are updated every 24 hours.
 
 If you are accessing the file programmatically, you will need to add a `nonce` query string to the URL to prevent it being redirected to an older (deleted) version of the file. E.g. `/download-statistics.json?nonce=1657193776`.
 

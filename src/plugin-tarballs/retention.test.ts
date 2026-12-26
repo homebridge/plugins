@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { selectBundleToRemove } from './retention.js'
+import { hasRoomForNewPlugin, selectBundleToRemove } from './retention.js'
 
 let id = 0
 
@@ -53,5 +53,28 @@ describe('selectBundleToRemove', () => {
       ...replaced,
       ...bundle('@scope/homebridge-a', '1.0.0', 4),
     ])).toEqual(replaced)
+  })
+})
+
+describe('hasRoomForNewPlugin', () => {
+  const plugins = (count: number) => Array.from({ length: count }, (_, i) => bundle(`homebridge-${i}`, '1.1.0', 9)).flat()
+
+  it('keeps the headroom free for updates', () => {
+    expect(hasRoomForNewPlugin(plugins(494))).toBe(true)
+    expect(hasRoomForNewPlugin(plugins(495))).toBe(false)
+  })
+
+  it('does not count replaced versions, as those can be removed', () => {
+    const full = [
+      ...plugins(490),
+      ...bundle('homebridge-1', '1.0.0', 1),
+      ...bundle('homebridge-2', '1.0.0', 1),
+      ...bundle('homebridge-3', '1.0.0', 1),
+      ...bundle('homebridge-4', '1.0.0', 1),
+      ...bundle('homebridge-5', '1.0.0', 1),
+      ...bundle('homebridge-6', '1.0.0', 1),
+    ]
+    expect(full.length).toBeGreaterThan(990)
+    expect(hasRoomForNewPlugin(full)).toBe(true)
   })
 })

@@ -1,5 +1,7 @@
 /* eslint-disable no-console */
+import { Buffer } from 'node:buffer'
 import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import process from 'node:process'
 import util from 'node:util'
@@ -8,7 +10,8 @@ import { Octokit } from '@octokit/core'
 import axios from 'axios'
 import fs from 'fs-extra'
 
-import { RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
+import { getLetterRelease, LETTER_RELEASES } from './releases.js'
+import { hasRoomForNewPlugin, RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
 
 const __dirname = import.meta.dirname
 
@@ -45,7 +48,7 @@ class PluginTarballs {
   private githubProjectOwner = 'homebridge'
   private githubProjectRepo = 'plugins'
 
-  // New primary releases
+  // Releases used by UI versions which do not know about the letter releases
   private targetNewScoped = 'v2.0.0'
   private targetNewUnscopedAM = 'v2.0.0-1'
   private targetNewUnscopedNZ = 'v2.0.0-2'
@@ -54,19 +57,29 @@ class PluginTarballs {
   private targetOldUnscoped = 'v1.0.0'
   private targetOldScoped = 'v1.0.0-1'
 
+  private letterReleases!: Release[] // in the order of LETTER_RELEASES
   private newReleases!: Release[] // [scoped, unscoped-am, unscoped-nz]
   private oldReleases!: Release[] // [unscoped, scoped]
 
-  // What each new release holds right now, by release id. `release.assets` stays as it was
+  // What each letter and new release holds right now, by release id. `release.assets` stays as it was
   // at the start of the run, as the download statistics need the assets we delete too
   private liveAssets = new Map<number, Release['assets']>()
 
   private uploadsFailed = 0
 
+  /**
+   * How many bundles to copy between releases in one run. GitHub limits how much a
+   * job can upload in an hour, so filling the letter releases takes a few runs.
+   */
+  private maxCopies = 150
+
   private workDir = path.join(__dirname, 'work')
 
   private pluginList: string[] = []
   private pluginMap: Plugin[] = []
+
+  // Bundles which one release already holds and another one still needs
+  private pluginsToCopy: Plugin[] = []
 
   private pluginsSuccessfullyUpdated: Plugin[] = []
   private pluginsNotProcessed: { plugin: Plugin, error: string }[] = []
@@ -117,8 +130,23 @@ class PluginTarballs {
     console.log(`\x1B[33m${message}\x1B[0m`)
   }
 
+  private get allReleases(): Release[] {
+    return [
+      ...this.letterReleases,
+      ...this.newReleases,
+      ...this.oldReleases,
+    ]
+  }
+
   /**
-   * Get the new release for a plugin based on its name
+   * Get the letter release for a plugin based on its name
+   */
+  private getLetterReleaseForPlugin(pluginName: string): Release {
+    return this.letterReleases[LETTER_RELEASES.indexOf(getLetterRelease(pluginName))]
+  }
+
+  /**
+   * Get the new release for a plugin based on its name (for UI versions before the letter releases)
    */
   private getNewReleaseForPlugin(pluginName: string): Release {
     if (pluginName.startsWith('@')) {
@@ -142,6 +170,42 @@ class PluginTarballs {
     return this.oldReleases[0] // v1.0.0
   }
 
+  /**
+   * Get the plugin that an asset belongs to, from its label
+   */
+  private getAssetPlugin(asset: { label: string | null }): string {
+    return (asset.label ?? '').substring(0, (asset.label ?? '').lastIndexOf('@'))
+  }
+
+  private getLiveAssets(release: Release): Release['assets'] {
+    return this.liveAssets.get(release.id) ?? []
+  }
+
+  private hasBundle(release: Release, plugin: Plugin): boolean {
+    return ['tar.gz', 'sha256'].every(x => this.getLiveAssets(release).some(y => y.name === this.pluginAssetName(plugin, x)))
+  }
+
+  /**
+   * Get the releases which still need the bundle for this version of a plugin
+   */
+  private getReleasesToUpdate(plugin: Plugin): Release[] {
+    const letterRelease = this.getLetterReleaseForPlugin(plugin.name)
+    const newRelease = this.getNewReleaseForPlugin(plugin.name)
+
+    return [letterRelease, newRelease].filter((release) => {
+      if (this.hasBundle(release, plugin)) {
+        return false
+      }
+
+      // Once a new release is full, it only takes updates to the plugins it already has.
+      // The letter releases have every plugin, so a full one is a failure when uploading.
+      const assets = this.getLiveAssets(release)
+      return release === letterRelease
+        || assets.some(x => this.getAssetPlugin(x) === plugin.name)
+        || hasRoomForNewPlugin(assets)
+    })
+  }
+
   public async run(): Promise<void> {
     try {
       await this.getGitHubReleases()
@@ -155,6 +219,9 @@ class PluginTarballs {
       await this.removeOldAssets()
       await this.updateRelease()
       await this.generateDownloadStats()
+
+      // Last, so that running into a GitHub limit here cannot affect anything above
+      await this.copyBundles()
 
       // Everything else has been done by now, so fail the job to make sure this gets noticed
       if (this.uploadsFailed > 0) {
@@ -192,10 +259,7 @@ class PluginTarballs {
     const verifiedPluginsSet = new Set(this.pluginList)
     let assetsRemoved = 0
 
-    for (const release of [
-      ...this.newReleases,
-      ...this.oldReleases,
-    ]) {
+    for (const release of this.allReleases) {
       console.log(`Removing any unverified assets from the ${release.assets.length} total assets in the ${release.tag_name} release...`)
 
       for (const asset of release.assets) {
@@ -221,7 +285,7 @@ class PluginTarballs {
   }
 
   /**
-   * Get the 'latest' version for the plugins — check against NEW releases only
+   * Get the 'latest' version for the plugins — check against the letter and NEW releases only
    */
   private async getLatestVersions(): Promise<void> {
     for (const pluginName of this.pluginList) {
@@ -250,14 +314,11 @@ class PluginTarballs {
           packaged: false,
         }
 
-        const release = this.getNewReleaseForPlugin(pluginName)
-
         // Check if an update is required
-        if (
-          release.assets.some(x => x.name === this.pluginAssetName(plugin, 'tar.gz'))
-          && release.assets.some(x => x.name === this.pluginAssetName(plugin, 'sha256'))
-        ) {
+        if (this.getReleasesToUpdate(plugin).length === 0) {
           console.log(`${plugin.name} v${plugin.version} is up to date.`)
+        } else if (this.getBundleSource(plugin)) {
+          this.pluginsToCopy.push(plugin)
         } else {
           this.pluginMap.push(plugin)
         }
@@ -280,10 +341,7 @@ class PluginTarballs {
    * Remove assets for older releases, keeping only the most recent version
    */
   private async removeAssetsForOlderReleases(): Promise<void> {
-    for (const release of [
-      ...this.newReleases,
-      ...this.oldReleases,
-    ]) {
+    for (const release of this.allReleases) {
       const pluginAssetsMap: {
         [pluginName: string]: {
           version: string
@@ -341,35 +399,56 @@ class PluginTarballs {
    * Get the GitHub releases for the project
    */
   private async getGitHubReleases(): Promise<void> {
-    const response = await this.octokit.request('GET /repos/{owner}/{repo}/releases', {
-      owner: this.githubProjectOwner,
-      repo: this.githubProjectRepo,
-    })
-
-    const findRelease = (tag: string): Release => {
-      const release = response.data.find(x => x.tag_name === tag)
-      if (!release) {
-        throw new Error(`Release with tag "${tag}" does not exist`)
-      }
-      return release
-    }
-
     this.newReleases = [
-      findRelease(this.targetNewScoped),
-      findRelease(this.targetNewUnscopedAM),
-      findRelease(this.targetNewUnscopedNZ),
+      await this.getRelease(this.targetNewScoped),
+      await this.getRelease(this.targetNewUnscopedAM),
+      await this.getRelease(this.targetNewUnscopedNZ),
     ]
-    for (const release of this.newReleases) {
-      this.liveAssets.set(release.id, [...release.assets])
-    }
 
     this.oldReleases = [
-      findRelease(this.targetOldUnscoped),
-      findRelease(this.targetOldScoped),
+      await this.getRelease(this.targetOldUnscoped),
+      await this.getRelease(this.targetOldScoped),
     ]
+
+    this.letterReleases = []
+    for (const tag of LETTER_RELEASES) {
+      this.letterReleases.push(await this.getRelease(tag, true))
+    }
+
+    for (const release of [
+      ...this.letterReleases,
+      ...this.newReleases,
+    ]) {
+      this.liveAssets.set(release.id, [...release.assets])
+    }
+  }
+
+  /**
+   * Get a GitHub release with all of its assets, creating it first if it is allowed to be missing
+   */
+  private async getRelease(tag: string, create = false): Promise<Release> {
+    const repo = { owner: this.githubProjectOwner, repo: this.githubProjectRepo }
+    try {
+      return (await this.octokit.request('GET /repos/{owner}/{repo}/releases/tags/{tag}', { ...repo, tag })).data
+    } catch (e) {
+      if ((e as { status?: number }).status !== 404) {
+        throw e
+      }
+      if (!create) {
+        throw new Error(`Release with tag "${tag}" does not exist`)
+      }
+      console.log(`Creating the ${tag} release...`)
+      return (await this.octokit.request('POST /repos/{owner}/{repo}/releases', {
+        ...repo,
+        tag_name: tag,
+        name: this.releaseNameMap[tag],
+        make_latest: 'false',
+      })).data
+    }
   }
 
   private releaseNameMap: Record<string, string> = {
+    ...Object.fromEntries(LETTER_RELEASES.map(x => [x, `Plugin Tarballs (${x.replace('bundles-', '').replace(/^./, y => y.toUpperCase())})`])),
     [this.targetNewScoped]: 'Plugin Tarballs (Scoped)',
     [this.targetNewUnscopedAM]: 'Plugin Tarballs (Unscoped; A-M)',
     [this.targetNewUnscopedNZ]: 'Plugin Tarballs (Unscoped; N-Z)',
@@ -381,10 +460,7 @@ class PluginTarballs {
    * Update the GitHub Release
    */
   private async updateRelease(): Promise<void> {
-    for (const release of [
-      ...this.newReleases,
-      ...this.oldReleases,
-    ]) {
+    for (const release of this.allReleases) {
       try {
         const dateStr = new Date().toISOString().split('T')[0]
         const label = this.releaseNameMap[release.tag_name] || 'Plugin Tarballs'
@@ -416,10 +492,7 @@ class PluginTarballs {
    * Generate a file to keep track of the total number of downloads
    */
   private async generateDownloadStats(): Promise<void> {
-    for (const release of [
-      ...this.newReleases,
-      ...this.oldReleases,
-    ]) {
+    for (const release of this.allReleases) {
       this.releaseStats = {}
 
       const pluginBundleAssets = release.assets.filter(x => x.name.endsWith('.tar.gz'))
@@ -562,11 +635,11 @@ class PluginTarballs {
    * Make sure a release can take more assets, removing the oldest replaced bundles if needed
    */
   private async makeRoom(release: Release, needed: number): Promise<boolean> {
-    const assetCount = () => (this.liveAssets.get(release.id)?.length ?? 0) + needed
+    const assetCount = () => this.getLiveAssets(release).length + needed
 
     while (assetCount() > RELEASE_ASSET_LIMIT - RELEASE_ASSET_HEADROOM) {
       const before = assetCount()
-      for (const asset of selectBundleToRemove(this.liveAssets.get(release.id) ?? [])) {
+      for (const asset of selectBundleToRemove(this.getLiveAssets(release))) {
         await this.deleteAsset(asset)
       }
       // Nothing left to remove, or GitHub would not delete it
@@ -579,7 +652,50 @@ class PluginTarballs {
   }
 
   /**
-   * Upload assets to the new GitHub releases
+   * Upload the bundle of a plugin to a release. Returns true if this used up the GitHub API rate limit.
+   */
+  private async uploadBundle(plugin: Plugin, release: Release, getFile: (assetType: string) => Promise<Uint8Array>): Promise<boolean> {
+    let rateLimitExhausted = false
+
+    if (!await this.makeRoom(release, 2)) {
+      throw new Error(`the ${release.tag_name} release is full`)
+    }
+
+    for (const assetType of ['tar.gz', 'sha256']) {
+      const assetName = this.pluginAssetName(plugin, assetType)
+
+      const existingAsset = this.getLiveAssets(release).find(x => x.name === assetName)
+      if (existingAsset) {
+        await this.deleteAsset(existingAsset)
+      }
+
+      const response = await this.octokit.request('POST /repos/{owner}/{repo}/releases/{release_id}/assets', {
+        owner: this.githubProjectOwner,
+        repo: this.githubProjectRepo,
+        url: release.upload_url,
+        release_id: release.id,
+        name: assetName,
+        label: `${plugin.name}@${plugin.version}.${assetType}`,
+        headers: {
+          'content-type': 'application/octet-stream',
+        },
+        data: await getFile(assetType) as any,
+      })
+
+      this.liveAssets.get(release.id)?.push(response.data)
+      console.log(`Uploaded ${assetName} to ${release.tag_name}`)
+
+      // Handle rate limit of GitHub API - 1000 requests per hour in GitHub Actions.
+      if (response?.headers?.['x-ratelimit-remaining'] === '0') {
+        rateLimitExhausted = true
+      }
+    }
+
+    return rateLimitExhausted
+  }
+
+  /**
+   * Upload assets to the letter releases and the new GitHub releases
    */
   private async uploadAssets(): Promise<void> {
     for (const plugin of this.pluginMap) {
@@ -591,63 +707,30 @@ class PluginTarballs {
         continue
       }
 
-      let uploadError = ''
+      const uploadErrors: string[] = []
       let rateLimitExhausted = false
 
-      const release = this.getNewReleaseForPlugin(plugin.name)
-
-      if (!await this.makeRoom(release, 2)) {
-        uploadError = `the ${release.tag_name} release is full`
-        console.error(`Failed to upload ${plugin.name}: ${uploadError}`)
-      }
-
-      for (const assetType of ['tar.gz', 'sha256']) {
-        if (uploadError) {
-          break
-        }
-
-        const assetName = this.pluginAssetName(plugin, assetType)
-        const assetPath = path.join(this.workDir, assetName)
-
-        const existingAsset = release.assets.find(x => x.name === assetName)
-        if (existingAsset) {
-          await this.deleteAsset(existingAsset)
-        }
-
-        const fileBuffer = await fs.readFile(assetPath)
-
+      for (const release of this.getReleasesToUpdate(plugin)) {
         try {
-          const response = await this.octokit.request('POST /repos/{owner}/{repo}/releases/{release_id}/assets', {
-            owner: this.githubProjectOwner,
-            repo: this.githubProjectRepo,
-            url: release.upload_url,
-            release_id: release.id,
-            name: assetName,
-            label: `${plugin.name}@${plugin.version}.${assetType}`,
-            headers: {
-              'content-type': 'application/octet-stream',
-            },
-            data: fileBuffer,
-          })
-
-          this.liveAssets.get(release.id)?.push(response.data)
-          console.log(`Uploaded ${assetName} to ${release.tag_name}`)
-
-          // Handle rate limit of GitHub API - 1000 requests per hour in GitHub Actions.
-          if (response?.headers?.['x-ratelimit-remaining'] === '0') {
-            rateLimitExhausted = true
-          }
+          rateLimitExhausted = await this.uploadBundle(
+            plugin,
+            release,
+            assetType => fs.readFile(path.join(this.workDir, this.pluginAssetName(plugin, assetType))),
+          ) || rateLimitExhausted
         } catch (e) {
-          uploadError = (e as Error).message
-          console.error('Failed to upload asset:', assetName, uploadError)
+          uploadErrors.push((e as Error).message)
+          console.error(`Failed to upload ${plugin.name} to ${release.tag_name}:`, (e as Error).message)
         }
       }
 
       // Only note the plugin update as successful once both the tarball and
-      // its checksum have been uploaded
-      if (uploadError) {
+      // its checksum have been uploaded to each release
+      if (uploadErrors.length > 0) {
         this.uploadsFailed += 1
-        this.pluginsNotProcessed.push({ plugin, error: uploadError })
+        this.pluginsNotProcessed.push({
+          plugin,
+          error: uploadErrors.join('; '),
+        })
       } else {
         this.pluginsSuccessfullyUpdated.push(plugin)
       }
@@ -657,6 +740,59 @@ class PluginTarballs {
         process.exit(0)
       }
     }
+  }
+
+  /**
+   * Get the release which already holds the bundle for this version of a plugin
+   */
+  private getBundleSource(plugin: Plugin): Release | undefined {
+    return [
+      this.getLetterReleaseForPlugin(plugin.name),
+      this.getNewReleaseForPlugin(plugin.name),
+    ].find(x => this.hasBundle(x, plugin))
+  }
+
+  /**
+   * Copy bundles which are on one release to the other releases which need them. This is
+   * how the letter releases get filled, without having to build every bundle again.
+   */
+  private async copyBundles(): Promise<void> {
+    let copied = 0
+
+    for (const plugin of this.pluginsToCopy.slice(0, this.maxCopies)) {
+      try {
+        const source = this.getBundleSource(plugin)
+        if (!source) {
+          throw new Error('the bundle is no longer available')
+        }
+
+        const files = new Map<string, Buffer>()
+        for (const assetType of ['tar.gz', 'sha256']) {
+          const asset = this.getLiveAssets(source).find(x => x.name === this.pluginAssetName(plugin, assetType))!
+          const response = await axios.get(asset.browser_download_url, { responseType: 'arraybuffer' })
+          files.set(assetType, Buffer.from(response.data))
+        }
+
+        const [checksum] = files.get('sha256')!.toString().split(' ')
+        if (createHash('sha256').update(files.get('tar.gz')!).digest('hex') !== checksum) {
+          throw new Error(`the bundle on ${source.tag_name} does not match its checksum`)
+        }
+
+        for (const release of this.getReleasesToUpdate(plugin)) {
+          await this.uploadBundle(plugin, release, async assetType => files.get(assetType)!)
+        }
+        copied += 1
+      } catch (e) {
+        if ([403, 429].includes((e as { status?: number }).status ?? 0)) {
+          console.log('GitHub is limiting requests. Remaining bundles will be copied next run.')
+          break
+        }
+        this.uploadsFailed += 1
+        console.error(`Failed to copy the bundle for ${plugin.name}:`, (e as Error).message)
+      }
+    }
+
+    console.log(`Copied ${copied} bundles between releases, ${this.pluginsToCopy.length - copied} left to copy.`)
   }
 
   /**
@@ -719,10 +855,7 @@ class PluginTarballs {
    * Delete previous versions of the assets
    */
   private async removeOldAssets(): Promise<void> {
-    for (const release of [
-      ...this.newReleases,
-      ...this.oldReleases,
-    ]) {
+    for (const release of this.allReleases) {
       for (const plugin of this.pluginMap) {
         for (const assetType of ['tar.gz', 'sha256']) {
           const assetsToRemove = release
