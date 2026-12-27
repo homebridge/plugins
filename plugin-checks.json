@@ -40,7 +40,20 @@
   "@homebridge-plugins/homebridge-matter": {},
   "@homebridge-plugins/homebridge-meater": {},
   "@homebridge-plugins/homebridge-meross": {},
-  "@homebridge-plugins/homebridge-noip": {},
+  "@homebridge-plugins/homebridge-noip": {
+    "checked": "2026-12-27T20:41:17.788Z",
+    "warnings": [],
+    "last": {
+      "version": "4.2.9",
+      "date": "2026-12-27T20:41:17.788Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "4.2.9",
+      "date": "2026-12-27T20:41:17.788Z"
+    }
+  },
   "@homebridge-plugins/homebridge-openeo": {},
   "@homebridge-plugins/homebridge-printer": {},
   "@homebridge-plugins/homebridge-pura": {},
