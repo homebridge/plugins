@@ -36,11 +36,13 @@ const RE_DYNAMIC_REQUIRE = /require\s*\([^'"][^)]*\)/
 const RE_EXEC_UNSAFE = /child_process\.(?:exec|execSync)\s*\([^'"]/
 const RE_SSH_DIR = /\.ssh[/\\]/
 const RE_AWS_DIR = /\.aws[/\\]/
-const RE_ID_RSA = /id_rsa/
-const RE_PRIVATE_KEY = /private[_\-]?key/i
+const RE_SSH_KEY = /\bid_(?:rsa|dsa|ecdsa|ed25519)\b/
+// Only places where a computer keeps its keys. The words "private key" alone say nothing: many plugins make a key of
+// their own to talk to a device, or name it in a list of things to keep out of the log
+const RE_SYSTEM_KEYS = /\/etc\/(?:ssh|ssl\/private)\b|\.gnupg[/\\]/
 // An `.env` file, not the `env` property of an object such as `process.env` or `import.meta.env`
 const RE_DOT_ENV = /(?<![\w$)\]?])\.env(?![\w$])/
-const RE_ETC_PASSWD = /\/etc\/passwd/
+const RE_ETC_PASSWD = /\/etc\/(?:passwd|shadow)\b/
 const RE_GITHUB_REPOSITORY = /^(?:github:|(?:.*[/@])?(?:www\.)?github\.com[/:])?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#].*)?$/
 const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
 const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
@@ -460,6 +462,8 @@ export class CheckHomebridgePlugin {
       cwd: this.testPath,
       encoding: 'utf8',
       timeout: 5 * 60 * 1000,
+      // npm names every file of the plugin. With the normal limit, it is stopped when there are thousands of them
+      maxBuffer: 100 * 1024 * 1024,
     })
     if (status !== 0) {
       console.log(stderr)
@@ -899,6 +903,13 @@ export class CheckHomebridgePlugin {
     // Initialize AJV with draft-07 support (commonly used for config.schema.json)
     const ajv = new Ajv({ strict: false, allErrors: true })
 
+    // The Homebridge UI does not need a schema when the plugin brings its own settings page
+    if (configSchema.schema === undefined && configSchema.customUi === true) {
+      this.pass('schema-valid', 'Config Schema JSON: there is no `schema`, as the plugin has its own settings page')
+      this.note('schema-required-list', 'pass', 'Config Schema JSON: there is no `schema`')
+      return
+    }
+
     // Check if it has a schema property which should be a valid JSON Schema
     if (!configSchema.schema || typeof configSchema.schema !== 'object') {
       this.fail('schema-valid', 'Config Schema JSON: missing or invalid `schema` property')
@@ -1165,6 +1176,7 @@ export class CheckHomebridgePlugin {
         cwd: await this.lockDependencies(),
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'pipe'],
+        maxBuffer: 100 * 1024 * 1024,
       })
 
       const audit = JSON.parse(auditResult)
@@ -1285,14 +1297,14 @@ export class CheckHomebridgePlugin {
       },
       {
         check: 'no-secret-files',
-        pattern: RE_ID_RSA,
+        pattern: RE_SSH_KEY,
         message: 'accesses SSH keys',
         severity: 'critical',
       },
       {
         check: 'no-secret-files',
-        pattern: RE_PRIVATE_KEY,
-        message: 'accesses private keys',
+        pattern: RE_SYSTEM_KEYS,
+        message: 'accesses the private keys of the computer',
         severity: 'critical',
       },
       {
@@ -1926,6 +1938,12 @@ export class CheckHomebridgePlugin {
       description: 'homebridge should start without plugin configuration and plugin should not load',
     })
 
+    // The settings below are for a platform. An accessory plugin ignores them, and `platform-plugin` already reports it
+    if (this.isAccessoryPlugin()) {
+      this.note('starts-with-settings', 'skipped', 'Runtime: only a platform plugin can be started with settings')
+      return scenarios
+    }
+
     // Test 2: Minimal config with just platform property
     if (this.configSchema?.pluginAlias) {
       addUniqueScenario({
@@ -1969,8 +1987,12 @@ export class CheckHomebridgePlugin {
     return scenarios
   }
 
+  private isAccessoryPlugin(): boolean {
+    return this.configSchema?.pluginType === 'accessory'
+  }
+
   private generateMinimalRequiredConfig(): any | null {
-    if (!this.configSchema?.schema?.properties || !this.configSchema.pluginAlias) {
+    if (this.isAccessoryPlugin() || !this.configSchema?.schema?.properties || !this.configSchema.pluginAlias) {
       return null
     }
 
@@ -2049,7 +2071,7 @@ export class CheckHomebridgePlugin {
   }
 
   private generateFullValidConfig(): any | null {
-    if (!this.configSchema?.schema?.properties || !this.configSchema.pluginAlias) {
+    if (this.isAccessoryPlugin() || !this.configSchema?.schema?.properties || !this.configSchema.pluginAlias) {
       return null
     }
 
@@ -2329,6 +2351,10 @@ export class CheckHomebridgePlugin {
     }
     if (propName.toLowerCase().includes('password') || propName.toLowerCase().includes('pass')) {
       return 'testpassword'
+    }
+    // Such as `ip`, `ipAddress`, `device_ip` and `deviceIP`, but not `description`
+    if (/^ip(?![a-z])|^ip_?addr|[a-z]I[pP](?![a-z])|_ip(?![a-z])/.test(propName)) {
+      return '192.168.1.100'
     }
     if (propName.toLowerCase().includes('host') || propName.toLowerCase().includes('server')) {
       return '192.168.1.100'
@@ -2723,12 +2749,9 @@ export class CheckHomebridgePlugin {
             const { httpRequests, suspiciousFileAccess, diskWrites } = await this.readMonitorLogs(storagePath)
 
             // Check for any errors in the logs that suggest plugin failure
-            const hasPluginError = logs.some(log =>
-              log.includes('Error:')
-              && !log.includes('AssertionError [ERR_ASSERTION]: Cannot generate setupURI'),
-            )
+            const pluginError = this.findErrorLine(logs)
 
-            if ((code === 0 || success) && !pluginFailure && !hasPluginError) {
+            if ((code === 0 || success) && !pluginFailure && !pluginError) {
               resolve({
                 success: true,
                 error: undefined,
@@ -2742,8 +2765,8 @@ export class CheckHomebridgePlugin {
             } else {
               const failureReason = pluginFailure
                 ? 'Plugin restart loop detected'
-                : hasPluginError
-                  ? 'Plugin initialization error detected'
+                : pluginError
+                  ? `Homebridge stopped after this error: ${pluginError}`
                   : `Homebridge exited with code ${code}`
 
               resolve({
@@ -2785,6 +2808,15 @@ export class CheckHomebridgePlugin {
         })
       }
     })
+  }
+
+  private findErrorLine(logs: string[]): string | undefined {
+    return logs
+      .flatMap(log => log.split('\n'))
+      .find(line => line.includes('Error:') && !line.includes('AssertionError [ERR_ASSERTION]: Cannot generate setupURI'))
+      ?.replace(/^STD(?:OUT|ERR): /, '')
+      .trim()
+      .slice(0, 500)
   }
 
   private createHttpMonitoringScript(): string {
@@ -2923,7 +2955,9 @@ if (typeof globalThis.fetch === 'function') {
   };
 }
 
-// Intercept popular HTTP libraries by hooking into require
+// undici does not use the http and https modules, so it needs its own hook. All other libraries (axios, got,
+// node-fetch, request, superagent) do, or use the global fetch. They must stay as they are: a stand-in for one of them
+// makes a plugin crash when it uses a part that the stand-in does not have.
 const Module = require('module');
 const originalRequire = Module.prototype.require;
 
@@ -2931,222 +2965,13 @@ Module.prototype.require = function(...args) {
   const moduleName = args[0];
   const exportedThing = originalRequire.apply(this, args);
   
-  // Wrap popular HTTP libraries
-  if (moduleName === 'axios') {
-    return wrapAxios(exportedThing);
-  }
-  if (moduleName === 'node-fetch' || moduleName === 'isomorphic-fetch') {
-    console.log('[HTTP Monitor] Intercepting ' + moduleName);
-    return wrapFetch(exportedThing);
-  }
-  if (moduleName === 'request' || moduleName === 'request-promise') {
-    console.log('[HTTP Monitor] Intercepting ' + moduleName);
-    return wrapRequest(exportedThing);
-  }
-  if (moduleName === 'superagent') {
-    console.log('[HTTP Monitor] Intercepting superagent');
-    return wrapSuperagent(exportedThing);
-  }
   if (moduleName === 'undici') {
     console.log('[HTTP Monitor] Intercepting undici');
     return wrapUndici(exportedThing);
   }
-  if (moduleName === 'got') {
-    console.log('[HTTP Monitor] Intercepting got');
-    return wrapGot(exportedThing);
-  }
   
   return exportedThing;
 };
-
-function wrapAxios(axios) {
-  if (!axios || typeof axios !== 'function') return axios;
-  
-  // Create a wrapper function that preserves axios functionality
-  const wrappedAxios = function(...args) {
-    captureAxiosRequest('axios()', ...args);
-    return axios.apply(this, args);
-  };
-  
-  // Copy all static properties and methods from the main axios function
-  Object.setPrototypeOf(wrappedAxios, axios);
-  Object.keys(axios).forEach(key => {
-    if (key === 'default') {
-      // Special handling for the default property - wrap it too if it's a function
-      if (typeof axios[key] === 'function') {
-        const wrappedDefault = function(...args) {
-          captureAxiosRequest('axios.default()', ...args);
-          return axios.default.apply(axios.default, args);
-        };
-        
-        // Copy all properties from the default function
-        Object.setPrototypeOf(wrappedDefault, axios.default);
-        Object.keys(axios.default).forEach(defaultKey => {
-          if (typeof axios.default[defaultKey] === 'function') {
-            wrappedDefault[defaultKey] = function(...args) {
-              captureAxiosRequest('axios.default.' + defaultKey + '()', ...args);
-              return axios.default[defaultKey].apply(axios.default, args);
-            };
-          } else {
-            wrappedDefault[defaultKey] = axios.default[defaultKey];
-          }
-        });
-        
-        wrappedAxios[key] = wrappedDefault;
-      } else {
-        wrappedAxios[key] = axios[key];
-      }
-    } else if (typeof axios[key] === 'function') {
-      wrappedAxios[key] = function(...args) {
-        captureAxiosRequest('axios.' + key + '()', ...args);
-        return axios[key].apply(axios, args);
-      };
-    } else {
-      wrappedAxios[key] = axios[key];
-    }
-  });
-  
-  return wrappedAxios;
-}
-
-function captureAxiosRequest(method, ...args) {
-  let url, config = {};
-  
-  if (typeof args[0] === 'string') {
-    url = args[0];
-    config = args[1] || {};
-  } else if (typeof args[0] === 'object' && args[0] && args[0].url) {
-    config = args[0];
-    url = config.url;
-  }
-  
-  if (!url || url.includes('localhost') || url.includes('127.0.0.1')) {
-    return;
-  }
-  
-  const request = {
-    url: url,
-    method: (config.method || 'GET').toUpperCase(),
-    timestamp: new Date().toISOString(),
-    scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-    library: 'axios'
-  };
-  
-  requests.push(request);
-  
-  try {
-    fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-  } catch (e) {
-    // Ignore write errors
-  }
-  
-  // Mock axios network failure
-  if (mockNetworkFailures) {
-    console.log('[HTTP Monitor] Mocking axios network failure for:', url);
-    throw new Error('ENOTFOUND: Mock axios network failure - ' + url);
-  }
-}
-
-function wrapFetch(fetch) {
-  if (typeof fetch !== 'function') return fetch;
-  
-  return function(url, options = {}) {
-    if (typeof url === 'string' && !url.includes('localhost') && !url.includes('127.0.0.1')) {
-      const request = {
-        url: url,
-        method: (options.method || 'GET').toUpperCase(),
-        timestamp: new Date().toISOString(),
-        scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-        library: 'fetch'
-      };
-      
-      requests.push(request);
-      
-      try {
-        fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-      } catch (e) {
-        // Ignore write errors
-      }
-      
-      // Mock fetch network failure
-      if (mockNetworkFailures) {
-        console.log('[HTTP Monitor] Mocking fetch network failure for:', url);
-        return Promise.reject(new Error('ENOTFOUND: Mock fetch network failure - ' + url));
-      }
-    }
-    
-    return fetch.apply(this, arguments);
-  };
-}
-
-function wrapRequest(request) {
-  if (typeof request !== 'function') return request;
-  
-  return function(...args) {
-    let url, options = {};
-    
-    if (typeof args[0] === 'string') {
-      url = args[0];
-      options = args[1] || {};
-    } else if (typeof args[0] === 'object' && args[0]) {
-      options = args[0];
-      url = options.url || options.uri;
-    }
-    
-    if (url && !url.includes('localhost') && !url.includes('127.0.0.1')) {
-      const requestInfo = {
-        url: url,
-        method: (options.method || 'GET').toUpperCase(),
-        timestamp: new Date().toISOString(),
-        scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-        library: 'request'
-      };
-      
-      requests.push(requestInfo);
-      
-      try {
-        fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-      } catch (e) {
-        // Ignore write errors
-      }
-    }
-    
-    return request.apply(this, arguments);
-  };
-}
-
-function wrapSuperagent(superagent) {
-  if (!superagent || typeof superagent !== 'function') return superagent;
-  
-  const originalRequest = superagent.Request;
-  if (originalRequest && originalRequest.prototype && originalRequest.prototype.end) {
-    const originalEnd = originalRequest.prototype.end;
-    originalRequest.prototype.end = function(callback) {
-      const url = this.url;
-      if (url && !url.includes('localhost') && !url.includes('127.0.0.1')) {
-        const requestInfo = {
-          url: url,
-          method: (this.method || 'GET').toUpperCase(),
-          timestamp: new Date().toISOString(),
-          scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-          library: 'superagent'
-        };
-        
-        requests.push(requestInfo);
-        
-        try {
-          fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-        } catch (e) {
-          // Ignore write errors
-        }
-      }
-      
-      return originalEnd.call(this, callback);
-    };
-  }
-  
-  return superagent;
-}
 
 function wrapUndici(undici) {
   if (!undici || typeof undici !== 'object') return undici;
@@ -3239,76 +3064,6 @@ function wrapUndici(undici) {
   }
   
   return undici;
-}
-
-function wrapGot(got) {
-  if (!got || typeof got !== 'function') return got;
-  
-  // Create a wrapper function
-  const wrappedGot = function(...args) {
-    const url = args[0];
-    const urlStr = typeof url === 'string' ? url : (url && url.toString ? url.toString() : '');
-    
-    if (urlStr && !urlStr.includes('localhost') && !urlStr.includes('127.0.0.1')) {
-      const options = args[1] || {};
-      const requestInfo = {
-        url: urlStr,
-        method: (options.method || 'GET').toUpperCase(),
-        timestamp: new Date().toISOString(),
-        scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-        library: 'got'
-      };
-      
-      requests.push(requestInfo);
-      
-      try {
-        fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-      } catch (e) {
-        // Ignore write errors
-      }
-    }
-    
-    return got.apply(this, arguments);
-  };
-  
-  // Copy all static properties and methods
-  Object.setPrototypeOf(wrappedGot, got);
-  Object.keys(got).forEach(key => {
-    wrappedGot[key] = got[key];
-  });
-  
-  // Wrap specific HTTP methods
-  const methods = ['get', 'post', 'put', 'patch', 'head', 'delete'];
-  methods.forEach(method => {
-    if (typeof got[method] === 'function') {
-      wrappedGot[method] = function(...args) {
-        const url = args[0];
-        const urlStr = typeof url === 'string' ? url : (url && url.toString ? url.toString() : '');
-        
-        if (urlStr && !urlStr.includes('localhost') && !urlStr.includes('127.0.0.1')) {
-          const requestInfo = {
-            url: urlStr,
-            method: method.toUpperCase(),
-            timestamp: new Date().toISOString(),
-            scenario: process.env.HTTP_MONITOR_SCENARIO || 'unknown',
-            library: 'got.' + method
-          };
-          
-          requests.push(requestInfo);
-          
-          try {
-            fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
-          } catch (e) {
-            // Ignore write errors
-          }
-        }
-        
-        return got[method].apply(got, arguments);
-      };
-    }
-  });
-  
-  return wrappedGot;
 }
 
 // Note: native ES module import() calls cannot be intercepted from a

@@ -124,6 +124,116 @@ describe('testCodeSafety', () => {
   })
 })
 
+describe('code safety - key files', () => {
+  async function outcomeFor(source: string): Promise<string | undefined> {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = mkdtempSync(join(tmpdir(), 'key-files-'))
+    try {
+      const plugin = join(root, 'node_modules', 'homebridge-example')
+      mkdirSync(plugin, { recursive: true })
+      writeFileSync(join(plugin, 'package.json'), '{}')
+      writeFileSync(join(plugin, 'index.js'), source)
+      checker.testPath = root
+      await checker.testCodeSafety()
+      return checker.findings.find((x: any) => x.check === 'no-secret-files')?.outcome
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it.each([
+    'const { privateKey } = crypto.generateKeyPairSync("ec")',
+    'const hidden = ["password", "private_key"]',
+    'readerPrivateKeys = new Map()',
+  ])('does not report a key of the plugin itself: %s', async (source) => {
+    expect(await outcomeFor(source)).toBe('pass')
+  })
+
+  it.each([
+    'readFileSync(join(home, ".ssh/config"))',
+    'readFileSync(join(home, "id_ed25519"))',
+    'readFileSync("/etc/ssl/private/server.key")',
+    'readdirSync("/etc/ssh")',
+    'readdirSync(join(home, ".gnupg/keys"))',
+    'readFileSync("/etc/shadow")',
+  ])('reports key files of the computer: %s', async (source) => {
+    expect(await outcomeFor(source)).toBe('problem')
+  })
+})
+
+describe('web request monitor', () => {
+  // Runs code with a library next to it, the way a plugin runs in the checks
+  function run(code: string, libraries: Record<string, string> = {}, mock = false): { output: string, urls: string[] } {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'request-monitor-')))
+    try {
+      writeFileSync(join(root, 'monitor.js'), checker.createHttpMonitoringScript())
+      for (const [name, source] of Object.entries(libraries)) {
+        mkdirSync(join(root, 'node_modules', name), { recursive: true })
+        writeFileSync(join(root, 'node_modules', name, 'index.js'), source)
+      }
+      const log = join(root, 'requests.json')
+      const { status, stdout, stderr } = spawnSync(process.execPath, [
+        '-r',
+        join(root, 'monitor.js'),
+        '-e',
+        code,
+      ], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          HB_STORAGE_PATH: root,
+          HTTP_MONITOR_LOG: log,
+          MOCK_NETWORK_FAILURES: String(mock),
+        },
+      })
+      expect(status, stderr).toBe(0)
+      let urls: string[] = []
+      try {
+        urls = JSON.parse(readFileSync(log, 'utf8')).map((x: { url: string }) => x.url)
+      } catch {
+        // There were no requests
+      }
+      return { output: stdout, urls }
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it.each([
+    'axios',
+    'got',
+    'node-fetch',
+    'request',
+    'superagent',
+  ])('leaves all parts of %s as they are', (name) => {
+    const library = `
+      class Part {}
+      module.exports = () => {}
+      module.exports.defaults = () => 'defaults'
+      module.exports.Part = Part
+    `
+    const { output } = run(`
+      const library = require('${name}')
+      console.log(library.defaults(), new library.Part() instanceof library.Part)
+    `, { [name]: library })
+
+    expect(output).toContain('defaults true')
+  })
+
+  it('sees and blocks the requests of a library through the http modules', () => {
+    const { output, urls } = run(`
+      require('request')('https://example.com/path').on('error', e => console.log(e.code))
+    `, { request: 'module.exports = url => require("https").get(url)' }, true)
+
+    expect(urls).toEqual(['https://example.com/path'])
+    expect(output).toContain('ENOTFOUND')
+  })
+})
+
 describe('disk write monitor', () => {
   // Runs a snippet under the runtime monitor script (as Homebridge is run in the checks)
   // and returns the paths it reported as written outside the storage directory, once
@@ -391,6 +501,80 @@ describe('the findings for the three levels', () => {
     })
 
     expect(outcomes()).toEqual({ 'schema-required-list': oldRequired, 'schema-valid': valid })
+  })
+
+  it.each([
+    ['ip', true],
+    ['ipAddress', true],
+    ['ipaddress', true],
+    ['deviceIP', true],
+    ['tvIpAddress', true],
+    ['device_ip', true],
+    ['description', false],
+    ['equipment', false],
+    ['tipText', false],
+  ])('fills in an address only for fields that are one: %s', (name, isAddress) => {
+    const { checker, clean } = checkerFor()
+    clean()
+    expect(checker.getBaseValueForPropertyName(name) === '192.168.1.100').toBe(isAddress)
+  })
+
+  it('says which error stopped Homebridge', () => {
+    const { checker, clean } = checkerFor()
+    clean()
+    expect(checker.findErrorLine(['STDOUT: fine\n', 'STDERR: \nError: getaddrinfo ENOTFOUND tv\n    at lookup'])).toBe('Error: getaddrinfo ENOTFOUND tv')
+    expect(checker.findErrorLine(['STDOUT: AssertionError [ERR_ASSERTION]: Cannot generate setupURI'])).toBeUndefined()
+  })
+
+  it('can install a plugin when npm writes a lot of text', () => {
+    const { checker, clean } = checkerFor()
+    clean()
+    const folder = mkdtempSync(join(tmpdir(), 'fake-npm-'))
+    const path = process.env.PATH
+    try {
+      writeFileSync(join(folder, 'npm'), '#!/bin/sh\nhead -c 3000000 /dev/zero | tr "\\0" x >&2\necho 1.2.3\n', { mode: 0o755 })
+      process.env.PATH = `${folder}:${path}`
+      checker.testPath = folder
+      expect(checker.npm(['view']).trim()).toBe('1.2.3')
+    } finally {
+      process.env.PATH = path
+      rmSync(folder, { recursive: true, force: true })
+    }
+  })
+
+  it('needs no schema when the plugin has its own settings page', () => {
+    const own = checkerFor()
+    own.clean()
+    own.checker.validateJsonSchema({ customUi: true })
+    expect(own.outcomes()).toEqual({ 'schema-required-list': 'pass', 'schema-valid': 'pass' })
+
+    const none = checkerFor()
+    none.clean()
+    none.checker.validateJsonSchema({})
+    expect(none.outcomes()).toEqual({ 'schema-valid': 'problem' })
+  })
+
+  it('does not start an accessory plugin with settings of a platform', () => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    const names = (pluginType: string) => {
+      checker.configSchema = {
+        pluginAlias: 'Example',
+        pluginType,
+        schema: {
+          type: 'object',
+          properties: {
+            ip: { type: 'string' },
+          },
+        },
+      }
+      return checker.generateTestScenarios().map((x: any) => x.name)
+    }
+
+    expect(names('platform')).toContain('platform only')
+    expect(names('accessory')).toEqual(['no config'])
+    expect(outcomes()).toEqual({ 'starts-with-settings': 'skipped' })
+    expect(checker.generateFullValidConfig()).toBeNull()
   })
 
   it('names every file with a flag, not only the first two', async () => {
