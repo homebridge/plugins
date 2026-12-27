@@ -1,10 +1,11 @@
 /**
- * What the team knows about each plugin that asked for the checks. Three files:
+ * What the team knows about each plugin that asked for the checks. Four files:
  *
  *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
  *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
+ *   plugin-stars.json       The stars of the GitHub repo of each plugin. Only written by this script.
  *
  * The workflows run it like this, and it can also be run by hand:
  *
@@ -18,6 +19,8 @@
  *   node scripts/plugin-records.js unhold <plugin>
  *   node scripts/plugin-records.js due <how many>
  *       Lists the plugins to check today, as a JSON array.
+ *   node scripts/plugin-records.js stars
+ *       Reads the stars of all plugins on the list. Needs GITHUB_TOKEN.
  *
  * It writes its result as JSON to stdout, and to RESULT_FILE when set.
  */
@@ -27,6 +30,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
+import { askGitHub, getRepo, getStars, updateStars } from './plugin-stars.js'
 import { PLUGIN_NAME, RequestError } from './request-form.js'
 
 const RESULTS = [
@@ -197,6 +201,7 @@ function write(file, data) {
 const CHECKS_FILE = 'plugin-checks.json'
 const HOLDS_FILE = 'plugin-holds.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
+const STARS_FILE = 'plugin-stars.json'
 
 /** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
 export function readRecords() {
@@ -225,6 +230,28 @@ function issueOf(issue) {
         issue: Number(issue),
       }
     : {}
+}
+
+/** Asks npm something about each plugin, a few at a time. A plugin without an answer is left out. */
+async function askNpm(names, getPath, pick) {
+  const answers = {}
+  const queue = [...names]
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let name = queue.shift(); name; name = queue.shift()) {
+      try {
+        const res = await fetch(`https://registry.npmjs.org/${getPath(encodeURIComponent(name))}`, {
+          signal: AbortSignal.timeout(30_000),
+        })
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+        answers[name] = pick(await res.json())
+      } catch (e) {
+        console.error(`${name}: could not ask npm as ${e.message}`)
+      }
+    }
+  }))
+  return answers
 }
 
 const commands = {
@@ -334,28 +361,28 @@ const commands = {
 
   async due(limit) {
     const records = readRecords()
-    const names = Object.keys(records)
-    const latest = {}
-    // npm has a small file with only the versions. A few at a time is enough
-    const queue = [...names]
-    await Promise.all(Array.from({ length: 8 }, async () => {
-      for (let name = queue.shift(); name; name = queue.shift()) {
-        try {
-          const res = await fetch(`https://registry.npmjs.org/-/package/${encodeURIComponent(name)}/dist-tags`, {
-            signal: AbortSignal.timeout(30_000),
-          })
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`)
-          }
-          latest[name] = (await res.json()).latest
-        } catch (e) {
-          console.error(`${name}: could not ask npm for its version as ${e.message}`)
-        }
-      }
-    }))
+    // npm has a small file with only the versions
+    const latest = await askNpm(Object.keys(records), name => `-/package/${name}/dist-tags`, tags => tags.latest)
     return {
       plugins: choosePlugins(records, latest, Number(limit) || 100),
     }
+  },
+
+  async stars() {
+    const plugins = Object.keys(readRecords())
+    const folders = read('plugin-changelogs.json')
+    const repos = await askNpm(plugins, name => `${name}/latest`, version => getRepo(version.repository, folders[version.name]))
+    const found = Object.fromEntries(Object.entries(repos).filter(([, repo]) => repo))
+    const stars = await getStars(found, askGitHub)
+    // Without a GitHub address there are no stars, also when there was one before
+    for (const name of Object.keys(repos)) {
+      if (!repos[name]) {
+        stars[name] = null
+      }
+    }
+    const after = updateStars(read(STARS_FILE), plugins, stars)
+    write(STARS_FILE, after)
+    return { plugins: plugins.length, withStars: Object.keys(after).length }
   },
 }
 

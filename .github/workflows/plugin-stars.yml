@@ -1,0 +1,32 @@
+name: Plugin Stars (Daily)
+
+# Saves how many stars the GitHub repo of each plugin on the list has. The Homebridge UI can sort by it.
+on:
+  schedule:
+    - cron: '10 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: plugin-stars
+
+jobs:
+  stars:
+    if: github.repository == 'homebridge/plugins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          scripts/save-records.sh 'chore: update the stars of the plugins' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" stars
+          jq -e .ok "$RESULT_FILE"

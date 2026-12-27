@@ -46,6 +46,7 @@ const changelogsSorted = sortObjectFile('plugin-changelogs.json')
 const checks = sortObjectFile('plugin-checks.json')
 const holds = sortObjectFile('plugin-holds.json')
 sortObjectFile('accepted-findings.json')
+const stars = sortObjectFile('plugin-stars.json')
 
 // The day that a person reviewed each plugin. A plugin that was just verified gets the date of today
 const reviewed = JSON.parse(fs.readFileSync('plugin-reviewed.json', 'utf8'))
@@ -188,6 +189,7 @@ const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
     ...(unmaintained && { care: 'needs-maintainer' }),
     ...(verified.includes(key) && { reviewed: reviewed[key] }),
     ...describeForUi(checks[key], holds[key]),
+    ...(Object.hasOwn(stars, key) && { stars: stars[key] }),
   }
   return obj
 }, {})
