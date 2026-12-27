@@ -293,6 +293,21 @@ describe('the command', () => {
     expect(Object.keys(load('plugin-checks.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
   })
 
+  it('saves the only report, which GitHub puts in no folder of its own', () => {
+    save('reports/levels.json', makeReport({ plugin: 'homebridge-verified' }))
+    const record = (...names) => run(['record', 'reports'], {
+      EXPECTED: JSON.stringify(names),
+    }).changes
+
+    // It can be from the job of another plugin
+    expect(record('homebridge-verified', '@homebridge-plugins/homebridge-scoped')).toEqual([])
+    expect(record('@homebridge-plugins/homebridge-scoped')).toEqual([])
+    expect(record('homebridge-verified')).toMatchObject([
+      { plugin: 'homebridge-verified', file: 'levels.json' },
+    ])
+    expect(load('plugin-checks.json')['homebridge-verified'].last.version).toBe('1.2.0')
+  })
+
   it('puts an approved plugin on the list, with what the person accepted', () => {
     save('report.json', makeReport({
       result: 'needs-person',

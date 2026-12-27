@@ -237,7 +237,11 @@ const commands = {
       let report
       try {
         report = readReport(JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')))
-        if (expected && path.dirname(file) !== `report-${expected.indexOf(report.plugin)}`) {
+        // GitHub makes no folder for a report when it is the only one. If more were expected, it can be from any job
+        const from = expected?.length === 1 && path.dirname(file) === '.'
+          ? 'report-0'
+          : path.dirname(file)
+        if (expected && from !== `report-${expected.indexOf(report.plugin)}`) {
           throw new RequestError(`it says that it is about ${report.plugin}`)
         }
       } catch (e) {
