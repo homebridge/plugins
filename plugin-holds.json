@@ -1,8 +1,1 @@
-{
-  "@homebridge-plugins/homebridge-noip": {
-    "reason": "This is a short test of the hold label. There is no problem with this plugin.",
-    "by": "bwp91",
-    "date": "2026-12-27T21:26:57.479Z",
-    "issue": 1491
-  }
-}
+{}
