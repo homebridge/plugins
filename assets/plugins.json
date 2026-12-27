@@ -723,6 +723,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@homebridge-plugins/homebridge-virtual-accessories": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-virtual-accessories.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "justjam2013",
+    "author": "justjam2013",
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "@homebridge-plugins/homebridge-wattbox": {
     "name": null,
     "hidden": false,
@@ -9522,13 +9534,17 @@
   "homebridge-virtual-accessories": {
     "name": null,
     "hidden": false,
-    "icon": "icons/homebridge-virtual-accessories.png",
+    "icon": null,
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "homebridge-virtual-accessories",
+      "to": "@homebridge-plugins/homebridge-virtual-accessories",
+      "switch": "3.17.10"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": true,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-voltie-charger": {
