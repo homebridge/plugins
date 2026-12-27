@@ -2955,6 +2955,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-delonghi-coffeelink": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-delonghi-comfort": {
     "name": null,
     "hidden": false,
