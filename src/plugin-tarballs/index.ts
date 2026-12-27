@@ -10,6 +10,7 @@ import { Octokit } from '@octokit/core'
 import axios from 'axios'
 import fs from 'fs-extra'
 
+import { choosePlugins } from './plugin-list.js'
 import { getLetterRelease, LETTER_RELEASES } from './releases.js'
 import { hasRoomForNewPlugin, RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
 
@@ -106,8 +107,8 @@ class PluginTarballs {
   ]
 
   /**
-   * Non-verified plugins / packages to bundle
-   * Typically for a non-verified plugin to be included it should have > 100 downloads per week
+   * Other plugins / packages to bundle
+   * Typically for such a plugin to be included it should have > 100 downloads per week
    */
   private additionalPlugins: string[] = [
     'homebridge',
@@ -209,8 +210,8 @@ class PluginTarballs {
   public async run(): Promise<void> {
     try {
       await this.getGitHubReleases()
-      await this.getVerifiedPluginsList()
-      await this.removeUnverifiedAssets()
+      await this.getPluginList()
+      await this.removeUnlistedAssets()
       await this.removeAssetsForOlderReleases()
       await this.getLatestVersions()
       await this.bundlePlugins()
@@ -235,32 +236,32 @@ class PluginTarballs {
   }
 
   /**
-   * Get the verified plugins list
+   * Get the list of plugins to bundle
    */
-  private async getVerifiedPluginsList(): Promise<void> {
-    const response = await axios.get<string[]>('https://raw.githubusercontent.com/homebridge/plugins/latest/verified-plugins.json')
-    this.pluginList = response.data.filter(x => !this.pluginFilter.includes(x))
-    const verifiedPluginsCount = this.pluginList.length
+  private async getPluginList(): Promise<void> {
+    const get = async <T>(file: string): Promise<T> => {
+      const { data } = await axios.get<T>(`https://raw.githubusercontent.com/homebridge/plugins/latest/${file}`)
+      return data
+    }
+    const [verified, checks, holds] = await Promise.all([
+      get<string[]>('verified-plugins.json'),
+      get<Record<string, { passed?: unknown }>>('plugin-checks.json'),
+      get<Record<string, unknown>>('plugin-holds.json'),
+    ])
+    this.pluginList = choosePlugins(verified, checks, holds, this.additionalPlugins, this.pluginFilter)
 
-    // Add additional plugins, checking to make sure we are not adding duplicates
-    this.additionalPlugins.forEach((plugin) => {
-      if (!this.pluginList.includes(plugin)) {
-        this.pluginList.push(plugin)
-      }
-    })
-
-    console.log(`Processing ${this.pluginList.length} plugins (${verifiedPluginsCount} verified and ${this.pluginList.length - verifiedPluginsCount} additional plugins)...`)
+    console.log(`Processing ${this.pluginList.length} plugins...`)
   }
 
   /**
-   * Remove assets that are no longer in the verified list
+   * Remove assets of plugins that are no longer on the list
    */
-  private async removeUnverifiedAssets(): Promise<void> {
-    const verifiedPluginsSet = new Set(this.pluginList)
+  private async removeUnlistedAssets(): Promise<void> {
+    const listedPlugins = new Set(this.pluginList)
     let assetsRemoved = 0
 
     for (const release of this.allReleases) {
-      console.log(`Removing any unverified assets from the ${release.assets.length} total assets in the ${release.tag_name} release...`)
+      console.log(`Removing any unlisted assets from the ${release.assets.length} total assets in the ${release.tag_name} release...`)
 
       for (const asset of release.assets) {
         // Ignore GitHub-specific assets
@@ -271,17 +272,17 @@ class PluginTarballs {
         // Extract plugin name from asset label
         const assetPlugin = (asset.label ?? '').substring(0, (asset.label ?? '').lastIndexOf('@'))
 
-        // Check if the plugin is not in the verified list
-        if (!verifiedPluginsSet.has(assetPlugin)) {
+        // Check if the plugin is not on the list
+        if (!listedPlugins.has(assetPlugin)) {
           await this.deleteAsset(asset)
 
-          console.log(`Removing unverified asset: ${asset.name} (${assetPlugin})`)
+          console.log(`Removing unlisted asset: ${asset.name} (${assetPlugin})`)
           assetsRemoved += 1
         }
       }
     }
 
-    console.log(`Removed ${assetsRemoved} unverified assets over all the releases.`)
+    console.log(`Removed ${assetsRemoved} unlisted assets over all the releases.`)
   }
 
   /**
