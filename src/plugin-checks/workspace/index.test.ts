@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 
+import fs from 'fs-extra'
 import { request } from 'undici'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -417,30 +418,42 @@ describe('the findings for the three levels', () => {
     expect(checker.failed).toHaveLength(1)
   })
 
-  it('only starts Homebridge after a problem when every result is needed', async () => {
-    for (const all of [false, true]) {
-      const { checker, clean } = checkerFor()
-      clean()
-      const skipped = [
-        'createTestArea',
-        'install',
-        'testPackageJson',
-        'testNpmPackage',
-        'testConfigSchema',
-        'testDependencies',
-        'testSecurityVulnerabilities',
-        'testCodeSafety',
-        'testPermissions',
-      ]
-      skipped.forEach(name => checker[name] = async () => {})
-      checker.testRuntimeBehavior = vi.fn()
-      checker.configSchema = { pluginAlias: 'Example' }
-      checker.failed = ['Package JSON: `homepage` missing']
-      checker.runAllChecks = all
-      await checker.runAllTests()
-
-      expect(checker.testRuntimeBehavior).toHaveBeenCalledTimes(all ? 1 : 0)
+  it.each([
+    ['nothing is wrong', [], false, 1],
+    [
+      'the files of the plugin have a problem',
+      ['Package JSON: `homepage` missing'],
+      false,
+      0,
+    ],
+    [
+      'the files of the plugin have a problem, but every result is needed',
+      ['Package JSON: `homepage` missing'],
+      true,
+      1,
+    ],
+  ])('decides whether to start Homebridge when %s', async (_name, failed, all, times) => {
+    const { checker, clean } = checkerFor()
+    clean()
+    const steps = ['createTestArea', 'install', 'testPluginLoads']
+    steps.forEach(name => checker[name] = async () => {})
+    checker.testRuntimeBehavior = vi.fn()
+    checker.runAllChecks = all
+    const readJson = vi.spyOn(fs, 'readJson').mockResolvedValue({
+      version: '1.2.3',
+      failed,
+      configSchema: { pluginAlias: 'Example' },
+    })
+    const getuid = vi.spyOn(process as any, 'getuid').mockReturnValue(0)
+    try {
+      await checker.runPlugin()
+    } finally {
+      readJson.mockRestore()
+      getuid.mockRestore()
     }
+
+    expect(checker.testRuntimeBehavior).toHaveBeenCalledTimes(times)
+    expect(checker.packageVersion).toBe('1.2.3')
   })
 
   it.each([
@@ -472,6 +485,7 @@ describe('the findings for the three levels', () => {
     const output = JSON.stringify({
       metadata: { vulnerabilities },
     })
+    checker.lockDependencies = async () => '.'
     const execSync = vi.spyOn(childProcess, 'execSync').mockImplementation(() => {
       if (npmFails) {
         throw Object.assign(new Error('Command failed: npm audit'), { stdout: output })
@@ -485,5 +499,199 @@ describe('the findings for the three levels', () => {
     }
 
     expect(outcomes()).toEqual({ 'no-critical-vulnerabilities': critical, 'no-high-vulnerabilities': high })
+  })
+})
+
+describe('keeping the plugin away from the checks', () => {
+  function newChecker(): any {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    return new CheckHomebridgePlugin()
+  }
+
+  it.each([
+    'git+https://example.com/homebridge-example.git',
+    'https://example.com/homebridge-example.tgz',
+    'github:owner/homebridge-example',
+    'owner/homebridge-example',
+    'file:/homebridge-example',
+    'npm:other@1.0.0',
+    '--ignore-scripts=false',
+    '@scope/../homebridge-example',
+    '../homebridge-example',
+    'homebridge-example other',
+    '',
+  ])('refuses something that is not the name of a package: "%s"', (name) => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = name
+
+    expect(() => new CheckHomebridgePlugin()).toThrow()
+  })
+
+  it.each(['homebridge-example', '@scope/homebridge-example', '@2qt2bestr8/homebridge-fritz.platform_2'])('accepts %s', (name) => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = name
+
+    expect(() => new CheckHomebridgePlugin()).not.toThrow()
+  })
+
+  it('reads and runs the version that npm calls the latest, whatever the plugin says', async () => {
+    const checker = newChecker()
+    const root = mkdtempSync(join(tmpdir(), 'download-'))
+    const packed = join(root, 'packed', 'package')
+    mkdirSync(packed, { recursive: true })
+    writeFileSync(join(packed, 'package.json'), '{"version":"1.0.0"}')
+    checker.testPath = join(root, 'test-area')
+    mkdirSync(checker.testPath)
+    checker.npm = vi.fn((args: string[]) => {
+      if (args[0] === 'pack') {
+        spawnSync('tar', [
+          '-czf',
+          join(checker.testPath, 'a.tgz'),
+          '-C',
+          join(root, 'packed'),
+          'package',
+        ])
+      }
+      return '2.0.0\n'
+    })
+    try {
+      await checker.download()
+      await checker.testPackageJson()
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+
+    expect(checker.npm).toHaveBeenLastCalledWith(['pack', 'homebridge-example@2.0.0'])
+    expect(checker.findings.map((x: any) => x.check)).toContain('licence')
+    expect(checker.packageVersion).toBe('2.0.0')
+  })
+
+  it.each([
+    ['npm error code E404', 'problem'],
+    ['npm error code ENOTFOUND', 'error'],
+  ])('only blames the plugin when npm does not have it: %s', (stderr, outcome) => {
+    const checker = newChecker()
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    const bin = mkdtempSync(join(tmpdir(), 'npm-'))
+    writeFileSync(join(bin, 'npm'), `#!/bin/sh\necho '${stderr}' >&2\nexit 1\n`, { mode: 0o755 })
+    vi.stubEnv('PATH', `${bin}:${process.env.PATH}`)
+    checker.testPath = bin
+    try {
+      expect(() => checker.npm(['view'])).toThrow('Failed to install')
+    } finally {
+      vi.unstubAllEnvs()
+      vi.restoreAllMocks()
+      rmSync(bin, { recursive: true, force: true })
+    }
+
+    expect(checker.findings).toMatchObject([
+      { check: 'installs', outcome },
+    ])
+    expect(checker.failed).toEqual(['Installation: failed to install [1]'])
+  })
+
+  it('starts the plugin as another user, without the settings of the checks', () => {
+    const { uid, gid, env } = newChecker().asPlugin({ HB_STORAGE_PATH: '/storage' })
+
+    expect([uid, gid]).toEqual([1000, 1000])
+    expect(Object.keys(env).toSorted()).toEqual(['HB_STORAGE_PATH', 'HOME', 'PATH'])
+  })
+
+  it('does not run the plugin when it would have the rights of the checks', async () => {
+    const checker = newChecker()
+    checker.install = vi.fn()
+
+    await expect(checker.runPlugin()).rejects.toThrow('must start as root')
+    expect(checker.install).not.toHaveBeenCalled()
+  })
+
+  it('only takes logs of the right shape, as the plugin can change them', async () => {
+    const folder = mkdtempSync(join(tmpdir(), 'monitor-logs-'))
+    const request = { url: 'https://example.com', method: 'GET', scenario: 'full config' }
+    try {
+      writeFileSync(join(folder, 'http-requests.json'), JSON.stringify([
+        request,
+        null,
+        'text',
+        { url: {} },
+      ]))
+      writeFileSync(join(folder, 'http-requests-files.json'), '{"length": 1}')
+      // Reading this would wait for ever
+      spawnSync('mkfifo', [
+        join(folder, 'http-requests-writes.json'),
+      ])
+
+      expect(await newChecker().readMonitorLogs(folder)).toEqual({
+        httpRequests: [request],
+        suspiciousFileAccess: [],
+        diskWrites: [],
+      })
+    } finally {
+      rmSync(folder, { recursive: true, force: true })
+    }
+  })
+
+  it.each([
+    ['nothing', ''],
+    ['something else', 'null'],
+    ['a report without names', '{"initializer":true}'],
+    ['names that are not text', '{"initializer":true,"names":[{}]}'],
+  ])('does not take %s as the report of a plugin that loaded', (_name, output) => {
+    expect(newChecker().parseLoadReport(output)).toBeNull()
+  })
+})
+
+describe('load-plugin', () => {
+  // Loads a plugin with this code the way the checks do, and returns what it reported
+  function load(code: string, packageJson: Record<string, unknown> = {}): any {
+    const folder = mkdtempSync(join(tmpdir(), 'load-plugin-'))
+    try {
+      mkdirSync(join(folder, 'dist'))
+      writeFileSync(join(folder, 'package.json'), JSON.stringify({ main: 'dist/index.js', ...packageJson }))
+      writeFileSync(join(folder, 'dist', 'index.js'), code)
+      const { output } = spawnSync(process.execPath, [
+        join(import.meta.dirname, 'load-plugin.ts'),
+        folder,
+      ], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe', 'pipe'],
+        timeout: 20000,
+      })
+      return output[3]
+        ? JSON.parse(output[3])
+        : null
+    } finally {
+      rmSync(folder, { recursive: true, force: true })
+    }
+  }
+
+  it('reports the platform of a CommonJS plugin, also when it keeps a timer', () => {
+    expect(load('setInterval(() => {}, 1000); module.exports = api => api.registerPlatform("homebridge-example", "Example", class {})'))
+      .toEqual({
+        initializer: true,
+        names: ['homebridge-example', 'Example'],
+      })
+  })
+
+  it('reports the platform of an ES module that is found through `exports`', () => {
+    expect(load('export default api => api.registerPlatform("Example", class {})', {
+      type: 'module',
+      main: undefined,
+      exports: {
+        '.': {
+          import: { types: './dist/index.d.ts', default: './dist/index.js' },
+        },
+      },
+    })).toEqual({
+      initializer: true,
+      names: ['Example'],
+    })
+  })
+
+  it('tells a plugin without an initializer apart from one that does not load', () => {
+    expect(load('module.exports = {}')).toMatchObject({ initializer: false })
+    expect(load('throw new Error("broken")')).toMatchObject({ initializer: null, error: 'broken' })
+  })
+
+  it('reports nothing when the plugin stops the process', () => {
+    expect(load('process.exit(0)')).toBeNull()
   })
 })

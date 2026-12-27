@@ -13,9 +13,10 @@ import { debug, getInput } from '@actions/core'
 import { getOctokit } from '@actions/github'
 import fs from 'fs-extra'
 
+import { runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
-import { formatLevels, parseFindings, sortIntoLevels } from './levels.js'
+import { formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const __dirname = import.meta.dirname
 
@@ -301,73 +302,74 @@ class PluginChecks {
       return
     }
 
-    const resultsPath = resolve(__dirname, 'results')
-    const checksJsonFile = resolve(resultsPath, 'results.json')
-
+    const folder = resolve(__dirname, 'results')
     // Never read the results of an earlier run
-    await fs.emptyDir(resultsPath)
+    await fs.emptyDir(folder)
 
-    // run tests
-    try {
-      const dockerArgs = [
-        'run',
-        '--rm',
-        '-e',
-        `HOMEBRIDGE_PLUGIN_NAME=${this.pluginName}`,
-        '-e',
-        `RUN_ALL_CHECKS=${this.useLevels}`,
-        '-v',
-        `${resultsPath}:/results`,
-        PluginChecks.DOCKER_IMAGE_NAME,
-      ]
-
-      execFileSync('docker', dockerArgs, {
-        cwd: __dirname,
-        stdio: 'inherit',
-      })
-    } catch (e) {
-      console.error(`Failed to test plugin as ${this.handleError(e)}`)
+    const settings = {
+      image: PluginChecks.DOCKER_IMAGE_NAME,
+      plugin: this.pluginName,
+      runAllChecks: this.useLevels,
+      folder,
     }
 
-    if (await fs.pathExists(checksJsonFile)) {
-      const checksJson = await fs.readJson(checksJsonFile)
-      if (this.isValidCheckResults(checksJson)) {
-        this.passed.push(...checksJson.passed)
-        this.failed.push(...checksJson.failed)
-        this.manualReview.push(...(checksJson.manualReview || []))
-        this.version = checksJson.version
-        this.detailedFailures = checksJson.detailedFailures || []
-        this.httpRequests = checksJson.httpRequests || []
+    const read = await this.readResults(await runStep('read', settings))
+    if (!read) {
+      return
+    }
+    this.version = read.version
+    this.addResults(read)
+    this.findings = parseFindings(read.findings) ?? []
 
-        this.findings = parseFindings(checksJson.findings) ?? []
+    // Without a version, the plugin could not be downloaded
+    const ran = read.version && await this.readResults(await runStep('run', settings))
+    if (ran) {
+      this.addResults(ran)
+      this.detailedFailures = ran.detailedFailures || []
+      this.httpRequests = ran.httpRequests || []
+      this.findings.push(...fromRunning(parseFindings(ran.findings) ?? []))
+    }
 
-        // The GitHub checks need the token, so they run here rather than in
-        // the container, where the plugin's code could have read it
-        if (checksJson.gitHub !== undefined) {
-          const target = parseGitHubRepoTarget(checksJson.gitHub)
-          if (target) {
-            const gitHub = await checkGitHubRepo(target, getInput('token'))
-            this.passed.push(...gitHub.passed)
-            this.failed.push(...gitHub.failed)
-            this.findings.push(...gitHub.findings)
-            if (this.useLevels) {
-              this.findings.push(...await checkFork({
-                name: this.pluginName,
-                pluginAlias: String(checksJson.pluginAlias ?? ''),
-                author: target.author,
-                repo: target.repo,
-              }, await fs.readJson(resolve(__dirname, '../../has-scope-plugins.json')), getInput('token')))
-            }
-          } else {
-            this.failed.push('GitHub Repo: could not check the repository as its details were not understood')
-          }
+    // The GitHub checks need the token, so they run here rather than in
+    // the container, where the plugin's code could have read it
+    if (read.gitHub !== undefined) {
+      const target = parseGitHubRepoTarget(read.gitHub)
+      if (target) {
+        const gitHub = await checkGitHubRepo(target, getInput('token'))
+        this.passed.push(...gitHub.passed)
+        this.failed.push(...gitHub.failed)
+        this.findings.push(...gitHub.findings)
+        if (this.useLevels) {
+          this.findings.push(...await checkFork({
+            name: this.pluginName,
+            pluginAlias: String(read.pluginAlias ?? ''),
+            author: target.author,
+            repo: target.repo,
+          }, await fs.readJson(resolve(__dirname, '../../has-scope-plugins.json')), getInput('token')))
         }
       } else {
-        this.failed.push('Invalid JSON results format')
+        this.failed.push('GitHub Repo: could not check the repository as its details were not understood')
       }
-    } else {
-      this.failed.push('JSON results file not found')
     }
+  }
+
+  private async readResults(file: string | null): Promise<CheckResults | null> {
+    if (!file) {
+      this.failed.push('JSON results file not found')
+      return null
+    }
+    const results = await fs.readJson(file)
+    if (!this.isValidCheckResults(results)) {
+      this.failed.push('Invalid JSON results format')
+      return null
+    }
+    return results
+  }
+
+  private addResults(results: CheckResults): void {
+    this.passed.push(...results.passed)
+    this.failed.push(...results.failed)
+    this.manualReview.push(...(results.manualReview || []))
   }
 
   private handleError(e: unknown): string {

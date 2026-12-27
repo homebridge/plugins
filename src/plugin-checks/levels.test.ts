@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { CHECKS, formatLevels, parseFindings, sortIntoLevels } from './levels.js'
+import { CHECKS, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -199,5 +199,34 @@ describe('reading the findings the container reports', () => {
     ],
   ])('refuses %s', (_name, value) => {
     expect(parseFindings(value)).toBeNull()
+  })
+})
+
+describe('fromRunning', () => {
+  it('takes the results of starting the plugin, and problems with anything', () => {
+    const found = [
+      finding('starts-with-settings', 'pass'),
+      finding('frees-port', 'skipped'),
+      finding('no-secret-files', 'problem'),
+    ]
+
+    expect(fromRunning(found)).toEqual(found)
+  })
+
+  it.each(['pass', 'skipped'] as const)('does not take a %s for a check of the files', (outcome) => {
+    expect(fromRunning([
+      finding('licence', outcome),
+      finding('no-secret-files', outcome),
+    ])).toEqual([])
+  })
+
+  it('does not finish when the container that ran the plugin has no results', () => {
+    const read = findings().filter(x => fromRunning([x]).length === 0)
+
+    expect(sortIntoLevels(read).result).toBe('unfinished')
+    expect(sortIntoLevels([
+      ...read,
+      ...fromRunning(findings()),
+    ]).result).toBe('passed')
   })
 })

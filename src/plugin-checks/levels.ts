@@ -97,6 +97,27 @@ export function parseFindings(value: unknown): Finding[] | null {
   return valid ? value : null
 }
 
+// The only checks that need the plugin to run
+const RUN_CHECKS: ReadonlySet<CheckId> = new Set<CheckId>([
+  'installs',
+  'loads',
+  'alias-matches-code',
+  'starts-without-settings',
+  'starts-with-settings',
+  'survives-network-failure',
+  'writes-in-storage',
+  'clean-shutdown',
+  'frees-port',
+])
+
+/**
+ * What to take from the container that ran the plugin. It can add a problem to any check, but it cannot say that the
+ * files of the plugin are fine, as only the container that read them knows that.
+ */
+export function fromRunning(findings: Finding[]): Finding[] {
+  return findings.filter(x => x.outcome === 'problem' || RUN_CHECKS.has(x.check))
+}
+
 export function sortIntoLevels(findings: Finding[]): LevelsReport {
   const checks = Object.entries(CHECKS) as Array<[CheckId, Check]>
   const of = (check: CheckId, outcome: Outcome) => findings.filter(x => x.check === check && x.outcome === outcome)

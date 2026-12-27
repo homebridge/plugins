@@ -1,5 +1,12 @@
 /**
- * Checks the Homebridge plugin in a Docker container
+ * Checks the Homebridge plugin in two Docker containers, one for each `CHECK_STEP`:
+ *
+ * - `read` downloads the plugin and only reads its files. It never runs anything from the plugin, so the plugin cannot
+ *   change what is found, or hide something with an install script
+ * - `run` installs and starts the plugin. The plugin's code runs as a user without any rights, so it cannot reach this
+ *   script or the results. It can still lie about itself, for example in its log
+ *
+ * The action puts the results of both together (see `../containers.ts`)
  */
 
 /* eslint-disable no-console */
@@ -7,8 +14,9 @@ import type { Buffer } from 'node:buffer'
 import type { ChildProcess } from 'node:child_process'
 
 import type { CheckId, Finding, Outcome } from './findings.js'
+import type { LoadReport } from './load-plugin.js'
 
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
@@ -18,8 +26,6 @@ import fs from 'fs-extra'
 import { satisfies } from 'semver'
 import { request } from 'undici'
 
-// eslint-disable-next-line no-new-func
-const _importDynamic = new Function('modulePath', 'return import(modulePath)')
 const __dirname = import.meta.dirname
 const require = createRequire(import.meta.url)
 
@@ -37,7 +43,10 @@ const RE_DOT_ENV = /(?<![\w$)\]?])\.env(?![\w$])/
 const RE_ETC_PASSWD = /\/etc\/passwd/
 const RE_GITHUB_REPOSITORY = /^(?:github:|(?:.*[/@])?(?:www\.)?github\.com[/:])?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#].*)?$/
 const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
+const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
 const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
+// A name on npm. Anything else, such as a link to a git repository, could make npm run code
+const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
 const RE_EXIT_CODE = /Code: (\d+)/
 
 interface PackageJSON {
@@ -106,6 +115,8 @@ interface TestResults {
   // The same results for the three levels, see `findings.ts`
   findings: Finding[]
   pluginAlias: string
+  // What the step that runs the plugin needs. It must not read this from files the plugin could have changed
+  configSchema: ConfigSchema | null
   // Which GitHub repository the action should check. The checks themselves run
   // outside this container, so no token is ever handed to the plugin's code
   gitHub?: {
@@ -181,12 +192,19 @@ export class CheckHomebridgePlugin {
     },
     // The Node versions a plugin must support, as listed on the Verified-Plugins wiki page
     NODE_MAJORS: [22, 24, 26],
+    // A dependency from git can run code even with `--ignore-scripts`
+    NPM_WITHOUT_CODE: ['--ignore-scripts', '--allow-git=none'],
     REQUIRED_KEYWORD: 'homebridge-plugin',
     TRANSPORT_KEYWORDS: ['supports-hap', 'supports-matter'],
     FORBIDDEN_SCRIPTS: ['preinstall', 'install', 'postinstall'],
     REQUIRED_PLUGIN_TYPE: 'platform',
     FORBIDDEN_DEPENDENCIES: ['homebridge', 'hap-nodejs'],
     RESULTS_PATH: '/results/results.json',
+    // The results of the `read` step, for the `run` step
+    INPUT_PATH: '/results/read.json',
+    // The `node` user of the Docker image
+    PLUGIN_USER: { uid: 1000, gid: 1000 },
+    PLUGIN_HOME: '/home/node',
     RUNTIME_TEST_TIMEOUT: 60000, // 60 seconds for real Homebridge (to catch restart loops)
     HOMEBRIDGE_STARTUP_TIMEOUT: 30000, // 30 seconds to allow plugins to fully initialize
     HOMEBRIDGE_PORT_BASE: 51826, // Base port for test instances
@@ -202,14 +220,13 @@ export class CheckHomebridgePlugin {
   private packageVersion = ''
   private npmLatestVersion = ''
   private testPath = ''
+  // Only this script can add or replace folders in here, so a plugin cannot redirect what is written
+  private storageRoot = ''
   private gitHubRepo = ''
   private gitHubAuthor = ''
   private gitHubDirectory = ''
   private configSchema: ConfigSchema | null = null
   private allHttpRequests: HttpRequest[] = []
-  // Platform/accessory names captured by calling the plugin's initializer with
-  // a stub Homebridge API. Used to cross-check against `pluginAlias`.
-  private registeredNames: string[] = []
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
   private homebridgeInstalled = false
@@ -220,6 +237,9 @@ export class CheckHomebridgePlugin {
     const pluginName = process.env.HOMEBRIDGE_PLUGIN_NAME
     if (!pluginName) {
       throw new Error('HOMEBRIDGE_PLUGIN_NAME environment variable is required')
+    }
+    if (!RE_PACKAGE_NAME.test(pluginName)) {
+      throw new Error(`\`${pluginName}\` is not the name of a package on npm`)
     }
     this.packageName = pluginName
   }
@@ -261,7 +281,13 @@ export class CheckHomebridgePlugin {
 
   async start(): Promise<void> {
     try {
-      await this.runAllTests()
+      if (process.env.CHECK_STEP === 'read') {
+        await this.readPlugin()
+      } else if (process.env.CHECK_STEP === 'run') {
+        await this.runPlugin()
+      } else {
+        throw new Error('CHECK_STEP must be `read` or `run`')
+      }
     } catch (e) {
       console.error(e)
       this.failed.push(this.handleError(e))
@@ -280,15 +306,16 @@ export class CheckHomebridgePlugin {
     process.exit(this.failed.length ? 1 : 0)
   }
 
-  private async runAllTests(): Promise<void> {
-    const staticTests = [
+  /** Nothing in this step may run code from the plugin or its dependencies. */
+  private async readPlugin(): Promise<void> {
+    const tests = [
       {
         name: 'Created Test Area',
         method: () => this.createTestArea(),
       },
       {
-        name: 'Installed Plugin',
-        method: () => this.install(),
+        name: 'Downloaded Plugin',
+        method: () => this.download(),
       },
       {
         name: 'Tested Package JSON',
@@ -320,19 +347,87 @@ export class CheckHomebridgePlugin {
       },
     ]
 
-    // Run static analysis tests first
-    for (const test of staticTests) {
+    for (const test of tests) {
       await test.method()
       console.log(test.name, this.failed.length)
     }
+  }
 
-    // Only run expensive runtime tests if all static tests passed
-    if (this.failed.length === 0 || (this.runAllChecks && this.configSchema?.pluginAlias)) {
+  private async runPlugin(): Promise<void> {
+    if (process.getuid?.() !== 0) {
+      throw new Error('This step must start as root, so that the plugin can run as another user')
+    }
+
+    const read = await fs.readJson(CheckHomebridgePlugin.CONSTANTS.INPUT_PATH) as TestResults
+    this.packageVersion = read.version
+    this.configSchema = read.configSchema
+
+    await this.createTestArea()
+    await this.install()
+    console.log('Installed Plugin', this.failed.length)
+    await this.testPluginLoads()
+    console.log('Loaded Plugin', this.failed.length)
+
+    // Only run expensive runtime tests if all other tests passed
+    const failures = read.failed.length + this.failed.length
+    if (failures === 0 || (this.runAllChecks && this.configSchema?.pluginAlias)) {
       console.log('Proceeding with runtime testing...')
       await this.testRuntimeBehavior()
       console.log('Tested Runtime Behavior', this.failed.length)
     } else {
-      console.log(`Skipping runtime tests due to ${this.failed.length} static test failures`)
+      console.log(`Skipping runtime tests due to ${failures} earlier test failures`)
+    }
+  }
+
+  /** How to start a process with code from the plugin: without rights, and without the settings of these checks. */
+  private asPlugin(env: Record<string, string> = {}) {
+    return {
+      cwd: this.testPath,
+      ...CheckHomebridgePlugin.CONSTANTS.PLUGIN_USER,
+      env: {
+        PATH: process.env.PATH,
+        HOME: CheckHomebridgePlugin.CONSTANTS.PLUGIN_HOME,
+        ...env,
+      },
+    }
+  }
+
+  /** Let the plugin write in this folder. Only for folders it could not reach before, as it could add links to others. */
+  private async giveToPlugin(folder: string): Promise<void> {
+    const { uid, gid } = CheckHomebridgePlugin.CONSTANTS.PLUGIN_USER
+    for (const file of await fs.readdir(folder)) {
+      await fs.lchown(join(folder, file), uid, gid)
+    }
+    await fs.lchown(folder, uid, gid)
+  }
+
+  private async readMonitorLogs(storagePath: string): Promise<Required<Pick<TestResult, 'httpRequests' | 'suspiciousFileAccess' | 'diskWrites'>>> {
+    const [httpRequests, suspiciousFileAccess, diskWrites] = await Promise.all([
+      'http-requests.json',
+      'http-requests-files.json',
+      'http-requests-writes.json',
+    ].map(name => this.readMonitorLog(storagePath, name)))
+    return {
+      httpRequests: httpRequests.filter(entry => [entry.url, entry.method, entry.scenario].every(x => typeof x === 'string')),
+      suspiciousFileAccess: suspiciousFileAccess.filter(entry => typeof (entry.path || entry.command) === 'string'),
+      diskWrites,
+    }
+  }
+
+  /** What the monitor saved in the storage folder. The plugin can write there too, so it can be anything. */
+  private async readMonitorLog(storagePath: string, name: string): Promise<any[]> {
+    try {
+      const path = join(storagePath, name)
+      // Reading a pipe would wait for ever
+      const content = (await fs.lstat(path)).isFile()
+        ? await fs.readJson(path)
+        : []
+      return Array.isArray(content)
+        ? content.filter(entry => entry && typeof entry === 'object')
+        : []
+    } catch {
+      // There is no file when there was nothing to save
+      return []
     }
   }
 
@@ -350,12 +445,61 @@ export class CheckHomebridgePlugin {
       description: 'n/a',
       version: '0.0.0',
     }, { spaces: 4 })
+
+    this.storageRoot = resolve(__dirname, 'storage')
+    await fs.emptyDir(this.storageRoot)
+    // Without this, Node reads the `.js` files in here as ES modules, as these checks are one
+    await fs.writeJson(join(this.storageRoot, 'package.json'), {})
+  }
+
+  private npm(args: string[]): string {
+    const { status, stdout, stderr } = spawnSync('npm', [
+      ...args,
+      ...CheckHomebridgePlugin.CONSTANTS.NPM_WITHOUT_CODE,
+    ], {
+      cwd: this.testPath,
+      encoding: 'utf8',
+      timeout: 5 * 60 * 1000,
+    })
+    if (status !== 0) {
+      console.log(stderr)
+      const message = `Installation: failed to install [${status}]`
+      if (RE_NOT_ON_NPM.test(stderr)) {
+        this.fail('installs', message)
+      } else {
+        this.couldNotCheck('installs', message)
+      }
+      throw new Error('Failed to install')
+    }
+    return stdout
+  }
+
+  /** Only unpacks the plugin itself. Installing it would run its scripts, and those of its dependencies. */
+  private async download(): Promise<void> {
+    const target = join(this.testPath, 'node_modules', this.packageName)
+    await fs.mkdirp(target)
+
+    // The version comes from npm and not from the plugin's `package.json`. If those differ, the other step would run
+    // another version than the one that was read
+    this.packageVersion = this.npm(['view', this.packageName, 'dist-tags.latest']).trim()
+    this.npm(['pack', `${this.packageName}@${this.packageVersion}`])
+
+    const files = (await fs.readdir(this.testPath)).filter(file => file.endsWith('.tgz'))
+    execFileSync('tar', [
+      '-xzf',
+      join(this.testPath, files[0]),
+      '-C',
+      target,
+      '--strip-components=1',
+      '--no-same-owner',
+    ])
   }
 
   private async install(): Promise<void> {
+    await this.giveToPlugin(this.testPath)
     return new Promise<void>((resolve, reject) => {
-      const proc = spawn('npm', ['install', `${this.packageName}@latest`], {
-        cwd: this.testPath,
+      const proc = spawn('npm', ['install', `${this.packageName}@${this.packageVersion}`], {
+        ...this.asPlugin(),
         stdio: 'inherit',
       })
 
@@ -408,10 +552,6 @@ export class CheckHomebridgePlugin {
     try {
       const packageJSON = await this.readPackageJson()
 
-      // Capture the version up front so the results can always report which
-      // version was tested, even when other package.json checks fail
-      this.packageVersion = packageJSON.version || ''
-
       // Monorepo plugins declare their package folder in repository.directory
       if (typeof packageJSON.repository === 'object' && packageJSON.repository?.directory) {
         this.gitHubDirectory = `${packageJSON.repository.directory.replace(/\/+$/, '')}/`
@@ -424,7 +564,6 @@ export class CheckHomebridgePlugin {
       this.validateKeywords(packageJSON)
       this.validateScripts(packageJSON)
       await this.validateEngineVersions(packageJSON)
-      await this.validatePluginInitializer(packageJSON)
     } catch (e) {
       this.couldNotCheck('loads', `Package JSON: failed to process as ${this.handleError(e)}`)
     }
@@ -612,147 +751,98 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  private async validatePluginInitializer(packageJSON: PackageJSON): Promise<void> {
+  private async testPluginLoads(): Promise<void> {
+    // `homebridge` is a peer dep and many plugins import runtime values from
+    // it at module load. Ensure it's present before importing the entry,
+    // otherwise this fails with "Cannot find package 'homebridge'".
     try {
-      // `homebridge` is a peer dep and many plugins import runtime values from
-      // it at module load. Ensure it's present before importing the entry,
-      // otherwise this fails with "Cannot find package 'homebridge'".
-      try {
-        await this.ensureHomebridgeInstalled()
-      } catch (e) {
-        console.log('Could not pre-install homebridge before initializer check:', this.handleError(e))
-      }
-
-      const mainPath = this.resolveMainModule(packageJSON)
-      const pluginModules = await this.loadPluginModule(mainPath, packageJSON.type === 'module')
-
-      const initializer = typeof pluginModules === 'function'
-        ? pluginModules
-        : (pluginModules && typeof pluginModules.default === 'function'
-            ? pluginModules.default
-            : null)
-
-      if (initializer) {
-        this.pass('loads', 'Package JSON: initializer function found')
-        this.captureRegisteredNames(initializer)
-      } else {
-        this.fail('loads', 'Package JSON: no initializer function found')
-      }
+      await this.ensureHomebridgeInstalled()
     } catch (e) {
-      this.fail('loads', `Package JSON: failed to import plugin as ${this.handleError(e)}`)
+      console.log('Could not pre-install homebridge before initializer check:', this.handleError(e))
     }
-  }
 
-  /**
-   * Call the plugin initializer with a stub Homebridge API and record the
-   * platform/accessory name(s) it registers, so we can later cross-check
-   * them against `config.schema.json`'s `pluginAlias`. Best-effort: any
-   * failure here is swallowed (we simply skip the consistency check).
-   */
-  private captureRegisteredNames(initializer: (api: any) => void): void {
-    try {
-      const names: string[] = []
-      function stubTarget(): void { /* Proxy target — never actually invoked */ }
-      const passthrough: any = new Proxy(stubTarget, {
-        get: () => passthrough,
-        apply: () => passthrough,
-        construct: () => ({}),
-      })
-      const record = (...args: any[]): void => {
-        for (const arg of args) {
-          if (typeof arg === 'string' && arg.trim()) {
-            names.push(arg)
-          }
-        }
-      }
-      const stubApi: any = {
-        version: 2.0,
-        serverVersion: '1.99.0',
-        hap: {
-          Service: passthrough,
-          Characteristic: passthrough,
-          Categories: passthrough,
-          uuid: {
-            generate: (s: string) => `uuid-${s}`,
-          },
-          HAPStatus: passthrough,
-          HapStatusError: passthrough,
-        },
-        hapLegacyTypes: passthrough,
-        platformAccessory: function PlatformAccessory() {
-          return new Proxy({ context: {}, services: [] }, {
-            get: () => () => undefined,
-          })
-        },
-        user: {
-          storagePath: () => '/tmp',
-          configPath: () => '/tmp/config.json',
-          persistPath: () => '/tmp',
-        },
-        on: () => stubApi,
-        registerPlatform: (...args: any[]) => record(...args),
-        registerAccessory: (...args: any[]) => record(...args),
-        publishExternalAccessories: () => undefined,
-        registerPlatformAccessories: () => undefined,
-        unregisterPlatformAccessories: () => undefined,
-        updatePlatformAccessories: () => undefined,
-      }
-
-      initializer(stubApi)
-      this.registeredNames = [
-        ...new Set(names),
-      ]
-    } catch {
-      // Initializer threw with the stub API — skip the consistency check.
-      this.registeredNames = []
-    }
-  }
-
-  private resolveMainModule(packageJSON: PackageJSON): string {
-    const main = this.resolveExportsEntry(packageJSON.exports) || packageJSON.main || './index.js'
-    return join(this.testPath, 'node_modules', this.packageName, main)
-  }
-
-  /**
-   * Best-effort resolution of a package `exports` value to a file path.
-   * Prefers the '.' entry (as Node does), then the standard condition keys.
-   * Recurses because conditions can be nested, e.g.
-   * `{ ".": { "import": { "types": "...", "default": "./dist/index.js" } } }`.
-   */
-  private resolveExportsEntry(entry: PackageJSON['exports']): string | null {
-    if (!entry) {
-      return null
-    }
-    if (typeof entry === 'string') {
-      return entry
-    }
-    if (typeof entry !== 'object') {
-      return null
-    }
-    for (const key of [
-      '.',
-      'import',
-      'require',
-      'node',
-      'default',
-    ]) {
-      if (key in entry) {
-        const resolved = this.resolveExportsEntry(entry[key])
-        if (resolved) {
-          return resolved
-        }
-      }
-    }
-    return null
-  }
-
-  private async loadPluginModule(mainPath: string, isESM?: boolean): Promise<any> {
-    const shouldUseESM = mainPath.endsWith('.mjs') || (mainPath.endsWith('.js') && isESM)
-
-    if (shouldUseESM) {
-      return await _importDynamic(pathToFileURL(mainPath).href)
+    const report = await this.loadPlugin()
+    if (report.initializer) {
+      this.pass('loads', 'Package JSON: initializer function found')
+      this.testRegisteredNames(report.names)
+    } else if (report.initializer === false) {
+      this.fail('loads', 'Package JSON: no initializer function found')
     } else {
-      return require(mainPath)
+      this.fail('loads', `Package JSON: failed to import plugin as ${report.error}`)
+    }
+  }
+
+  private loadPlugin(): Promise<LoadReport> {
+    return new Promise((resolve) => {
+      const proc = spawn('node', [
+        join(__dirname, 'load-plugin.ts'),
+        join(this.testPath, 'node_modules', this.packageName),
+      ], {
+        ...this.asPlugin(),
+        stdio: ['ignore', 'inherit', 'inherit', 'pipe'],
+      })
+      const failed = (error: string) => resolve({ initializer: null, names: [], error })
+
+      let output = ''
+      proc.stdio[3]?.on('data', (data: Buffer) => output += data.toString())
+
+      const timer = setTimeout(() => {
+        proc.kill('SIGKILL')
+        failed(`it did not finish in ${CheckHomebridgePlugin.CONSTANTS.RUNTIME_TEST_TIMEOUT / 1000} seconds`)
+      }, CheckHomebridgePlugin.CONSTANTS.RUNTIME_TEST_TIMEOUT)
+      proc.on('error', e => failed(this.handleError(e)))
+      // Not 'close', as a process that the plugin started can keep the pipe open
+      proc.on('exit', code => setTimeout(() => {
+        clearTimeout(timer)
+        const report = this.parseLoadReport(output)
+        if (report) {
+          resolve(report)
+        } else {
+          failed(`its code stopped the process [${code}]`)
+        }
+      }, 500))
+    })
+  }
+
+  private parseLoadReport(output: string): LoadReport | null {
+    try {
+      const { initializer, names, error } = JSON.parse(output)
+      const valid = [true, false, null].includes(initializer)
+        && Array.isArray(names)
+        && names.every(name => typeof name === 'string')
+      return valid
+        ? {
+            initializer,
+            names,
+            error: String(error),
+          }
+        : null
+    } catch {
+      return null
+    }
+  }
+
+  /**
+   * Cross-check the schema alias against the name the plugin actually
+   * registers in code. Catches the repo/alias mismatch class of bug
+   * where the config UI form never binds to the running platform.
+   */
+  private testRegisteredNames(names: string[]): void {
+    const alias = this.configSchema?.pluginAlias
+    if (typeof alias !== 'string') {
+      return
+    }
+    if (names.length === 0) {
+      this.note('alias-matches-code', 'skipped', 'Config Schema JSON: the platform name could not be read from the code')
+    } else if (names.includes(alias)) {
+      this.pass('alias-matches-code', 'Config Schema JSON: `pluginAlias` matches the platform/accessory registered in code')
+    } else {
+      this.fail(
+        'alias-matches-code',
+        `Config Schema JSON: \`pluginAlias\` ("${alias}") does not match the name registered in code `
+        + `(found: ${names.map(n => `"${n}"`).join(', ')}). `
+        + 'The `pluginAlias` must equal the platform name passed to `api.registerPlatform()`, or the settings UI will not work.',
+      )
     }
   }
 
@@ -988,24 +1078,6 @@ export class CheckHomebridgePlugin {
     // Validate pluginAlias
     if (typeof configSchema.pluginAlias === 'string') {
       this.pass('plugin-alias', 'Config Schema JSON: contains a valid `pluginAlias`')
-
-      // Cross-check the schema alias against the name the plugin actually
-      // registers in code. Catches the repo/alias mismatch class of bug
-      // where the config UI form never binds to the running platform.
-      if (this.registeredNames.length > 0) {
-        if (this.registeredNames.includes(configSchema.pluginAlias)) {
-          this.pass('alias-matches-code', 'Config Schema JSON: `pluginAlias` matches the platform/accessory registered in code')
-        } else {
-          this.fail(
-            'alias-matches-code',
-            `Config Schema JSON: \`pluginAlias\` ("${configSchema.pluginAlias}") does not match the name registered in code `
-            + `(found: ${this.registeredNames.map(n => `"${n}"`).join(', ')}). `
-            + 'The `pluginAlias` must equal the platform name passed to `api.registerPlatform()`, or the settings UI will not work.',
-          )
-        }
-      } else {
-        this.note('alias-matches-code', 'skipped', 'Config Schema JSON: the platform name could not be read from the code')
-      }
     } else {
       this.fail('plugin-alias', 'Config Schema JSON: does not contain a valid `pluginAlias`')
     }
@@ -1064,6 +1136,25 @@ export class CheckHomebridgePlugin {
     }
   }
 
+  /** Let npm choose the version of every dependency, without installing them, for `npm audit`. */
+  private async lockDependencies(): Promise<string> {
+    const folder = join(this.testPath, 'audit')
+    await fs.outputJson(join(folder, 'package.json'), {
+      private: true,
+      dependencies: { [this.packageName]: this.packageVersion },
+    })
+    execFileSync('npm', [
+      'install',
+      '--package-lock-only',
+      ...CheckHomebridgePlugin.CONSTANTS.NPM_WITHOUT_CODE,
+    ], {
+      cwd: folder,
+      stdio: 'inherit',
+      timeout: 5 * 60 * 1000,
+    })
+    return folder
+  }
+
   private async testSecurityVulnerabilities(): Promise<void> {
     try {
       // Run npm audit to check for vulnerabilities. Optional dependencies are excluded:
@@ -1071,7 +1162,7 @@ export class CheckHomebridgePlugin {
       // are not reachable at runtime and were producing false-positive failures.
       const auditCommand = 'npm audit --omit=optional --json'
       const auditResult = require('node:child_process').execSync(auditCommand, {
-        cwd: this.testPath,
+        cwd: await this.lockDependencies(),
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'pipe'],
       })
@@ -1138,6 +1229,11 @@ export class CheckHomebridgePlugin {
         } catch {
           // If we can't parse, skip this test
           console.log('Could not parse npm audit output')
+        }
+      } else {
+        console.log('Could not check the dependencies:', this.handleError(e))
+        for (const check of ['no-critical-vulnerabilities', 'no-high-vulnerabilities'] as const) {
+          this.note(check, 'error', 'Security: npm could not find every dependency')
         }
       }
     }
@@ -1424,6 +1520,7 @@ export class CheckHomebridgePlugin {
       httpRequests: this.allHttpRequests,
       findings: this.findings,
       pluginAlias: this.configSchema?.pluginAlias ?? '',
+      configSchema: this.configSchema,
       gitHub: this.gitHubRepo && this.gitHubAuthor
         ? {
             author: this.gitHubAuthor,
@@ -1539,7 +1636,7 @@ export class CheckHomebridgePlugin {
     }
 
     const port = CheckHomebridgePlugin.CONSTANTS.HOMEBRIDGE_PORT_BASE + 900
-    const storagePath = join(this.testPath, `homebridge-shutdown-${Date.now()}`)
+    const storagePath = join(this.storageRoot, `homebridge-shutdown-${Date.now()}`)
 
     try {
       await fs.mkdirp(storagePath)
@@ -1553,6 +1650,7 @@ export class CheckHomebridgePlugin {
         port,
       )
       await fs.writeJson(join(storagePath, 'config.json'), hbConfig, { spaces: 2 })
+      await this.giveToPlugin(storagePath)
 
       const first = await this.runShutdownInstance(storagePath, false)
       if (!first.started) {
@@ -1682,9 +1780,8 @@ export class CheckHomebridgePlugin {
 
       try {
         proc = spawn('node', ['node_modules/.bin/homebridge', '-U', storagePath], {
-          cwd: this.testPath,
+          ...this.asPlugin({ HB_STORAGE_PATH: storagePath }),
           stdio: 'pipe',
-          env: { ...process.env, HB_STORAGE_PATH: storagePath },
         })
 
         proc.stdout?.on('data', (d: Buffer) => handle(d.toString()))
@@ -1760,7 +1857,7 @@ export class CheckHomebridgePlugin {
     console.log('Installing Homebridge...')
     await new Promise<void>((resolve, reject) => {
       const proc = spawn('npm', ['install', 'homebridge@latest'], {
-        cwd: this.testPath,
+        ...this.asPlugin(),
         stdio: 'inherit',
       })
 
@@ -2345,7 +2442,7 @@ export class CheckHomebridgePlugin {
   private async runRealHomebridgeTest(scenario: RuntimeTestScenario): Promise<TestResult> {
     const testId = Date.now()
     const port = CheckHomebridgePlugin.CONSTANTS.HOMEBRIDGE_PORT_BASE + (testId % 1000)
-    const storagePath = join(this.testPath, `homebridge-test-${testId}`)
+    const storagePath = join(this.storageRoot, `homebridge-test-${testId}`)
 
     try {
       // Create storage directory
@@ -2354,6 +2451,8 @@ export class CheckHomebridgePlugin {
       // Generate Homebridge config
       const config = this.generateHomebridgeConfig(scenario, port)
       await fs.writeJson(join(storagePath, 'config.json'), config, { spaces: 2 })
+      await fs.writeFile(join(storagePath, 'http-monitor.js'), this.createHttpMonitoringScript())
+      await this.giveToPlugin(storagePath)
 
       // Run Homebridge test
       const result = await this.startHomebridgeProcess(storagePath, scenario)
@@ -2427,28 +2526,21 @@ export class CheckHomebridgePlugin {
 
     return new Promise((resolve) => {
       try {
-        // Create HTTP monitoring script
-        const monitorScript = this.createHttpMonitoringScript()
-        const scriptPath = join(storagePath, 'http-monitor.js')
-        require('node:fs').writeFileSync(scriptPath, monitorScript)
-
         // Start Homebridge process with HTTP monitoring
         homebridgeProcess = spawn('node', [
           '-r',
-          scriptPath,
+          join(storagePath, 'http-monitor.js'),
           'node_modules/.bin/homebridge',
           '-U',
           storagePath,
         ], {
-          cwd: this.testPath,
-          stdio: 'pipe',
-          env: {
-            ...process.env,
+          ...this.asPlugin({
             HTTP_MONITOR_SCENARIO: scenario.name,
             HTTP_MONITOR_LOG: join(storagePath, 'http-requests.json'),
             HB_STORAGE_PATH: storagePath,
             MOCK_NETWORK_FAILURES: scenario.mockNetworkFailures ? 'true' : 'false',
-          },
+          }),
+          stdio: 'pipe',
         })
 
         let resolved = false
@@ -2524,47 +2616,17 @@ export class CheckHomebridgePlugin {
             // Homebridge started successfully without plugin failures
             resolved = true
             clearTimeout(testTimeout)
-            stopAndThen(() => {
+            stopAndThen(async () => {
               // Read the monitor logs only after the child has exited, so
               // the exit-time flush is included and the files are complete
-              const httpLogPath = join(storagePath, 'http-requests.json')
-              const fileLogPath = join(storagePath, 'http-requests-files.json')
-              const writesLogPath = join(storagePath, 'http-requests-writes.json')
-              let capturedRequests: HttpRequest[] = []
-              let suspiciousFileAccess: any[] = []
-              let diskWrites: any[] = []
-              try {
-                if (require('node:fs').existsSync(httpLogPath)) {
-                  const httpLogContent = require('node:fs').readFileSync(httpLogPath, 'utf8')
-                  capturedRequests = JSON.parse(httpLogContent)
-                }
-              } catch (e) {
-                // Ignore HTTP log read errors
-              }
-
-              try {
-                if (require('node:fs').existsSync(fileLogPath)) {
-                  const fileLogContent = require('node:fs').readFileSync(fileLogPath, 'utf8')
-                  suspiciousFileAccess = JSON.parse(fileLogContent)
-                }
-              } catch (e) {
-                // Ignore file log read errors
-              }
-
-              try {
-                if (require('node:fs').existsSync(writesLogPath)) {
-                  diskWrites = JSON.parse(require('node:fs').readFileSync(writesLogPath, 'utf8'))
-                }
-              } catch (e) {
-                // Ignore disk-write log read errors
-              }
+              const { httpRequests, suspiciousFileAccess, diskWrites } = await this.readMonitorLogs(storagePath)
 
               resolve({
                 success: true,
                 error: undefined,
                 logs,
                 duration: Date.now() - startTime,
-                httpRequests: capturedRequests,
+                httpRequests,
                 pluginLoaded,
                 suspiciousFileAccess,
                 diskWrites,
@@ -2651,45 +2713,14 @@ export class CheckHomebridgePlugin {
         })
 
         // Handle process exit
-        homebridgeProcess.on('close', (code: number) => {
+        homebridgeProcess.on('close', async (code: number) => {
           clearTimeout(testTimeout)
           clearTimeout(startupTimeout)
 
           if (!resolved) {
             resolved = true
 
-            // Try to read HTTP requests log
-            const httpLogPath = join(storagePath, 'http-requests.json')
-            const fileLogPath = join(storagePath, 'http-requests-files.json')
-            const writesLogPath = join(storagePath, 'http-requests-writes.json')
-            let capturedRequests: HttpRequest[] = []
-            let suspiciousFileAccess: any[] = []
-            let diskWrites: any[] = []
-            try {
-              if (require('node:fs').existsSync(httpLogPath)) {
-                const httpLogContent = require('node:fs').readFileSync(httpLogPath, 'utf8')
-                capturedRequests = JSON.parse(httpLogContent)
-              }
-            } catch (e) {
-              // Ignore HTTP log read errors
-            }
-
-            try {
-              if (require('node:fs').existsSync(fileLogPath)) {
-                const fileLogContent = require('node:fs').readFileSync(fileLogPath, 'utf8')
-                suspiciousFileAccess = JSON.parse(fileLogContent)
-              }
-            } catch (e) {
-              // Ignore file log read errors
-            }
-
-            try {
-              if (require('node:fs').existsSync(writesLogPath)) {
-                diskWrites = JSON.parse(require('node:fs').readFileSync(writesLogPath, 'utf8'))
-              }
-            } catch (e) {
-              // Ignore disk-write log read errors
-            }
+            const { httpRequests, suspiciousFileAccess, diskWrites } = await this.readMonitorLogs(storagePath)
 
             // Check for any errors in the logs that suggest plugin failure
             const hasPluginError = logs.some(log =>
@@ -2703,7 +2734,7 @@ export class CheckHomebridgePlugin {
                 error: undefined,
                 logs,
                 duration: Date.now() - startTime,
-                httpRequests: capturedRequests,
+                httpRequests,
                 pluginLoaded,
                 suspiciousFileAccess,
                 diskWrites,
@@ -2720,7 +2751,7 @@ export class CheckHomebridgePlugin {
                 error: errorMessage || failureReason,
                 logs,
                 duration: Date.now() - startTime,
-                httpRequests: capturedRequests,
+                httpRequests,
                 pluginLoaded,
                 suspiciousFileAccess,
                 diskWrites,
