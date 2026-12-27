@@ -3,6 +3,7 @@
  */
 
 /* eslint-disable no-console */
+import type { DetailedFailure } from './runtime-failure.js'
 import type { Finding } from './workspace/findings.js'
 
 import { execFileSync } from 'node:child_process'
@@ -17,6 +18,7 @@ import { runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
 import { acceptFindings, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { describeRuntimeFailure } from './runtime-failure.js'
 
 const __dirname = import.meta.dirname
 
@@ -25,13 +27,7 @@ interface CheckResults {
   failed: string[]
   manualReview?: string[]
   version: string
-  detailedFailures?: Array<{
-    message: string
-    config?: any
-    scenario?: string
-    isRuntimeFailure?: boolean
-    isNetworkResilienceTest?: boolean
-  }>
+  detailedFailures?: DetailedFailure[]
   httpRequests?: Array<{
     url: string
     method: string
@@ -42,8 +38,6 @@ interface CheckResults {
   findings?: unknown
   pluginAlias?: unknown
 }
-
-type DetailedFailure = NonNullable<CheckResults['detailedFailures']>[number]
 
 class PluginChecks {
   private static readonly DOCKER_IMAGE_NAME = 'check'
@@ -100,7 +94,7 @@ class PluginChecks {
         comment += '**Runtime Issues:**\n\n'
 
         for (const failure of runtimeFailures) {
-          comment += this.describeRuntimeFailure(failure)
+          comment += describeRuntimeFailure(failure)
         }
 
         if (otherFailures.length > 0) {
@@ -166,59 +160,13 @@ class PluginChecks {
     await this.addComment(allPassed, comment)
   }
 
-  private describeRuntimeFailure(failure: DetailedFailure): string {
-    let comment = ''
-    if (failure.isNetworkResilienceTest) {
-      // Special handling for network resilience test failures
-      comment += '- ⚠️ Plugin crashes when network requests fail:\n\n'
-      comment += '    **Test scenario:** Network resilience test with simulated HTTP failures\n\n'
-      comment += '    **Configuration used:**\n'
-      comment += '    ```json\n'
-      const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
-      comment += jsonLines.map(line => `    ${line}`).join('\n')
-      comment += '\n    ```\n\n'
-      comment += '    **Error:**\n    ```\n'
-      // Extract just the error part after " - "
-      const errorPart = failure.message.split(' - ').slice(1).join(' - ')
-      // Ensure all lines are properly indented for markdown
-      const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
-      comment += indentedError
-      comment += '\n    ```\n\n'
-      comment += '    This test simulates network failures to verify the plugin handles HTTP errors gracefully. The plugin should:\n'
-      comment += '     - Implement proper error handling for all HTTP requests\n'
-      comment += '     - Use try-catch blocks or .catch() handlers for promises\n'
-      comment += '     - Provide fallback behavior when external services are unavailable\n'
-      comment += '     - Log errors appropriately without crashing Homebridge\n'
-      comment += '     - Consider implementing retry logic with exponential backoff\n\n'
-    } else {
-      // Standard configuration issue handling
-      comment += '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
-      comment += '    ```json\n'
-      const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
-      comment += jsonLines.map(line => `    ${line}`).join('\n')
-      comment += '\n    ```\n\n'
-      comment += '    **Error:**\n    ```\n'
-      // Extract just the error part after " - "
-      const errorPart = failure.message.split(' - ').slice(1).join(' - ')
-      // Ensure all lines are properly indented for markdown
-      const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
-      comment += indentedError
-      comment += '\n    ```\n\n'
-      comment += '    This needs to be fixed so that the plugin does not send Homebridge into a crash-restart loop. The plugin could:\n'
-      comment += '    - Handle missing required configuration gracefully with proper error messages\n'
-      comment += '    - Provide sensible defaults for missing values\n'
-      comment += '    - Validate configuration during startup and log helpful warnings\n\n'
-    }
-    return comment
-  }
-
   private async reportLevels(): Promise<void> {
     const accepted = await fs.readJson(resolve(__dirname, '../../accepted-findings.json'))
     const report = sortIntoLevels(acceptFindings(this.findings, accepted[this.pluginName] ?? []))
     const text = formatLevels(report, this.version, (finding) => {
       const failure = this.detailedFailures?.find(x => x.message === finding.message)
       return failure
-        ? this.describeRuntimeFailure(failure).trimEnd()
+        ? describeRuntimeFailure(failure).trimEnd()
         : `- ${finding.message}`
     })
     // Such as Docker not working. The report can only say that nothing was checked

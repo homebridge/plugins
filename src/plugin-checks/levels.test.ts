@@ -126,6 +126,33 @@ describe('sortIntoLevels', () => {
     expect(report.skipped.map(x => x.check)).toEqual(['survives-network-failure'])
   })
 
+  it('waits for a person when the plugin cannot run here, and not for the checks that need that', () => {
+    const read = findings().filter(x => fromRunning([x]).length === 0)
+    const cannotRun = [
+      ...read,
+      {
+        ...finding('runs-here', 'problem'),
+        where: ['bluetooth'],
+      },
+    ]
+    const report = sortIntoLevels(cannotRun)
+
+    expect(report.result).toBe('needs-person')
+    expect(report.unfinished).toEqual([])
+    expect(report.passed).not.toContain('loads')
+    // Next versions do not need a person, as long as the reason is the same
+    const accept = (where: string[]) => sortIntoLevels(acceptFindings(cannotRun, [
+      { check: 'runs-here', where },
+    ])).result
+    expect(accept(['bluetooth'])).toBe('passed')
+    expect(accept(['os: darwin'])).toBe('needs-person')
+    // Other problems still count
+    expect(sortIntoLevels([
+      ...cannotRun,
+      finding('schema-valid', 'problem'),
+    ]).result).toBe('failed')
+  })
+
   it('has no answer without any findings', () => {
     expect(sortIntoLevels([]).result).toBe('unfinished')
   })

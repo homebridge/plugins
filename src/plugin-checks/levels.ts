@@ -45,6 +45,7 @@ export const CHECKS: Record<CheckId, Check> = {
   'no-dynamic-code': { level: 'person', title: 'It does not run text as code, such as with `eval()`' },
   'no-unsafe-commands': { level: 'person', title: 'It does not build commands from outside input' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights' },
+  'runs-here': { level: 'person', title: 'It can run on the computer that does these checks' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
@@ -99,6 +100,7 @@ export function parseFindings(value: unknown): Finding[] | null {
 
 // The only checks that need the plugin to run
 const RUN_CHECKS: ReadonlySet<CheckId> = new Set<CheckId>([
+  'runs-here',
   'installs',
   'loads',
   'alias-matches-code',
@@ -135,7 +137,14 @@ export function acceptFindings(findings: Finding[], accepted: Accepted[]): Findi
       ? accepted.find(x => x.check === check)
       : undefined
     return decision && where.every(x => decision.where.includes(x))
-      ? { check, outcome: 'pass', message: `${CHECKS[check].title}: a person accepted this` }
+      ? {
+          check,
+          // It still cannot run, so the checks that need that have no answer
+          outcome: check === 'runs-here'
+            ? 'skipped'
+            : 'pass',
+          message: `${CHECKS[check].title}: a person accepted this`,
+        }
       : finding
   })
 }
@@ -147,10 +156,15 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
 
   const mustFix = problems('must')
   const needsPerson = problems('person')
+  const cannotRun = findings.some(x => x.check === 'runs-here' && (x.outcome === 'problem' || x.outcome === 'skipped'))
 
   // A check that said nothing also has no answer, such as when the run stopped early. It must never look like a pass
   const unfinished = checks.flatMap(([check, { level, maySkip }]) => {
     if ((level !== 'must' && level !== 'person') || of(check, 'problem').length) {
+      return []
+    }
+    // A person looks at it instead, or already did
+    if (cannotRun && RUN_CHECKS.has(check)) {
       return []
     }
     const [failed] = of(check, 'error')

@@ -8,7 +8,7 @@ import fs from 'fs-extra'
 import { request } from 'undici'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CheckHomebridgePlugin } from './index.ts'
+import { CheckHomebridgePlugin, supportsLinux } from './index.ts'
 
 vi.mock('undici', () => ({
   request: vi.fn(),
@@ -330,6 +330,47 @@ describe('disk write monitor', () => {
   })
 })
 
+describe('secret file monitor', () => {
+  it('reports secret files, but not the code of a library with such a name', () => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'file-monitor-')))
+    try {
+      writeFileSync(join(root, 'monitor.js'), checker.createHttpMonitoringScript())
+      const files = [
+        'node_modules/jose/lib/help/asn1/ec_private_key.js',
+        'node_modules/@pnpm/config.env-replace/dist/index.js',
+        'node_modules/library/private_key.pem',
+        'node_modules/library/.env',
+        'node_modules/../.ssh/key.js',
+        '.ssh/id_rsa',
+      ]
+      const { status, stderr } = spawnSync(process.execPath, [
+        '-r',
+        join(root, 'monitor.js'),
+        '-e',
+        `for (const file of ${JSON.stringify(files)}) try { require('fs').readFileSync(file) } catch {}`,
+      ], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          HB_STORAGE_PATH: root,
+          HTTP_MONITOR_LOG: join(root, 'requests.json'),
+        },
+      })
+      expect(status, stderr).toBe(0)
+
+      const seen = JSON.parse(readFileSync(join(root, 'requests-files.json'), 'utf8')).map((x: any) => x.path)
+      expect([
+        ...new Set(seen),
+      ]).toEqual(files.slice(2))
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+})
+
 describe('the findings for the three levels', () => {
   function checkerFor(files: Record<string, unknown> = {}): { checker: any, outcomes: () => Record<string, string>, clean: () => void } {
     process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
@@ -577,6 +618,110 @@ describe('the findings for the three levels', () => {
     expect(checker.generateFullValidConfig()).toBeNull()
   })
 
+  it.each([
+    [
+      'next to the fields',
+      { properties: {} },
+      'next to `properties`',
+    ],
+    [
+      'when the fields are not in `properties`',
+      {
+        ip: { type: 'string' },
+      },
+      'move your fields into',
+    ],
+  ])('says how to add a missing type %s', (_name, schema, text) => {
+    const { checker, clean } = checkerFor()
+    clean()
+    checker.validateJsonSchema({ schema })
+
+    const [problem] = checker.findings.filter((x: any) => x.check === 'schema-valid' && x.outcome === 'problem')
+    expect(problem.message).toContain('"type": "object"')
+    expect(problem.message).toContain(text)
+  })
+
+  it('uses ports that Linux does not give to other connections', () => {
+    // 900 and up to 999 are added to it. The range of Linux starts at 32768
+    expect((CheckHomebridgePlugin as any).CONSTANTS.HOMEBRIDGE_PORT_BASE + 999).toBeLessThan(32768)
+  })
+
+  it.each([
+    [[], true],
+    [
+      ['linux', 'darwin'],
+      true,
+    ],
+    [
+      ['!win32'],
+      true,
+    ],
+    [
+      ['darwin'],
+      false,
+    ],
+    [
+      ['!linux'],
+      false,
+    ],
+  ])('knows if a plugin for %j works on Linux', (systems, works) => {
+    expect(supportsLinux(systems)).toBe(works)
+  })
+
+  it.each([
+    [
+      'any',
+      [],
+      { installs: 'problem' },
+    ],
+    [
+      'Mac',
+      ['darwin'],
+      { 'runs-here': 'problem' },
+    ],
+  ])('only blames a plugin for %s computers when it could have been installed here', (_name, systems, expected) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    checker.supportedSystems = systems
+    checker.noteFailedInstall('Installation: failed to install [1]')
+
+    expect(outcomes()).toEqual(expected)
+    // The Verified checks still say the same
+    expect(checker.failed).toEqual(['Installation: failed to install [1]'])
+  })
+
+  it('reads which systems the plugin supports', async () => {
+    const { checker, clean } = checkerFor({
+      'package.json': { os: 'darwin', engines: {} },
+    })
+    await checker.testPackageJson()
+    clean()
+
+    expect(checker.supportedSystems).toEqual(['darwin'])
+  })
+
+  it.each([
+    [
+      'EAFNOSUPPORT, Address family not supported by protocol',
+      false,
+      { 'runs-here': 'problem' },
+    ],
+    [
+      'Cannot find module',
+      true,
+      { loads: 'problem' },
+    ],
+  ])('asks a person about a plugin that needs Bluetooth to load: %s', async (error, canRun, expected) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    checker.ensureHomebridgeInstalled = async () => {}
+    checker.loadPlugin = async () => ({ initializer: null, names: [], error })
+
+    expect(await checker.testPluginLoads()).toBe(canRun)
+    expect(outcomes()).toEqual(expected)
+    expect(checker.failed).toEqual([`Package JSON: failed to import plugin as ${error}`])
+  })
+
   it('names every file with a flag, not only the first two', async () => {
     const { checker, clean } = checkerFor({ 'c.js': 'eval("1")', 'a.js': 'eval("1")', 'b.js': 'new Function("1")' })
     try {
@@ -605,6 +750,13 @@ describe('the findings for the three levels', () => {
   it.each([
     ['nothing is wrong', [], false, 1],
     [
+      'it cannot run here',
+      [],
+      true,
+      0,
+      false,
+    ],
+    [
       'the files of the plugin have a problem',
       ['Package JSON: `homepage` missing'],
       false,
@@ -616,11 +768,12 @@ describe('the findings for the three levels', () => {
       true,
       1,
     ],
-  ])('decides whether to start Homebridge when %s', async (_name, failed, all, times) => {
+  ])('decides whether to start Homebridge when %s', async (_name, failed, all, times, canRun = true) => {
     const { checker, clean } = checkerFor()
     clean()
-    const steps = ['createTestArea', 'install', 'testPluginLoads']
+    const steps = ['createTestArea', 'install']
     steps.forEach(name => checker[name] = async () => {})
+    checker.testPluginLoads = async () => canRun
     checker.testRuntimeBehavior = vi.fn()
     checker.runAllChecks = all
     const readJson = vi.spyOn(fs, 'readJson').mockResolvedValue({

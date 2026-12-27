@@ -46,6 +46,8 @@ const RE_ETC_PASSWD = /\/etc\/(?:passwd|shadow)\b/
 const RE_GITHUB_REPOSITORY = /^(?:github:|(?:.*[/@])?(?:www\.)?github\.com[/:])?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#].*)?$/
 const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
 const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
+// What a Bluetooth library says when the computer has no Bluetooth at all
+const RE_NO_BLUETOOTH = /\bEAFNOSUPPORT\b/
 const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
 // A name on npm. Anything else, such as a link to a git repository, could make npm run code
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
@@ -68,6 +70,7 @@ interface PackageJSON {
     node?: string
     homebridge?: string
   }
+  os?: unknown
   license?: unknown
   licenses?: unknown
   main?: string
@@ -119,6 +122,8 @@ interface TestResults {
   pluginAlias: string
   // What the step that runs the plugin needs. It must not read this from files the plugin could have changed
   configSchema: ConfigSchema | null
+  // `os` of the package.json. Empty when it has none
+  supportedSystems: string[]
   // Which GitHub repository the action should check. The checks themselves run
   // outside this container, so no token is ever handed to the plugin's code
   gitHub?: {
@@ -182,6 +187,11 @@ interface HttpRequest {
   scenario: string
 }
 
+/** `os` of a package.json: a list of names, or of names with a `!` before them for what does not work. */
+export function supportsLinux(systems: string[]): boolean {
+  return !systems.includes('!linux') && (systems.includes('linux') || systems.every(x => x.startsWith('!')))
+}
+
 export class CheckHomebridgePlugin {
   private static readonly CONSTANTS = {
     URLS: {
@@ -209,7 +219,9 @@ export class CheckHomebridgePlugin {
     PLUGIN_HOME: '/home/node',
     RUNTIME_TEST_TIMEOUT: 60000, // 60 seconds for real Homebridge (to catch restart loops)
     HOMEBRIDGE_STARTUP_TIMEOUT: 30000, // 30 seconds to allow plugins to fully initialize
-    HOMEBRIDGE_PORT_BASE: 51826, // Base port for test instances
+    // Base port for test instances. Linux gives the ports from 32768 to outgoing connections, such as those of npm, so
+    // a port in that range can be in use
+    HOMEBRIDGE_PORT_BASE: 21826,
     GRACEFUL_SHUTDOWN_TIMEOUT: 12000, // 12 seconds for a clean exit after SIGTERM
   } as const
 
@@ -228,6 +240,7 @@ export class CheckHomebridgePlugin {
   private gitHubAuthor = ''
   private gitHubDirectory = ''
   private configSchema: ConfigSchema | null = null
+  private supportedSystems: string[] = []
   private allHttpRequests: HttpRequest[] = []
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
@@ -265,6 +278,15 @@ export class CheckHomebridgePlugin {
   private couldNotCheck(check: CheckId, message: string): void {
     this.failed.push(message)
     this.note(check, 'error', message)
+  }
+
+  /**
+   * The plugin needs something that the computer with these checks does not have, so a person has to look. The Verified
+   * checks have no name for that, so there it is a failure.
+   */
+  private cannotRunHere(message: string, reason: string, explanation: string): void {
+    this.failed.push(message)
+    this.note('runs-here', 'problem', `${explanation} So the plugin was not started, and a person has to look at it`, [reason])
   }
 
   /** Only for the three levels: this does not change the results of the Verified checks. */
@@ -363,12 +385,17 @@ export class CheckHomebridgePlugin {
     const read = await fs.readJson(CheckHomebridgePlugin.CONSTANTS.INPUT_PATH) as TestResults
     this.packageVersion = read.version
     this.configSchema = read.configSchema
+    this.supportedSystems = read.supportedSystems
 
     await this.createTestArea()
     await this.install()
     console.log('Installed Plugin', this.failed.length)
-    await this.testPluginLoads()
+    const canRun = await this.testPluginLoads()
     console.log('Loaded Plugin', this.failed.length)
+    if (!canRun) {
+      return
+    }
+    this.note('runs-here', 'pass', 'Runtime: the plugin can run on the computer that does these checks')
 
     // Only run expensive runtime tests if all other tests passed
     const failures = read.failed.length + this.failed.length
@@ -544,12 +571,21 @@ export class CheckHomebridgePlugin {
             this.pass('installs', 'Installation: successfully installed')
             resolve()
           } else {
-            this.fail('installs', `Installation: failed to install [${code}]`)
+            this.noteFailedInstall(`Installation: failed to install [${code}]`)
             reject(new Error('Failed to install'))
           }
         })
       })
     })
+  }
+
+  private noteFailedInstall(message: string): void {
+    const systems = this.supportedSystems
+    if (supportsLinux(systems)) {
+      this.fail('installs', message)
+    } else {
+      this.cannotRunHere(message, `os: ${systems.join(', ')}`, `Installation: the plugin does not support Linux, as \`os\` in \`package.json\` is \`${JSON.stringify(systems)}\`.`)
+    }
   }
 
   private async testPackageJson(): Promise<void> {
@@ -560,6 +596,8 @@ export class CheckHomebridgePlugin {
       if (typeof packageJSON.repository === 'object' && packageJSON.repository?.directory) {
         this.gitHubDirectory = `${packageJSON.repository.directory.replace(/\/+$/, '')}/`
       }
+
+      this.supportedSystems = [packageJSON.os ?? []].flat().filter(x => typeof x === 'string')
 
       await this.validateLicence(packageJSON)
       this.validateHomepage(packageJSON)
@@ -755,7 +793,8 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  private async testPluginLoads(): Promise<void> {
+  /** Whether the plugin can run on this computer. */
+  private async testPluginLoads(): Promise<boolean> {
     // `homebridge` is a peer dep and many plugins import runtime values from
     // it at module load. Ensure it's present before importing the entry,
     // otherwise this fails with "Cannot find package 'homebridge'".
@@ -771,9 +810,13 @@ export class CheckHomebridgePlugin {
       this.testRegisteredNames(report.names)
     } else if (report.initializer === false) {
       this.fail('loads', 'Package JSON: no initializer function found')
+    } else if (RE_NO_BLUETOOTH.test(report.error ?? '')) {
+      this.cannotRunHere(`Package JSON: failed to import plugin as ${report.error}`, 'bluetooth', 'Package JSON: the plugin only loads on a computer with Bluetooth.')
+      return false
     } else {
       this.fail('loads', `Package JSON: failed to import plugin as ${report.error}`)
     }
+    return true
   }
 
   private loadPlugin(): Promise<LoadReport> {
@@ -998,7 +1041,9 @@ export class CheckHomebridgePlugin {
       this.passed.push('Config Schema JSON: schema has valid `type` property')
     } else if (!schema.oneOf && !schema.anyOf && !schema.allOf) {
       // Only require 'type' if it's not using combinators
-      this.fail('schema-valid', 'Config Schema JSON: schema missing `type` property')
+      this.fail('schema-valid', schema.properties
+        ? 'Config Schema JSON: `"type": "object"` is missing in `schema`. Add it next to `properties`'
+        : 'Config Schema JSON: `schema` has no `type` and no `properties`. Add `"type": "object"`, and move your fields into `"properties": { ... }`')
     }
 
     // Validate properties if it's an object schema
@@ -1533,6 +1578,7 @@ export class CheckHomebridgePlugin {
       findings: this.findings,
       pluginAlias: this.configSchema?.pluginAlias ?? '',
       configSchema: this.configSchema,
+      supportedSystems: this.supportedSystems,
       gitHub: this.gitHubRepo && this.gitHubAuthor
         ? {
             author: this.gitHubAuthor,
@@ -3107,16 +3153,18 @@ const originalAccessSync = fs.accessSync;
 const originalStat = fs.stat;
 const originalStatSync = fs.statSync;
 
-const ignoredFilePaths = [
-  'node_modules/@dabh/diagnostics/adapters/process.env.js',
-];
+// The code of a library can have a name such as ec_private_key.js or env-replace.js
+function isLibraryCode(file) {
+  const full = path.resolve(file);
+  return full.includes('/node_modules/') && ['.js', '.cjs', '.mjs'].includes(path.extname(full));
+}
 
 function checkSuspiciousPath(path, operation) {
   if (!path || typeof path !== 'string') return;
 
   const pathStr = path.toString();
 
-  if (ignoredFilePaths.some(ignored => pathStr.includes(ignored))) return;
+  if (isLibraryCode(pathStr)) return;
 
   for (const pattern of suspiciousFilePatterns) {
     if (pathStr.includes(pattern)) {

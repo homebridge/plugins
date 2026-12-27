@@ -38,6 +38,7 @@ export type CheckId
     | 'no-secret-files'
     | 'no-env-files'
   // Running it
+    | 'runs-here'
     | 'starts-without-settings'
     | 'starts-with-settings'
     | 'survives-network-failure'
