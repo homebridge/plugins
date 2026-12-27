@@ -4102,7 +4102,7 @@
   "homebridge-harvest-pod": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-harvest-pod.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
