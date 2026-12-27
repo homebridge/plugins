@@ -1,0 +1,120 @@
+name: Check My Plugin
+
+# Runs the checks for a "Check My Plugin" request: when it is opened, and for each comment with `/check`.
+#
+# The `check` job runs the code of the plugin, so it can only read. The other jobs run on other computers. They only
+# get the files with the result, and check those before they use them.
+on:
+  issues:
+    types:
+      - opened
+  issue_comment:
+    types:
+      - created
+
+permissions: {}
+
+jobs:
+  start:
+    if: contains(github.event.issue.labels.*.name, 'request-check') && (github.event_name == 'issues' || contains(github.event.comment.body, '/check'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      run: ${{ steps.start.outputs.run }}
+      plugin: ${{ steps.start.outputs.plugin }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - id: start
+        uses: actions/github-script@v9
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const { start } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
+            await start({ github, context, core })
+
+  check:
+    needs: start
+    if: needs.start.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - run: npm install && npm install --prefix src/plugin-checks/workspace && npm run plugin-checks:build
+      - uses: ./src/plugin-checks
+        with:
+          plugin: ${{ needs.start.outputs.plugin }}
+          levels: 'true'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-0
+          path: src/plugin-checks/results/
+
+  # Only for a plugin that is on the list already. A new one waits for the label `plugin-approved`
+  save:
+    needs:
+      - start
+      - check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/reports
+          pattern: report-*
+          merge-multiple: false
+      - env:
+          AGAIN: 'true'
+          EXPECTED: ${{ format('[{0}]', toJSON(needs.start.outputs.plugin)) }}
+          PLUGIN: ${{ needs.start.outputs.plugin }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          scripts/save-records.sh "check: $PLUGIN" "From homebridge/plugins#$ISSUE_NUMBER" record "$RUNNER_TEMP/reports"
+
+  report:
+    needs:
+      - start
+      - check
+    if: always() && needs.start.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: report-0
+          path: ${{ runner.temp }}/report
+      - uses: actions/github-script@v9
+        env:
+          PLUGIN: ${{ needs.start.outputs.plugin }}
+        with:
+          script: |
+            const { report } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
+            await report({ github, context }, `${process.env.RUNNER_TEMP}/report`, process.env.PLUGIN)

@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 
+import { describeForUi } from './plugin-records.js'
+
 /**
  * Sort a JSON file containing an array of strings, write it back, and return the sorted array.
  */
@@ -41,6 +43,17 @@ const authorsSorted = sortObjectFile('plugin-authors.json')
 const namesSorted = sortObjectFile('plugin-names.json')
 const changelogsSorted = sortObjectFile('plugin-changelogs.json')
 
+const checks = sortObjectFile('plugin-checks.json')
+const holds = sortObjectFile('plugin-holds.json')
+sortObjectFile('accepted-findings.json')
+
+// The day that a person reviewed each plugin. A plugin that was just verified gets the date of today
+const reviewed = JSON.parse(fs.readFileSync('plugin-reviewed.json', 'utf8'))
+for (const plugin of verified) {
+  reviewed[plugin] ??= new Date().toISOString().slice(0, 10)
+}
+fs.writeFileSync('plugin-reviewed.json', `${JSON.stringify(sortObjectKeys(reviewed), null, 2)}\n`)
+
 const hasScope = JSON.parse(fs.readFileSync('has-scope-plugins.json', 'utf8'))
 const hasScopeSorted = hasScope.sort((a, b) => a.from.localeCompare(b.from))
 const hasScopeKeys = hasScopeSorted.map(plugin => plugin.from)
@@ -80,6 +93,8 @@ const fullJson = [
   ...changelogsSortedKeys,
   // A plugin with an icon may be on no other list
   ...iconsSortedKeys,
+  ...Object.keys(checks),
+  ...Object.keys(holds),
 ]
   .sort()
   .reduce((obj, key) => {
@@ -161,9 +176,26 @@ const filteredJsonV2 = Object.keys(fullJson).reduce((obj, key) => {
   return obj
 }, {})
 
+// The file for Homebridge UI versions that show the result of the checks. It says nothing about which plugins are
+// verified: a review by a person is only a date here
+const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
+  const { u: unmaintained, ...props } = filteredJsonV2[key]
+  delete props.v
+  delete props.p
+  obj[key] = {
+    ...props,
+    ...((fullJson[key].scoped || key === 'homebridge-config-ui-x') && { care: 'team' }),
+    ...(unmaintained && { care: 'needs-maintainer' }),
+    ...(verified.includes(key) && { reviewed: reviewed[key] }),
+    ...describeForUi(checks[key], holds[key]),
+  }
+  return obj
+}, {})
+
 fs.writeFileSync('./assets/plugins.json', `${JSON.stringify(fullJson, null, 2)}\n`)
 fs.writeFileSync('./assets/plugins.min.json', JSON.stringify(filteredJson))
 fs.writeFileSync('./assets/plugins-v2.min.json', JSON.stringify(filteredJsonV2))
+fs.writeFileSync('./assets/plugins-v3.min.json', JSON.stringify(filteredJsonV3))
 
 const fullArray = Object.values(fullJson)
 

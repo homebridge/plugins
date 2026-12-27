@@ -25,6 +25,7 @@
     "plugin-tarballs:build": "tsc -p src/plugin-tarballs",
     "plugin-tarballs:run": "node src/plugin-tarballs/index.js",
     "plugin-tarballs:test": "vitest run src/plugin-tarballs",
+    "scripts:test": "vitest run scripts",
     "sort-json-files": "node scripts/sort-json-files.js"
   },
   "dependencies": {

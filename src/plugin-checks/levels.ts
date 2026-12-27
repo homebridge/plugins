@@ -118,6 +118,28 @@ export function fromRunning(findings: Finding[]): Finding[] {
   return findings.filter(x => x.outcome === 'problem' || RUN_CHECKS.has(x.check))
 }
 
+/** A finding that a person looked at and accepted, from `accepted-findings.json`. */
+export interface Accepted {
+  check: string
+  where: string[]
+}
+
+/**
+ * Leaves out the findings that a person accepted in an earlier version. When the same thing is now also in another
+ * file, a person has to look again.
+ */
+export function acceptFindings(findings: Finding[], accepted: Accepted[]): Finding[] {
+  return findings.map((finding) => {
+    const { check, outcome, where = [] } = finding
+    const decision = CHECKS[check].level === 'person' && outcome === 'problem'
+      ? accepted.find(x => x.check === check)
+      : undefined
+    return decision && where.every(x => decision.where.includes(x))
+      ? { check, outcome: 'pass', message: `${CHECKS[check].title}: a person accepted this` }
+      : finding
+  })
+}
+
 export function sortIntoLevels(findings: Finding[]): LevelsReport {
   const checks = Object.entries(CHECKS) as Array<[CheckId, Check]>
   const of = (check: CheckId, outcome: Outcome) => findings.filter(x => x.check === check && x.outcome === outcome)

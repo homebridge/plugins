@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { CHECKS, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -33,6 +33,41 @@ describe('the list of checks', () => {
     ].map(x => x[1])
     expect(reported.length).toBeGreaterThan(50)
     expect(reported.filter(id => !Object.hasOwn(CHECKS, id))).toEqual([])
+  })
+})
+
+describe('acceptFindings', () => {
+  const problem = (where?: string[], check: CheckId = 'no-secret-files'): Finding => ({
+    ...finding(check, 'problem'),
+    ...(where && { where }),
+  })
+  const accepted = [
+    {
+      check: 'no-secret-files',
+      where: ['a.js', 'b.js'],
+    },
+    { check: 'loads', where: [] },
+  ]
+
+  it('leaves out what a person accepted in the same files', () => {
+    expect(acceptFindings([
+      problem(['b.js']),
+    ], accepted)[0]?.outcome).toBe('pass')
+  })
+
+  it('asks a person again when it is also in another file', () => {
+    expect(acceptFindings([
+      problem(['a.js', 'c.js']),
+    ], accepted)[0]?.outcome).toBe('problem')
+    expect(acceptFindings([
+      problem(['a.js']),
+    ], [])[0]?.outcome).toBe('problem')
+  })
+
+  it('never accepts something that must be fixed', () => {
+    expect(acceptFindings([
+      problem(undefined, 'loads'),
+    ], accepted)[0]?.outcome).toBe('problem')
   })
 })
 

@@ -1,0 +1,389 @@
+/**
+ * What the team knows about each plugin that asked for the checks. Three files:
+ *
+ *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
+ *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
+ *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
+ *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
+ *
+ * The workflows run it like this, and it can also be run by hand:
+ *
+ *   node scripts/plugin-records.js record <folder>
+ *       Saves all reports (`levels.json` of the checks) in the folder. Plugins that are not on the list are left out.
+ *       With EXPECTED, a JSON array of names, the report of its first plugin has to be in the folder `report-0`, and so
+ *       on. So a plugin cannot give a result to another one.
+ *   node scripts/plugin-records.js approve <report> <who> [issue]
+ *       Puts the plugin on the list, accepts what the report says a person has to look at, and ends a hold.
+ *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
+ *   node scripts/plugin-records.js unhold <plugin>
+ *   node scripts/plugin-records.js due <how many>
+ *       Lists the plugins to check today, as a JSON array.
+ *
+ * It writes its result as JSON to stdout, and to RESULT_FILE when set.
+ */
+
+import fs from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
+import { pathToFileURL } from 'node:url'
+
+import { PLUGIN_NAME, RequestError } from './request-form.js'
+
+const RESULTS = [
+  'passed',
+  'failed',
+  'needs-person',
+  'unfinished',
+]
+const VERSION = /^\d+\.\d+\.\d[\w.+-]*$/
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+const MAX_REASON = 500
+
+/** The report was made next to the code of the plugin, so only take what has the right shape. */
+export function readReport(value) {
+  const isText = text => typeof text === 'string'
+  const isFindings = list => Array.isArray(list)
+    && list.every(x => isText(x?.check) && (x.where === undefined || (Array.isArray(x.where) && x.where.every(isText))))
+  if (!PLUGIN_NAME.test(value?.plugin ?? '')
+    || !RESULTS.includes(value.result)
+    || !isText(value.date)
+    || !(VERSION.test(value.version) || (value.version === '' && value.result !== 'passed'))
+    || ![value.mustFix, value.needsPerson, value.warnings].every(isFindings)) {
+    throw new RequestError('The result of the checks could not be read.')
+  }
+  return value
+}
+
+function unique(list) {
+  return [
+    ...new Set(list),
+  ].toSorted()
+}
+
+/**
+ * Saves a report in the entry of a plugin.
+ *
+ * A version keeps the result it got first, as nothing in it can change. Only the warnings can. `again` is for when
+ * someone asked for a new check of the same version.
+ *
+ * `change` is the new result when the author or the team has to know about it.
+ */
+export function recordReport(entry, report, { again = false } = {}) {
+  // It says nothing about the plugin. It stays due, so the checks try again tomorrow
+  if (report.result === 'unfinished') {
+    return { entry, change: null }
+  }
+  const seen = {
+    ...entry,
+    checked: report.date,
+    warnings: unique(report.warnings.map(x => x.check)),
+  }
+  if (entry.last?.version === report.version && !again) {
+    return { entry: seen, change: null }
+  }
+
+  const problems = unique((report.result === 'failed'
+    ? report.mustFix
+    : report.needsPerson).map(x => x.check))
+  const last = {
+    version: report.version,
+    date: report.date,
+    result: report.result,
+    problems,
+  }
+  return {
+    entry: {
+      ...seen,
+      last,
+      ...(report.result === 'passed' && {
+        passed: { version: report.version, date: report.date },
+      }),
+    },
+    change: report.result === entry.last?.result && report.result === 'passed'
+      ? null
+      : report.result,
+  }
+}
+
+/** Adds what a person has just looked at to the findings that were accepted before. */
+export function acceptReport(accepted, report, who, date) {
+  const result = accepted.map(x => ({ ...x }))
+  for (const { check, where = [] } of report.needsPerson) {
+    const before = result.find(x => x.check === check)
+    if (before) {
+      Object.assign(before, {
+        where: unique([
+          ...before.where,
+          ...where,
+        ]),
+        by: who,
+        date,
+      })
+    } else {
+      result.push({
+        check,
+        where: unique(where),
+        by: who,
+        date,
+      })
+    }
+  }
+  return result
+}
+
+/** The plugins to check: first all with a new version, then the ones that were not looked at for a week. */
+export function choosePlugins(records, latest, limit, now = Date.now()) {
+  const names = Object.keys(records)
+  const isNew = name => latest[name] && latest[name] !== records[name].last?.version
+  const checked = name => Date.parse(records[name].checked) || 0
+  const old = names
+    .filter(name => latest[name] && !isNew(name) && now - checked(name) > WEEK_MS)
+    .toSorted((a, b) => checked(a) - checked(b))
+  return [
+    ...names.filter(isNew),
+    ...old,
+  ].slice(0, limit)
+}
+
+/** What the Homebridge UI needs to know about the checks of a plugin. */
+export function describeForUi(entry, hold) {
+  // A short word for each result, as every Homebridge UI downloads this file
+  const warn = [
+    ...(hold
+      ? ['held']
+      : []),
+    ...(entry?.warnings ?? []).map(x => ({
+      'not-deprecated': 'deprecated',
+      'not-archived': 'archived',
+      'no-critical-vulnerabilities': 'security',
+    })[x]).filter(Boolean),
+  ]
+  const day = date => date.slice(0, 10)
+  const last = entry?.last
+  return {
+    ...(last && {
+      check: {
+        version: last.version,
+        date: day(last.date),
+        // Waiting for a person is not a problem with the plugin, so then there is no answer yet
+        ...((hold || last.result !== 'needs-person') && { ok: !hold && last.result === 'passed' }),
+        ...(last.problems.length && { why: last.problems }),
+      },
+    }),
+    ...(hold && { hold: hold.reason }),
+    ...(entry?.passed && !hold && entry.passed.version !== last?.version && {
+      passed: {
+        version: entry.passed.version,
+        date: day(entry.passed.date),
+      },
+    }),
+    ...(entry?.forkOf && { forkOf: entry.forkOf }),
+    ...(entry?.forkNote && { forkNote: entry.forkNote }),
+    ...(warn.length && { warn }),
+  }
+}
+
+function read(file) {
+  return fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8'))
+    : {}
+}
+function write(file, data) {
+  return fs.writeFileSync(file, `${JSON.stringify(Object.fromEntries(Object.entries(data).toSorted(([a], [b]) => a < b
+    ? -1
+    : 1)), null, 2)}\n`)
+}
+
+const CHECKS_FILE = 'plugin-checks.json'
+const HOLDS_FILE = 'plugin-holds.json'
+const ACCEPTED_FILE = 'accepted-findings.json'
+
+/** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
+export function readRecords() {
+  const records = read(CHECKS_FILE)
+  const scoped = Object.keys(read('plugin-authors.json')).filter(x => x.startsWith('@homebridge-plugins/'))
+  for (const name of [
+    ...Object.values(read('verified-plugins.json')),
+    ...scoped,
+  ]) {
+    records[name] ??= {}
+  }
+  // The Homebridge UI itself is not a normal plugin, so most checks do not fit it
+  delete records['homebridge-config-ui-x']
+  return records
+}
+
+function checkName(plugin) {
+  if (!PLUGIN_NAME.test(plugin ?? '')) {
+    throw new RequestError('The plugin name is not valid.')
+  }
+}
+
+function issueOf(issue) {
+  return /^[1-9]\d*$/.test(issue ?? '')
+    ? {
+        issue: Number(issue),
+      }
+    : {}
+}
+
+const commands = {
+  async record(folder) {
+    const records = readRecords()
+    const expected = process.env.EXPECTED && JSON.parse(process.env.EXPECTED)
+    const changes = []
+    const files = fs.readdirSync(folder, { recursive: true }).filter(x => x.endsWith('.json')).toSorted()
+    for (const file of files) {
+      let report
+      try {
+        report = readReport(JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')))
+        if (expected && path.dirname(file) !== `report-${expected.indexOf(report.plugin)}`) {
+          throw new RequestError(`it says that it is about ${report.plugin}`)
+        }
+      } catch (e) {
+        // One bad file must not stop the others
+        console.error(`${file}: ${e.message}`)
+        continue
+      }
+      if (!Object.hasOwn(records, report.plugin)) {
+        continue
+      }
+      const { entry, change } = recordReport(records[report.plugin], report, { again: process.env.AGAIN === 'true' })
+      records[report.plugin] = entry
+      if (change) {
+        changes.push({
+          plugin: report.plugin,
+          version: report.version,
+          result: change,
+          issue: entry.issue,
+          file,
+        })
+      }
+    }
+    write(CHECKS_FILE, records)
+    return { changes }
+  },
+
+  async approve(file, who, issue) {
+    const report = readReport(JSON.parse(fs.readFileSync(file, 'utf8')))
+    const { plugin, version } = report
+    if (report.result === 'failed') {
+      throw new RequestError('The latest check found a problem that has to be fixed first.')
+    }
+    if (report.result === 'unfinished') {
+      throw new RequestError('The latest check did not finish. Comment `/check` to run it again.')
+    }
+    const now = new Date().toISOString()
+    if (report.needsPerson.length) {
+      const accepted = read(ACCEPTED_FILE)
+      accepted[plugin] = acceptReport(accepted[plugin] ?? [], report, who, now)
+      write(ACCEPTED_FILE, accepted)
+    }
+
+    const records = readRecords()
+    const added = !Object.hasOwn(records, plugin)
+    const { forkOf, forkNote } = report
+    records[plugin] = recordReport({
+      ...records[plugin],
+      ...issueOf(issue),
+      ...(forkOf && { forkOf }),
+      ...(forkNote && { forkNote }),
+    }, { ...report, result: 'passed', needsPerson: [] }, { again: true }).entry
+    write(CHECKS_FILE, records)
+
+    const holds = read(HOLDS_FILE)
+    const held = Object.hasOwn(holds, plugin)
+    if (held) {
+      delete holds[plugin]
+      write(HOLDS_FILE, holds)
+    }
+    return { plugin, version, added, held }
+  },
+
+  async hold(plugin, who, reason, issue) {
+    checkName(plugin)
+    const text = (reason ?? '').replace(/\s+/g, ' ').trim()
+    if (!text) {
+      throw new RequestError('A hold needs a reason. Write it in a comment first, then add the label again.')
+    }
+    const holds = read(HOLDS_FILE)
+    holds[plugin] = {
+      reason: text.length > MAX_REASON
+        ? `${text.slice(0, MAX_REASON)}…`
+        : text,
+      by: who,
+      date: new Date().toISOString(),
+      ...issueOf(issue),
+    }
+    write(HOLDS_FILE, holds)
+    return { plugin, reason: holds[plugin].reason }
+  },
+
+  async unhold(plugin) {
+    checkName(plugin)
+    const holds = read(HOLDS_FILE)
+    const held = Object.hasOwn(holds, plugin)
+    delete holds[plugin]
+    write(HOLDS_FILE, holds)
+    return { plugin, held }
+  },
+
+  async due(limit) {
+    const records = readRecords()
+    const names = Object.keys(records)
+    const latest = {}
+    // npm has a small file with only the versions. A few at a time is enough
+    const queue = [...names]
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let name = queue.shift(); name; name = queue.shift()) {
+        try {
+          const res = await fetch(`https://registry.npmjs.org/-/package/${encodeURIComponent(name)}/dist-tags`, {
+            signal: AbortSignal.timeout(30_000),
+          })
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`)
+          }
+          latest[name] = (await res.json()).latest
+        } catch (e) {
+          console.error(`${name}: could not ask npm for its version as ${e.message}`)
+        }
+      }
+    }))
+    return {
+      plugins: choosePlugins(records, latest, Number(limit) || 100),
+    }
+  },
+}
+
+async function main() {
+  const [name, ...args] = process.argv.slice(2)
+  let result
+  try {
+    if (!Object.hasOwn(commands, name ?? '')) {
+      throw new RequestError(`Use one of: ${Object.keys(commands).join(', ')}`)
+    }
+    result = {
+      ok: true,
+      ...await commands[name](...args),
+    }
+  } catch (e) {
+    if (!(e instanceof RequestError)) {
+      console.error(e)
+    }
+    result = {
+      ok: false,
+      error: e instanceof RequestError
+        ? e.message
+        : 'There was an unexpected error; see the workflow log.',
+    }
+    process.exitCode = 1
+  }
+  console.log(JSON.stringify(result, null, 2))
+  if (process.env.RESULT_FILE) {
+    fs.writeFileSync(process.env.RESULT_FILE, JSON.stringify(result))
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
+  await main()
+}

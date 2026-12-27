@@ -1,0 +1,354 @@
+import { Buffer } from 'node:buffer'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { authorize, buildComment, confirm, findReason, findReport, readFork, report, start } from './check-request.js'
+
+const BODY = '### Plugin Name\n\nhomebridge-example\n\n### Based On Another Plugin (Optional)\n\nhomebridge-original\n\n### What Is Different (Optional)\n\nAdds fans'
+function bot(body) {
+  return {
+    user: { login: 'github-actions[bot]' },
+    body,
+  }
+}
+
+function makeReport(change = {}) {
+  return {
+    plugin: 'homebridge-example',
+    version: '1.2.0',
+    date: '2026-12-27T10:00:00.000Z',
+    result: 'passed',
+    mustFix: [],
+    needsPerson: [],
+    warnings: [],
+    ...change,
+  }
+}
+
+function setUp({ labels = ['request-check'], label, action = 'opened', comment, comments = [], permission = 'read', body = BODY } = {}) {
+  const calls = []
+  const record = name => vi.fn(async (options) => {
+    calls.push([name, options.body ?? options.name ?? options.labels ?? options.state ?? options.content])
+  })
+  const github = {
+    paginate: async () => comments,
+    rest: {
+      issues: {
+        listComments: null,
+        createComment: record('comment'),
+        removeLabel: record('remove'),
+        addLabels: record('add'),
+        update: record('state'),
+      },
+      reactions: {
+        createForIssueComment: record('react'),
+      },
+      repos: {
+        getCollaboratorPermissionLevel: async () => ({
+          data: { permission },
+        }),
+      },
+    },
+  }
+  const outputs = {}
+  const core = {
+    setOutput: (name, value) => (outputs[name] = value),
+    setFailed: vi.fn(),
+    warning: vi.fn(),
+  }
+  const context = {
+    repo: { owner: 'homebridge', repo: 'plugins' },
+    issue: { number: 12 },
+    payload: {
+      action,
+      comment,
+      label: label && { name: label },
+      sender: { login: 'someone' },
+      issue: {
+        body,
+        user: { login: 'author' },
+        labels: labels.map(name => ({ name })),
+      },
+    },
+  }
+  return {
+    github,
+    context,
+    core,
+    calls,
+    outputs,
+    said: () => calls.filter(x => x[0] === 'comment').map(x => x[1]).join('\n'),
+  }
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+describe('the comment with the result', () => {
+  it('can be read back', () => {
+    const saved = makeReport({
+      result: 'needs-person',
+      needsPerson: [
+        {
+          check: 'no-secret-files',
+          where: ['a-->b.js'],
+          message: 'long',
+        },
+      ],
+    })
+    const comment = buildComment(saved, 'text', {
+      listed: false,
+      fork: { forkOf: 'homebridge-original' },
+    })
+    expect(findReport([
+      bot(comment),
+    ])).toEqual({
+      ...saved,
+      needsPerson: [
+        {
+          check: 'no-secret-files',
+          where: ['a-->b.js'],
+        },
+      ],
+      forkOf: 'homebridge-original',
+    })
+  })
+
+  it('does not take a result that a plugin wrote in its own output', () => {
+    const fake = buildComment(makeReport(), '', { listed: false })
+    const real = buildComment(makeReport({ result: 'failed' }), fake, { listed: false })
+    expect(findReport([
+      bot(real),
+    ]).result).toBe('failed')
+    expect(findReport([
+      bot(`Some other comment\n${fake}`),
+    ])).toBeNull()
+    expect(findReport([
+      {
+        user: { login: 'author' },
+        body: fake,
+      },
+    ])).toBeNull()
+  })
+
+  it('uses the latest result', () => {
+    const comments = ['passed', 'failed'].map(result => bot(buildComment(makeReport({ result }), '', { listed: false })))
+    expect(findReport(comments).result).toBe('failed')
+  })
+
+  it('refuses a result with something strange in it', () => {
+    const kept = Buffer.from(JSON.stringify(makeReport({ forkOf: '<b>' }))).toString('base64')
+    expect(() => findReport([
+      bot(`<!-- plugin-check ${kept} -->`),
+    ])).toThrow()
+  })
+
+  it('fits in a comment, and always says what to do next', () => {
+    const comment = buildComment(makeReport({ result: 'failed' }), 'x'.repeat(100_000), { listed: false })
+    expect(comment.length).toBeLessThan(65_536)
+    expect(comment).toMatch(/comment `\/check`/)
+  })
+})
+
+describe('the answers of the author', () => {
+  it('reads what a plugin is based on', () => {
+    expect(readFork(BODY)).toEqual({ forkOf: 'homebridge-original', forkNote: 'Adds fans' })
+    expect(readFork('### Plugin Name\n\nhomebridge-x\n\n### Based On Another Plugin (Optional)\n\n_No response_')).toEqual({})
+  })
+
+  it('takes the reason of a hold from the person who used the label', () => {
+    const comments = [
+      {
+        user: { login: 'someone' },
+        body: 'Reason: it deletes accessories',
+      },
+      {
+        user: { login: 'author' },
+        body: 'Reason: nothing is wrong',
+      },
+      {
+        user: { login: 'someone' },
+        body: 'thanks',
+      },
+    ]
+    expect(findReason(comments, 'someone')).toBe('it deletes accessories')
+    expect(findReason([], 'someone')).toMatch(/looking at a problem/)
+  })
+})
+
+describe('starting the checks', () => {
+  const npm = maintainer => vi.stubGlobal('fetch', async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      maintainers: [
+        { name: maintainer },
+      ],
+    }),
+  }))
+
+  it('starts for the developer of the plugin', async () => {
+    npm('author')
+    const x = setUp({
+      comment: {
+        id: 1,
+        user: { type: 'User' },
+        body: 'Fixed it\r\n/check\r\n',
+      },
+    })
+    await start(x)
+    expect(x.outputs).toEqual({ run: 'true', plugin: 'homebridge-example' })
+    expect(x.calls).toEqual([
+      ['react', 'eyes'],
+      ['remove', 'awaiting-final-review'],
+    ])
+  })
+
+  it('tells someone else why nothing happens', async () => {
+    npm('another')
+    const x = setUp()
+    await start(x)
+    expect(x.outputs.run).toBe('false')
+    expect(x.said()).toContain('Only the plugin\'s developer')
+  })
+
+  it.each([
+    [
+      'another request',
+      {
+        labels: ['request-icon'],
+      },
+    ],
+    [
+      'a bot',
+      {
+        comment: {
+          user: { type: 'Bot' },
+          body: '/check',
+        },
+      },
+    ],
+    [
+      'a comment that only mentions it',
+      {
+        comment: {
+          user: { type: 'User' },
+          body: 'I will use `/check` later',
+        },
+      },
+    ],
+  ])('does nothing for %s', async (_, options) => {
+    const x = setUp(options)
+    await start(x)
+    expect(x.outputs.run).toBe('false')
+    expect(x.calls).toEqual([])
+  })
+})
+
+describe('showing the result', () => {
+  const run = async (result) => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-'))
+    if (result) {
+      fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(result))
+      fs.writeFileSync(path.join(folder, 'report.md'), 'text')
+    }
+    const x = setUp()
+    await report(x, folder, 'homebridge-example')
+    return x
+  }
+
+  it.each([
+    ['passed', 'awaiting-final-review'],
+    ['needs-person', 'awaiting-final-review'],
+    ['failed', 'awaiting-changes'],
+    ['unfinished', undefined],
+  ])('uses the right label for %s', async (result, label) => {
+    const { calls } = await run(makeReport({ result }))
+    expect(calls.find(x => x[0] === 'add')?.[1][0]).toBe(label)
+  })
+
+  it('says so when there is no result, or one of another plugin', async () => {
+    expect((await run()).said()).toContain('did not finish')
+    expect((await run(makeReport({ plugin: 'homebridge-other' }))).said()).toContain('did not finish')
+  })
+})
+
+describe('the labels of the team', () => {
+  const comments = [
+    bot(buildComment(makeReport(), '', { listed: false })),
+  ]
+  const ready = {
+    label: 'plugin-approved',
+    action: 'labeled',
+    labels: ['request-check', 'awaiting-final-review'],
+    comments,
+  }
+
+  it('approves what the latest comment says', async () => {
+    const x = setUp({ ...ready, permission: 'write' })
+    await authorize(x)
+    expect(x.outputs).toMatchObject({ command: 'approve', plugin: 'homebridge-example' })
+    expect(JSON.parse(x.outputs.report).version).toBe('1.2.0')
+  })
+
+  it('refuses people who are not in the team', async () => {
+    const x = setUp({ ...ready, permission: 'triage' })
+    await authorize(x)
+    expect(x.outputs.command).toBe('')
+    expect(x.core.setFailed).toHaveBeenCalled()
+    expect(x.calls).toContainEqual(['remove', 'plugin-approved'])
+  })
+
+  it('refuses while a new check is running, or after a problem', async () => {
+    const x = setUp({
+      ...ready,
+      labels: ['request-check'],
+      permission: 'write',
+    })
+    await authorize(x)
+    expect(x.outputs.command).toBe('')
+    expect(x.said()).toContain('awaiting-final-review')
+  })
+
+  it.each([
+    ['labeled', 'hold'],
+    ['unlabeled', 'unhold'],
+  ])('a hold: %s means %s', async (action, command) => {
+    const x = setUp({ label: 'plugin-on-hold', action, permission: 'admin' })
+    await authorize(x)
+    expect(x.outputs).toMatchObject({ command, plugin: 'homebridge-example' })
+  })
+
+  it('puts the plugin on hold that was checked, also when the request was changed later', async () => {
+    const x = setUp({
+      label: 'plugin-on-hold',
+      action: 'labeled',
+      permission: 'write',
+      comments,
+      body: '### Plugin Name\n\nhomebridge-other',
+    })
+    await authorize(x)
+    expect(x.outputs.plugin).toBe('homebridge-example')
+  })
+
+  it('closes the request after an approval, and not when it failed', async () => {
+    const good = setUp(ready)
+    await confirm(good, 'approve', {
+      ok: true,
+      plugin: 'homebridge-example',
+      version: '1.2.0',
+      added: true,
+    })
+    expect(good.said()).toContain('is now on the list')
+    expect(good.calls.at(-1)).toEqual(['state', 'closed'])
+
+    const bad = setUp(ready)
+    await confirm(bad, 'approve', null)
+    expect(bad.said()).toContain('could not be saved')
+    expect(bad.calls.some(x => x[0] === 'state')).toBe(false)
+  })
+})

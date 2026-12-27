@@ -1,0 +1,373 @@
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import process from 'node:process'
+
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import { acceptReport, choosePlugins, describeForUi, readReport, recordReport } from './plugin-records.js'
+
+const PLUGIN = 'homebridge-example'
+
+function makeReport(change = {}) {
+  return {
+    plugin: PLUGIN,
+    version: '1.2.0',
+    date: '2026-12-27T10:00:00.000Z',
+    result: 'passed',
+    mustFix: [],
+    needsPerson: [],
+    warnings: [],
+    ...change,
+  }
+}
+const failed = {
+  result: 'failed',
+  mustFix: [
+    { check: 'loads' },
+    { check: 'loads' },
+  ],
+}
+
+describe('reading a report', () => {
+  it('takes a normal one', () => {
+    expect(readReport(makeReport())).toEqual(makeReport())
+  })
+
+  it.each([
+    ['another shape', null],
+    [
+      'a wrong name',
+      makeReport({ plugin: '../../etc' }),
+    ],
+    [
+      'a name that is part of every object',
+      makeReport({ plugin: '__proto__' }),
+    ],
+    [
+      'an unknown result',
+      makeReport({ result: 'great' }),
+    ],
+    [
+      'a wrong version',
+      makeReport({ version: '1.2.0 <script>' }),
+    ],
+    [
+      'a pass without a version',
+      makeReport({ version: '' }),
+    ],
+    [
+      'a finding with something else in it',
+      makeReport({
+        needsPerson: [
+          {
+            check: 'x',
+            where: [{}],
+          },
+        ],
+      }),
+    ],
+  ])('refuses %s', (_, report) => {
+    expect(() => readReport(report)).toThrow('could not be read')
+  })
+})
+
+describe('recording a report', () => {
+  it('remembers the last version that passed when a new one fails', () => {
+    const { entry } = recordReport({}, makeReport())
+    const next = recordReport(entry, makeReport({ version: '1.3.0', ...failed }))
+    expect(next.change).toBe('failed')
+    expect(next.entry.last).toMatchObject({
+      version: '1.3.0',
+      result: 'failed',
+      problems: ['loads'],
+    })
+    expect(next.entry.passed.version).toBe('1.2.0')
+  })
+
+  it('tells nobody when a new version passes like the one before', () => {
+    const { entry } = recordReport({}, makeReport())
+    expect(recordReport(entry, makeReport({ version: '1.3.0' })).change).toBeNull()
+  })
+
+  it('does not change the result of a version, but takes its new warnings', () => {
+    const { entry } = recordReport({}, makeReport())
+    const again = recordReport(entry, makeReport({
+      ...failed,
+      warnings: [
+        { check: 'not-archived' },
+      ],
+    }))
+    expect(again.change).toBeNull()
+    expect(again.entry.last.result).toBe('passed')
+    expect(again.entry.warnings).toEqual(['not-archived'])
+  })
+
+  it('changes the result of a version when someone asked for it', () => {
+    const { entry } = recordReport({}, makeReport(failed))
+    expect(recordReport(entry, makeReport(), { again: true }).entry.last.result).toBe('passed')
+  })
+
+  it('ignores a check that did not finish', () => {
+    const { entry } = recordReport({}, makeReport())
+    expect(recordReport(entry, makeReport({ version: '1.3.0', result: 'unfinished' }))).toEqual({ entry, change: null })
+  })
+})
+
+describe('accepting findings', () => {
+  it('adds new files to the ones that were accepted before', () => {
+    const before = [
+      {
+        check: 'no-secret-files',
+        where: ['a.js'],
+        by: 'one',
+        date: 'x',
+      },
+    ]
+    const report = makeReport({
+      needsPerson: [
+        {
+          check: 'no-secret-files',
+          where: ['b.js'],
+        },
+        { check: 'platform-plugin' },
+      ],
+    })
+    expect(acceptReport(before, report, 'two', 'y')).toEqual([
+      {
+        check: 'no-secret-files',
+        where: ['a.js', 'b.js'],
+        by: 'two',
+        date: 'y',
+      },
+      {
+        check: 'platform-plugin',
+        where: [],
+        by: 'two',
+        date: 'y',
+      },
+    ])
+    expect(before[0].where).toEqual(['a.js'])
+  })
+})
+
+describe('choosing what to check today', () => {
+  const now = Date.parse('2026-12-27T10:00:00Z')
+  const entry = (version, checked) => ({
+    last: { version },
+    checked,
+  })
+
+  it('starts with new versions, then takes the ones that waited longest', () => {
+    const records = {
+      'fresh': entry('1.0.0', '2026-12-26T10:00:00Z'),
+      'old': entry('1.0.0', '2026-12-10T10:00:00Z'),
+      'oldest': entry('1.0.0', '2026-12-01T10:00:00Z'),
+      'new-version': entry('1.0.0', '2026-12-26T10:00:00Z'),
+      'never-checked': {},
+      'gone-from-npm': entry('1.0.0', '2026-12-01T10:00:00Z'),
+    }
+    const latest = {
+      'fresh': '1.0.0',
+      'old': '1.0.0',
+      'oldest': '1.0.0',
+      'new-version': '1.1.0',
+      'never-checked': '1.0.0',
+    }
+    expect(choosePlugins(records, latest, 10, now)).toEqual([
+      'new-version',
+      'never-checked',
+      'oldest',
+      'old',
+    ])
+    expect(choosePlugins(records, latest, 1, now)).toEqual(['new-version'])
+  })
+})
+
+describe('what the Homebridge UI gets', () => {
+  const date = '2026-12-27T10:00:00.000Z'
+  const passed = { version: '1.2.0', date }
+
+  it('says only the result when the newest version passed', () => {
+    expect(describeForUi({
+      last: { ...passed, result: 'passed', problems: [] },
+      passed,
+      warnings: [],
+    })).toEqual({
+      check: { version: '1.2.0', date: '2026-12-27', ok: true },
+    })
+  })
+
+  it('shows the version that passed before next to a problem', () => {
+    const last = {
+      version: '1.3.0',
+      date,
+      result: 'failed',
+      problems: ['loads'],
+    }
+    expect(describeForUi({
+      last,
+      passed,
+      warnings: ['not-archived', 'no-high-vulnerabilities'],
+    })).toEqual({
+      check: {
+        version: '1.3.0',
+        date: '2026-12-27',
+        ok: false,
+        why: ['loads'],
+      },
+      passed: { version: '1.2.0', date: '2026-12-27' },
+      warn: ['archived'],
+    })
+  })
+
+  it('does not call it a problem when a person has to look', () => {
+    const last = {
+      ...passed,
+      result: 'needs-person',
+      problems: ['no-secret-files'],
+    }
+    expect(describeForUi({ last }).check).not.toHaveProperty('ok')
+  })
+
+  it('never shows a pass for a plugin on hold', () => {
+    const shown = describeForUi({
+      last: {
+        ...passed,
+        version: '1.3.0',
+        result: 'passed',
+        problems: [],
+      },
+      passed,
+    }, { reason: 'Deletes accessories' })
+    expect(shown).toMatchObject({
+      check: { ok: false },
+      hold: 'Deletes accessories',
+      warn: ['held'],
+    })
+    expect(shown).not.toHaveProperty('passed')
+  })
+
+  it('has nothing to say about a plugin that was never checked', () => {
+    expect(describeForUi(undefined, undefined)).toEqual({})
+    expect(describeForUi({}, undefined)).toEqual({})
+  })
+})
+
+describe('the command', () => {
+  const script = path.resolve(import.meta.dirname, 'plugin-records.js')
+  let folder
+  const save = (file, data) => {
+    fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true })
+    fs.writeFileSync(path.join(folder, file), JSON.stringify(data))
+  }
+  const load = file => JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8'))
+  const run = (args, env = {}) => {
+    try {
+      return JSON.parse(execFileSync(process.execPath, [script, ...args], {
+        cwd: folder,
+        env: {
+          ...process.env,
+          ...env,
+        },
+        encoding: 'utf8',
+        stdio: 'pipe',
+      }))
+    } catch (e) {
+      return JSON.parse(e.stdout)
+    }
+  }
+
+  beforeEach(() => {
+    folder = fs.mkdtempSync(path.join(os.tmpdir(), 'plugin-records-'))
+    save('verified-plugins.json', ['homebridge-verified'])
+    save('plugin-authors.json', { '@homebridge-plugins/homebridge-scoped': 'someone' })
+  })
+
+  it('leaves out the Homebridge UI, as that is not a normal plugin', () => {
+    save('verified-plugins.json', ['homebridge-verified', 'homebridge-config-ui-x'])
+    save('reports/report.json', makeReport({ plugin: 'homebridge-config-ui-x' }))
+    run(['record', 'reports'])
+
+    expect(Object.keys(load('plugin-checks.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
+  })
+
+  it('puts an approved plugin on the list, with what the person accepted', () => {
+    save('report.json', makeReport({
+      result: 'needs-person',
+      needsPerson: [
+        {
+          check: 'no-secret-files',
+          where: ['a.js'],
+        },
+      ],
+      forkOf: 'homebridge-original',
+      forkNote: 'Adds fans',
+    }))
+    run(['hold', PLUGIN, 'someone', 'Wait'])
+    expect(run([
+      'approve',
+      'report.json',
+      'someone',
+      '12',
+    ])).toEqual({
+      ok: true,
+      plugin: PLUGIN,
+      version: '1.2.0',
+      added: true,
+      held: true,
+    })
+    expect(load('plugin-checks.json')[PLUGIN]).toMatchObject({
+      issue: 12,
+      forkOf: 'homebridge-original',
+      forkNote: 'Adds fans',
+      last: { result: 'passed', problems: [] },
+      passed: { version: '1.2.0' },
+    })
+    expect(load('accepted-findings.json')[PLUGIN]).toMatchObject([
+      {
+        check: 'no-secret-files',
+        where: ['a.js'],
+        by: 'someone',
+      },
+    ])
+    expect(load('plugin-holds.json')).toEqual({})
+  })
+
+  it('does not approve a plugin with a problem', () => {
+    save('report.json', makeReport(failed))
+    expect(run(['approve', 'report.json', 'someone'])).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('fixed first'),
+    })
+    expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
+  })
+
+  it('needs a reason for a hold', () => {
+    expect(run(['hold', PLUGIN, 'someone', '  '])).toMatchObject({ ok: false })
+  })
+
+  it('records verified and scoped plugins, and skips broken reports and unknown plugins', () => {
+    save('reports/a/levels.json', makeReport({ plugin: 'homebridge-verified', ...failed }))
+    save('reports/b/levels.json', { plugin: 'nonsense' })
+    save('reports/c/levels.json', makeReport({ plugin: 'homebridge-unknown' }))
+    save('reports/d/levels.json', makeReport({ plugin: '@homebridge-plugins/homebridge-scoped' }))
+    expect(run(['record', 'reports']).changes.map(x => [x.plugin, x.result])).toEqual([
+      ['homebridge-verified', 'failed'],
+      ['@homebridge-plugins/homebridge-scoped', 'passed'],
+    ])
+    expect(Object.keys(load('plugin-checks.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
+  })
+
+  it('does not let one plugin give a result to another', () => {
+    save('reports/report-0/levels.json', makeReport({ plugin: 'homebridge-verified' }))
+    const names = ['homebridge-bad', 'homebridge-verified']
+    expect(run(['record', 'reports'], {
+      EXPECTED: JSON.stringify(names),
+    }).changes).toEqual([])
+    expect(run(['record', 'reports'], {
+      EXPECTED: JSON.stringify(names.toReversed()),
+    }).changes).toHaveLength(1)
+  })
+})

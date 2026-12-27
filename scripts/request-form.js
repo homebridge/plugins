@@ -1,0 +1,100 @@
+/**
+ * What the request forms have in common: reading a field, and checking who made the request.
+ * Everything in a request is untrusted.
+ */
+
+import process from 'node:process'
+
+const DOWNLOAD_TIMEOUT_MS = 30_000
+
+// Same rule Homebridge uses to recognise a plugin package
+export const PLUGIN_NAME = /^(?:@[a-z0-9][\w.-]*\/)?homebridge-[a-z0-9][\w.-]*$/
+
+// The message is shown on the issue
+export class RequestError extends Error {}
+
+// Returns the text under a `### <heading>` line, up to the next heading
+export function getSection(body, heading) {
+  const lines = body.replace(/\r\n/g, '\n').split('\n')
+  const start = lines.findIndex(line => line.trim().toLowerCase().startsWith(`### ${heading.toLowerCase()}`))
+  if (start === -1) {
+    return ''
+  }
+  const rest = lines.slice(start + 1)
+  const end = rest.findIndex(line => /^#{2,3} /.test(line.trim()))
+  return (end === -1
+    ? rest
+    : rest.slice(0, end)).join('\n').trim()
+}
+
+export function getPluginName(body) {
+  const section = getSection(body, 'Plugin Name')
+  const name = (section.split('\n').find(line => line.trim()) || '')
+    .trim()
+    .replace(/^`+|`+$/g, '')
+    .toLowerCase()
+  if (!PLUGIN_NAME.test(name)) {
+    // Quoted back on the issue, so keep it short and unable to break out of the code span
+    const found = name.replace(/`/g, '').slice(0, 80) || 'nothing'
+    throw new RequestError(`Could not read a valid plugin name from the "Plugin Name" field (found \`${found}\`).`)
+  }
+  return name
+}
+
+// The GitHub account that owns the package's repository, from its npm `repository` field
+function getRepoOwner(repository) {
+  const url = typeof repository === 'string'
+    ? repository
+    : repository?.url || ''
+  const match = url.match(/github\.com[/:]([\w.-]+)\//i) || url.match(/^(?:github:)?([\w.-]+)\/[\w.-]+$/)
+  return match
+    ? match[1].toLowerCase()
+    : null
+}
+
+// Checks the package exists, and that the requester (ISSUE_AUTHOR) is its developer: the
+// owner of its GitHub repo, an npm maintainer with the same username, or a public member
+// of the org that owns the repo. Maintainers of this repo (AUTHOR_IS_MAINTAINER) may make
+// requests for any plugin.
+export async function checkRequester(plugin) {
+  const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(plugin)}/latest`, {
+    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+  })
+  if (res.status === 404) {
+    throw new RequestError(`\`${plugin}\` was not found on npm. Please check the "Plugin Name" field.`)
+  }
+  if (!res.ok) {
+    throw new RequestError(`Could not check \`${plugin}\` on npm (HTTP ${res.status}); please try again later.`)
+  }
+  const pkg = await res.json()
+
+  const author = (process.env.ISSUE_AUTHOR || '').toLowerCase()
+  if (process.env.AUTHOR_IS_MAINTAINER === 'true') {
+    return 'a maintainer of this repo'
+  }
+
+  const owner = getRepoOwner(pkg.repository)
+  if (owner && owner === author) {
+    return 'the owner of the plugin\'s repository'
+  }
+  const maintainers = (pkg.maintainers || []).map(m => String(m.name || '').toLowerCase())
+  if (maintainers.includes(author)) {
+    return 'an npm maintainer of the plugin'
+  }
+  if (owner) {
+    const member = await fetch(`https://api.github.com/orgs/${encodeURIComponent(owner)}/members/${encodeURIComponent(author)}`, {
+      headers: process.env.GITHUB_TOKEN
+        ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+        : {},
+      redirect: 'manual',
+      signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+    })
+    if (member.status === 204) {
+      return `a member of ${owner}`
+    }
+  }
+
+  throw new RequestError(`Could not confirm that @${process.env.ISSUE_AUTHOR} develops \`${plugin}\` `
+    + `(repository owner: ${owner || 'unknown'}; npm maintainers: ${maintainers.join(', ') || 'none'}). `
+    + 'Only the plugin\'s developer can make this request; a maintainer can also do it.')
+}

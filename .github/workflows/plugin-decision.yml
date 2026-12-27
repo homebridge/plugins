@@ -1,0 +1,129 @@
+name: Plugin Decision
+
+# The team decides about a "Check My Plugin" request with a label:
+#
+#   plugin-approved  Puts the plugin on the list and closes the request. It accepts the points that the latest check left
+#                    to a person, so the same points in the same files do not stop the next version.
+#   plugin-on-hold   Stops the plugin, whatever the checks say. Users see the reason: what the same person wrote after
+#                    "Reason:" in a comment, or else a general sentence. Removing the label ends it.
+#
+# A plugin without a request can be stopped with the "Run workflow" button.
+on:
+  issues:
+    types:
+      - labeled
+      - unlabeled
+  workflow_dispatch:
+    inputs:
+      command:
+        description: What to do
+        required: true
+        type: choice
+        options:
+          - hold
+          - unhold
+      plugin:
+        description: Plugin name
+        required: true
+        type: string
+      reason:
+        description: Why it is on hold. Users see this
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  authorize:
+    if: >-
+      github.event_name == 'issues'
+      && contains(github.event.issue.labels.*.name, 'request-check')
+      && (github.event.label.name == 'plugin-on-hold' || (github.event.label.name == 'plugin-approved' && github.event.action == 'labeled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      command: ${{ steps.authorize.outputs.command }}
+      plugin: ${{ steps.authorize.outputs.plugin }}
+      reason: ${{ steps.authorize.outputs.reason }}
+      report: ${{ steps.authorize.outputs.report }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - id: authorize
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { authorize } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
+            await authorize({ github, context, core })
+
+  save:
+    needs: authorize
+    # GitHub only lets people with write access use the button
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.authorize.outputs.command)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      result: ${{ steps.save.outputs.result }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - id: save
+        env:
+          COMMAND: ${{ inputs.command || needs.authorize.outputs.command }}
+          PLUGIN: ${{ inputs.plugin || needs.authorize.outputs.plugin }}
+          REASON: ${{ inputs.reason || needs.authorize.outputs.reason }}
+          REPORT: ${{ needs.authorize.outputs.report }}
+          WHO: ${{ github.event.sender.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          case "$COMMAND" in
+            approve)
+              printf '%s' "$REPORT" > "$RUNNER_TEMP/report.json"
+              arguments=("$RUNNER_TEMP/report.json" "$WHO" "$ISSUE_NUMBER") ;;
+            hold) arguments=("$PLUGIN" "$WHO" "$REASON" "$ISSUE_NUMBER") ;;
+            unhold) arguments=("$PLUGIN") ;;
+            *) exit 1 ;;
+          esac
+          body="By $WHO${ISSUE_NUMBER:+, from homebridge/plugins#$ISSUE_NUMBER}"
+          scripts/save-records.sh "$COMMAND: $PLUGIN" "$body" "$COMMAND" "${arguments[@]}"
+          status=$?
+          echo "result=$(jq -c . "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
+          jq . "$RESULT_FILE" >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+        shell: bash --noprofile --norc {0}
+
+  confirm:
+    needs:
+      - authorize
+      - save
+    if: always() && needs.authorize.outputs.command
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - uses: actions/github-script@v9
+        env:
+          COMMAND: ${{ needs.authorize.outputs.command }}
+          RESULT: ${{ needs.save.outputs.result }}
+        with:
+          script: |
+            const { confirm } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
+            await confirm({ github, context }, process.env.COMMAND, JSON.parse(process.env.RESULT || 'null'))

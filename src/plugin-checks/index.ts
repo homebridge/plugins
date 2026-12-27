@@ -16,7 +16,7 @@ import fs from 'fs-extra'
 import { runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
-import { formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const __dirname = import.meta.dirname
 
@@ -213,7 +213,8 @@ class PluginChecks {
   }
 
   private async reportLevels(): Promise<void> {
-    const report = sortIntoLevels(this.findings)
+    const accepted = await fs.readJson(resolve(__dirname, '../../accepted-findings.json'))
+    const report = sortIntoLevels(acceptFindings(this.findings, accepted[this.pluginName] ?? []))
     const text = formatLevels(report, this.version, (finding) => {
       const failure = this.detailedFailures?.find(x => x.message === finding.message)
       return failure
@@ -232,11 +233,14 @@ class PluginChecks {
       ...report,
       errors,
     }, { spaces: 2 })
-    console.log([
+    const comment = [
       text,
       ...errors,
       this.formatHttpRequestsSummary(),
-    ].filter(Boolean).join('\n\n'))
+    ].filter(Boolean).join('\n\n')
+    // For the workflow that writes on GitHub. It runs later, on another computer than the plugin
+    await fs.writeFile(resolve(__dirname, 'results', 'report.md'), comment)
+    console.log(comment)
   }
 
   async addComment(successful: boolean, comment: string) {

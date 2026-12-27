@@ -1,0 +1,124 @@
+name: Plugin Checks (Daily)
+
+# Checks the new stable versions of all plugins on the list, and tells authors on their request when one did not pass.
+# When there is room left, it also checks plugins again that were not looked at for a week, as a version can get
+# warnings later, such as a security problem in a dependency.
+on:
+  # schedule:
+  #   - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: How many plugins to check at most
+        default: '100'
+        type: string
+
+permissions: {}
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      plugins: ${{ steps.due.outputs.plugins }}
+      indexes: ${{ steps.due.outputs.indexes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - id: due
+        env:
+          LIMIT: ${{ inputs.limit || '100' }}
+          RESULT_FILE: ${{ runner.temp }}/due.json
+        run: |
+          node scripts/plugin-records.js due "$LIMIT"
+          echo "plugins=$(jq -c .plugins "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
+          echo "indexes=$(jq -c '.plugins | keys' "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: due
+    if: needs.due.outputs.plugins != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        index: ${{ fromJSON(needs.due.outputs.indexes) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm install && npm install --prefix src/plugin-checks/workspace && npm run plugin-checks:build
+      - uses: ./src/plugin-checks
+        with:
+          plugin: ${{ fromJSON(needs.due.outputs.plugins)[matrix.index] }}
+          levels: 'true'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.index }}
+          path: src/plugin-checks/results/
+
+  save:
+    needs:
+      - due
+      - check
+    if: always() && needs.due.result == 'success' && needs.check.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changes: ${{ steps.save.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/reports
+          pattern: report-*
+          merge-multiple: false
+      - id: save
+        env:
+          EXPECTED: ${{ needs.due.outputs.plugins }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          scripts/save-records.sh 'check: new versions' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" record "$RUNNER_TEMP/reports"
+          echo "changes=$(jq -c '.changes // []' "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: save
+    if: needs.save.outputs.changes != '' && needs.save.outputs.changes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/reports
+          pattern: report-*
+          merge-multiple: false
+      - uses: actions/github-script@v9
+        env:
+          CHANGES: ${{ needs.save.outputs.changes }}
+        with:
+          script: |
+            const { reportChanges } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
+            await reportChanges({ github, context, core }, `${process.env.RUNNER_TEMP}/reports`, JSON.parse(process.env.CHANGES))
