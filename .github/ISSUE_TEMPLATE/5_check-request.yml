@@ -1,0 +1,43 @@
+name: Check My Plugin
+description: Ask for the Homebridge checks, so that the Homebridge UI can show that your plugin passed them.
+title: 'Check: homebridge-'
+labels:
+  - request-check
+  - pending
+body:
+  - type: markdown
+    attributes:
+      value: >
+        You only do this once. The checks start by themselves and the result is posted here. After that, each new
+        stable version is checked automatically. Only the developer of a plugin can ask for this.
+  - type: input
+    id: plugin-name
+    attributes:
+      label: Plugin Name
+      description: The name of your plugin as it appears on npm. For example `homebridge-xyz` or `@scope/homebridge-xyz`.
+      placeholder: homebridge-xyz
+    validations:
+      required: true
+  - type: input
+    id: fork-of
+    attributes:
+      label: Based On Another Plugin (Optional)
+      description: If your plugin started as a fork or a copy of another plugin, the npm name of that plugin. This is fine, and users see it.
+      placeholder: homebridge-abc
+    validations:
+      required: false
+  - type: input
+    id: fork-note
+    attributes:
+      label: What Is Different (Optional)
+      description: If it is based on another plugin, say in one short sentence what yours adds. Users see this sentence.
+      placeholder: Adds support for ceiling fans
+    validations:
+      required: false
+  - type: textarea
+    id: more
+    attributes:
+      label: More Information (Optional)
+      description: Anything that helps us, such as why the plugin needs to read a certain file.
+    validations:
+      required: false
