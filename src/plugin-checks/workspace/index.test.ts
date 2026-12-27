@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import childProcess, { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -216,5 +216,274 @@ describe('disk write monitor', () => {
     `)
 
     expect(writes).toEqual(['<root>/outside/plain.json'])
+  })
+})
+
+describe('the findings for the three levels', () => {
+  function checkerFor(files: Record<string, unknown> = {}): { checker: any, outcomes: () => Record<string, string>, clean: () => void } {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = mkdtempSync(join(tmpdir(), 'findings-'))
+    const pluginPath = join(root, 'node_modules', 'homebridge-example')
+    mkdirSync(pluginPath, { recursive: true })
+    for (const [name, content] of Object.entries(files)) {
+      writeFileSync(join(pluginPath, name), typeof content === 'string'
+        ? content
+        : JSON.stringify(content))
+    }
+    checker.testPath = root
+    return {
+      checker,
+      outcomes: () => Object.fromEntries(checker.findings.map((x: any) => [x.check, x.outcome])),
+      clean: () => rmSync(root, { recursive: true, force: true }),
+    }
+  }
+
+  it.each([
+    [
+      'a licence',
+      { license: 'MIT' },
+      {},
+      'pass',
+    ],
+    [
+      'an old list of licences',
+      {
+        licenses: [
+          { type: 'MIT' },
+        ],
+      },
+      {},
+      'pass',
+    ],
+    [
+      'only a licence file',
+      {},
+      { 'LICENCE.md': 'MIT' },
+      'pass',
+    ],
+    ['no licence', {}, {}, 'problem'],
+    [
+      'an empty licence',
+      { license: '' },
+      {},
+      'problem',
+    ],
+    [
+      'a licence that allows nothing',
+      { license: 'UNLICENSED' },
+      { LICENSE: 'All rights reserved' },
+      'problem',
+    ],
+  ])('reads %s, without changing the Verified results', async (_name, packageJson, files, outcome) => {
+    const { checker, outcomes, clean } = checkerFor(files)
+    try {
+      await checker.validateLicence(packageJson)
+    } finally {
+      clean()
+    }
+
+    expect(outcomes()).toEqual({ licence: outcome })
+    expect([
+      ...checker.passed,
+      ...checker.failed,
+    ]).toEqual([])
+  })
+
+  it.each([
+    'git+https://github.com/owner/homebridge-example.git',
+    'https://www.github.com/owner/homebridge-example',
+    'https://github.com/owner/homebridge-example/tree/latest/packages/a',
+    'git@github.com:owner/homebridge-example.git',
+    'git://github.com/owner/homebridge-example.git#main',
+    'github:owner/homebridge-example',
+    'owner/homebridge-example',
+  ])('finds the repository without a bugs url: %s', (url) => {
+    const { checker, clean } = checkerFor()
+    clean()
+    checker.runAllChecks = true
+    checker.findRepository({
+      repository: { url },
+    })
+
+    expect([checker.gitHubAuthor, checker.gitHubRepo]).toEqual(['owner', 'homebridge-example'])
+    expect(checker.findings).toEqual([])
+  })
+
+  it.each([
+    undefined,
+    'https://gitlab.com/owner/homebridge-example',
+    'https://evilgithub.com/owner/homebridge-example',
+    'gitlab:owner/homebridge-example',
+  ])('reports a plugin without a repository on GitHub: %s', (url) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    checker.runAllChecks = true
+    checker.findRepository({ repository: url })
+
+    expect(checker.gitHubRepo).toBe('')
+    expect(outcomes()).toEqual({ 'source-public': 'problem' })
+  })
+
+  it('does not use the repository field for the Verified checks', () => {
+    const { checker, clean } = checkerFor()
+    clean()
+    checker.findRepository({ repository: 'owner/homebridge-example' })
+
+    expect(checker.gitHubRepo).toBe('')
+  })
+
+  it.each([
+    [
+      'the old style of required',
+      {
+        username: { type: 'string', required: true },
+      },
+      'problem',
+      'pass',
+    ],
+    [
+      'the old style deep in a list',
+      {
+        devices: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              ip: { type: 'string', required: false },
+            },
+          },
+        },
+      },
+      'problem',
+      'pass',
+    ],
+    [
+      'another mistake',
+      {
+        username: { type: 'text' },
+      },
+      'pass',
+      'problem',
+    ],
+    [
+      'both',
+      {
+        username: { type: 'text', required: true },
+      },
+      'problem',
+      'problem',
+    ],
+    [
+      'a field that is called required',
+      {
+        required: { type: 'boolean', default: true },
+      },
+      'pass',
+      'pass',
+    ],
+  ])('tells the old style of required apart from other mistakes: %s', (_name, properties, oldRequired, valid) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    checker.validateJsonSchema({
+      schema: { type: 'object', properties },
+    })
+
+    expect(outcomes()).toEqual({ 'schema-required-list': oldRequired, 'schema-valid': valid })
+  })
+
+  it('names every file with a flag, not only the first two', async () => {
+    const { checker, clean } = checkerFor({ 'c.js': 'eval("1")', 'a.js': 'eval("1")', 'b.js': 'new Function("1")' })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+
+    const flags = checker.findings.filter((x: any) => x.check === 'no-dynamic-code')
+    expect(flags.map((x: any) => x.where)).toEqual([
+      ['a.js', 'c.js'],
+      ['b.js'],
+    ])
+  })
+
+  it('says that a website did not answer, instead of blaming the plugin', async () => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    vi.mocked(request).mockRejectedValue(new Error('no answer'))
+    await checker.validateNodeVersion('^22')
+
+    expect(outcomes()).toEqual({ 'node-versions': 'error' })
+    expect(checker.failed).toHaveLength(1)
+  })
+
+  it('only starts Homebridge after a problem when every result is needed', async () => {
+    for (const all of [false, true]) {
+      const { checker, clean } = checkerFor()
+      clean()
+      const skipped = [
+        'createTestArea',
+        'install',
+        'testPackageJson',
+        'testNpmPackage',
+        'testConfigSchema',
+        'testDependencies',
+        'testSecurityVulnerabilities',
+        'testCodeSafety',
+        'testPermissions',
+      ]
+      skipped.forEach(name => checker[name] = async () => {})
+      checker.testRuntimeBehavior = vi.fn()
+      checker.configSchema = { pluginAlias: 'Example' }
+      checker.failed = ['Package JSON: `homepage` missing']
+      checker.runAllChecks = all
+      await checker.runAllTests()
+
+      expect(checker.testRuntimeBehavior).toHaveBeenCalledTimes(all ? 1 : 0)
+    }
+  })
+
+  it.each([
+    ['nothing', {}, false, 'pass', 'pass'],
+    [
+      'only small problems',
+      { moderate: 2 },
+      true,
+      'pass',
+      'pass',
+    ],
+    [
+      'a high problem',
+      { high: 1 },
+      true,
+      'pass',
+      'problem',
+    ],
+    [
+      'a critical problem',
+      { critical: 1 },
+      true,
+      'problem',
+      'pass',
+    ],
+  ])('reports both levels of security problems when npm finds %s', async (_name, vulnerabilities, npmFails, critical, high) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    const output = JSON.stringify({
+      metadata: { vulnerabilities },
+    })
+    const execSync = vi.spyOn(childProcess, 'execSync').mockImplementation(() => {
+      if (npmFails) {
+        throw Object.assign(new Error('Command failed: npm audit'), { stdout: output })
+      }
+      return output
+    })
+    try {
+      await checker.testSecurityVulnerabilities()
+    } finally {
+      execSync.mockRestore()
+    }
+
+    expect(outcomes()).toEqual({ 'no-critical-vulnerabilities': critical, 'no-high-vulnerabilities': high })
   })
 })

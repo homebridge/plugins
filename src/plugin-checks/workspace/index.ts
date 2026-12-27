@@ -6,6 +6,8 @@
 import type { Buffer } from 'node:buffer'
 import type { ChildProcess } from 'node:child_process'
 
+import type { CheckId, Finding, Outcome } from './findings.js'
+
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
@@ -33,6 +35,8 @@ const RE_PRIVATE_KEY = /private[_\-]?key/i
 // An `.env` file, not the `env` property of an object such as `process.env` or `import.meta.env`
 const RE_DOT_ENV = /(?<![\w$)\]?])\.env(?![\w$])/
 const RE_ETC_PASSWD = /\/etc\/passwd/
+const RE_GITHUB_REPOSITORY = /^(?:github:|(?:.*[/@])?(?:www\.)?github\.com[/:])?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#].*)?$/
+const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
 const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
 const RE_EXIT_CODE = /Code: (\d+)/
 
@@ -53,6 +57,8 @@ interface PackageJSON {
     node?: string
     homebridge?: string
   }
+  license?: unknown
+  licenses?: unknown
   main?: string
   exports?: string | Record<string, any>
   type?: string
@@ -97,6 +103,9 @@ interface TestResults {
   version: string
   detailedFailures?: DetailedFailure[]
   httpRequests?: HttpRequest[]
+  // The same results for the three levels, see `findings.ts`
+  findings: Finding[]
+  pluginAlias: string
   // Which GitHub repository the action should check. The checks themselves run
   // outside this container, so no token is ever handed to the plugin's code
   gitHub?: {
@@ -146,6 +155,13 @@ interface TestResult {
   diskWrites?: any[]
 }
 
+interface CodePattern {
+  check: CheckId
+  pattern: RegExp
+  message: string
+  severity: string
+}
+
 interface HttpRequest {
   url: string
   method: string
@@ -180,6 +196,7 @@ export class CheckHomebridgePlugin {
   private failed: string[] = []
   private passed: string[] = []
   private manualReview: string[] = []
+  private findings: Finding[] = []
   private detailedFailures: DetailedFailure[] = []
   private readonly packageName: string
   private packageVersion = ''
@@ -196,6 +213,8 @@ export class CheckHomebridgePlugin {
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
   private homebridgeInstalled = false
+  // The report with the three levels needs every result. The Verified checks stop at the first problem
+  private readonly runAllChecks = process.env.RUN_ALL_CHECKS === 'true'
 
   constructor() {
     const pluginName = process.env.HOMEBRIDGE_PLUGIN_NAME
@@ -203,6 +222,41 @@ export class CheckHomebridgePlugin {
       throw new Error('HOMEBRIDGE_PLUGIN_NAME environment variable is required')
     }
     this.packageName = pluginName
+  }
+
+  private pass(check: CheckId, message: string): void {
+    this.passed.push(message)
+    this.note(check, 'pass', message)
+  }
+
+  private fail(check: CheckId, message: string): void {
+    this.failed.push(message)
+    this.note(check, 'problem', message)
+  }
+
+  private review(check: CheckId, message: string, where?: string[]): void {
+    this.manualReview.push(message)
+    this.note(check, 'problem', message, where)
+  }
+
+  /** The check itself did not work. The Verified checks have no name for that, so there it is a failure. */
+  private couldNotCheck(check: CheckId, message: string): void {
+    this.failed.push(message)
+    this.note(check, 'error', message)
+  }
+
+  /** Only for the three levels: this does not change the results of the Verified checks. */
+  private note(check: CheckId, outcome: Outcome, message: string, where?: string[]): void {
+    this.findings.push({
+      check,
+      outcome,
+      message,
+      ...(where && {
+        where: [
+          ...new Set(where),
+        ].toSorted(),
+      }),
+    })
   }
 
   async start(): Promise<void> {
@@ -273,8 +327,8 @@ export class CheckHomebridgePlugin {
     }
 
     // Only run expensive runtime tests if all static tests passed
-    if (this.failed.length === 0) {
-      console.log('All static tests passed - proceeding with runtime testing...')
+    if (this.failed.length === 0 || (this.runAllChecks && this.configSchema?.pluginAlias)) {
+      console.log('Proceeding with runtime testing...')
       await this.testRuntimeBehavior()
       console.log('Tested Runtime Behavior', this.failed.length)
     } else {
@@ -320,7 +374,7 @@ export class CheckHomebridgePlugin {
       timer = setTimeout(() => {
         proc.kill('SIGKILL')
         finish(() => {
-          this.failed.push('Installation: timed out after 5 minutes')
+          this.couldNotCheck('installs', 'Installation: timed out after 5 minutes')
           reject(new Error('Install timed out'))
         })
       }, 5 * 60 * 1000)
@@ -329,7 +383,7 @@ export class CheckHomebridgePlugin {
       // the promise and the whole run would hang.
       proc.on('error', (err) => {
         finish(() => {
-          this.failed.push(`Installation: failed to start npm - ${this.handleError(err)}`)
+          this.couldNotCheck('installs', `Installation: failed to start npm - ${this.handleError(err)}`)
           reject(err instanceof Error
             ? err
             : new Error(String(err)))
@@ -339,10 +393,10 @@ export class CheckHomebridgePlugin {
       proc.on('close', (code) => {
         finish(() => {
           if (code === 0) {
-            this.passed.push('Installation: successfully installed')
+            this.pass('installs', 'Installation: successfully installed')
             resolve()
           } else {
-            this.failed.push(`Installation: failed to install [${code}]`)
+            this.fail('installs', `Installation: failed to install [${code}]`)
             reject(new Error('Failed to install'))
           }
         })
@@ -363,14 +417,16 @@ export class CheckHomebridgePlugin {
         this.gitHubDirectory = `${packageJSON.repository.directory.replace(/\/+$/, '')}/`
       }
 
+      await this.validateLicence(packageJSON)
       this.validateHomepage(packageJSON)
       this.validateBugsUrl(packageJSON)
+      this.findRepository(packageJSON)
       this.validateKeywords(packageJSON)
       this.validateScripts(packageJSON)
       await this.validateEngineVersions(packageJSON)
       await this.validatePluginInitializer(packageJSON)
     } catch (e) {
-      this.failed.push(`Package JSON: failed to process as ${this.handleError(e)}`)
+      this.couldNotCheck('loads', `Package JSON: failed to process as ${this.handleError(e)}`)
     }
   }
 
@@ -381,9 +437,9 @@ export class CheckHomebridgePlugin {
 
   private validateHomepage(packageJSON: PackageJSON): void {
     if (packageJSON.homepage?.startsWith('https://')) {
-      this.passed.push('Package JSON: `homepage` exists')
+      this.pass('homepage', 'Package JSON: `homepage` exists')
     } else {
-      this.failed.push('Package JSON: `homepage` missing or does not start with `https://`')
+      this.fail('homepage', 'Package JSON: `homepage` missing or does not start with `https://`')
     }
   }
 
@@ -392,7 +448,7 @@ export class CheckHomebridgePlugin {
       const bugsUrl = packageJSON.bugs.url
 
       if (bugsUrl.startsWith('https://')) {
-        this.passed.push('Package JSON: `bugs.url` exists and seems a valid URL')
+        this.pass('bugs-url', 'Package JSON: `bugs.url` exists and seems a valid URL')
 
         // Extract GitHub info from URL format: https://github.com/author/repo/... or https://www.github.com/author/repo/...
         const parts = bugsUrl.split('/')
@@ -409,10 +465,44 @@ export class CheckHomebridgePlugin {
           this.failed.push(`GitHub Repo: the source code must be on a public GitHub repository with issues enabled, but \`bugs.url\` (\`${bugsUrl}\`) does not point to one — set it to the repository's issues page, e.g. \`https://github.com/owner/repo/issues\` (see [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins))`)
         }
       } else {
-        this.failed.push('Package JSON: `bugs.url` exists but does not start with `https://`')
+        this.fail('bugs-url', 'Package JSON: `bugs.url` exists but does not start with `https://`')
       }
     } else {
-      this.failed.push('Package JSON: `bugs.url` missing')
+      this.fail('bugs-url', 'Package JSON: `bugs.url` missing')
+    }
+  }
+
+  /**
+   * The Verified checks only find the repository from `bugs.url`. With the three levels, that field is advice, so
+   * `repository` counts too.
+   */
+  private findRepository(packageJSON: PackageJSON): void {
+    if (this.gitHubAuthor && this.gitHubRepo) {
+      return
+    }
+    const url = typeof packageJSON.repository === 'string'
+      ? packageJSON.repository
+      : packageJSON.repository?.url
+    const [, author, repo] = url?.match(RE_GITHUB_REPOSITORY) ?? []
+    if (!author || !repo) {
+      this.note('source-public', 'problem', 'GitHub Repo: neither `repository` nor `bugs.url` in `package.json` points to a GitHub repository. The source code must be public on GitHub, with issues enabled')
+    } else if (this.runAllChecks) {
+      this.gitHubAuthor = author
+      this.gitHubRepo = repo
+    }
+  }
+
+  private async validateLicence(packageJSON: PackageJSON): Promise<void> {
+    const licence = packageJSON.license ?? packageJSON.licenses
+    if (licence === 'UNLICENSED') {
+      this.note('licence', 'problem', 'Package JSON: `license` is `UNLICENSED`, so nobody is allowed to use or change the plugin')
+      return
+    }
+    const files = await fs.readdir(join(this.testPath, 'node_modules', this.packageName))
+    if ((licence && Object.keys(licence).length) || files.some(file => RE_LICENCE_FILE.test(file))) {
+      this.note('licence', 'pass', 'Package JSON: the plugin has a licence')
+    } else {
+      this.note('licence', 'problem', 'Package JSON: `license` is missing, and there is no licence file')
     }
   }
 
@@ -420,34 +510,38 @@ export class CheckHomebridgePlugin {
     if (Array.isArray(packageJSON.keywords)) {
       const keywords = packageJSON.keywords
       if (keywords.includes(CheckHomebridgePlugin.CONSTANTS.REQUIRED_KEYWORD)) {
+        this.note('keyword', 'pass', 'Package JSON: `\'homebridge-plugin\'` in `keywords` exists')
         if (keywords.length > 1) {
-          this.passed.push('Package JSON: `keywords` exist and contain `\'homebridge-plugin\'`')
+          this.pass('extra-keywords', 'Package JSON: `keywords` exist and contain `\'homebridge-plugin\'`')
         } else {
-          this.failed.push('Package JSON: more `keywords` apart from `\'homebridge-plugin\'` should exist')
+          this.fail('extra-keywords', 'Package JSON: more `keywords` apart from `\'homebridge-plugin\'` should exist')
         }
       } else {
-        this.failed.push('Package JSON: `\'homebridge-plugin\'` in `keywords` missing')
+        this.fail('keyword', 'Package JSON: `\'homebridge-plugin\'` in `keywords` missing')
       }
 
       // The Homebridge UI reads these to adapt the child bridge defaults and plugin card
       const transportKeywords: readonly string[] = CheckHomebridgePlugin.CONSTANTS.TRANSPORT_KEYWORDS
       if (keywords.some(keyword => typeof keyword === 'string' && transportKeywords.includes(keyword.toLowerCase()))) {
-        this.passed.push('Package JSON: `keywords` declare the supported transports (`\'supports-hap\'` and/or `\'supports-matter\'`)')
+        this.pass('transport-keywords', 'Package JSON: `keywords` declare the supported transports (`\'supports-hap\'` and/or `\'supports-matter\'`)')
       } else {
-        this.failed.push('Package JSON: `keywords` must include at least one of `\'supports-hap\'` or `\'supports-matter\'` — see [Declaring Supported Transports](https://github.com/homebridge/plugins#declaring-supported-transports)')
+        this.fail('transport-keywords', 'Package JSON: `keywords` must include at least one of `\'supports-hap\'` or `\'supports-matter\'` — see [Declaring Supported Transports](https://github.com/homebridge/plugins#declaring-supported-transports)')
       }
     } else {
-      this.failed.push('Package JSON: `keywords` property missing')
+      this.fail('keyword', 'Package JSON: `keywords` property missing')
     }
   }
 
   private validateScripts(packageJSON: PackageJSON): void {
+    if (!packageJSON.scripts) {
+      this.note('no-install-scripts', 'pass', 'Package JSON: there are no `scripts`')
+    }
     if (typeof packageJSON.scripts === 'object' && packageJSON.scripts) {
       for (const script of CheckHomebridgePlugin.CONSTANTS.FORBIDDEN_SCRIPTS) {
         if (packageJSON.scripts[script]) {
-          this.failed.push(`Package JSON: \`'${script}'\` in \`scripts\` is not allowed`)
+          this.fail('no-install-scripts', `Package JSON: \`'${script}'\` in \`scripts\` is not allowed`)
         } else {
-          this.passed.push(`Package JSON: \`'${script}'\` in \`scripts\` is not present`)
+          this.pass('no-install-scripts', `Package JSON: \`'${script}'\` in \`scripts\` is not present`)
         }
       }
     }
@@ -456,6 +550,8 @@ export class CheckHomebridgePlugin {
   private async validateEngineVersions(packageJSON: PackageJSON): Promise<void> {
     if (!packageJSON.engines) {
       this.failed.push('Package JSON: `engines` property missing')
+      this.note('node-versions', 'problem', 'Package JSON: `engines.node` property missing')
+      this.note('homebridge-version', 'problem', 'Package JSON: `engines.homebridge` property missing')
       return
     }
 
@@ -465,7 +561,7 @@ export class CheckHomebridgePlugin {
 
   private async validateNodeVersion(nodeVersion?: string): Promise<void> {
     if (!nodeVersion) {
-      this.failed.push('Package JSON: `engines.node` property missing')
+      this.fail('node-versions', 'Package JSON: `engines.node` property missing')
       return
     }
 
@@ -480,19 +576,19 @@ export class CheckHomebridgePlugin {
       for (const major of CheckHomebridgePlugin.CONSTANTS.NODE_MAJORS) {
         const latest = versionList.find(x => x.version.startsWith(`v${major}.`))?.version
         if (latest && satisfies(latest, nodeVersion)) {
-          this.passed.push(`Package JSON: \`engines.node\` property is compatible with Node ${major}`)
+          this.pass('node-versions', `Package JSON: \`engines.node\` property is compatible with Node ${major}`)
         } else {
-          this.failed.push(`Package JSON: \`engines.node\` property is not compatible with Node ${major}`)
+          this.fail('node-versions', `Package JSON: \`engines.node\` property is not compatible with Node ${major}`)
         }
       }
     } catch (e) {
-      this.failed.push(`Package JSON: failed to check Node compatibility as ${this.handleError(e)}`)
+      this.couldNotCheck('node-versions', `Package JSON: failed to check Node compatibility as ${this.handleError(e)}`)
     }
   }
 
   private async validateHomebridgeVersion(homebridgeVersion?: string): Promise<void> {
     if (!homebridgeVersion) {
-      this.failed.push('Package JSON: `engines.homebridge` property missing')
+      this.fail('homebridge-version', 'Package JSON: `engines.homebridge` property missing')
       return
     }
 
@@ -507,12 +603,12 @@ export class CheckHomebridgePlugin {
       const latestVersion = bodyJson['dist-tags'].latest
 
       if (satisfies(latestVersion, homebridgeVersion)) {
-        this.passed.push(`Package JSON: \`engines.homebridge\` property is compatible with Homebridge ${latestVersion}`)
+        this.pass('homebridge-version', `Package JSON: \`engines.homebridge\` property is compatible with Homebridge ${latestVersion}`)
       } else {
-        this.failed.push(`Package JSON: \`engines.homebridge\` property is not compatible with Homebridge ${latestVersion}`)
+        this.fail('homebridge-version', `Package JSON: \`engines.homebridge\` property is not compatible with Homebridge ${latestVersion}`)
       }
     } catch (e) {
-      this.failed.push(`Package JSON: failed to check Homebridge compatibility as ${this.handleError(e)}`)
+      this.couldNotCheck('homebridge-version', `Package JSON: failed to check Homebridge compatibility as ${this.handleError(e)}`)
     }
   }
 
@@ -537,13 +633,13 @@ export class CheckHomebridgePlugin {
             : null)
 
       if (initializer) {
-        this.passed.push('Package JSON: initializer function found')
+        this.pass('loads', 'Package JSON: initializer function found')
         this.captureRegisteredNames(initializer)
       } else {
-        this.failed.push('Package JSON: no initializer function found')
+        this.fail('loads', 'Package JSON: no initializer function found')
       }
     } catch (e) {
-      this.failed.push(`Package JSON: failed to import plugin as ${this.handleError(e)}`)
+      this.fail('loads', `Package JSON: failed to import plugin as ${this.handleError(e)}`)
     }
   }
 
@@ -675,12 +771,12 @@ export class CheckHomebridgePlugin {
       const deprecatedMessage = bodyJson.versions[latestVersion]?.deprecated
 
       if (deprecatedMessage) {
-        this.failed.push('NPM Package: has been deprecated')
+        this.fail('not-deprecated', 'NPM Package: has been deprecated')
       } else {
-        this.passed.push('NPM Package: has not been deprecated')
+        this.pass('not-deprecated', 'NPM Package: has not been deprecated')
       }
     } catch (e) {
-      this.failed.push(`NPM Package: could not request information as ${this.handleError(e)}`)
+      this.couldNotCheck('not-deprecated', `NPM Package: could not request information as ${this.handleError(e)}`)
     }
   }
 
@@ -688,21 +784,21 @@ export class CheckHomebridgePlugin {
     const schemaPath = join(this.testPath, 'node_modules', this.packageName, 'config.schema.json')
 
     if (!await fs.pathExists(schemaPath)) {
-      this.failed.push('Config Schema JSON: missing file')
+      this.fail('schema-exists', 'Config Schema JSON: missing file')
       return
     }
 
     try {
       const configSchema = await fs.readJson(schemaPath) as ConfigSchema
       this.configSchema = configSchema // Store for runtime testing
-      this.passed.push('Config Schema JSON: exists and is valid JSON')
+      this.pass('schema-exists', 'Config Schema JSON: exists and is valid JSON')
 
       // Validate that it's a proper JSON Schema
       this.validateJsonSchema(configSchema)
 
       this.validateConfigSchema(configSchema)
     } catch (e) {
-      this.failed.push('Config Schema JSON: does not contain valid JSON')
+      this.fail('schema-exists', 'Config Schema JSON: does not contain valid JSON')
     }
   }
 
@@ -715,7 +811,7 @@ export class CheckHomebridgePlugin {
 
     // Check if it has a schema property which should be a valid JSON Schema
     if (!configSchema.schema || typeof configSchema.schema !== 'object') {
-      this.failed.push('Config Schema JSON: missing or invalid `schema` property')
+      this.fail('schema-valid', 'Config Schema JSON: missing or invalid `schema` property')
       return
     }
 
@@ -728,11 +824,14 @@ export class CheckHomebridgePlugin {
     // Validate it's a valid JSON Schema by compiling it
     try {
       ajv.compile(schema)
+      this.note('schema-required-list', 'pass', 'Config Schema JSON: `required` is only used as a list')
+      this.note('schema-valid', 'pass', 'Config Schema JSON: contains valid JSON Schema')
       this.passed.push('Config Schema JSON: contains valid JSON Schema')
     } catch (e) {
       const error = e instanceof Error
         ? e.message
         : String(e)
+      this.noteSchemaErrors(ajv, schema, error)
 
       // Check if this is the common 'required must be array' error pattern
       if (error.includes('required must be array') && hasRequiredBooleanError) {
@@ -798,14 +897,44 @@ export class CheckHomebridgePlugin {
       this.passed.push('Config Schema JSON: schema has valid `type` property')
     } else if (!schema.oneOf && !schema.anyOf && !schema.allOf) {
       // Only require 'type' if it's not using combinators
-      this.failed.push('Config Schema JSON: schema missing `type` property')
+      this.fail('schema-valid', 'Config Schema JSON: schema missing `type` property')
     }
 
     // Validate properties if it's an object schema
     if (schema.type === 'object' && schema.properties && typeof schema.properties === 'object') {
       this.passed.push('Config Schema JSON: schema has valid `properties` for object type')
     } else if (schema.type === 'object' && !schema.properties) {
-      this.failed.push('Config Schema JSON: object schema missing `properties`')
+      this.fail('schema-valid', 'Config Schema JSON: object schema missing `properties`')
+    }
+  }
+
+  /**
+   * Many plugins use `"required": true` on a single field, so that has a check of its own. The rest of the schema is
+   * then checked without it.
+   */
+  private noteSchemaErrors(ajv: { compile: (schema: any) => unknown }, schema: any, error: string): void {
+    let oldRequired = 0
+    const cleaned = JSON.parse(JSON.stringify(schema), (key, value) => {
+      if (key === 'required' && typeof value === 'boolean') {
+        oldRequired += 1
+        return undefined
+      }
+      return value
+    })
+
+    if (oldRequired) {
+      this.note('schema-required-list', 'problem', `Config Schema JSON: \`"required": true\` (or \`false\`) is used on ${oldRequired} field${oldRequired > 1
+        ? 's'
+        : ''}. It must be a list on the object that contains the fields, such as \`"required": ["username", "password"]\``)
+      try {
+        ajv.compile(cleaned)
+        this.note('schema-valid', 'pass', 'Config Schema JSON: contains valid JSON Schema, apart from `required`')
+      } catch (e) {
+        this.note('schema-valid', 'problem', `Config Schema JSON: schema is invalid: ${this.handleError(e)}`)
+      }
+    } else {
+      this.note('schema-required-list', 'pass', 'Config Schema JSON: `required` is only used as a list')
+      this.note('schema-valid', 'problem', `Config Schema JSON: schema is invalid: ${error}`)
     }
   }
 
@@ -858,38 +987,41 @@ export class CheckHomebridgePlugin {
   private validateConfigSchema(configSchema: ConfigSchema): void {
     // Validate pluginAlias
     if (typeof configSchema.pluginAlias === 'string') {
-      this.passed.push('Config Schema JSON: contains a valid `pluginAlias`')
+      this.pass('plugin-alias', 'Config Schema JSON: contains a valid `pluginAlias`')
 
       // Cross-check the schema alias against the name the plugin actually
       // registers in code. Catches the repo/alias mismatch class of bug
       // where the config UI form never binds to the running platform.
       if (this.registeredNames.length > 0) {
         if (this.registeredNames.includes(configSchema.pluginAlias)) {
-          this.passed.push('Config Schema JSON: `pluginAlias` matches the platform/accessory registered in code')
+          this.pass('alias-matches-code', 'Config Schema JSON: `pluginAlias` matches the platform/accessory registered in code')
         } else {
-          this.failed.push(
+          this.fail(
+            'alias-matches-code',
             `Config Schema JSON: \`pluginAlias\` ("${configSchema.pluginAlias}") does not match the name registered in code `
             + `(found: ${this.registeredNames.map(n => `"${n}"`).join(', ')}). `
             + 'The `pluginAlias` must equal the platform name passed to `api.registerPlatform()`, or the settings UI will not work.',
           )
         }
+      } else {
+        this.note('alias-matches-code', 'skipped', 'Config Schema JSON: the platform name could not be read from the code')
       }
     } else {
-      this.failed.push('Config Schema JSON: does not contain a valid `pluginAlias`')
+      this.fail('plugin-alias', 'Config Schema JSON: does not contain a valid `pluginAlias`')
     }
 
     // Validate pluginType
     if (configSchema.pluginType === CheckHomebridgePlugin.CONSTANTS.REQUIRED_PLUGIN_TYPE) {
-      this.passed.push('Config Schema JSON: the `pluginType` is set to `\'platform\'`')
+      this.pass('platform-plugin', 'Config Schema JSON: the `pluginType` is set to `\'platform\'`')
     } else {
-      this.failed.push('Config Schema JSON: the `pluginType` is not set to `\'platform\'`')
+      this.fail('platform-plugin', 'Config Schema JSON: the `pluginType` is not set to `\'platform\'`')
     }
 
     // Validate name schema property
     if (configSchema.schema?.properties?.name && Object.keys(configSchema.schema.properties.name).length > 0) {
-      this.passed.push('Config Schema JSON: contains a `name` schema property')
+      this.pass('name-setting', 'Config Schema JSON: contains a `name` schema property')
     } else {
-      this.failed.push('Config Schema JSON: does not contain a `name` schema property')
+      this.fail('name-setting', 'Config Schema JSON: does not contain a `name` schema property')
     }
   }
 
@@ -908,7 +1040,7 @@ export class CheckHomebridgePlugin {
     try {
       packageJSON = await this.readPackageJson()
     } catch (e) {
-      this.failed.push(`Dependencies: could not read package.json as ${this.handleError(e)}`)
+      this.couldNotCheck('no-bundled-homebridge', `Dependencies: could not read package.json as ${this.handleError(e)}`)
       return
     }
 
@@ -925,9 +1057,9 @@ export class CheckHomebridgePlugin {
 
     for (const dep of CheckHomebridgePlugin.CONSTANTS.FORBIDDEN_DEPENDENCIES) {
       if (dep in declared || bundledList.includes(dep)) {
-        this.failed.push(`Dependencies: \`${dep}\` must only be in \`devDependencies\` (not \`dependencies\`, \`optionalDependencies\`, \`bundledDependencies\`, or \`peerDependencies\` — npm auto-installs peer deps)`)
+        this.fail('no-bundled-homebridge', `Dependencies: \`${dep}\` must only be in \`devDependencies\` (not \`dependencies\`, \`optionalDependencies\`, \`bundledDependencies\`, or \`peerDependencies\` — npm auto-installs peer deps)`)
       } else {
-        this.passed.push(`Dependencies: \`${dep}\` is not declared as a runtime/peer/bundled dependency`)
+        this.pass('no-bundled-homebridge', `Dependencies: \`${dep}\` is not declared as a runtime/peer/bundled dependency`)
       }
     }
   }
@@ -954,19 +1086,21 @@ export class CheckHomebridgePlugin {
 
       // Only fail for critical vulnerabilities
       if (critical > 0) {
-        this.failed.push(`Security: found ${critical} critical vulnerabilities in dependencies`)
+        this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
       }
 
       // High-severity vulnerabilities go to manual review
       if (high > 0) {
-        this.manualReview.push(`Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+        this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+      } else {
+        this.note('no-high-vulnerabilities', 'pass', 'Security: no high-severity vulnerabilities in dependencies')
       }
 
       // Report overall status
       if (critical === 0 && high === 0 && moderate === 0 && low === 0) {
-        this.passed.push('Security: no known vulnerabilities in dependencies')
+        this.pass('no-critical-vulnerabilities', 'Security: no known vulnerabilities in dependencies')
       } else if (critical === 0) {
-        this.passed.push(`Security: no critical vulnerabilities (${high} high, ${moderate} moderate, ${low} low)`)
+        this.pass('no-critical-vulnerabilities', `Security: no critical vulnerabilities (${high} high, ${moderate} moderate, ${low} low)`)
       }
     } catch (e) {
       // npm audit returns non-zero exit code when vulnerabilities are found
@@ -986,17 +1120,19 @@ export class CheckHomebridgePlugin {
 
             // Only fail for critical vulnerabilities
             if (critical > 0) {
-              this.failed.push(`Security: found ${critical} critical vulnerabilities in dependencies`)
+              this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
             }
 
             // High-severity vulnerabilities go to manual review
             if (high > 0) {
-              this.manualReview.push(`Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+              this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+            } else {
+              this.note('no-high-vulnerabilities', 'pass', 'Security: no high-severity vulnerabilities in dependencies')
             }
 
             // Report overall status
             if (critical === 0) {
-              this.passed.push(`Security: no critical vulnerabilities (${high} high, ${moderate} moderate, ${low} low)`)
+              this.pass('no-critical-vulnerabilities', `Security: no critical vulnerabilities (${high} high, ${moderate} moderate, ${low} low)`)
             }
           }
         } catch {
@@ -1011,26 +1147,76 @@ export class CheckHomebridgePlugin {
     const pluginPath = join(this.testPath, 'node_modules', this.packageName)
 
     // Patterns that could indicate security issues
-    const dangerousPatterns = [
-      { pattern: RE_EVAL, message: 'uses eval() which can be a security risk', severity: 'high' },
-      { pattern: RE_FUNCTION_CTOR, message: 'uses Function constructor which can be a security risk', severity: 'high' },
-      { pattern: RE_DYNAMIC_REQUIRE, message: 'uses dynamic require() which could load arbitrary code', severity: 'medium' },
-      { pattern: RE_EXEC_UNSAFE, message: 'uses exec with potentially unsafe input', severity: 'high' },
+    const dangerousPatterns: CodePattern[] = [
+      {
+        check: 'no-dynamic-code',
+        pattern: RE_EVAL,
+        message: 'uses eval() which can be a security risk',
+        severity: 'high',
+      },
+      {
+        check: 'no-dynamic-code',
+        pattern: RE_FUNCTION_CTOR,
+        message: 'uses Function constructor which can be a security risk',
+        severity: 'high',
+      },
+      {
+        check: 'no-dynamic-require',
+        pattern: RE_DYNAMIC_REQUIRE,
+        message: 'uses dynamic require() which could load arbitrary code',
+        severity: 'medium',
+      },
+      {
+        check: 'no-unsafe-commands',
+        pattern: RE_EXEC_UNSAFE,
+        message: 'uses exec with potentially unsafe input',
+        severity: 'high',
+      },
     ]
 
-    const suspiciousFilePatterns = [
-      { pattern: RE_SSH_DIR, message: 'accesses SSH directory', severity: 'critical' },
-      { pattern: RE_AWS_DIR, message: 'accesses AWS credentials', severity: 'critical' },
-      { pattern: RE_ID_RSA, message: 'accesses SSH keys', severity: 'critical' },
-      { pattern: RE_PRIVATE_KEY, message: 'accesses private keys', severity: 'critical' },
-      { pattern: RE_DOT_ENV, message: 'accesses environment files', severity: 'high' },
-      { pattern: RE_ETC_PASSWD, message: 'accesses system files', severity: 'critical' },
+    const suspiciousFilePatterns: CodePattern[] = [
+      {
+        check: 'no-secret-files',
+        pattern: RE_SSH_DIR,
+        message: 'accesses SSH directory',
+        severity: 'critical',
+      },
+      {
+        check: 'no-secret-files',
+        pattern: RE_AWS_DIR,
+        message: 'accesses AWS credentials',
+        severity: 'critical',
+      },
+      {
+        check: 'no-secret-files',
+        pattern: RE_ID_RSA,
+        message: 'accesses SSH keys',
+        severity: 'critical',
+      },
+      {
+        check: 'no-secret-files',
+        pattern: RE_PRIVATE_KEY,
+        message: 'accesses private keys',
+        severity: 'critical',
+      },
+      {
+        check: 'no-env-files',
+        pattern: RE_DOT_ENV,
+        message: 'accesses environment files',
+        severity: 'high',
+      },
+      {
+        check: 'no-secret-files',
+        pattern: RE_ETC_PASSWD,
+        message: 'accesses system files',
+        severity: 'critical',
+      },
     ]
 
     try {
       // Get all JS/TS files in the plugin
       const files = await this.getAllCodeFiles(pluginPath)
-      const findings: { file: string, message: string, severity: string }[] = []
+      const findings: { check: CheckId, file: string, message: string, severity: string }[] = []
 
       for (const file of files) {
         try {
@@ -1043,16 +1229,26 @@ export class CheckHomebridgePlugin {
           }
 
           // Check for dangerous code patterns
-          for (const { pattern, message, severity } of dangerousPatterns) {
+          for (const { check, pattern, message, severity } of dangerousPatterns) {
             if (pattern.test(content)) {
-              findings.push({ file: relativePath, message, severity: severity || 'medium' })
+              findings.push({
+                check,
+                file: relativePath,
+                message,
+                severity: severity || 'medium',
+              })
             }
           }
 
           // Check for suspicious file access
-          for (const { pattern, message, severity } of suspiciousFilePatterns) {
+          for (const { check, pattern, message, severity } of suspiciousFilePatterns) {
             if (pattern.test(content)) {
-              findings.push({ file: relativePath, message, severity: severity || 'high' })
+              findings.push({
+                check,
+                file: relativePath,
+                message,
+                severity: severity || 'high',
+              })
             }
           }
         } catch {
@@ -1080,7 +1276,7 @@ export class CheckHomebridgePlugin {
           const moreFiles = files.length > 2
             ? ` and ${files.length - 2} more`
             : ''
-          this.manualReview.push(`Security [Critical]: ${pattern} in ${fileList}${moreFiles}`)
+          this.review(files[0].check, `Security [Critical]: ${pattern} in ${fileList}${moreFiles}`, files.map(f => f.file))
         }
       }
 
@@ -1097,7 +1293,7 @@ export class CheckHomebridgePlugin {
           const moreFiles = files.length > 2
             ? ` and ${files.length - 2} more`
             : ''
-          this.manualReview.push(`Security: ${pattern} in ${fileList}${moreFiles}`)
+          this.review(files[0].check, `Security: ${pattern} in ${fileList}${moreFiles}`, files.map(f => f.file))
         }
       }
 
@@ -1109,9 +1305,18 @@ export class CheckHomebridgePlugin {
         for (const pattern of patterns) {
           const files = mediumFindings.filter(f => f.message === pattern)
           const count = files.length
-          this.manualReview.push(`Security: ${pattern} found in ${count} file${count > 1
+          this.review(files[0].check, `Security: ${pattern} found in ${count} file${count > 1
             ? 's'
-            : ''}`)
+            : ''}`, files.map(f => f.file))
+        }
+      }
+
+      for (const { check } of [
+        ...dangerousPatterns,
+        ...suspiciousFilePatterns,
+      ]) {
+        if (!findings.some(f => f.check === check)) {
+          this.note(check, 'pass', 'Security: nothing found in the code')
         }
       }
 
@@ -1124,6 +1329,7 @@ export class CheckHomebridgePlugin {
     } catch (e) {
       // Don't fail the whole test if we can't scan
       console.log('Could not scan for code safety:', this.handleError(e))
+      this.note('no-secret-files', 'error', `Security: could not read the code as ${this.handleError(e)}`)
     }
   }
 
@@ -1164,10 +1370,10 @@ export class CheckHomebridgePlugin {
 
       // Move all permission issues to manual review instead of failing
       if (issues.length > 0) {
-        this.manualReview.push(`Security: permission/privilege concerns detected - ${issues.join(', ')}`)
+        this.review('no-script-privileges', `Security: permission/privilege concerns detected - ${issues.join(', ')}`)
         this.passed.push('Security: permission checks flagged for manual review')
       } else {
-        this.passed.push('Security: no privilege escalation attempts detected')
+        this.pass('no-script-privileges', 'Security: no privilege escalation attempts detected')
       }
     } catch (e) {
       console.log('Could not check permissions:', this.handleError(e))
@@ -1216,6 +1422,8 @@ export class CheckHomebridgePlugin {
       version: this.packageVersion,
       detailedFailures: this.detailedFailures,
       httpRequests: this.allHttpRequests,
+      findings: this.findings,
+      pluginAlias: this.configSchema?.pluginAlias ?? '',
       gitHub: this.gitHubRepo && this.gitHubAuthor
         ? {
             author: this.gitHubAuthor,
@@ -1280,6 +1488,7 @@ export class CheckHomebridgePlugin {
       if (result && result.suspiciousFileAccess && result.suspiciousFileAccess.length > 0) {
         const accessedPaths = result.suspiciousFileAccess.map(a => a.path || a.command).join(', ')
         this.failed.push(`Security: Runtime - suspicious file/command access detected in scenario "${scenario.name}": ${accessedPaths}`)
+        this.note('no-secret-files', 'problem', `Security: the plugin used these files or commands while it ran: ${accessedPaths}`, result.suspiciousFileAccess.map(a => a.path || a.command))
       }
 
       // Collect writes outside the Homebridge storage directory
@@ -1302,10 +1511,14 @@ export class CheckHomebridgePlugin {
       const more = this.diskWritePaths.size > 8
         ? ` and ${this.diskWritePaths.size - 8} more`
         : ''
-      this.manualReview.push(
+      this.review(
+        'writes-in-storage',
         `Disk Writes: plugin wrote outside the Homebridge storage directory: ${paths}${more}. `
         + 'Plugins should only write to the Homebridge storage path (e.g. via `api.user.storagePath()`).',
+        [...this.diskWritePaths],
       )
+    } else {
+      this.note('writes-in-storage', 'pass', 'Disk Writes: nothing was written outside the Homebridge storage directory')
     }
 
     // Shutdown / reload safety (catches missing `api.on('shutdown')`,
@@ -1321,6 +1534,7 @@ export class CheckHomebridgePlugin {
   private async testShutdownAndReload(): Promise<void> {
     const baseConfig = this.generateFullValidConfig() || this.generateMinimalRequiredConfig()
     if (!baseConfig) {
+      this.note('frees-port', 'skipped', 'Runtime: there are no settings to test a restart with')
       return
     }
 
@@ -1345,13 +1559,15 @@ export class CheckHomebridgePlugin {
         // Could not start with this config; startup is already covered by the
         // scenario tests, so don't double-penalise here.
         console.log('Shutdown test skipped - Homebridge did not start with generated config')
+        this.note('frees-port', 'skipped', 'Runtime: Homebridge did not start, so a restart could not be tested')
         return
       }
 
       if (first.exitedCleanly) {
-        this.passed.push(`Runtime: plugin shuts down cleanly within ${CheckHomebridgePlugin.CONSTANTS.GRACEFUL_SHUTDOWN_TIMEOUT / 1000}s of SIGTERM`)
+        this.pass('clean-shutdown', `Runtime: plugin shuts down cleanly within ${CheckHomebridgePlugin.CONSTANTS.GRACEFUL_SHUTDOWN_TIMEOUT / 1000}s of SIGTERM`)
       } else {
-        this.manualReview.push(
+        this.review(
+          'clean-shutdown',
           `Runtime: Homebridge did not exit within ${CheckHomebridgePlugin.CONSTANTS.GRACEFUL_SHUTDOWN_TIMEOUT / 1000}s of SIGTERM and had to be force-killed. `
           + 'This usually means the plugin leaks a timer, interval, open socket or serial handle and does not register an `api.on(\'shutdown\')` cleanup handler.',
         )
@@ -1359,15 +1575,19 @@ export class CheckHomebridgePlugin {
 
       const second = await this.runShutdownInstance(storagePath, true)
       if (second.portConflict) {
-        this.failed.push(
+        this.fail(
+          'frees-port',
           'Runtime: a port was still in use when Homebridge restarted, indicating the plugin leaks a server/socket/timer on shutdown. '
           + 'Add an `api.on(\'shutdown\')` handler that closes connections and clears timers.',
         )
       } else if (second.started) {
-        this.passed.push('Runtime: plugin restarts cleanly without port conflicts')
+        this.pass('frees-port', 'Runtime: plugin restarts cleanly without port conflicts')
+      } else {
+        this.note('frees-port', 'error', 'Runtime: Homebridge did not start again after a restart')
       }
     } catch (e) {
       console.log('Could not run shutdown/reload test:', this.handleError(e))
+      this.note('frees-port', 'error', `Runtime: the restart could not be tested as ${this.handleError(e)}`)
     } finally {
       if (await fs.pathExists(storagePath)) {
         await fs.remove(storagePath)
@@ -1487,6 +1707,7 @@ export class CheckHomebridgePlugin {
   private async runNetworkFailureTestIfNeeded(): Promise<void> {
     if (this.allHttpRequests.length === 0) {
       console.log('No HTTP requests detected in previous tests - skipping network failure test')
+      this.note('survives-network-failure', 'skipped', 'Runtime: the plugin made no web requests, so a network failure could not be tested')
       return
     }
 
@@ -1494,6 +1715,7 @@ export class CheckHomebridgePlugin {
     const fullConfig = this.generateFullValidConfig()
     if (!fullConfig) {
       console.log('Cannot generate full config - skipping network failure test')
+      this.note('survives-network-failure', 'skipped', 'Runtime: there are no settings to test a network failure with')
       return
     }
 
@@ -1580,7 +1802,7 @@ export class CheckHomebridgePlugin {
       await this.ensureHomebridgeInstalled()
       this.passed.push('Runtime: homebridge installed successfully')
     } catch (e) {
-      this.failed.push(`Runtime: failed to install homebridge - ${this.handleError(e)}`)
+      this.couldNotCheck('starts-with-settings', `Runtime: failed to install homebridge - ${this.handleError(e)}`)
       throw e
     }
   }
@@ -2060,6 +2282,11 @@ export class CheckHomebridgePlugin {
   }
 
   private async runHomebridgeTestScenario(scenario: RuntimeTestScenario): Promise<TestResult | null> {
+    const check: CheckId = scenario.mockNetworkFailures
+      ? 'survives-network-failure'
+      : scenario.config
+        ? 'starts-with-settings'
+        : 'starts-without-settings'
     console.log(`\nTesting scenario: ${scenario.name}`)
     if (scenario.config) {
       console.log('Plugin configuration:')
@@ -2079,11 +2306,11 @@ export class CheckHomebridgePlugin {
         || (scenario.expectPluginToLoad === result.pluginLoaded)
 
       if (startupOk && pluginLoadingOk) {
-        this.passed.push(`Runtime: ${scenario.name} - ${scenario.description}`)
+        this.pass(check, `Runtime: ${scenario.name} - ${scenario.description}`)
         console.log(`${scenario.name}: PASSED`)
       } else if (scenario.expectStartup && !result.success) {
         const failureMessage = `Runtime: ${scenario.name} - expected startup but failed - ${result.error}`
-        this.failed.push(failureMessage)
+        this.fail(check, failureMessage)
 
         // Add detailed failure information
         this.detailedFailures.push({
@@ -2100,16 +2327,16 @@ export class CheckHomebridgePlugin {
         const expectedText = scenario.expectPluginToLoad ? 'should load' : 'should not load'
         const actualText = result.pluginLoaded ? 'did load' : 'did not load'
         const failureMessage = `Runtime: ${scenario.name} - plugin ${expectedText} but ${actualText}`
-        this.failed.push(failureMessage)
+        this.fail(check, failureMessage)
         console.log(`${scenario.name}: FAILED - Plugin ${expectedText} but ${actualText}`)
       } else {
-        this.failed.push(`Runtime: ${scenario.name} - expected failure but Homebridge started`)
+        this.fail(check, `Runtime: ${scenario.name} - expected failure but Homebridge started`)
         console.log(`${scenario.name}: FAILED - Expected failure but Homebridge started`)
       }
 
       return result
     } catch (e) {
-      this.failed.push(`Runtime: ${scenario.name} - test execution failed - ${this.handleError(e)}`)
+      this.couldNotCheck(check, `Runtime: ${scenario.name} - test execution failed - ${this.handleError(e)}`)
       console.log(`${scenario.name}: ERROR - ${this.handleError(e)}`)
       return null
     }

@@ -1,0 +1,203 @@
+import type { CheckId, Finding, Outcome } from './workspace/findings.js'
+
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { describe, expect, it } from 'vitest'
+
+import { CHECKS, formatLevels, parseFindings, sortIntoLevels } from './levels.js'
+
+const ids = Object.keys(CHECKS) as CheckId[]
+
+function finding(check: CheckId, outcome: Outcome, message = `${check} message`): Finding {
+  return { check, outcome, message }
+}
+
+/** The findings of a plugin with nothing wrong, with some of them replaced or (with null) left out */
+function findings(changes: Partial<Record<CheckId, Outcome | null>> = {}): Finding[] {
+  return ids
+    .filter(id => changes[id] !== null)
+    .map(id => finding(id, changes[id] ?? 'pass'))
+}
+
+describe('the list of checks', () => {
+  it('has a level for every check that is made, and no others', () => {
+    const made = ['workspace/index.ts', 'github-repo.ts', 'fork.ts']
+      .map(file => readFileSync(join(import.meta.dirname, file), 'utf8'))
+      .join('\n')
+
+    // A check in this list that nothing reports would stop every plugin, as it never has an answer
+    expect(ids.filter(id => !made.includes(`'${id}'`))).toEqual([])
+    const reported = [
+      ...made.matchAll(/\b(?:pass|fail|review|note|couldNotCheck)\(\s*'([\w-]+)'/g),
+    ].map(x => x[1])
+    expect(reported.length).toBeGreaterThan(50)
+    expect(reported.filter(id => !Object.hasOwn(CHECKS, id))).toEqual([])
+  })
+})
+
+describe('sortIntoLevels', () => {
+  it('passes a plugin with nothing wrong', () => {
+    const report = sortIntoLevels(findings())
+
+    expect(report.result).toBe('passed')
+    expect(report.passed).toEqual(ids)
+  })
+
+  it.each(ids.filter(id => CHECKS[id].level === 'must'))('fails on a problem with %s', (id) => {
+    const report = sortIntoLevels(findings({ [id]: 'problem' }))
+
+    expect(report.result).toBe('failed')
+    expect(report.mustFix.map(x => x.check)).toEqual([id])
+  })
+
+  it.each(ids.filter(id => CHECKS[id].level === 'person'))('waits for a person on a problem with %s', (id) => {
+    const report = sortIntoLevels(findings({ [id]: 'problem' }))
+
+    expect(report.result).toBe('needs-person')
+    expect(report.needsPerson.map(x => x.check)).toEqual([id])
+  })
+
+  it.each(ids.filter(id => ['advice', 'warning'].includes(CHECKS[id].level)))('still passes with a problem with %s', (id) => {
+    const report = sortIntoLevels(findings({ [id]: 'problem' }))
+
+    expect(report.result).toBe('passed')
+    expect([
+      ...report.advice,
+      ...report.warnings,
+    ].map(x => x.check)).toEqual([id])
+    expect(report.passed).not.toContain(id)
+  })
+
+  it.each(['error', null, 'skipped'] as const)('has no answer when a check that must pass did not work (%s)', (outcome) => {
+    const report = sortIntoLevels(findings({ installs: outcome }))
+
+    expect(report.result).toBe('unfinished')
+    expect(report.unfinished.map(x => x.check)).toEqual(['installs'])
+  })
+
+  it('has no answer when the code could not be read, as a person may have to look at it', () => {
+    expect(sortIntoLevels(findings({ 'no-secret-files': 'error' })).result).toBe('unfinished')
+  })
+
+  it('does not blame the plugin when a check for advice did not work', () => {
+    expect(sortIntoLevels(findings({ 'github-releases': 'error' })).result).toBe('passed')
+  })
+
+  it('passes when a check does not apply to the plugin, and says so', () => {
+    const report = sortIntoLevels(findings({ 'survives-network-failure': 'skipped' }))
+
+    expect(report.result).toBe('passed')
+    expect(report.skipped.map(x => x.check)).toEqual(['survives-network-failure'])
+  })
+
+  it('has no answer without any findings', () => {
+    expect(sortIntoLevels([]).result).toBe('unfinished')
+  })
+
+  it('lets a known problem win over a check that did not work, and over a pass of the same check', () => {
+    const report = sortIntoLevels([
+      ...findings({ installs: 'error' }),
+      finding('node-versions', 'problem'),
+    ])
+
+    expect(report.result).toBe('failed')
+    expect(report.passed).not.toContain('node-versions')
+  })
+})
+
+describe('formatLevels', () => {
+  it('says what stops the plugin and what does not', () => {
+    const text = formatLevels(sortIntoLevels(findings({
+      'licence': 'problem',
+      'no-secret-files': 'problem',
+      'homepage': 'problem',
+      'not-archived': 'problem',
+    })), '1.2.3')
+
+    expect(text).toMatch(/^### 🔴 Problem found\n\nChecked version: `1\.2\.3`/)
+    expect(text).toContain('**Must be fixed**\n\n- licence message')
+    expect(text).toContain('do anything**\n\n- no-secret-files message')
+    expect(text).toContain('**Advice. This does not stop the plugin**\n\n- homepage message')
+    expect(text).toContain('**Warnings that users will see**\n\n- not-archived message')
+  })
+
+  it('does not say that the plugin has a problem when a check did not work', () => {
+    const text = formatLevels(sortIntoLevels(findings({ 'node-versions': 'error' })), '1.2.3')
+
+    expect(text).toContain('⚪ The checks did not finish')
+    expect(text).toContain('It supports Node 22, 24 and 26: node-versions message')
+    expect(text).not.toContain('Must be fixed')
+  })
+})
+
+describe('reading the findings the container reports', () => {
+  it('accepts what the container writes', () => {
+    const value = [
+      {
+        ...finding('no-env-files', 'problem'),
+        where: ['a.js'],
+      },
+    ]
+
+    expect(parseFindings(value)).toEqual(value)
+  })
+
+  it.each([
+    [
+      'something that is not a list',
+      { check: 'installs' },
+    ],
+    [
+      'a check that does not exist',
+      [
+        {
+          ...finding('installs', 'pass'),
+          check: 'looks-great',
+        },
+      ],
+    ],
+    [
+      'a name every object has',
+      [
+        {
+          ...finding('installs', 'pass'),
+          check: 'toString',
+        },
+      ],
+    ],
+    [
+      'an outcome that does not exist',
+      [
+        {
+          ...finding('installs', 'pass'),
+          outcome: 'perfect',
+        },
+      ],
+    ],
+    [
+      'a message that is not text',
+      [
+        {
+          ...finding('installs', 'pass'),
+          message: {},
+        },
+      ],
+    ],
+    [
+      'paths that are not text',
+      [
+        {
+          ...finding('installs', 'pass'),
+          where: [1],
+        },
+      ],
+    ],
+    [
+      'an empty entry',
+      [null],
+    ],
+  ])('refuses %s', (_name, value) => {
+    expect(parseFindings(value)).toBeNull()
+  })
+})

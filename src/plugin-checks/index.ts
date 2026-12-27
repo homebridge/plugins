@@ -3,6 +3,8 @@
  */
 
 /* eslint-disable no-console */
+import type { Finding } from './workspace/findings.js'
+
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import process from 'node:process'
@@ -11,7 +13,9 @@ import { debug, getInput } from '@actions/core'
 import { getOctokit } from '@actions/github'
 import fs from 'fs-extra'
 
+import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
+import { formatLevels, parseFindings, sortIntoLevels } from './levels.js'
 
 const __dirname = import.meta.dirname
 
@@ -34,7 +38,11 @@ interface CheckResults {
     scenario: string
   }>
   gitHub?: unknown
+  findings?: unknown
+  pluginAlias?: unknown
 }
+
+type DetailedFailure = NonNullable<CheckResults['detailedFailures']>[number]
 
 class PluginChecks {
   private static readonly DOCKER_IMAGE_NAME = 'check'
@@ -51,6 +59,10 @@ class PluginChecks {
   private version: string = ''
   private detailedFailures: CheckResults['detailedFailures'] = []
   private httpRequests: CheckResults['httpRequests'] = []
+  private findings: Finding[] = []
+  // Try out the three levels that will replace the Verified checks (see `levels.ts`). This only shows the report and
+  // saves it in the results folder. It never writes to GitHub
+  private readonly useLevels = getInput('levels') === 'true'
 
   async run() {
     try {
@@ -62,6 +74,11 @@ class PluginChecks {
       await this.runTests()
     } catch (e) {
       this.failed.push(this.handleError(e))
+    }
+
+    if (this.useLevels) {
+      await this.reportLevels()
+      return
     }
 
     // Construct the comment
@@ -82,47 +99,7 @@ class PluginChecks {
         comment += '**Runtime Issues:**\n\n'
 
         for (const failure of runtimeFailures) {
-          if (failure.isNetworkResilienceTest) {
-            // Special handling for network resilience test failures
-            comment += '- ⚠️ Plugin crashes when network requests fail:\n\n'
-            comment += '    **Test scenario:** Network resilience test with simulated HTTP failures\n\n'
-            comment += '    **Configuration used:**\n'
-            comment += '    ```json\n'
-            const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
-            comment += jsonLines.map(line => `    ${line}`).join('\n')
-            comment += '\n    ```\n\n'
-            comment += '    **Error:**\n    ```\n'
-            // Extract just the error part after " - "
-            const errorPart = failure.message.split(' - ').slice(1).join(' - ')
-            // Ensure all lines are properly indented for markdown
-            const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
-            comment += indentedError
-            comment += '\n    ```\n\n'
-            comment += '    This test simulates network failures to verify the plugin handles HTTP errors gracefully. The plugin should:\n'
-            comment += '     - Implement proper error handling for all HTTP requests\n'
-            comment += '     - Use try-catch blocks or .catch() handlers for promises\n'
-            comment += '     - Provide fallback behavior when external services are unavailable\n'
-            comment += '     - Log errors appropriately without crashing Homebridge\n'
-            comment += '     - Consider implementing retry logic with exponential backoff\n\n'
-          } else {
-            // Standard configuration issue handling
-            comment += '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
-            comment += '    ```json\n'
-            const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
-            comment += jsonLines.map(line => `    ${line}`).join('\n')
-            comment += '\n    ```\n\n'
-            comment += '    **Error:**\n    ```\n'
-            // Extract just the error part after " - "
-            const errorPart = failure.message.split(' - ').slice(1).join(' - ')
-            // Ensure all lines are properly indented for markdown
-            const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
-            comment += indentedError
-            comment += '\n    ```\n\n'
-            comment += '    This needs to be fixed so that the plugin does not send Homebridge into a crash-restart loop. The plugin could:\n'
-            comment += '    - Handle missing required configuration gracefully with proper error messages\n'
-            comment += '    - Provide sensible defaults for missing values\n'
-            comment += '    - Validate configuration during startup and log helpful warnings\n\n'
-          }
+          comment += this.describeRuntimeFailure(failure)
         }
 
         if (otherFailures.length > 0) {
@@ -186,6 +163,79 @@ class PluginChecks {
     }
 
     await this.addComment(allPassed, comment)
+  }
+
+  private describeRuntimeFailure(failure: DetailedFailure): string {
+    let comment = ''
+    if (failure.isNetworkResilienceTest) {
+      // Special handling for network resilience test failures
+      comment += '- ⚠️ Plugin crashes when network requests fail:\n\n'
+      comment += '    **Test scenario:** Network resilience test with simulated HTTP failures\n\n'
+      comment += '    **Configuration used:**\n'
+      comment += '    ```json\n'
+      const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
+      comment += jsonLines.map(line => `    ${line}`).join('\n')
+      comment += '\n    ```\n\n'
+      comment += '    **Error:**\n    ```\n'
+      // Extract just the error part after " - "
+      const errorPart = failure.message.split(' - ').slice(1).join(' - ')
+      // Ensure all lines are properly indented for markdown
+      const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
+      comment += indentedError
+      comment += '\n    ```\n\n'
+      comment += '    This test simulates network failures to verify the plugin handles HTTP errors gracefully. The plugin should:\n'
+      comment += '     - Implement proper error handling for all HTTP requests\n'
+      comment += '     - Use try-catch blocks or .catch() handlers for promises\n'
+      comment += '     - Provide fallback behavior when external services are unavailable\n'
+      comment += '     - Log errors appropriately without crashing Homebridge\n'
+      comment += '     - Consider implementing retry logic with exponential backoff\n\n'
+    } else {
+      // Standard configuration issue handling
+      comment += '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
+      comment += '    ```json\n'
+      const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
+      comment += jsonLines.map(line => `    ${line}`).join('\n')
+      comment += '\n    ```\n\n'
+      comment += '    **Error:**\n    ```\n'
+      // Extract just the error part after " - "
+      const errorPart = failure.message.split(' - ').slice(1).join(' - ')
+      // Ensure all lines are properly indented for markdown
+      const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
+      comment += indentedError
+      comment += '\n    ```\n\n'
+      comment += '    This needs to be fixed so that the plugin does not send Homebridge into a crash-restart loop. The plugin could:\n'
+      comment += '    - Handle missing required configuration gracefully with proper error messages\n'
+      comment += '    - Provide sensible defaults for missing values\n'
+      comment += '    - Validate configuration during startup and log helpful warnings\n\n'
+    }
+    return comment
+  }
+
+  private async reportLevels(): Promise<void> {
+    const report = sortIntoLevels(this.findings)
+    const text = formatLevels(report, this.version, (finding) => {
+      const failure = this.detailedFailures?.find(x => x.message === finding.message)
+      return failure
+        ? this.describeRuntimeFailure(failure).trimEnd()
+        : `- ${finding.message}`
+    })
+    // Such as Docker not working. The report can only say that nothing was checked
+    const errors = this.findings.length
+      ? []
+      : this.failed
+
+    await fs.writeJson(resolve(__dirname, 'results', 'levels.json'), {
+      plugin: this.pluginName,
+      version: this.version,
+      date: new Date().toISOString(),
+      ...report,
+      errors,
+    }, { spaces: 2 })
+    console.log([
+      text,
+      ...errors,
+      this.formatHttpRequestsSummary(),
+    ].filter(Boolean).join('\n\n'))
   }
 
   async addComment(successful: boolean, comment: string) {
@@ -254,7 +304,8 @@ class PluginChecks {
     const resultsPath = resolve(__dirname, 'results')
     const checksJsonFile = resolve(resultsPath, 'results.json')
 
-    await fs.mkdirp(resultsPath)
+    // Never read the results of an earlier run
+    await fs.emptyDir(resultsPath)
 
     // run tests
     try {
@@ -263,6 +314,8 @@ class PluginChecks {
         '--rm',
         '-e',
         `HOMEBRIDGE_PLUGIN_NAME=${this.pluginName}`,
+        '-e',
+        `RUN_ALL_CHECKS=${this.useLevels}`,
         '-v',
         `${resultsPath}:/results`,
         PluginChecks.DOCKER_IMAGE_NAME,
@@ -286,6 +339,8 @@ class PluginChecks {
         this.detailedFailures = checksJson.detailedFailures || []
         this.httpRequests = checksJson.httpRequests || []
 
+        this.findings = parseFindings(checksJson.findings) ?? []
+
         // The GitHub checks need the token, so they run here rather than in
         // the container, where the plugin's code could have read it
         if (checksJson.gitHub !== undefined) {
@@ -294,6 +349,15 @@ class PluginChecks {
             const gitHub = await checkGitHubRepo(target, getInput('token'))
             this.passed.push(...gitHub.passed)
             this.failed.push(...gitHub.failed)
+            this.findings.push(...gitHub.findings)
+            if (this.useLevels) {
+              this.findings.push(...await checkFork({
+                name: this.pluginName,
+                pluginAlias: String(checksJson.pluginAlias ?? ''),
+                author: target.author,
+                repo: target.repo,
+              }, await fs.readJson(resolve(__dirname, '../../has-scope-plugins.json')), getInput('token')))
+            }
           } else {
             this.failed.push('GitHub Repo: could not check the repository as its details were not understood')
           }
