@@ -4219,6 +4219,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-holiday-switch": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-holiday-switch.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": true,
+    "verifiedPlus": false
+  },
   "homebridge-homeassistant-garagedoor": {
     "name": null,
     "hidden": false,
