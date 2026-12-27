@@ -114,7 +114,8 @@
     "passed": {
       "version": "4.2.9",
       "date": "2026-12-27T20:41:17.788Z"
-    }
+    },
+    "issue": 1491
   },
   "@homebridge-plugins/homebridge-openeo": {},
   "@homebridge-plugins/homebridge-printer": {},
