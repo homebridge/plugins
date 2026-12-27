@@ -1,5 +1,6 @@
 [
   "@0x5e/homebridge-tuya-platform",
+  "@2qt2bestr8/homebridge-awtrix-ng",
   "@350d/homebridge-http-lock",
   "@350d/homebridge-seam",
   "@atdr/homebridge-philipsair-platform",
