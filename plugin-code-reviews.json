@@ -239,6 +239,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:05:05.097Z"
   },
+  "homebridge-tapo-alarm-buttons": {
+    "version": "1.0.9",
+    "by": "bwp91",
+    "date": "2026-12-28T21:33:46.442Z"
+  },
   "homebridge-tasmota": {
     "version": "0.2.5",
     "by": "bwp91",
