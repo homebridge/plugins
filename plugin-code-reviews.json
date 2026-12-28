@@ -19,6 +19,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:47:56.572Z"
   },
+  "@homebridge-plugins/homebridge-ecovacs": {
+    "version": "8.5.2",
+    "by": "bwp91",
+    "date": "2026-12-28T19:28:57.846Z"
+  },
   "@homebridge-plugins/homebridge-govee": {
     "version": "11.43.1",
     "by": "bwp91",
