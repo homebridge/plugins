@@ -15,7 +15,7 @@ describe('the text of a badge', () => {
       },
     ],
     [
-      'certified, with a warning',
+      'certified, warning',
       {
         check: { ok: true },
         warn: ['archived'],

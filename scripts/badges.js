@@ -23,7 +23,7 @@ export function describeBadge({ check, hold, warn }) {
     ? ['on hold', RED]
     : {
         true: isWarning
-          ? ['certified, with a warning', ORANGE]
+          ? ['certified, warning', ORANGE]
           : ['certified', GREEN],
         false: ['not certified', RED],
       }[check?.ok] ?? [
