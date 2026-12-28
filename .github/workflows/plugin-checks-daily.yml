@@ -1,11 +1,11 @@
 name: Plugin Checks (Daily)
 
-# Checks the new stable versions of all plugins on the list, and tells authors on their request when one did not pass.
+# Checks the new stable versions of all plugins on the list, and saves the results.
 # When there is room left, it also checks plugins again that were not looked at for a week, as a version can get
 # warnings later, such as a security problem in a dependency.
 on:
-  # schedule:
-  #   - cron: '30 3 * * *'
+  schedule:
+    - cron: '30 3 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -97,9 +97,11 @@ jobs:
           scripts/save-records.sh 'check: new versions' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" record "$RUNNER_TEMP/reports"
           echo "changes=$(jq -c '.changes // []' "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
 
+  # Tells authors on their request when a new version did not pass. This is off for now: it only runs when the variable
+  # TELL_PLUGIN_AUTHORS of this repo is 'true'
   report:
     needs: save
-    if: needs.save.outputs.changes != '' && needs.save.outputs.changes != '[]'
+    if: vars.TELL_PLUGIN_AUTHORS == 'true' && needs.save.outputs.changes != '' && needs.save.outputs.changes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
