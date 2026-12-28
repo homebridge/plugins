@@ -1705,17 +1705,17 @@
     }
   },
   "homebridge-alexa": {
-    "checked": "2026-12-27T16:00:35.654Z",
+    "checked": "2026-12-28T17:35:21.417Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
-      "version": "0.11.0",
-      "date": "2026-12-27T16:00:35.654Z",
-      "result": "failed",
+      "version": "0.11.1",
+      "checks": 2,
+      "date": "2026-12-28T17:35:21.417Z",
+      "result": "needs-person",
       "problems": [
-        "schema-required-list",
-        "transport-keywords"
+        "no-dynamic-code"
       ]
     }
   },
@@ -4678,17 +4678,19 @@
     }
   },
   "homebridge-gruenbeck-softliq": {
-    "checked": "2026-12-27T14:06:53.391Z",
+    "checked": "2026-12-28T17:35:24.199Z",
     "warnings": [],
     "last": {
-      "version": "0.2.1",
-      "date": "2026-12-27T14:06:53.391Z",
+      "version": "0.3.0",
+      "checks": 2,
+      "date": "2026-12-28T17:35:24.199Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "0.2.1",
-      "date": "2026-12-27T14:06:53.391Z"
+      "version": "0.3.0",
+      "checks": 2,
+      "date": "2026-12-28T17:35:24.199Z"
     }
   },
   "homebridge-grumptech-timetriggers": {
@@ -4708,17 +4710,17 @@
     }
   },
   "homebridge-gsh": {
-    "checked": "2026-12-27T17:41:57.589Z",
+    "checked": "2026-12-28T17:35:40.692Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
-      "version": "4.2.1",
-      "date": "2026-12-27T17:41:57.589Z",
-      "result": "failed",
+      "version": "4.2.2",
+      "checks": 2,
+      "date": "2026-12-28T17:35:40.692Z",
+      "result": "needs-person",
       "problems": [
-        "schema-required-list",
-        "transport-keywords"
+        "no-env-files"
       ]
     }
   },
@@ -4782,11 +4784,12 @@
     }
   },
   "homebridge-harvest-pod": {
-    "checked": "2026-12-27T16:35:16.613Z",
+    "checked": "2026-12-28T17:34:32.405Z",
     "warnings": [],
     "last": {
-      "version": "2.3.3",
-      "date": "2026-12-27T16:35:16.613Z",
+      "version": "2.3.5",
+      "checks": 2,
+      "date": "2026-12-28T17:34:32.405Z",
       "result": "failed",
       "problems": [
         "github-name"
@@ -4924,17 +4927,19 @@
     }
   },
   "homebridge-holiday-switch": {
-    "checked": "2026-12-27T14:57:40.529Z",
+    "checked": "2026-12-28T17:34:28.387Z",
     "warnings": [],
     "last": {
-      "version": "1.0.0",
-      "date": "2026-12-27T14:57:40.529Z",
+      "version": "1.1.0",
+      "checks": 2,
+      "date": "2026-12-28T17:34:28.387Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "1.0.0",
-      "date": "2026-12-27T14:57:40.529Z"
+      "version": "1.1.0",
+      "checks": 2,
+      "date": "2026-12-28T17:34:28.387Z"
     }
   },
   "homebridge-homeassistant-garagedoor": {
@@ -5511,17 +5516,19 @@
     }
   },
   "homebridge-intuis-energy": {
-    "checked": "2026-12-27T15:39:25.109Z",
+    "checked": "2026-12-28T17:34:42.382Z",
     "warnings": [],
     "last": {
-      "version": "0.3.1",
-      "date": "2026-12-27T15:39:25.109Z",
+      "version": "0.3.2",
+      "checks": 2,
+      "date": "2026-12-28T17:34:42.382Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "0.3.1",
-      "date": "2026-12-27T15:39:25.109Z"
+      "version": "0.3.2",
+      "checks": 2,
+      "date": "2026-12-28T17:34:42.382Z"
     }
   },
   "homebridge-iotas-v2": {
@@ -8264,11 +8271,12 @@
     }
   },
   "homebridge-plugin-klares4": {
-    "checked": "2026-12-27T18:03:26.544Z",
+    "checked": "2026-12-28T17:35:25.921Z",
     "warnings": [],
     "last": {
-      "version": "2.2.0",
-      "date": "2026-12-27T18:03:26.544Z",
+      "version": "2.3.0",
+      "checks": 2,
+      "date": "2026-12-28T17:35:25.921Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -10315,16 +10323,19 @@
     }
   },
   "homebridge-tasmota": {
-    "checked": "2026-12-27T17:56:04.599Z",
+    "checked": "2026-12-28T17:35:19.278Z",
     "warnings": [],
     "last": {
-      "version": "0.2.4",
-      "date": "2026-12-27T17:56:04.599Z",
-      "result": "failed",
-      "problems": [
-        "schema-required-list",
-        "transport-keywords"
-      ]
+      "version": "0.2.5",
+      "checks": 2,
+      "date": "2026-12-28T17:35:19.278Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.2.5",
+      "checks": 2,
+      "date": "2026-12-28T17:35:19.278Z"
     }
   },
   "homebridge-tasmota-control": {
@@ -10355,17 +10366,19 @@
     }
   },
   "homebridge-tcc": {
-    "checked": "2026-12-27T17:58:14.548Z",
+    "checked": "2026-12-28T17:35:50.875Z",
     "warnings": [],
     "last": {
-      "version": "0.3.4",
-      "date": "2026-12-27T17:58:14.548Z",
-      "result": "failed",
-      "problems": [
-        "homepage",
-        "schema-required-list",
-        "transport-keywords"
-      ]
+      "version": "0.3.5",
+      "checks": 2,
+      "date": "2026-12-28T17:35:50.875Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.3.5",
+      "checks": 2,
+      "date": "2026-12-28T17:35:50.875Z"
     }
   },
   "homebridge-television-universal-control": {
@@ -11411,11 +11424,12 @@
     }
   },
   "homebridge-winix-purifiers": {
-    "checked": "2026-12-27T15:44:47.939Z",
+    "checked": "2026-12-28T17:35:35.761Z",
     "warnings": [],
     "last": {
-      "version": "2.7.0",
-      "date": "2026-12-27T15:44:47.939Z",
+      "version": "2.7.1",
+      "checks": 2,
+      "date": "2026-12-28T17:35:35.761Z",
       "result": "failed",
       "problems": [
         "homepage",
