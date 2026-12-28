@@ -144,6 +144,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:05:07.022Z"
   },
+  "homebridge-sofabaton-x1s": {
+    "version": "0.3.5",
+    "by": "bwp91",
+    "date": "2026-12-28T20:05:29.951Z"
+  },
   "homebridge-tado-x-heating-override-switch": {
     "version": "0.2.8",
     "by": "bwp91",
