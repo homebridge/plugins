@@ -99,6 +99,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:49.011Z"
   },
+  "@homebridge-plugins/homebridge-wemo": {
+    "version": "7.7.8",
+    "by": "bwp91",
+    "date": "2026-12-28T23:51:59.024Z"
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "version": "1.4.5",
     "by": "bwp91",
