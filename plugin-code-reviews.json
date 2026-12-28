@@ -59,6 +59,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:06.534Z"
   },
+  "@homebridge-plugins/homebridge-noip": {
+    "version": "4.2.9",
+    "by": "bwp91",
+    "date": "2026-12-28T23:51:38.617Z"
+  },
   "@homebridge-plugins/homebridge-printer": {
     "version": "1.0.3",
     "by": "bwp91",
