@@ -264,6 +264,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:51:38.479Z"
   },
+  "homebridge-shelly-pulse": {
+    "version": "1.0.2",
+    "by": "bwp91",
+    "date": "2026-12-28T23:04:40.333Z"
+  },
   "homebridge-sofabaton-x1s": {
     "version": "0.3.5",
     "by": "bwp91",
