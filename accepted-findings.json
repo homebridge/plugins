@@ -1,1 +1,28 @@
-{}
+{
+  "homebridge-alexa": [
+    {
+      "check": "free-to-use",
+      "where": [
+        "a licence key",
+        "a paid version",
+        "a payment service",
+        "a trial"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-28T13:45:00.000Z"
+    }
+  ],
+  "homebridge-gsh": [
+    {
+      "check": "free-to-use",
+      "where": [
+        "a licence key",
+        "a paid version",
+        "a payment service",
+        "a trial"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-28T13:45:00.000Z"
+    }
+  ]
+}

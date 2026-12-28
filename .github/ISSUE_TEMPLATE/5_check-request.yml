@@ -34,6 +34,14 @@ body:
       placeholder: Adds support for ceiling fans
     validations:
       required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Free And Open
+      description: Donations are fine. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use).
+      options:
+        - label: All functions of my plugin are free, and all of its code is on GitHub.
+          required: true
   - type: textarea
     id: more
     attributes:

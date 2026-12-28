@@ -20,6 +20,8 @@ export interface GitHubRepoTarget {
   repo: string
   directory: string
   npmVersion: string
+  // The npm name of the plugin. The action knows it, so it does not come from the container
+  name: string
 }
 
 export interface GitHubRepoResults {
@@ -40,6 +42,7 @@ const USER_AGENT = 'Homebridge Plugin Checks'
 const GITHUB_ACCEPT = 'application/vnd.github+json'
 // Tools such as semantic-release keep this in the repo, and set the real version when they publish
 const PLACEHOLDER_VERSION = /^0\.0\.0(?:-|$)/
+const NPM_NAME = /^[@\w./-]{1,214}$/
 const NAME_PART = /^[\w.-]+$/
 
 function isSafePart(part: unknown): part is string {
@@ -51,7 +54,7 @@ function isSafePart(part: unknown): part is string {
  * before it becomes part of an API URL. Anything odd gives null and the checks
  * fail instead of being pointed somewhere else.
  */
-export function parseGitHubRepoTarget(value: unknown): GitHubRepoTarget | null {
+export function parseGitHubRepoTarget(value: unknown, name: string): GitHubRepoTarget | null {
   if (!value || typeof value !== 'object') {
     return null
   }
@@ -65,7 +68,13 @@ export function parseGitHubRepoTarget(value: unknown): GitHubRepoTarget | null {
   if (directory && !directory.replace(/\/$/, '').split('/').every(isSafePart)) {
     return null
   }
-  return { author, repo, directory, npmVersion }
+  return {
+    author,
+    repo,
+    directory,
+    npmVersion,
+    name,
+  }
 }
 
 export function describeGitHubApiError(statusCode: number): string {
@@ -117,6 +126,7 @@ export async function checkGitHubRepo(
   const repoUrl = repoApiUrl(target.author, target.repo)
 
   // When the repo has an older version than npm, the published code is not there. A newer one is only being prepared
+  let gitHubName: unknown
   if (!target.npmVersion) {
     pass('github-version', 'GitHub Repo: version sync check skipped (package not yet published to NPM)')
   } else {
@@ -134,7 +144,8 @@ export async function checkGitHubRepo(
         if (!data.content) {
           fail('github-version', 'GitHub Repo: could not retrieve package.json content from GitHub API', 'error')
         } else {
-          const gitHubVersion = JSON.parse(Buffer.from(data.content, 'base64').toString()).version
+          const { name, version: gitHubVersion } = JSON.parse(Buffer.from(data.content, 'base64').toString())
+          gitHubName = name
           if (!gitHubVersion) {
             fail('github-version', 'GitHub Repo: package.json does not contain a version property')
           } else if (gitHubVersion === target.npmVersion) {
@@ -151,6 +162,22 @@ export async function checkGitHubRepo(
     } catch (e) {
       fail('github-version', `GitHub Repo: could not check package.json version as ${handleError(e)}`, 'error')
     }
+  }
+
+  // Without this, a plugin could point to the repository of any other plugin
+  if (gitHubName === undefined) {
+    findings.push({ check: 'github-name', outcome: 'skipped', message: 'GitHub Repo: the name of the plugin could not be read from the package.json file' })
+  } else if (gitHubName === target.name) {
+    findings.push({ check: 'github-name', outcome: 'pass', message: 'GitHub Repo: name in package.json matches the plugin' })
+  } else {
+    // Not in `failed`, as the old Verified checks do not have this
+    findings.push({
+      check: 'github-name',
+      outcome: 'problem',
+      message: `GitHub Repo: \`${target.directory}package.json\` has another \`name\` than \`${target.name}\`${typeof gitHubName === 'string' && NPM_NAME.test(gitHubName)
+        ? ` (\`${gitHubName}\`)`
+        : ''}. When the plugin is in a folder of the repository, set \`repository.directory\` in \`package.json\` to that folder`,
+    })
   }
 
   // The repository itself: public, not archived, issues on, and with releases

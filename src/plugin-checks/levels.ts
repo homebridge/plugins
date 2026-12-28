@@ -44,6 +44,9 @@ export const CHECKS: Record<CheckId, Check> = {
   'name-setting': { level: 'must', title: 'It has a `name` setting' },
   'github-releases': { level: 'must', title: 'It has releases on GitHub' },
   'github-version': { level: 'must', title: 'GitHub has the version that is on npm, or a newer one' },
+  // Skipped when the file could not be read. Then `github-version` says why
+  'github-name': { level: 'must', title: 'GitHub has the code of this plugin, and not of another one', maySkip: true },
+  'npm-dependencies': { level: 'must', title: 'The packages it uses come from npm' },
   'clean-shutdown': { level: 'must', title: 'It stops in time when Homebridge stops', maySkip: true },
   'fork-alias': { level: 'must', title: 'A fork has another `pluginAlias` than the original', maySkip: true },
 
@@ -52,12 +55,15 @@ export const CHECKS: Record<CheckId, Check> = {
   'no-dynamic-code': { level: 'person', title: 'It does not run text as code, such as with `eval()`' },
   'no-dynamic-require': { level: 'person', title: 'It does not choose which code to load while it runs' },
   'no-unsafe-commands': { level: 'person', title: 'It does not build commands from outside input' },
+  'readable-code': { level: 'person', title: 'All of its code can be read' },
+  'free-to-use': { level: 'person', title: 'All of its functions are free' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights' },
   'runs-here': { level: 'person', title: 'It can run on the computer that does these checks' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
   'not-deprecated': { level: 'warning', title: 'It is not deprecated on npm' },
+  'recent-version': { level: 'warning', title: 'It had a new version in the last year' },
   'not-archived': { level: 'warning', title: 'Its GitHub repository is not archived' },
   'no-critical-vulnerabilities': { level: 'warning', title: 'Its dependencies have no critical security problems' },
   'no-high-vulnerabilities': { level: 'warning', title: 'Its dependencies have no serious security problems' },

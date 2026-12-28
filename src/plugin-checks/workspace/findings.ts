@@ -21,6 +21,8 @@ export type CheckId
     | 'loads'
     | 'no-bundled-homebridge'
     | 'not-deprecated'
+    | 'recent-version'
+    | 'npm-dependencies'
   // config.schema.json
     | 'schema-exists'
     | 'schema-valid'
@@ -37,6 +39,8 @@ export type CheckId
     | 'no-unsafe-commands'
     | 'no-secret-files'
     | 'no-env-files'
+    | 'readable-code'
+    | 'free-to-use'
   // Running it
     | 'runs-here'
     | 'starts-without-settings'
@@ -51,6 +55,7 @@ export type CheckId
     | 'not-archived'
     | 'github-releases'
     | 'github-version'
+    | 'github-name'
     | 'fork-alias'
     | 'fork-differs'
 

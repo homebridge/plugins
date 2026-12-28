@@ -285,7 +285,7 @@ class PluginChecks {
     // The GitHub checks need the token, so they run here rather than in
     // the container, where the plugin's code could have read it
     if (read.gitHub !== undefined) {
-      const target = parseGitHubRepoTarget(read.gitHub)
+      const target = parseGitHubRepoTarget(read.gitHub, this.pluginName)
       if (target) {
         const gitHub = await checkGitHubRepo(target, getInput('token'))
         this.passed.push(...gitHub.passed)

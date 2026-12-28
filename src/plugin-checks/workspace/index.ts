@@ -26,6 +26,8 @@ import fs from 'fs-extra'
 import { satisfies } from 'semver'
 import { request } from 'undici'
 
+import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
+
 const __dirname = import.meta.dirname
 const require = createRequire(import.meta.url)
 
@@ -48,6 +50,7 @@ const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
 const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
 // What a Bluetooth library says when the computer has no Bluetooth at all
 const RE_NO_BLUETOOTH = /\bEAFNOSUPPORT\b/
+const RE_CODE_FILE = /\.[cm]?js$/
 const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
 // A name on npm. Anything else, such as a link to a git repository, could make npm run code
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
@@ -95,6 +98,8 @@ interface NPMPackageInfo {
   'versions': Record<string, {
     deprecated?: string
   }>
+  // When each version was published. It also has `created` and `modified`
+  'time'?: Record<string, string>
 }
 
 interface ConfigSchema {
@@ -225,6 +230,7 @@ export class CheckHomebridgePlugin {
     // Base port for test instances. Linux gives the ports from 32768 to outgoing connections, such as those of npm, so
     // a port in that range can be in use
     HOMEBRIDGE_PORT_BASE: 21826,
+    OLD_AFTER: 365 * 24 * 60 * 60 * 1000,
     GRACEFUL_SHUTDOWN_TIMEOUT: 12000, // 12 seconds for a clean exit after SIGTERM
   } as const
 
@@ -368,6 +374,10 @@ export class CheckHomebridgePlugin {
       {
         name: 'Tested Code Safety',
         method: () => this.testCodeSafety(),
+      },
+      {
+        name: 'Tested Open And Free',
+        method: () => this.testOpenAndFree(),
       },
       {
         name: 'Tested Permissions',
@@ -915,12 +925,26 @@ export class CheckHomebridgePlugin {
     }
   }
 
+  /** A beta also counts, as then someone is still working on the plugin. */
+  private checkAge({ versions, time = {} }: NPMPackageInfo): void {
+    const newest = Math.max(...Object.keys(versions).map(x => Date.parse(time[x])).filter(x => !Number.isNaN(x)))
+    if (!Number.isFinite(newest)) {
+      this.note('recent-version', 'error', 'NPM Package: could not find when the last version was published')
+      return
+    }
+    const day = new Date(newest).toISOString().slice(0, 10)
+    this.note('recent-version', Date.now() - newest > CheckHomebridgePlugin.CONSTANTS.OLD_AFTER
+      ? 'problem'
+      : 'pass', `NPM Package: the last version is from ${day}`)
+  }
+
   private async testNpmPackage(): Promise<void> {
     try {
       const npmUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.NPM_REGISTRY}/${encodeURIComponent(this.packageName).replace(RE_ENCODED_AT, '@')}`
       const { body } = await request(npmUrl, {
         headers: {
-          accept: CheckHomebridgePlugin.CONSTANTS.HEADERS.NPM_ACCEPT,
+          // The short answer (`NPM_ACCEPT`) does not say when a version was published
+          accept: 'application/json',
         },
       })
 
@@ -934,6 +958,7 @@ export class CheckHomebridgePlugin {
       } else {
         this.pass('not-deprecated', 'NPM Package: has not been deprecated')
       }
+      this.checkAge(bodyJson)
     } catch (e) {
       this.couldNotCheck('not-deprecated', `NPM Package: could not request information as ${this.handleError(e)}`)
     }
@@ -1315,6 +1340,74 @@ export class CheckHomebridgePlugin {
           this.note(check, 'error', 'Security: npm could not find every dependency')
         }
       }
+    }
+  }
+
+  /** These are only for the three levels. The Verified checks do not have them. */
+  private async testOpenAndFree(): Promise<void> {
+    try {
+      const { dependencies, optionalDependencies } = await this.readPackageJson()
+      const others = notFromNpm({
+        ...dependencies,
+        ...optionalDependencies,
+      })
+      this.note('npm-dependencies', others.length
+        ? 'problem'
+        : 'pass', others.length
+        ? `Dependencies: ${others.map(x => `\`${x}\``).join(', ')} must come from npm, and not from a link or a folder`
+        : 'Dependencies: all of them come from npm')
+    } catch (e) {
+      this.note('npm-dependencies', 'error', `Dependencies: could not read package.json as ${this.handleError(e)}`)
+    }
+
+    const folder = join(this.testPath, 'node_modules', this.packageName)
+    const unreadable: string[] = []
+    // Each kind, with the files that speak about it
+    const payment = new Map<string, string[]>()
+    try {
+      for (const entry of await fs.readdir(folder, { recursive: true, withFileTypes: true })) {
+        const file = join(entry.parentPath, entry.name)
+        const name = file.slice(folder.length + 1)
+        if (!entry.isFile() || name.split('/').includes('node_modules')) {
+          continue
+        }
+        const content = await fs.readFile(file)
+        if (isProgram(name, content)) {
+          unreadable.push(name)
+          continue
+        }
+        const text = content.toString()
+        if (RE_CODE_FILE.test(name) && isScrambled(text)) {
+          unreadable.push(name)
+        }
+        for (const kind of findPayment(name, text)) {
+          payment.set(kind, [
+            ...payment.get(kind) ?? [],
+            name,
+          ])
+        }
+      }
+    } catch (e) {
+      this.note('readable-code', 'error', `Code: could not read the files as ${this.handleError(e)}`)
+      return
+    }
+
+    const list = (files: string[]) => files.toSorted().slice(0, 3).map(x => `\`${x}\``).join(', ') + (files.length > 3
+      ? ` and ${files.length - 3} more`
+      : '')
+    if (unreadable.length) {
+      this.note('readable-code', 'problem', `Code: a person cannot read all of it, as these are ready-made programs or scrambled: ${list(unreadable)}`, unreadable)
+    } else {
+      this.note('readable-code', 'pass', 'Code: all of it can be read')
+    }
+    if (payment.size) {
+      const found = [...payment].map(([kind, files]) => `${kind} (${list(files)})`).join(', ')
+      // Not the files, as those change more often than what an author asks money for
+      this.note('free-to-use', 'problem', `Free: all functions of a plugin must be free, but it speaks about ${found}. This can also be about the service of the device maker, which is fine`, [
+        ...payment.keys(),
+      ])
+    } else {
+      this.note('free-to-use', 'pass', 'Free: nothing found about paying')
     }
   }
 

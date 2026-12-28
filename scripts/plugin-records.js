@@ -164,6 +164,7 @@ export function describeForUi(entry, hold) {
     ...(entry?.warnings ?? []).map(x => ({
       'not-deprecated': 'deprecated',
       'not-archived': 'archived',
+      'recent-version': 'old',
       'no-critical-vulnerabilities': 'security',
       'no-high-vulnerabilities': 'security',
     })[x]).filter(Boolean),

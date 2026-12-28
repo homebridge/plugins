@@ -52,6 +52,10 @@ export function readFork(body) {
     : {}
 }
 
+function badges(plugin) {
+  return `You can add one of these badges to your README. It always shows the result of the newest version, so you only add it once:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}`
+}
+
 /** The comment with the result. The text can hold output of the plugin, so what is kept always goes before it. */
 export function buildComment(report, text, { listed, fork = {} }) {
   const findings = list => list.map(({ check, where }) => ({
@@ -70,7 +74,7 @@ export function buildComment(report, text, { listed, fork = {} }) {
   })).toString('base64')
   const next = {
     'passed': listed
-      ? 'This version is now certified. You do not need to do anything.'
+      ? `This version is now certified. You do not need to do anything.\n\n<details>\n<summary>Show it in your README with a badge</summary>\n\n${badges(report.plugin)}\n\n</details>`
       : 'Someone from the team will have a look at the plugin and then add it. You do not need to do anything.',
     'needs-person': 'Someone from the team will look at the points above. You do not need to do anything.',
     'failed': 'When this is fixed and the new version is on npm, comment `/check` on a line by itself to check it again.',
@@ -313,7 +317,7 @@ export async function confirm({ github, context }, command, result) {
   const { plugin, version, reason } = result
   const body = {
     approve: result.added
-      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. You only hear from us here when something needs your attention.\n\nYou can add one of these badges to your README. It always shows the result of the newest version, so you only add it once:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}`
+      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. You only hear from us here when something needs your attention.\n\n${badges(plugin)}`
       : `Version ${version} of \`${plugin}\` is approved. The Homebridge UI shows this within a day, from v5.31.1.`,
     hold: `\`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}`,
     unhold: `\`${plugin}\` is no longer on hold.`,

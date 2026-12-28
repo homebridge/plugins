@@ -45,11 +45,12 @@ const target = {
   repo: 'homebridge-example',
   directory: '',
   npmVersion: '1.2.3',
+  name: 'homebridge-example',
 }
 const base = 'https://api.github.com/repos/owner/homebridge-example'
-function packageJson(version: string) {
+function packageJson(version: string, name = 'homebridge-example') {
   return reply(200, {
-    content: Buffer.from(JSON.stringify({ version })).toString('base64'),
+    content: Buffer.from(JSON.stringify({ version, name })).toString('base64'),
   })
 }
 
@@ -128,6 +129,30 @@ describe('checking the github repository from the action', () => {
     expect(findings.find(x => x.check === 'github-version')?.outcome).toBe(outcome)
   })
 
+  it.each([
+    [
+      packageJson('1.2.3'),
+      'pass',
+    ],
+    [
+      packageJson('1.2.3', 'homebridge-another'),
+      'problem',
+    ],
+    [
+      packageJson('1.2.3', '@me/homebridge-example'),
+      'problem',
+    ],
+    [
+      reply(404),
+      'skipped',
+    ],
+  ])('looks if the repository is the one of this plugin (%#)', async (file, outcome) => {
+    const { fetcher } = fakeGitHub({ [`${base}/contents/package.json`]: file })
+    const { findings, failed } = await checkGitHubRepo(target, 'secret', fetcher)
+    expect(findings.find(x => x.check === 'github-name')?.outcome).toBe(outcome)
+    expect(failed.join()).not.toContain('another `name`')
+  })
+
   it('reads package.json from a monorepo directory', async () => {
     const { calls, fetcher } = fakeGitHub({
       [`${base}/contents/packages/plugin/package.json`]: packageJson('1.2.3'),
@@ -165,7 +190,7 @@ describe('checking the github repository from the action', () => {
 
 describe('reading the repository details the container reports', () => {
   it('accepts an owner, repo and directory', () => {
-    expect(parseGitHubRepoTarget({ ...target, directory: 'packages/plugin/' })).toEqual({ ...target, directory: 'packages/plugin/' })
+    expect(parseGitHubRepoTarget({ ...target, directory: 'packages/plugin/', name: 'something-else' }, 'homebridge-example')).toEqual({ ...target, directory: 'packages/plugin/' })
   })
 
   it.each([
@@ -191,6 +216,6 @@ describe('reading the repository details the container reports', () => {
     ],
     ['something that is not an object', 'owner/repo'],
   ])('refuses %s', (_name, value) => {
-    expect(parseGitHubRepoTarget(value)).toBeNull()
+    expect(parseGitHubRepoTarget(value, 'homebridge-example')).toBeNull()
   })
 })

@@ -751,6 +751,94 @@ describe('the findings for the three levels', () => {
     expect(checker.failed).toEqual([`Package JSON: failed to import plugin as ${error}`])
   })
 
+  it('finds code that nobody can read, words about paying, and packages from somewhere else', async () => {
+    const { checker, outcomes, clean } = checkerFor({
+      'package.json': {
+        dependencies: { good: '^1.0.0' },
+        optionalDependencies: { other: 'git+https://gitlab.com/a/b.git' },
+      },
+      'worker': '\x7FELF',
+      'index.js': 'log("Pro subscription inactive")',
+      'README.md': 'Start your free trial of the Pro version',
+    })
+    try {
+      await checker.testOpenAndFree()
+    } finally {
+      clean()
+    }
+
+    expect(outcomes()).toEqual({ 'npm-dependencies': 'problem', 'readable-code': 'problem', 'free-to-use': 'problem' })
+    const where = (check: string) => checker.findings.find((x: any) => x.check === check).where
+    expect(where('readable-code')).toEqual(['worker'])
+    // A new version with the same words in other files is not asked again
+    expect(where('free-to-use')).toEqual(['a paid version', 'a trial'])
+    // The old Verified checks do not have these
+    expect(checker.failed).toEqual([])
+    expect(checker.manualReview).toEqual([])
+  })
+
+  it('has nothing to say about a plugin that is open and free', async () => {
+    const { checker, outcomes, clean } = checkerFor({ 'package.json': {}, 'index.js': 'export default 1' })
+    try {
+      await checker.testOpenAndFree()
+    } finally {
+      clean()
+    }
+    expect(outcomes()).toEqual({ 'npm-dependencies': 'pass', 'readable-code': 'pass', 'free-to-use': 'pass' })
+  })
+
+  it.each([
+    [
+      { '1.0.0': 500, '1.1.0': 400 },
+      'problem',
+    ],
+    [
+      { '1.0.0': 500, '1.1.0': 300 },
+      'pass',
+    ],
+    // Someone is working on a beta
+    [
+      { '1.0.0': 500, '1.1.0-beta.0': 10 },
+      'pass',
+    ],
+    [{}, 'error'],
+  ])('looks if there was a new version in the last year (%#)', (days, outcome) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    const ago = (count: number) => new Date(Date.now() - count * 86_400_000).toISOString()
+    checker.checkAge({
+      versions: days,
+      time: {
+        modified: ago(0),
+        ...Object.fromEntries(Object.entries(days).map(([version, count]) => [
+          version,
+          ago(count),
+        ])),
+      },
+    })
+    expect(outcomes()).toEqual({ 'recent-version': outcome })
+  })
+
+  it('asks npm for the long answer, as the short one has no dates', async () => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    vi.mocked(request).mockImplementation((async (_url: string, { headers }: any) => ({
+      body: {
+        json: async () => ({
+          'dist-tags': { latest: '1.0.0' },
+          'versions': { '1.0.0': {} },
+          ...(headers.accept === 'application/json' && {
+            time: {
+              '1.0.0': new Date().toISOString(),
+            },
+          }),
+        }),
+      },
+    })) as any)
+    await checker.testNpmPackage()
+    expect(outcomes()).toEqual({ 'not-deprecated': 'pass', 'recent-version': 'pass' })
+  })
+
   it('names every file with a flag, not only the first two', async () => {
     const { checker, clean } = checkerFor({ 'c.js': 'eval("1")', 'a.js': 'eval("1")', 'b.js': 'new Function("1")' })
     try {

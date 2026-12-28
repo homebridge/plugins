@@ -140,6 +140,13 @@ describe('the comment with the result', () => {
     expect(findReport(comments).result).toBe('failed')
   })
 
+  it('shows the badge when a plugin on the list passed, and not before that', () => {
+    const badge = '[![certified-by-homebridge]'
+    expect(buildComment(makeReport(), '', { listed: true })).toContain(badge)
+    expect(buildComment(makeReport(), '', { listed: false })).not.toContain(badge)
+    expect(buildComment(makeReport({ result: 'failed' }), '', { listed: true })).not.toContain(badge)
+  })
+
   it('refuses a result with something strange in it', () => {
     const kept = Buffer.from(JSON.stringify(makeReport({ forkOf: '<b>' }))).toString('base64')
     expect(() => findReport([
