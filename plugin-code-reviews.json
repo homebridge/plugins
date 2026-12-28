@@ -34,6 +34,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:56.376Z"
   },
+  "@homebridge-plugins/homebridge-hdhomerun": {
+    "version": "1.0.4",
+    "by": "bwp91",
+    "date": "2026-12-28T20:40:11.867Z"
+  },
   "@homebridge-plugins/homebridge-lutron": {
     "version": "3.2.6",
     "by": "bwp91",
