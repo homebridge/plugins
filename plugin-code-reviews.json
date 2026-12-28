@@ -1,4 +1,9 @@
 {
+  "@homebridge-plugins/homebridge-resideo": {
+    "version": "3.3.0",
+    "by": "bwp91",
+    "date": "2026-12-28T18:47:53.952Z"
+  },
   "homebridge-intuis-energy": {
     "version": "0.3.2",
     "by": "bwp91",
