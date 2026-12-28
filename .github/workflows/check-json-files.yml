@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: cat verified-plugins.json | jq type
-      - run: cat verified-plus-plugins.json | jq type
-      - run: cat hidden-plugins.json | jq type
-      - run: cat plugin-icons.json | jq type
+      - run: |
+          for file in *.json; do
+            jq empty "$file" || { echo "::error file=$file::Not valid JSON"; exit 1; }
+          done

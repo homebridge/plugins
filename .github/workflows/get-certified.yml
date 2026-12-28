@@ -64,7 +64,6 @@ jobs:
       - uses: ./src/plugin-checks
         with:
           plugin: ${{ needs.start.outputs.plugin }}
-          levels: 'true'
       - uses: actions/upload-artifact@v7
         with:
           name: report-0

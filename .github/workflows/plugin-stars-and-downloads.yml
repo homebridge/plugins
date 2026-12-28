@@ -1,4 +1,4 @@
-name: Plugin Stars and Downloads (Daily)
+name: Plugin Stars and Downloads
 
 # Saves the stars and the downloads of each plugin on the list. The Homebridge UI shows them, and can sort by them.
 on:

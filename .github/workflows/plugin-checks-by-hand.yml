@@ -1,6 +1,6 @@
 name: Plugin Checks (By Hand)
 
-# Runs the checks for one plugin, and only shows the result in the log of the run. Requests use check-my-plugin.yml
+# Runs the checks for one plugin, and only shows the result in the log of the run. Requests use get-certified.yml
 on:
   workflow_dispatch:
     inputs:
