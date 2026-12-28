@@ -94,6 +94,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:54.529Z"
   },
+  "homebridge-electrolux-live": {
+    "version": "0.2.3",
+    "by": "bwp91",
+    "date": "2026-12-28T20:39:58.173Z"
+  },
   "homebridge-eliot-smart-control": {
     "version": "1.15.8",
     "by": "bwp91",
