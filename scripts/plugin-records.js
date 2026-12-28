@@ -7,6 +7,7 @@
  *                           not certified, whatever the checks say. A new version starts again without it.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
+ *                           An entry with a `reason` is a pass: the team does not ask this rule of the plugin.
  *   plugin-stars.json       The stars of the GitHub repo of each plugin. Only written by this script.
  *   plugin-downloads.json   The downloads of each plugin, from npm and of its bundles. Only written by this script.
  *
@@ -23,6 +24,9 @@
  *   node scripts/plugin-records.js review-problem <plugin> <version> <who>
  *   node scripts/plugin-records.js review-fine <plugin>
  *       Says that reading the code of a version found a serious problem, or takes that back.
+ *   node scripts/plugin-records.js give-pass <plugin> <rule> <who> <reason>
+ *   node scripts/plugin-records.js end-pass <plugin> <rule>
+ *       Lets a plugin pass one rule of the checks, or takes that back. The plugin is then checked again first.
  *   node scripts/plugin-records.js due <how many>
  *       Lists the plugins to check now, as a JSON array.
  *       After a new check, raise the number in `src/plugin-checks/checks-number.json`. Then this lists all plugins again,
@@ -54,8 +58,11 @@ const RESULTS = [
 const VERSION = /^\d+\.\d+\.\d[\w.+-]*$/
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 const MAX_REASON = 500
+const CHECKS_JSON = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8'))
 /** Goes up when there is a new check, or a stricter one. Each result keeps the number that it was made with. */
-export const CHECKS_NUMBER = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8')).number
+export const CHECKS_NUMBER = CHECKS_JSON.number
+/** Every rule that can make a shield red, or that needs a person. */
+const RULES = CHECKS_JSON.checks
 /** The first results have no number yet. */
 const numberOf = result => result?.checks ?? 1
 
@@ -86,7 +93,9 @@ function unique(list) {
  * Saves a report in the entry of a plugin.
  *
  * A version keeps the result it got first, as nothing in it can change. Only the warnings can. It gets a new result when
- * our checks have changed since then. `again` is for when someone asked for a new check of the same version.
+ * our checks have changed since then. `again` is for when someone asked for a new check of the same version. An entry
+ * with `recheck` also gets one, as the team changed what it asks of the plugin at that time. A check from before that
+ * can still be on its way.
  *
  * `change` is the new result when the author or the team has to know about it.
  */
@@ -95,13 +104,16 @@ export function recordReport(entry, report, { again = false } = {}) {
   if (report.result === 'unfinished') {
     return { entry, change: null }
   }
+  const { recheck, ...rest } = entry
+  const isAnswer = !!recheck && report.date > recheck
   const seen = {
-    ...entry,
+    ...rest,
+    ...(recheck && !isAnswer && { recheck }),
     checked: report.date,
     warnings: unique(report.warnings.map(x => x.check)),
   }
   const sameVersion = entry.last?.version === report.version
-  if (sameVersion && !again && numberOf(report) <= numberOf(entry.last)) {
+  if (sameVersion && !again && !isAnswer && numberOf(report) <= numberOf(entry.last)) {
     return { entry: seen, change: null }
   }
 
@@ -139,7 +151,7 @@ export function recordReport(entry, report, { again = false } = {}) {
 export function acceptReport(accepted, report, who, date) {
   const result = accepted.map(x => ({ ...x }))
   for (const { check, where = [] } of report.needsPerson) {
-    const before = result.find(x => x.check === check)
+    const before = result.find(x => x.check === check && x.where)
     if (before) {
       Object.assign(before, {
         where: unique([
@@ -162,18 +174,20 @@ export function acceptReport(accepted, report, who, date) {
 }
 
 /**
- * The plugins to check: first all with a new version, then the ones with a result from before the newest checks, then
- * the ones that were not looked at for a week.
+ * The plugins to check: first the ones where the team changed what it asks, then all with a new version, then the ones
+ * with a result from before the newest checks, then the ones that were not looked at for a week.
  */
 export function choosePlugins(records, latest, limit, now = Date.now(), number = CHECKS_NUMBER) {
   const names = Object.keys(records)
-  const isNew = name => latest[name] && latest[name] !== records[name].last?.version
+  const isAsked = name => latest[name] && records[name].recheck
+  const isNew = name => latest[name] && !isAsked(name) && latest[name] !== records[name].last?.version
   const checked = name => Date.parse(records[name].checked) || 0
   const others = names
-    .filter(name => latest[name] && !isNew(name))
+    .filter(name => latest[name] && !isAsked(name) && !isNew(name))
     .toSorted((a, b) => checked(a) - checked(b))
   const isOutdated = name => numberOf(records[name].last) < number
   return [
+    ...names.filter(isAsked),
     ...names.filter(isNew),
     ...others.filter(isOutdated),
     ...others.filter(name => !isOutdated(name) && now - checked(name) > WEEK_MS),
@@ -292,6 +306,42 @@ function checkName(plugin) {
   }
 }
 
+/** What a person wrote about a decision, on one line. Everyone can read it. */
+function readReason(reason) {
+  const text = (reason ?? '').replace(/\s+/g, ' ').trim()
+  return text.length > MAX_REASON
+    ? `${text.slice(0, MAX_REASON)}…`
+    : text
+}
+
+function checkRule(rule) {
+  if (!RULES.includes(rule)) {
+    throw new RequestError(`There is no rule \`${rule}\`. The names are in \`src/plugin-checks/checks-number.json\`.`)
+  }
+}
+
+/** Saves the passes of a plugin, and asks for a new check. A plugin that is not on the list yet needs `/check`. */
+function savePasses(plugin, change) {
+  const accepted = read(ACCEPTED_FILE)
+  const after = change(Object.hasOwn(accepted, plugin)
+    ? accepted[plugin]
+    : [])
+  if (after.length) {
+    accepted[plugin] = after
+  } else {
+    delete accepted[plugin]
+  }
+  write(ACCEPTED_FILE, accepted)
+
+  const records = readRecords()
+  const listed = Object.hasOwn(records, plugin)
+  if (listed) {
+    records[plugin].recheck = new Date().toISOString()
+    write(CHECKS_FILE, records)
+  }
+  return { plugin, listed }
+}
+
 function issueOf(issue) {
   return /^[1-9]\d*$/.test(issue ?? '')
     ? {
@@ -380,15 +430,13 @@ const commands = {
 
   async hold(plugin, who, reason, issue) {
     checkName(plugin)
-    const text = (reason ?? '').replace(/\s+/g, ' ').trim()
+    const text = readReason(reason)
     if (!text) {
       throw new RequestError('A hold needs a reason. Write it in a comment first, then add the label again.')
     }
     const holds = read(HOLDS_FILE)
     holds[plugin] = {
-      reason: text.length > MAX_REASON
-        ? `${text.slice(0, MAX_REASON)}…`
-        : text,
+      reason: text,
       by: who,
       date: new Date().toISOString(),
       ...issueOf(issue),
@@ -430,6 +478,41 @@ const commands = {
       write(REVIEWS_FILE, reviews)
     }
     return { plugin }
+  },
+
+  'give-pass': async function (plugin, rule, who, reason) {
+    checkName(plugin)
+    checkRule(rule)
+    const text = readReason(reason)
+    if (!text) {
+      throw new RequestError('A pass needs a reason, as everyone can read why this plugin has one.')
+    }
+    return {
+      ...savePasses(plugin, before => [
+        ...before.filter(x => x.check !== rule || !x.reason),
+        {
+          check: rule,
+          reason: text,
+          by: who,
+          date: new Date().toISOString(),
+        },
+      ]),
+      rule,
+      reason: text,
+    }
+  },
+
+  'end-pass': async function (plugin, rule) {
+    checkName(plugin)
+    checkRule(rule)
+    const isPass = x => x.check === rule && x.reason
+    if (!(Object.hasOwn(read(ACCEPTED_FILE), plugin) && read(ACCEPTED_FILE)[plugin].some(isPass))) {
+      throw new RequestError(`\`${plugin}\` has no pass for \`${rule}\`.`)
+    }
+    return {
+      ...savePasses(plugin, before => before.filter(x => !isPass(x))),
+      rule,
+    }
   },
 
   async due(limit) {

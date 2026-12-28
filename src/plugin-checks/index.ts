@@ -16,7 +16,7 @@ import fs from 'fs-extra'
 import { runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
-import { acceptFindings, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 import { describeRuntimeFailure } from './runtime-failure.js'
 
 const __dirname = import.meta.dirname
@@ -64,13 +64,14 @@ class PluginChecks {
 
   private async reportLevels(): Promise<void> {
     const accepted = await fs.readJson(resolve(__dirname, '../../accepted-findings.json'))
-    const report = sortIntoLevels(acceptFindings(this.findings, accepted[this.pluginName] ?? []))
+    const decisions = accepted[this.pluginName] ?? []
+    const report = sortIntoLevels(acceptFindings(this.findings, decisions))
     const text = formatLevels(report, this.version, (finding) => {
       const failure = this.detailedFailures?.find(x => x.message === finding.message)
       return failure
         ? describeRuntimeFailure(failure).trimEnd()
         : `- ${finding.message}`
-    })
+    }, findPasses(this.findings, decisions))
     // Such as Docker not working. The report can only say that nothing was checked
     const errors = this.findings.length
       ? []

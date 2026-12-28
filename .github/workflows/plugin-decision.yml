@@ -11,6 +11,9 @@ name: Plugin Decision
 #
 # The same button is for the code reviews of new versions. `review-problem` means that a serious problem was found in the
 # code of one version, so that version is not certified. `review-fine` takes that back.
+#
+# It can also give a plugin a pass for one rule of the checks: `give-pass`, the rule, and a reason that everyone can read.
+# All other rules stay. `end-pass` takes it back. The plugin is checked again in the next run.
 on:
   issues:
     types:
@@ -27,6 +30,8 @@ on:
           - unhold
           - review-problem
           - review-fine
+          - give-pass
+          - end-pass
       plugin:
         description: Plugin name
         required: true
@@ -36,9 +41,55 @@ on:
         required: false
         type: string
       reason:
-        description: Why it is on hold. Users see this
+        description: Why it is on hold, or has a pass. Everyone can read this
         required: false
         type: string
+      rule:
+        description: The rule, for give-pass and end-pass
+        required: false
+        type: choice
+        default: none
+        options:
+          - none
+          - alias-matches-code
+          - bugs-url
+          - clean-shutdown
+          - extra-keywords
+          - fork-alias
+          - fork-differs
+          - free-to-use
+          - frees-port
+          - github-name
+          - github-releases
+          - github-version
+          - homebridge-version
+          - homepage
+          - issues-enabled
+          - keyword
+          - licence
+          - name-setting
+          - no-bundled-homebridge
+          - no-dynamic-code
+          - no-dynamic-require
+          - no-env-files
+          - no-install-scripts
+          - no-script-privileges
+          - no-secret-files
+          - no-secrets-in-log
+          - no-unsafe-commands
+          - node-versions
+          - not-a-beta
+          - npm-dependencies
+          - readable-code
+          - runs-here
+          - schema-required-list
+          - schema-valid
+          - starts-with-settings
+          - starts-without-settings
+          - survives-network-failure
+          - survives-wrong-settings
+          - transport-keywords
+          - writes-in-storage
 
 permissions: {}
 
@@ -92,6 +143,7 @@ jobs:
           COMMAND: ${{ inputs.command || needs.authorize.outputs.command }}
           PLUGIN: ${{ inputs.plugin || needs.authorize.outputs.plugin }}
           VERSION: ${{ inputs.version }}
+          RULE: ${{ inputs.rule }}
           REASON: ${{ inputs.reason || needs.authorize.outputs.reason }}
           REPORT: ${{ needs.authorize.outputs.report }}
           WHO: ${{ github.event.sender.login }}
@@ -105,6 +157,8 @@ jobs:
             hold) arguments=("$PLUGIN" "$WHO" "$REASON" "$ISSUE_NUMBER") ;;
             unhold | review-fine) arguments=("$PLUGIN") ;;
             review-problem) arguments=("$PLUGIN" "$VERSION" "$WHO") ;;
+            give-pass) arguments=("$PLUGIN" "$RULE" "$WHO" "$REASON") ;;
+            end-pass) arguments=("$PLUGIN" "$RULE") ;;
             *) exit 1 ;;
           esac
           body="By $WHO${ISSUE_NUMBER:+, from homebridge/plugins#$ISSUE_NUMBER}"

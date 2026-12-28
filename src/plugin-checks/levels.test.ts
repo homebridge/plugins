@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { acceptFindings, CHECKS, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -75,6 +75,48 @@ describe('acceptFindings', () => {
     expect(acceptFindings([
       problem(undefined, 'loads'),
     ], accepted)[0]?.outcome).toBe('problem')
+  })
+
+  const pass = (check: CheckId) => [
+    { check, reason: 'It is not a secret.' },
+  ]
+
+  it.each(['no-secrets-in-log', 'no-secret-files'] as const)('lets a plugin with a pass for %s through, and says why', (check) => {
+    const all = [
+      ...findings({ [check]: null }),
+      problem(['any.js'], check),
+      problem(['other.js'], check),
+    ]
+    const report = sortIntoLevels(acceptFindings(all, pass(check)))
+
+    expect(report.result).toBe('passed')
+    // Only once, as it is not in the list of what is fine
+    expect(formatLevels(report, '1.0.0', undefined, findPasses(all, pass(check))).split(CHECKS[check].title).slice(1))
+      .toEqual([
+        expect.stringContaining(': It is not a secret.'),
+      ])
+  })
+
+  it('still fails on any other rule', () => {
+    const all = findings({ 'no-secrets-in-log': 'problem', 'licence': 'problem' })
+    expect(sortIntoLevels(acceptFindings(all, pass('no-secrets-in-log'))).mustFix.map(x => x.check)).toEqual(['licence'])
+  })
+
+  it('does not talk about a pass that this version does not need', () => {
+    expect(findPasses(findings(), pass('no-secrets-in-log'))).toEqual([])
+    expect(formatLevels(sortIntoLevels(findings()), '1.0.0')).not.toContain('Not asked')
+  })
+
+  it.each(['installs', 'not-archived'] as const)('has no pass for %s', (check) => {
+    expect(acceptFindings([
+      problem(undefined, check),
+    ], pass(check))[0]?.outcome).toBe('problem')
+  })
+
+  it('has every rule that can have a pass in the menu of the workflow', () => {
+    const workflow = readFileSync(join(import.meta.dirname, '../../.github/workflows/plugin-decision.yml'), 'utf8')
+    const menu = workflow.split('- none\n')[1]?.split(/\n\s*\n/)[0]?.split('\n').map(x => x.replace(/^\s*- /, ''))
+    expect(menu).toEqual(ids.filter(id => CHECKS[id].level !== 'warning' && !CHECKS[id].noPass).toSorted())
   })
 })
 

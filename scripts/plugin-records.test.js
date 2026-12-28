@@ -141,7 +141,56 @@ describe('recording a report', () => {
   })
 })
 
+describe('recording a report after the team changed what it asks', () => {
+  const before = {
+    last: {
+      version: '1.2.0',
+      checks: CHECKS_NUMBER,
+      date: '2026-12-27T10:00:00.000Z',
+      result: 'failed',
+      problems: ['no-secrets-in-log'],
+    },
+    recheck: '2026-12-28T10:00:00.000Z',
+  }
+
+  it('takes the new result of the same version', () => {
+    const report = makeReport({ version: '1.2.0', checks: CHECKS_NUMBER, date: '2026-12-28T10:05:00.000Z' })
+    const { entry, change } = recordReport(before, report)
+    expect(entry.last).toMatchObject({ result: 'passed', problems: [] })
+    expect(entry).not.toHaveProperty('recheck')
+    expect(change).toBe('passed')
+  })
+
+  it('waits for the next check when this one was made before that', () => {
+    const report = makeReport({ version: '1.2.0', checks: CHECKS_NUMBER, date: '2026-12-28T09:55:00.000Z' })
+    expect(recordReport(before, report).entry).toMatchObject({ last: before.last, recheck: before.recheck })
+  })
+})
+
 describe('accepting findings', () => {
+  it('leaves a pass as it is', () => {
+    const pass = {
+      check: 'no-secret-files',
+      reason: 'It is needed.',
+      by: 'one',
+      date: 'x',
+    }
+    const report = makeReport({
+      needsPerson: [
+        {
+          check: 'no-secret-files',
+          where: ['a.js'],
+        },
+      ],
+    })
+    expect(acceptReport([pass], report, 'two', 'y')).toEqual([
+      pass,
+      expect.objectContaining({
+        where: ['a.js'],
+      }),
+    ])
+  })
+
   it('adds new files to the ones that were accepted before', () => {
     const before = [
       {
@@ -208,6 +257,17 @@ describe('choosing what to check', () => {
       'old',
     ])
     expect(choosePlugins(records, latest, 1, now, 1)).toEqual(['new-version'])
+  })
+
+  it('starts with plugins where the team changed what it asks', () => {
+    const records = {
+      'new-version': entry('1.0.0', '2026-12-26T10:00:00Z'),
+      'asked': {
+        ...entry('1.0.0', '2026-12-26T10:00:00Z'),
+        recheck: '2026-12-27T09:00:00Z',
+      },
+    }
+    expect(choosePlugins(records, { 'new-version': '1.1.0', 'asked': '1.0.0' }, 10, now, 1)).toEqual(['asked', 'new-version'])
   })
 
   it('takes all plugins again after a new check, until each has a result with that number', () => {
@@ -471,6 +531,79 @@ describe('the command', () => {
     expect(load('plugin-code-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0', by: 'someone' })
     expect(run(['review-fine', PLUGIN])).toMatchObject({ ok: true })
     expect(load('plugin-code-reviews.json')).toEqual({})
+  })
+
+  it('gives a pass for one rule, and takes it back', () => {
+    save('plugin-checks.json', {
+      [PLUGIN]: {
+        last: { version: '1.2.0' },
+      },
+    })
+    const seen = {
+      check: 'no-secret-files',
+      where: ['a.js'],
+      by: 'one',
+      date: 'x',
+    }
+    save('accepted-findings.json', {
+      [PLUGIN]: [seen],
+    })
+    const give = reason => run([
+      'give-pass',
+      PLUGIN,
+      'no-secrets-in-log',
+      'someone',
+      reason,
+    ])
+
+    expect(give('First')).toMatchObject({ ok: true, listed: true })
+    expect(give(' The key\nis not a secret. ')).toMatchObject({ ok: true, rule: 'no-secrets-in-log' })
+    expect(load('accepted-findings.json')[PLUGIN]).toEqual([
+      seen,
+      {
+        check: 'no-secrets-in-log',
+        reason: 'The key is not a secret.',
+        by: 'someone',
+        date: expect.any(String),
+      },
+    ])
+    expect(load('plugin-checks.json')[PLUGIN].recheck).toEqual(expect.any(String))
+
+    expect(run(['end-pass', PLUGIN, 'no-secrets-in-log'])).toMatchObject({ ok: true })
+    expect(load('accepted-findings.json')).toEqual({
+      [PLUGIN]: [seen],
+    })
+    // That is not a pass, but something that a person looked at
+    expect(run(['end-pass', PLUGIN, 'no-secret-files'])).toMatchObject({ ok: false })
+  })
+
+  it('needs a reason and a real rule for a pass', () => {
+    expect(run([
+      'give-pass',
+      PLUGIN,
+      'no-secrets-in-log',
+      'someone',
+      ' ',
+    ])).toMatchObject({ ok: false })
+    expect(run([
+      'give-pass',
+      PLUGIN,
+      'none',
+      'someone',
+      'Why',
+    ])).toMatchObject({ ok: false })
+    expect(fs.existsSync(path.join(folder, 'accepted-findings.json'))).toBe(false)
+  })
+
+  it('also gives a pass to a plugin that is not on the list yet', () => {
+    expect(run([
+      'give-pass',
+      'homebridge-unknown',
+      'no-secrets-in-log',
+      'someone',
+      'Why',
+    ])).toMatchObject({ ok: true, listed: false })
+    expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
   })
 
   it('needs a reason for a hold', () => {
