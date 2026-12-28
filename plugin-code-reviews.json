@@ -109,6 +109,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:48:08.870Z"
   },
+  "homebridge-prana-local": {
+    "version": "0.1.3",
+    "by": "bwp91",
+    "date": "2026-12-28T19:37:20.384Z"
+  },
   "homebridge-tasmota": {
     "version": "0.2.5",
     "by": "bwp91",
