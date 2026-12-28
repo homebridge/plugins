@@ -8,7 +8,7 @@ import path from 'node:path'
 
 import { PLUGIN_NAME } from './request-form.js'
 
-const LINK = 'https://github.com/homebridge/plugins/wiki/Plugin-Checks'
+const LINK = 'https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge'
 const DATA = 'https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges'
 const PURPLE = '#491F59'
 const RED = '#C62828'

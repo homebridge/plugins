@@ -29,7 +29,7 @@ Homebridge checks plugins automatically. A plugin is **Certified by Homebridge**
 - 🔴 **Problem found:** the newest version has a problem, or the Homebridge team has put the plugin on hold.
 - ⚪ **Not checked:** this does not mean that something is wrong.
 
-The [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) wiki page explains the shield, lists everything that is checked, and has the rules for forks.
+The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, lists everything that is checked, and has the rules for forks.
 
 ### For Plugin Developers
 
@@ -41,7 +41,7 @@ Certified plugins:
 - can show the [**Donate**](https://github.com/homebridge/homebridge/wiki/Donation-Links) heart
 - get a [bundle](#plugin-bundles), which makes installing them faster
 - can have their own [icon](https://github.com/homebridge/plugins/issues/new?template=2_icon-request.yml)
-- can show a [**Certified by Homebridge** badge](https://github.com/homebridge/plugins/wiki/Plugin-Checks#badges) in their README
+- can show a [**Certified by Homebridge** badge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#badges) in their README
 
 You keep full control of your GitHub repository and npm package. If you need help, ask on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
@@ -57,7 +57,7 @@ The old program had limits, which the new one solves:
 - **One review, and never again.** A later version could have a problem and still be verified. Now each new stable version is checked.
 - **Long waits.** A person had to do every review, so requests waited for weeks or months. Now the author has the result after a few minutes.
 
-[Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed) has more examples, and what the checks still cannot do.
+[Why we changed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#why-we-changed) has more examples, and what the checks still cannot do.
 
 ## Co-Maintained With Homebridge
 
@@ -185,7 +185,7 @@ If you are accessing the file programmatically, you will need to add a `nonce` q
 
 #### How do I get my plugin included?
 
-Plugins with a version that passed the [checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) are automatically included, and so are plugins that were verified. A plugin on hold is not.
+Plugins with a version that passed the [checks](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) are automatically included, and so are plugins that were verified. A plugin on hold is not.
 
 #### What happens if a user attempts to install the latest version of my plugin before the bundle is created?
 
