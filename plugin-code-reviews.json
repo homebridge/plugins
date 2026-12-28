@@ -30,9 +30,9 @@
     "date": "2026-12-28T19:56:41.455Z"
   },
   "@homebridge-plugins/homebridge-govee": {
-    "version": "11.43.1",
+    "version": "11.43.2",
     "by": "bwp91",
-    "date": "2026-12-28T19:15:21.567Z"
+    "date": "2026-12-28T20:39:56.376Z"
   },
   "@homebridge-plugins/homebridge-lutron": {
     "version": "3.2.6",
