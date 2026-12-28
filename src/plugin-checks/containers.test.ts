@@ -27,7 +27,7 @@ describe('runStep', () => {
   })
 
   /** Docker with a container that saves results. `replace` changes what a command does. */
-  function run(step: Step, replace: Record<string, (args: string[]) => void> = {}): Promise<string | null> {
+  function run(step: Step, replace: Record<string, (args: string[]) => void> = {}): Promise<Array<string | null>> {
     const docker: Docker = (args) => {
       commands.push(args)
       if (replace[args[0]]) {
@@ -52,7 +52,9 @@ describe('runStep', () => {
   }
 
   it('copies the results out after the container has stopped, and removes it', async () => {
-    expect(await run('read')).toBe(join(folder, 'read.json'))
+    expect(await run('read')).toEqual([
+      join(folder, 'read.json'),
+    ])
     expect(names()).toEqual(['create', 'start', 'stop', 'cp', 'rm'])
   })
 
@@ -66,7 +68,14 @@ describe('runStep', () => {
       'start',
       'stop',
       'cp',
+      'network',
+      'network',
+      'network',
+      'start',
+      'stop',
+      'cp',
       'rm',
+      'network',
     ])
     expect(commands[1]).toEqual([
       'cp',
@@ -77,28 +86,72 @@ describe('runStep', () => {
     expect(JSON.stringify(commands)).not.toContain('secret')
   })
 
+  it('starts the same container again on a network without internet', async () => {
+    expect(await run('run')).toEqual([
+      join(folder, 'run.json'),
+      join(folder, 'offline.json'),
+    ])
+    const network = commands.filter(x => x[0] === 'network')
+    const name = network[0][3]
+    expect(network).toEqual([
+      [
+        'network',
+        'create',
+        '--internal',
+        name,
+      ],
+      [
+        'network',
+        'connect',
+        name,
+        'container-1',
+      ],
+      [
+        'network',
+        'disconnect',
+        'bridge',
+        'container-1',
+      ],
+      ['network', 'rm', name],
+    ])
+  })
+
+  it('never starts it again when the internet is still there', async () => {
+    expect(await run('run', {
+      network: args => args[1] === 'disconnect' && fail(),
+    })).toEqual([
+      join(folder, 'run.json'),
+      null,
+    ])
+    expect(names().filter(x => x === 'start')).toHaveLength(1)
+    expect(commands.at(-1)?.slice(0, 2)).toEqual(['network', 'rm'])
+  })
+
   it('still reads the results when the plugin did not pass', async () => {
-    expect(await run('run', { start: fail })).toBe(join(folder, 'run.json'))
+    expect(await run('run', { start: fail })).toEqual([
+      join(folder, 'run.json'),
+      join(folder, 'offline.json'),
+    ])
   })
 
   it.each(['start', 'stop', 'cp'])('has no results and removes the container when %s does not work', async (command) => {
     const result = await run('read', { [command]: fail, cp: fail })
 
-    expect(result).toBeNull()
+    expect(result).toEqual([null])
     expect(names().at(-1)).toBe('rm')
   })
 
   it('does not follow a link that was made in the container', async () => {
     expect(await run('read', {
       cp: args => symlinkSync('/etc/hosts', args[2]),
-    })).toBeNull()
+    })).toEqual([null])
   })
 
   it('stops GitHub Actions from following commands that the plugin writes in the log', async () => {
     vi.stubEnv('GITHUB_ACTIONS', 'true')
     const written: string[] = []
     vi.mocked(console.log).mockImplementation(text => written.push(text))
-    await run('run', {
+    await run('read', {
       start: () => written.push('<the plugin>'),
     })
 

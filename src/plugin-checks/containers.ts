@@ -8,7 +8,7 @@ import fs from 'fs-extra'
 
 /**
  * - `read`: only reads the files of the plugin
- * - `run`: installs and starts the plugin
+ * - `run`: installs and starts the plugin. Then it starts it again on a network without internet
  */
 export type Step = 'read' | 'run'
 
@@ -27,7 +27,8 @@ const runDocker: Docker = (args, { show, timeout } = {}) => execFileSync('docker
 }) ?? ''
 
 /**
- * Runs one step of the checks in a new container, and returns the file with its results, or null when there are none.
+ * Runs one step of the checks in a new container, and returns the files with its results, with null for one that is not
+ * there.
  *
  * The container shares no folder with this computer and gets no token. The results are copied out of it when it has
  * stopped, so nothing in it can change them any more.
@@ -36,7 +37,7 @@ export async function runStep(
   step: Step,
   { image, plugin, folder }: { image: string, plugin: string, folder: string },
   docker: Docker = runDocker,
-): Promise<string | null> {
+): Promise<Array<string | null>> {
   const container = docker([
     'create',
     // Programs such as `sudo` cannot give the plugin more rights
@@ -52,16 +53,10 @@ export async function runStep(
   // GitHub Actions follows commands in the log, and the plugin can write in it
   const token = randomUUID()
   const inActions = process.env.GITHUB_ACTIONS === 'true'
-  const results = join(folder, `${step}.json`)
 
-  try {
-    if (step === 'run') {
-      docker([
-        'cp',
-        join(folder, 'read.json'),
-        `${container}:/results/read.json`,
-      ])
-    }
+  /** Runs the container until it stops, and copies one file out of it. */
+  const start = async (name: string, saveAs: string): Promise<string | null> => {
+    const results = join(folder, saveAs)
     if (inActions) {
       console.log(`::stop-commands::${token}`)
     }
@@ -77,17 +72,66 @@ export async function runStep(
         console.log(`\n::${token}::`)
       }
     }
-    docker(['stop', '--time', '0', container])
-    docker(['cp', `${container}:/results/results.json`, results])
-    // Never follow a link that was made in the container
-    return (await fs.lstat(results)).isFile()
-      ? results
-      : null
+    try {
+      docker(['stop', '--time', '0', container])
+      docker(['cp', `${container}:/results/${name}`, results])
+      // Never follow a link that was made in the container
+      return (await fs.lstat(results)).isFile()
+        ? results
+        : null
+    } catch (e) {
+      console.error(`Could not read the results as ${e instanceof Error
+        ? e.message
+        : String(e)}`)
+      return null
+    }
+  }
+
+  const files: Array<string | null> = []
+  // Only made when it is needed
+  let offline = ''
+
+  try {
+    if (step === 'run') {
+      docker([
+        'cp',
+        join(folder, 'read.json'),
+        `${container}:/results/read.json`,
+      ])
+    }
+    files.push(await start('results.json', `${step}.json`))
+    if (step === 'read' || !files[0]) {
+      return files
+    }
+
+    // The container keeps its files, so nothing has to be installed again. It finds its own earlier results, and then
+    // does the part without internet. It still has a network, as a home has one too when the internet is down
+    const name = `offline-${randomUUID()}`
+    docker([
+      'network',
+      'create',
+      '--internal',
+      name,
+    ])
+    offline = name
+    docker([
+      'network',
+      'connect',
+      offline,
+      container,
+    ])
+    docker([
+      'network',
+      'disconnect',
+      'bridge',
+      container,
+    ])
+    files.push(await start('offline.json', 'offline.json'))
   } catch (e) {
-    console.error(`Could not read the results as ${e instanceof Error
+    console.error(`The container did not work as ${e instanceof Error
       ? e.message
       : String(e)}`)
-    return null
+    files.push(null)
   } finally {
     docker([
       'rm',
@@ -95,5 +139,9 @@ export async function runStep(
       '--volumes',
       container,
     ])
+    if (offline) {
+      docker(['network', 'rm', offline])
+    }
   }
+  return files
 }

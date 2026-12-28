@@ -4,26 +4,28 @@
  * - `read` downloads the plugin and only reads its files. It never runs anything from the plugin, so the plugin cannot
  *   change what is found, or hide something with an install script
  * - `run` installs and starts the plugin. The plugin's code runs as a user without any rights, so it cannot reach this
- *   script or the results. It can still lie about itself, for example in its log
+ *   script or the results. It can still lie about itself, for example in its log. The same container is then started
+ *   once more without internet. It knows that from its first results, which are still there
  *
  * The action puts the results of both together (see `../containers.ts`)
  */
 
 /* eslint-disable no-console */
-import type { Buffer } from 'node:buffer'
 import type { ChildProcess } from 'node:child_process'
 
 import type { CheckId, Finding, Outcome } from './findings.js'
 import type { LoadReport } from './load-plugin.js'
 
+import { Buffer } from 'node:buffer'
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { stripVTControlCharacters } from 'node:util'
 
 import fs from 'fs-extra'
-import { satisfies } from 'semver'
+import { prerelease, satisfies } from 'semver'
 import { request } from 'undici'
 
 import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
@@ -56,6 +58,10 @@ const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
 // A name on npm. Anything else, such as a link to a git repository, could make npm run code
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
 const RE_EXIT_CODE = /Code: (\d+)/
+const RE_SECRET_NAME = /pass(?:word|wd|code|phrase)?$|token$|secret$|(?:api|access|private)_?key$/i
+const RE_DEBUG_NAME = /debug|verbose/i
+// The values that `getBaseValueForPropertyName` and `valueForFormat` make up for a text, and other addresses
+const RE_ADDRESS = /^(?:test-value|example\.com|[a-z]+:\/\/.*|\d+(?:\.\d+){3})$/i
 
 interface PackageJSON {
   name?: string
@@ -147,6 +153,7 @@ interface DetailedFailure {
   scenario?: string
   isRuntimeFailure?: boolean
   isNetworkResilienceTest?: boolean
+  hasWrongSettings?: boolean
 }
 
 interface RuntimeTestScenario {
@@ -154,7 +161,9 @@ interface RuntimeTestScenario {
   config?: any
   expectStartup: boolean
   description: string
-  mockNetworkFailures?: boolean
+  // Which check it is for, when it is not one of the two about starting
+  check?: 'survives-network-failure' | 'survives-wrong-settings'
+  debug?: boolean
   expectPluginToLoad?: boolean
 }
 
@@ -203,6 +212,10 @@ export class CheckHomebridgePlugin {
   private static readonly CONSTANTS = {
     // What a setting gets when its name does not say what it needs
     TEST_VALUE: 'test-value',
+    // The start of every password and key in the settings, to find them in the log
+    FAKE_SECRET: 'FakeSecret',
+    WRONG_ADDRESS: 'not an address %%',
+    WRONG_PORT: 99999,
     URLS: {
       NODE_DIST: 'https://nodejs.org/dist/index.json',
       NPM_REGISTRY: 'https://registry.npmjs.org',
@@ -221,6 +234,7 @@ export class CheckHomebridgePlugin {
     REQUIRED_PLUGIN_TYPE: 'platform',
     FORBIDDEN_DEPENDENCIES: ['homebridge', 'hap-nodejs'],
     RESULTS_PATH: '/results/results.json',
+    OFFLINE_RESULTS_PATH: '/results/offline.json',
     // The results of the `read` step, for the `run` step
     INPUT_PATH: '/results/read.json',
     // The `node` user of the Docker image
@@ -256,6 +270,9 @@ export class CheckHomebridgePlugin {
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
   private homebridgeInstalled = false
+  private resultsPath: string = CheckHomebridgePlugin.CONSTANTS.RESULTS_PATH
+  // Each password or key of the settings that was found in the log, with the line it was in
+  private readonly secretsInLog = new Map<string, string>()
 
   constructor() {
     const pluginName = process.env.HOMEBRIDGE_PLUGIN_NAME
@@ -400,6 +417,12 @@ export class CheckHomebridgePlugin {
     this.supportedSystems = read.supportedSystems
     this.supportedProcessors = read.supportedProcessors
 
+    if (await fs.pathExists(CheckHomebridgePlugin.CONSTANTS.RESULTS_PATH)) {
+      this.resultsPath = CheckHomebridgePlugin.CONSTANTS.OFFLINE_RESULTS_PATH
+      await this.runWithoutInternet(await fs.readJson(CheckHomebridgePlugin.CONSTANTS.RESULTS_PATH))
+      return
+    }
+
     await this.createTestArea()
     await this.install()
     console.log('Installed Plugin', this.failed.length)
@@ -418,6 +441,123 @@ export class CheckHomebridgePlugin {
       console.log('Tested Runtime Behavior', this.failed.length)
     } else {
       console.log(`Skipping runtime tests due to ${failures} earlier test failures`)
+    }
+  }
+
+  /** The container was started again, now on a network without internet. The plugin is still installed. */
+  private async runWithoutInternet({ findings }: TestResults): Promise<void> {
+    // It could not be installed or started at all, and the first results say why
+    if (!findings.some(x => x.check === 'starts-with-settings')) {
+      return
+    }
+    this.testPath = resolve(__dirname, 'test-area')
+    this.homebridgeInstalled = true
+    await this.createStorage()
+
+    const config = this.generateFullValidConfig(true)
+    if (!config) {
+      for (const check of ['survives-network-failure', 'survives-wrong-settings', 'no-secrets-in-log'] as const) {
+        this.note(check, 'skipped', 'Runtime: there are no settings to test this with')
+      }
+      return
+    }
+
+    const result = await this.runHomebridgeTestScenario({
+      name: 'no internet',
+      config,
+      expectStartup: true,
+      expectPluginToLoad: true,
+      description: 'plugin should handle network failures without crashing',
+      check: 'survives-network-failure',
+      debug: true,
+    })
+
+    const wrong = this.breakSettings(config)
+    if (!result?.success) {
+      this.note('survives-wrong-settings', 'skipped', 'Runtime: this is only tested when the plugin can start without internet')
+    } else if (JSON.stringify(wrong) === JSON.stringify(config)) {
+      this.note('survives-wrong-settings', 'skipped', 'Runtime: it has no setting with an address, a port or a free text')
+    } else {
+      // The plugin can refuse the settings, so it does not have to load
+      await this.runHomebridgeTestScenario({
+        name: 'wrong settings',
+        config: wrong,
+        expectStartup: true,
+        description: 'plugin should not stop Homebridge when a setting is wrong',
+        check: 'survives-wrong-settings',
+      })
+    }
+
+    if (!findings.some(x => x.check === 'no-secrets-in-log')) {
+      this.noteSecrets(config)
+    }
+  }
+
+  /** The same settings with mistakes that people make when they type them, or change `config.json` themselves. */
+  private breakSettings(value: any, name = ''): any {
+    if (Array.isArray(value)) {
+      return value.map(x => this.breakSettings(x, name))
+    }
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([key, x]) => [
+        key,
+        ['platform', 'name'].includes(key)
+          ? x
+          : this.breakSettings(x, key),
+      ]))
+    }
+    if (typeof value === 'number' && name.toLowerCase().endsWith('port')) {
+      return CheckHomebridgePlugin.CONSTANTS.WRONG_PORT
+    }
+    return typeof value === 'string' && RE_ADDRESS.test(value)
+      ? CheckHomebridgePlugin.CONSTANTS.WRONG_ADDRESS
+      : value
+  }
+
+  /** Looks for the passwords and keys that our settings gave to the plugin. */
+  private findSecrets(logs: string[]): void {
+    const { FAKE_SECRET } = CheckHomebridgePlugin.CONSTANTS
+    // A long line can be in two parts
+    const text = logs.map(x => x.replace(/^STD(?:OUT|ERR): /, '')).join('')
+    const add = (name: string, index: number) => {
+      if (!this.secretsInLog.has(name)) {
+        const start = text.lastIndexOf('\n', index) + 1
+        this.secretsInLog.set(name, stripVTControlCharacters(text.slice(Math.max(start, index - 300), index + 100).split('\n')[0])
+          .replaceAll('`', '\'')
+          .trim())
+      }
+    }
+    for (const { 1: name, index } of text.matchAll(new RegExp(`${FAKE_SECRET}(\\w*)`, 'g'))) {
+      add(name
+        ? `\`${name}\``
+        : 'a password or key', index)
+    }
+    // A login in a web request is written as Base64, which everyone can read. It looks different for each place in it
+    for (const before of [0, 1, 2]) {
+      const encoded = Buffer.from('x'.repeat(before) + FAKE_SECRET).toString('base64')
+      const index = text.indexOf(encoded.slice(Math.ceil(before * 8 / 6), Math.floor((before + FAKE_SECRET.length) * 8 / 6)))
+      if (index !== -1) {
+        add('in the header of a web request', index)
+      }
+    }
+  }
+
+  private noteSecrets(config?: any): void {
+    if (this.secretsInLog.size) {
+      this.fail(
+        'no-secrets-in-log',
+        `Runtime: the plugin writes a password or key from its settings to the log: ${[
+          ...this.secretsInLog.keys(),
+        ].join(', ')}. `
+        + `For example in this line: \`${[
+          ...this.secretsInLog.values(),
+        ][0]}\`. `
+        + 'People share their log when they ask for help. Please leave these out, also in debug lines and in the details of an error.',
+      )
+    } else if (JSON.stringify(config ?? null).includes(CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET)) {
+      this.note('no-secrets-in-log', 'pass', 'Runtime: no password or key from the settings was in the log')
+    } else {
+      this.note('no-secrets-in-log', 'skipped', 'Runtime: it has no setting for a password or key')
     }
   }
 
@@ -500,7 +640,10 @@ export class CheckHomebridgePlugin {
       description: 'n/a',
       version: '0.0.0',
     }, { spaces: 4 })
+    await this.createStorage()
+  }
 
+  private async createStorage(): Promise<void> {
     this.storageRoot = resolve(__dirname, 'storage')
     await fs.emptyDir(this.storageRoot)
     // Without this, Node reads the `.js` files in here as ES modules, as these checks are one
@@ -948,6 +1091,11 @@ export class CheckHomebridgePlugin {
       const bodyJson = await body.json() as NPMPackageInfo
       const latestVersion = bodyJson['dist-tags'].latest
       this.npmLatestVersion = latestVersion
+      if (prerelease(latestVersion)) {
+        this.fail('not-a-beta', `NPM Package: everyone who installs the plugin gets \`${latestVersion}\`, which is a beta. Publish betas with \`npm publish --tag beta\`, and a normal version without a \`-\` in its number`)
+      } else {
+        this.pass('not-a-beta', 'NPM Package: the normal version is not a beta')
+      }
       const deprecatedMessage = bodyJson.versions[latestVersion]?.deprecated
 
       if (deprecatedMessage) {
@@ -958,6 +1106,7 @@ export class CheckHomebridgePlugin {
       this.checkAge(bodyJson)
     } catch (e) {
       this.couldNotCheck('not-deprecated', `NPM Package: could not request information as ${this.handleError(e)}`)
+      this.note('not-a-beta', 'error', 'NPM Package: could not find the normal version')
     }
   }
 
@@ -1698,7 +1847,7 @@ export class CheckHomebridgePlugin {
     }
 
     try {
-      await fs.writeJson(CheckHomebridgePlugin.CONSTANTS.RESULTS_PATH, results)
+      await fs.writeJson(this.resultsPath, results)
     } catch (e) {
       // If we can't write to the results path, output to console in debug mode
       if (process.env.DEBUG) {
@@ -1758,8 +1907,10 @@ export class CheckHomebridgePlugin {
       this.collectDiskWrites(result?.diskWrites)
     }
 
-    // After all initial tests, run network failure test if HTTP requests were detected
-    await this.runNetworkFailureTestIfNeeded()
+    // Without a problem, the part without internet still looks at the debug lines
+    if (this.secretsInLog.size) {
+      this.noteSecrets()
+    }
 
     // A person looks at writes outside the storage directory (criteria: plugins
     // should only write inside the Homebridge storage directory).
@@ -1966,40 +2117,6 @@ export class CheckHomebridgePlugin {
     })
   }
 
-  private async runNetworkFailureTestIfNeeded(): Promise<void> {
-    if (this.allHttpRequests.length === 0) {
-      console.log('No HTTP requests detected in previous tests - skipping network failure test')
-      this.note('survives-network-failure', 'skipped', 'Runtime: the plugin made no web requests, so a network failure could not be tested')
-      return
-    }
-
-    // Only generate network failure test if we have a full config and detected HTTP activity
-    const fullConfig = this.generateFullValidConfig()
-    if (!fullConfig) {
-      console.log('Cannot generate full config - skipping network failure test')
-      this.note('survives-network-failure', 'skipped', 'Runtime: there are no settings to test a network failure with')
-      return
-    }
-
-    console.log(`\nDetected ${this.allHttpRequests.length} HTTP requests in previous tests - running network resilience test`)
-
-    const networkFailureScenario: RuntimeTestScenario = {
-      name: 'network resilience',
-      config: fullConfig,
-      expectStartup: true,
-      expectPluginToLoad: true,
-      description: 'plugin should handle network failures without crashing',
-      mockNetworkFailures: true,
-    }
-
-    const result = await this.runHomebridgeTestScenario(networkFailureScenario)
-
-    // Collect HTTP requests from network failure test too (should be the failed attempts)
-    if (result && result.httpRequests) {
-      this.allHttpRequests.push(...result.httpRequests)
-    }
-  }
-
   /**
    * Install `homebridge` into the test area once, idempotently.
    *
@@ -2134,9 +2251,6 @@ export class CheckHomebridgePlugin {
       })
     }
 
-    // Test 5: network resilience test is now run conditionally
-    // after detecting HTTP requests in previous tests
-
     return scenarios
   }
 
@@ -2223,7 +2337,8 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  private generateFullValidConfig(): any | null {
+  /** With `debug`, the plugin also writes everything it can to the log. */
+  private generateFullValidConfig(debug = false): any | null {
     if (this.isAccessoryPlugin() || !this.configSchema?.schema?.properties || !this.configSchema.pluginAlias) {
       return null
     }
@@ -2241,20 +2356,36 @@ export class CheckHomebridgePlugin {
         continue
       } // Already added
 
-      config[propName] = this.getFullValueForProperty(propSchema as any, propName)
+      config[propName] = this.getFullValueForProperty(propSchema as any, propName, debug)
     }
 
     return config
   }
 
-  private getFullValueForProperty(propSchema: any, propName: string): any {
+  private getFullValueForProperty(propSchema: any, propName: string, debug = false): any {
+    if (debug && propSchema.type === 'boolean' && RE_DEBUG_NAME.test(propName)) {
+      return true
+    }
+    if (debug && propName.toLowerCase().includes('log')) {
+      const choices = [
+        propSchema,
+        ...propSchema.oneOf ?? [],
+      ].flatMap(x => x.enum ?? x.const ?? [])
+      if (choices.includes('debug')) {
+        return 'debug'
+      }
+    }
+
+    // An empty password is not used, so it can never be in the log
+    const isSecret = propSchema.type === 'string' && RE_SECRET_NAME.test(propName)
+
     // Use explicit defaults first
-    if (propSchema.default !== undefined) {
+    if (propSchema.default !== undefined && !(isSecret && propSchema.default === '')) {
       return propSchema.default
     }
 
     // Use examples if available
-    if (propSchema.examples && Array.isArray(propSchema.examples) && propSchema.examples.length > 0) {
+    if (!isSecret && propSchema.examples && Array.isArray(propSchema.examples) && propSchema.examples.length > 0) {
       return propSchema.examples[0]
     }
 
@@ -2303,7 +2434,7 @@ export class CheckHomebridgePlugin {
       case 'array':
         // Generate a sample array with one item
         if (propSchema.items) {
-          const sampleItem = this.getFullValueForProperty(propSchema.items, 'item')
+          const sampleItem = this.getFullValueForProperty(propSchema.items, 'item', debug)
           return [sampleItem]
         }
         return []
@@ -2313,7 +2444,7 @@ export class CheckHomebridgePlugin {
         if (propSchema.properties) {
           const obj: any = {}
           for (const [subPropName, subPropSchema] of Object.entries(propSchema.properties)) {
-            obj[subPropName] = this.getFullValueForProperty(subPropSchema as any, subPropName)
+            obj[subPropName] = this.getFullValueForProperty(subPropSchema as any, subPropName, debug)
           }
           return obj
         }
@@ -2498,12 +2629,12 @@ export class CheckHomebridgePlugin {
   }
 
   private getBaseValueForPropertyName(propName: string): string {
+    if (RE_SECRET_NAME.test(propName)) {
+      return `${CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET}${propName.replace(/[\W_]/g, '')}`
+    }
     // Generate realistic values based on common property names
     if (propName.toLowerCase().includes('username') || propName.toLowerCase().includes('user')) {
       return 'testuser@example.com'
-    }
-    if (propName.toLowerCase().includes('password') || propName.toLowerCase().includes('pass')) {
-      return 'testpassword'
     }
     // Such as `ip`, `ipAddress`, `device_ip` and `deviceIP`, but not `description`
     if (/^ip(?![a-z])|^ip_?addr|[a-z]I[pP](?![a-z])|_ip(?![a-z])/.test(propName)) {
@@ -2558,11 +2689,9 @@ export class CheckHomebridgePlugin {
   }
 
   private async runHomebridgeTestScenario(scenario: RuntimeTestScenario): Promise<TestResult | null> {
-    const check: CheckId = scenario.mockNetworkFailures
-      ? 'survives-network-failure'
-      : scenario.config
-        ? 'starts-with-settings'
-        : 'starts-without-settings'
+    const check: CheckId = scenario.check ?? (scenario.config
+      ? 'starts-with-settings'
+      : 'starts-without-settings')
     console.log(`\nTesting scenario: ${scenario.name}`)
     if (scenario.config) {
       console.log('Plugin configuration:')
@@ -2573,6 +2702,7 @@ export class CheckHomebridgePlugin {
 
     try {
       const result = await this.runRealHomebridgeTest(scenario)
+      this.findSecrets(result.logs)
 
       // Check both startup and plugin loading expectations
       const startupOk = scenario.expectStartup
@@ -2594,7 +2724,8 @@ export class CheckHomebridgePlugin {
           config: scenario.config,
           scenario: scenario.name,
           isRuntimeFailure: true,
-          isNetworkResilienceTest: scenario.mockNetworkFailures === true,
+          isNetworkResilienceTest: check === 'survives-network-failure',
+          hasWrongSettings: check === 'survives-wrong-settings',
         })
 
         console.log(`${scenario.name}: FAILED - ${result.error}`)
@@ -2712,12 +2843,14 @@ export class CheckHomebridgePlugin {
           'node_modules/.bin/homebridge',
           '-U',
           storagePath,
+          ...scenario.debug
+            ? ['-D']
+            : [],
         ], {
           ...this.asPlugin({
             HTTP_MONITOR_SCENARIO: scenario.name,
             HTTP_MONITOR_LOG: join(storagePath, 'http-requests.json'),
             HB_STORAGE_PATH: storagePath,
-            MOCK_NETWORK_FAILURES: scenario.mockNetworkFailures ? 'true' : 'false',
           }),
           stdio: 'pipe',
         })
@@ -2979,44 +3112,12 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const EventEmitter = require('events');
-
 const originalHttpRequest = http.request;
 const originalHttpsRequest = https.request;
 const originalHttpGet = http.get;
 const originalHttpsGet = https.get;
 const requests = [];
 const logFile = process.env.HTTP_MONITOR_LOG;
-const mockNetworkFailures = process.env.MOCK_NETWORK_FAILURES === 'true';
-
-// A stand-in ClientRequest that fails with a network error. Built on
-// EventEmitter so clients can use on/once/removeListener/etc. The error is
-// emitted on a timer rather than from end(), so it also fires for
-// http.get(), which calls end() internally on the real request. If the
-// caller has no 'error' listener the emit throws, matching how an
-// unhandled request error behaves in real Node.
-function createMockFailingRequest(url, options) {
-  const req = new EventEmitter();
-  const chain = function() { return req; };
-  req.write = function() { return true; };
-  req.end = chain;
-  req.setTimeout = chain;
-  req.setHeader = chain;
-  req.getHeader = function() { return undefined; };
-  req.removeHeader = chain;
-  req.setNoDelay = chain;
-  req.setSocketKeepAlive = chain;
-  req.flushHeaders = chain;
-  req.destroy = chain;
-  req.abort = chain;
-  setTimeout(function() {
-    const error = new Error('ENOTFOUND: Mock network failure - ' + url);
-    error.code = 'ENOTFOUND';
-    error.hostname = options.hostname || options.host;
-    req.emit('error', error);
-  }, 100);
-  return req;
-}
 
 function captureRequest(module, originalRequest) {
   return function(...args) {
@@ -3057,12 +3158,6 @@ function captureRequest(module, originalRequest) {
       } catch (e) {
         // Ignore write errors
       }
-      
-      // Mock network failures if enabled
-      if (mockNetworkFailures) {
-        console.log('[HTTP Monitor] Mocking network failure for:', url);
-        return createMockFailingRequest(url, options);
-      }
     }
 
     return originalRequest.apply(this, args);
@@ -3095,12 +3190,6 @@ if (typeof globalThis.fetch === 'function') {
         fs.writeFileSync(logFile, JSON.stringify(requests, null, 2));
       } catch (e) {
         // Ignore write errors
-      }
-      
-      // Mock global fetch network failure
-      if (mockNetworkFailures) {
-        console.log('[HTTP Monitor] Mocking global fetch network failure for:', url);
-        return Promise.reject(new Error('ENOTFOUND: Mock global fetch network failure - ' + url));
       }
     }
     

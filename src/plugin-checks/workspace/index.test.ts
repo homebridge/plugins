@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import childProcess, { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -164,7 +165,7 @@ describe('code safety - key files', () => {
 
 describe('web request monitor', () => {
   // Runs code with a library next to it, the way a plugin runs in the checks
-  function run(code: string, libraries: Record<string, string> = {}, mock = false): { output: string, urls: string[] } {
+  function run(code: string, libraries: Record<string, string> = {}): { output: string, urls: string[] } {
     process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
     const checker: any = new CheckHomebridgePlugin()
     const root = realpathSync(mkdtempSync(join(tmpdir(), 'request-monitor-')))
@@ -187,7 +188,6 @@ describe('web request monitor', () => {
           ...process.env,
           HB_STORAGE_PATH: root,
           HTTP_MONITOR_LOG: log,
-          MOCK_NETWORK_FAILURES: String(mock),
         },
       })
       expect(status, stderr).toBe(0)
@@ -224,13 +224,12 @@ describe('web request monitor', () => {
     expect(output).toContain('defaults true')
   })
 
-  it('sees and blocks the requests of a library through the http modules', () => {
-    const { output, urls } = run(`
-      require('request')('https://example.com/path').on('error', e => console.log(e.code))
-    `, { request: 'module.exports = url => require("https").get(url)' }, true)
+  it('sees the requests of a library through the http modules', () => {
+    const { urls } = run(`
+      require('request')('https://example.com/path').on('error', () => {}).destroy()
+    `, { request: 'module.exports = url => require("https").get(url)' })
 
     expect(urls).toEqual(['https://example.com/path'])
-    expect(output).toContain('ENOTFOUND')
   })
 })
 
@@ -826,7 +825,26 @@ describe('the findings for the three levels', () => {
       },
     })) as any)
     await checker.testNpmPackage()
-    expect(outcomes()).toEqual({ 'not-deprecated': 'pass', 'recent-version': 'pass' })
+    expect(outcomes()).toEqual({ 'not-a-beta': 'pass', 'not-deprecated': 'pass', 'recent-version': 'pass' })
+  })
+
+  it.each([
+    ['1.2.3', 'pass'],
+    ['4.0.0-beta.4', 'problem'],
+    ['4.4.21-valve.15', 'problem'],
+  ])('does not want a beta as the version that everyone gets: %s', async (version, outcome) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    vi.mocked(request).mockResolvedValue({
+      body: {
+        json: async () => ({
+          'dist-tags': { latest: version },
+          'versions': { [version]: {} },
+        }),
+      },
+    } as any)
+    await checker.testNpmPackage()
+    expect(outcomes()['not-a-beta']).toBe(outcome)
   })
 
   it('names every file with a flag, not only the first two', async () => {
@@ -957,6 +975,205 @@ describe('the findings for the three levels', () => {
     }
 
     expect(outcomes()).toEqual({ 'no-critical-vulnerabilities': critical, 'no-high-vulnerabilities': high })
+  })
+})
+
+describe('without internet', () => {
+  function checkerFor(properties: Record<string, unknown>, results: Record<string, unknown> = {}): any {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    checker.configSchema = {
+      pluginAlias: 'Example',
+      schema: { properties },
+    }
+    checker.createStorage = async () => {}
+    checker.scenarios = []
+    checker.runRealHomebridgeTest = async (scenario: any) => {
+      checker.scenarios.push(scenario)
+      return {
+        success: true,
+        pluginLoaded: true,
+        logs: [],
+        ...results[scenario.name] as object,
+      }
+    }
+    return checker
+  }
+  const started = {
+    findings: [
+      { check: 'starts-with-settings', outcome: 'pass', message: '' },
+    ],
+  }
+  const outcomes = (checker: any) => Object.fromEntries(checker.findings.map((x: any) => [x.check, x.outcome]))
+  const address = {
+    host: { type: 'string' },
+    port: { type: 'integer' },
+  }
+
+  it('starts the plugin with good settings, and then with wrong ones', async () => {
+    const checker = checkerFor({
+      ...address,
+      name: { type: 'string' },
+      mode: {
+        type: 'string',
+        enum: ['fast', 'slow'],
+      },
+      lights: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            url: { type: 'string' },
+            name: { type: 'string' },
+          },
+        },
+      },
+    })
+    await checker.runWithoutInternet(started)
+
+    expect(checker.scenarios.map((x: any) => x.config)).toEqual([
+      {
+        platform: 'Example',
+        host: '192.168.1.100',
+        port: 8080,
+        name: 'test-value',
+        mode: 'fast',
+        lights: [
+          { url: 'https://api.example.com', name: 'test-value' },
+        ],
+      },
+      {
+        platform: 'Example',
+        host: 'not an address %%',
+        port: 99999,
+        name: 'test-value',
+        mode: 'fast',
+        lights: [
+          { url: 'not an address %%', name: 'test-value' },
+        ],
+      },
+    ])
+    expect(outcomes(checker)).toEqual({
+      'survives-network-failure': 'pass',
+      'survives-wrong-settings': 'pass',
+      'no-secrets-in-log': 'skipped',
+    })
+  })
+
+  it.each([
+    [
+      'no internet',
+      { 'survives-network-failure': 'problem', 'survives-wrong-settings': 'skipped' },
+    ],
+    [
+      'wrong settings',
+      { 'survives-network-failure': 'pass', 'survives-wrong-settings': 'problem' },
+    ],
+  ])('reports a plugin that stops Homebridge with %s, only once', async (name, expected) => {
+    const checker = checkerFor(address, {
+      [name]: { success: false, error: 'RangeError: no' },
+    })
+    await checker.runWithoutInternet(started)
+
+    expect(outcomes(checker)).toMatchObject(expected)
+    expect(checker.detailedFailures).toMatchObject([
+      { scenario: name, hasWrongSettings: name === 'wrong settings' },
+    ])
+  })
+
+  it('has nothing to say when the plugin was never started', async () => {
+    const checker = checkerFor(address)
+    await checker.runWithoutInternet({ findings: [] })
+
+    expect(checker.findings).toEqual([])
+  })
+
+  it('skips the checks when there are no settings to use', async () => {
+    const checker = checkerFor(address)
+    checker.configSchema.pluginType = 'accessory'
+    await checker.runWithoutInternet(started)
+
+    expect(new Set(Object.values(outcomes(checker)))).toEqual(new Set(['skipped']))
+  })
+
+  const login = (user: string) => Buffer.from(`${user}:FakeSecretpassword`).toString('base64')
+  it.each([
+    [
+      ['STDOUT: Logged in as testuser@example.com\n'],
+      'pass',
+      '',
+    ],
+    [
+      ['STDERR: { password: \'FakeSecretpassword\' }\n'],
+      'problem',
+      '`password`',
+    ],
+    [
+      ['STDOUT: first\n\u001B[31mlogin with `FakeSecretpassword`\u001B[39m\nlast\n'],
+      'problem',
+      'in this line: `login with \'FakeSecretpassword\'`.',
+    ],
+    // One line in two parts
+    [
+      ['STDOUT: pass=FakeSec', 'STDOUT: retpassword&x=1\n'],
+      'problem',
+      '`password`',
+    ],
+    ...['a', 'ab', 'abc'].map(user => [
+      [`STDOUT: Authorization: Basic ${login(user)}\n`],
+      'problem',
+      'web request',
+    ] as const),
+  ])('looks for the password in the log (%#)', async (logs, outcome, text) => {
+    const checker = checkerFor({
+      password: { type: 'string', default: '' },
+    }, {
+      'no internet': { logs },
+    })
+    await checker.runWithoutInternet(started)
+
+    expect(outcomes(checker)['no-secrets-in-log']).toBe(outcome)
+    expect(checker.findings.at(-1).message).toContain(text)
+  })
+
+  it('does not report the same password again', async () => {
+    const checker = checkerFor({
+      password: { type: 'string' },
+    }, {
+      'no internet': {
+        logs: ['STDOUT: FakeSecretpassword'],
+      },
+    })
+    await checker.runWithoutInternet({
+      findings: [
+        ...started.findings,
+        { check: 'no-secrets-in-log', outcome: 'problem', message: '' },
+      ],
+    })
+
+    expect(Object.keys(outcomes(checker))).not.toContain('no-secrets-in-log')
+  })
+
+  it('turns on everything the plugin can write to the log', async () => {
+    const checker = checkerFor({
+      debug: { type: 'boolean', default: false },
+      logging: {
+        type: 'string',
+        default: 'standard',
+        oneOf: [
+          { const: 'standard' },
+          { const: 'debug' },
+        ],
+      },
+    })
+    await checker.runWithoutInternet(started)
+
+    expect(checker.scenarios[0]).toMatchObject({
+      debug: true,
+      config: { debug: true, logging: 'debug' },
+    })
+    expect(checker.generateFullValidConfig()).toMatchObject({ debug: false, logging: 'standard' })
   })
 })
 

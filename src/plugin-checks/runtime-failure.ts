@@ -5,6 +5,7 @@ export interface DetailedFailure {
   scenario?: string
   isRuntimeFailure?: boolean
   isNetworkResilienceTest?: boolean
+  hasWrongSettings?: boolean
 }
 
 /** What the author sees about a crash, in Markdown. */
@@ -12,8 +13,8 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
   let comment = ''
   if (failure.isNetworkResilienceTest) {
     // Special handling for network resilience test failures
-    comment += '- ⚠️ Plugin crashes when network requests fail:\n\n'
-    comment += '    **Test scenario:** Network resilience test with simulated HTTP failures\n\n'
+    comment += '- ⚠️ Plugin crashes when there is no network and no internet:\n\n'
+    comment += '    **Test scenario:** Homebridge starts before the network is ready, such as after a power cut. There is no router and no internet yet\n\n'
     comment += '    **Configuration used:**\n'
     comment += '    ```json\n'
     const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
@@ -26,8 +27,8 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
     const indentedError = errorPart.split('\n').map(line => `    ${line}`).join('\n')
     comment += indentedError
     comment += '\n    ```\n\n'
-    comment += '    This test simulates network failures to verify the plugin handles HTTP errors gracefully. The plugin should:\n'
-    comment += '     - Implement proper error handling for all HTTP requests\n'
+    comment += '    The plugin should:\n'
+    comment += '     - Implement proper error handling for all connections\n'
     comment += '     - Use try-catch blocks or .catch() handlers for promises\n'
     comment += '     - Provide fallback behavior when external services are unavailable\n'
     comment += '     - Log errors appropriately without crashing Homebridge\n'
@@ -35,7 +36,9 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
   } else {
     // Standard configuration issue handling
     if (failure.config) {
-      comment += '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
+      comment += failure.hasWrongSettings
+        ? '- ⚠️ Plugin crashes when a setting is wrong. These have mistakes on purpose, such as an address that is not one, or a port that does not exist:\n\n'
+        : '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
       comment += '    ```json\n'
       const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
       comment += jsonLines.map(line => `    ${line}`).join('\n')

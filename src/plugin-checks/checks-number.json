@@ -1,5 +1,5 @@
 {
-  "number": 2,
+  "number": 3,
   "checks": [
     "alias-matches-code",
     "bugs-url",
@@ -27,8 +27,10 @@
     "no-install-scripts",
     "no-script-privileges",
     "no-secret-files",
+    "no-secrets-in-log",
     "no-unsafe-commands",
     "node-versions",
+    "not-a-beta",
     "npm-dependencies",
     "platform-plugin",
     "plugin-alias",
@@ -41,6 +43,7 @@
     "starts-with-settings",
     "starts-without-settings",
     "survives-network-failure",
+    "survives-wrong-settings",
     "transport-keywords",
     "writes-in-storage"
   ]

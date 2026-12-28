@@ -43,8 +43,8 @@ class PluginChecks {
   private pluginName!: string
   private failed: string[] = []
   private version: string = ''
-  private detailedFailures: CheckResults['detailedFailures'] = []
-  private httpRequests: CheckResults['httpRequests'] = []
+  private detailedFailures: DetailedFailure[] = []
+  private httpRequests: NonNullable<CheckResults['httpRequests']> = []
   private findings: Finding[] = []
 
   async run() {
@@ -122,7 +122,8 @@ class PluginChecks {
       folder,
     }
 
-    const read = await this.readResults(await runStep('read', settings))
+    const [readFile] = await runStep('read', settings)
+    const read = await this.readResults(readFile)
     if (!read) {
       return
     }
@@ -131,12 +132,16 @@ class PluginChecks {
     this.findings = parseFindings(read.findings) ?? []
 
     // Without a version, the plugin could not be downloaded
-    const ran = read.version && await this.readResults(await runStep('run', settings))
-    if (ran) {
-      this.addResults(ran)
-      this.detailedFailures = ran.detailedFailures || []
-      this.httpRequests = ran.httpRequests || []
-      this.findings.push(...fromRunning(parseFindings(ran.findings) ?? []))
+    for (const file of read.version
+      ? await runStep('run', settings)
+      : []) {
+      const ran = await this.readResults(file)
+      if (ran) {
+        this.addResults(ran)
+        this.detailedFailures.push(...ran.detailedFailures ?? [])
+        this.httpRequests.push(...ran.httpRequests ?? [])
+        this.findings.push(...fromRunning(parseFindings(ran.findings) ?? []))
+      }
     }
 
     // The GitHub checks need the token, so they run here rather than in

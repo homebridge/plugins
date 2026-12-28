@@ -22,6 +22,7 @@ export type CheckId
     | 'no-bundled-homebridge'
     | 'not-deprecated'
     | 'recent-version'
+    | 'not-a-beta'
     | 'npm-dependencies'
   // config.schema.json
     | 'schema-exists'
@@ -46,6 +47,8 @@ export type CheckId
     | 'starts-without-settings'
     | 'starts-with-settings'
     | 'survives-network-failure'
+    | 'survives-wrong-settings'
+    | 'no-secrets-in-log'
     | 'writes-in-storage'
     | 'clean-shutdown'
     | 'frees-port'
