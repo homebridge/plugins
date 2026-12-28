@@ -109,6 +109,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:40:01.559Z"
   },
+  "@tplnet/homebridge-tahoma": {
+    "version": "3.2.4",
+    "by": "bwp91",
+    "date": "2026-12-28T23:51:46.566Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
