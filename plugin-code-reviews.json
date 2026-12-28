@@ -84,6 +84,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:29:22.505Z"
   },
+  "homebridge-intesis-accloud": {
+    "version": "1.0.17",
+    "by": "bwp91",
+    "date": "2026-12-28T19:55:56.248Z"
+  },
   "homebridge-intuis-energy": {
     "version": "0.3.2",
     "by": "bwp91",
