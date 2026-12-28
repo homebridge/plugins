@@ -254,6 +254,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:47:03.972Z"
   },
+  "homebridge-tuya-ir-hub": {
+    "version": "0.3.0",
+    "by": "bwp91",
+    "date": "2026-12-28T21:40:48.514Z"
+  },
   "homebridge-vthermo": {
     "version": "2.5.0",
     "by": "bwp91",
