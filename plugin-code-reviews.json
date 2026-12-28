@@ -144,6 +144,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:29:22.505Z"
   },
+  "homebridge-hap-homematic": {
+    "version": "1.4.0",
+    "by": "bwp91",
+    "date": "2026-12-28T21:23:22.318Z"
+  },
   "homebridge-homepod-israel-hebrew": {
     "version": "2.2.0",
     "by": "bwp91",
