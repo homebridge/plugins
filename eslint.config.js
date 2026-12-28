@@ -1,6 +1,8 @@
 import antfu from '@antfu/eslint-config'
 
 export default antfu({
+  // Made by scripts/sort-json-files.js
+  ignores: ['assets/badges'],
   rules: {
     'antfu/consistent-list-newline': 'off',
     'curly': ['error'],

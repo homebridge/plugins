@@ -343,7 +343,8 @@ describe('the labels of the team', () => {
       version: '1.2.0',
       added: true,
     })
-    expect(good.said()).toContain('is now on the list')
+    expect(good.said()).toContain('is now **Certified by Homebridge**')
+    expect(good.said().match(/\[!\[certified-by-homebridge\]/g)).toHaveLength(6)
     expect(good.calls.at(-1)).toEqual(['state', 'closed'])
 
     const bad = setUp(ready)
