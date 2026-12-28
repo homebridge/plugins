@@ -193,7 +193,7 @@ describe('the downloads of the bundles', () => {
       { tag_name: 'other', assets: [] },
     ]
     const fetch = vi.spyOn(globalThis, 'fetch')
-      .mockImplementation(async url => Response.json(url.includes('api.github.com')
+      .mockImplementation(async url => Response.json(new URL(url).hostname === 'api.github.com'
         ? releases
         : { url }))
 
