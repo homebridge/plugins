@@ -129,6 +129,11 @@
     "by": "bwp91",
     "date": "2026-12-28T21:23:10.032Z"
   },
+  "homebridge-appliance-monitor": {
+    "version": "1.27.2",
+    "by": "bwp91",
+    "date": "2026-12-28T23:51:53.867Z"
+  },
   "homebridge-chargecore": {
     "version": "1.0.7",
     "by": "bwp91",
