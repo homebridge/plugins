@@ -168,7 +168,7 @@ jobs:
             try {
               result = JSON.parse(process.env.RESULT);
             } catch {
-              result = { ok: false, error: 'The check failed before it produced a result; a maintainer will look at the workflow log.' };
+              result = { ok: false, error: 'The check did not finish. This is not a problem with your icon.' };
             }
 
             // Ready for review only if the request is valid, and the plugin passed the checks or is verified
@@ -187,7 +187,7 @@ jobs:
               body += (ready
                 ? '### ✅ This icon request is ready for review\n\n'
                 : '### ❌ This icon request needs changes\n\n'
-                  + `> \`${result.plugin}\` has not passed the Homebridge checks yet. Icons are only for plugins that did, so please [ask for the checks](${repoUrl}/issues/new/choose) first.\n\n`)
+                  + `> \`${result.plugin}\` is not certified yet. Icons are only for certified plugins. Did you not ask for that yet? Then open a [Get Certified](${repoUrl}/issues/new?template=5_check-request.yml) request first.\n\n`)
                 + `- **Plugin:** \`${result.plugin}\`\n`
                 + `- **Requested by:** ${result.requester}\n`
                 + `- **Icon:** ${size}\n`
@@ -196,12 +196,12 @@ jobs:
                   : '')
                 + `\n<img src="${result.source}" width="100" height="100" alt="requested icon">\n\n`
                 + (ready
-                  ? 'A maintainer will review the icon. If you change it, this check runs again.'
-                  : 'Once the plugin has passed, comment `/check` to run this check again.');
+                  ? 'Someone from the Homebridge team will look at the icon. You do not need to do anything. If you change the icon, this check runs again.'
+                  : 'When the plugin is certified, comment `/check` on a line by itself to run this check again.');
             } else {
               body += '### ❌ This icon request needs changes\n\n'
                 + `> ${result.error}\n\n`
-                + 'Please edit the issue to fix this; the check runs again when you do. You can also comment `/check` to re-run it.';
+                + 'To fix this, edit the text at the top of this page. The check then runs again by itself. You can also comment `/check` on a line by itself.';
             }
             body += `\n\n<sub>Checked ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · [workflow run](${run})</sub>`;
 

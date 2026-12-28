@@ -13,12 +13,6 @@ name: Icon Approved
 # The untrusted image is downloaded and decoded in the `prepare` job, which has no
 # write access and keeps no git credentials. Only the finished PNG is passed on to
 # the `apply` job that pushes, which checks it again without decoding it.
-#
-# Stage 2 (not yet built): also apply the icon attached to a verification request
-# when a maintainer adds the `verified` label, leaving that issue's closing to the
-# verification flow. scripts/apply-icon-request.js already reads the verification
-# form's "Plugin Icon (Optional)" field, so this needs a second trigger here, not
-# a new script.
 on:
   issues:
     types:
@@ -274,7 +268,7 @@ jobs:
             let body;
             if (!result.ok) {
               body = `The icon could not be added automatically:\n\n> ${result.error}\n\n`
-                + 'Once this is fixed (for example by editing the icon in the issue), a maintainer can add the `icon-approved` label again.\n\n'
+                + 'When this is fixed, for example with another icon in the request, someone from the Homebridge team can approve it again.\n\n'
                 + `[Workflow run](${run})`;
             } else if (result.unchanged) {
               body = `The icon for \`${result.plugin}\` was already up to date; nothing was changed.`;

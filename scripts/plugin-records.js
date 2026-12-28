@@ -215,6 +215,14 @@ const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
 const DOWNLOADS_FILE = 'plugin-downloads.json'
 
+/** Why the plugin is on hold, if it is. Users see this. */
+export function readHold(plugin) {
+  const holds = read(HOLDS_FILE)
+  return Object.hasOwn(holds, plugin)
+    ? holds[plugin].reason
+    : undefined
+}
+
 /** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
 export function readRecords() {
   const records = read(CHECKS_FILE)

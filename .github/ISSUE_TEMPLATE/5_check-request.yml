@@ -2,14 +2,15 @@ name: Get Certified
 description: Ask for the Homebridge checks. A plugin that passes them is Certified by Homebridge.
 title: 'Get Certified: homebridge-'
 labels:
-  - request-check
+  - request-certified
   - pending
 body:
   - type: markdown
     attributes:
       value: >
-        You only do this once. The checks start by themselves and the result is posted here. After that, each new
-        stable version is checked automatically. Only the developer of a plugin can ask for this.
+        You only do this once, and only the developer of a plugin can ask for this. The checks start by themselves, and
+        the result is posted on your request after a few minutes. When the plugin passes, someone from the Homebridge team
+        looks at it before it is certified. After that, each new stable version is checked automatically.
   - type: input
     id: plugin-name
     attributes:

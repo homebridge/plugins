@@ -12,8 +12,8 @@ Information and resources for Homebridge plugins.
 
 Create [an issue](https://github.com/homebridge/plugins/issues/new/choose) to:
 
-- ask for the Homebridge checks for your plugin
-- request an icon for a plugin that passed the checks
+- get your plugin [Certified by Homebridge](#certified-by-homebridge)
+- request an icon for a certified plugin
 - ask to [co-maintain your plugin with Homebridge](#co-maintained-with-homebridge), under the `@homebridge-plugins/` name
 - hand over a plugin that you no longer want to maintain
 - request to maintain an unmaintained plugin listed [here](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins)
@@ -37,7 +37,7 @@ The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certifi
 
 ### For Plugin Developers
 
-Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. After that, each new stable version is checked automatically.
+Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. When the plugin passes the checks, someone from the Homebridge team looks at it before it is certified. After that, each new stable version is checked automatically.
 
 Certified plugins:
 

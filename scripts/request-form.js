@@ -110,5 +110,5 @@ export async function checkRequester(plugin) {
 
   throw new RequestError(`Could not confirm that @${process.env.ISSUE_AUTHOR} develops \`${plugin}\` `
     + `(repository owner: ${owner || 'unknown'}; npm maintainers: ${maintainers.join(', ') || 'none'}). `
-    + 'Only the plugin\'s developer can make this request; a maintainer can also do it.')
+    + 'Only the developer of a plugin can make this request. Are you the developer? Then write that here, and someone from the Homebridge team will look.')
 }

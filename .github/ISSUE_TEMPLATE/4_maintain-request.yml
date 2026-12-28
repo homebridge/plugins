@@ -2,7 +2,7 @@ name: Plugin Maintain Request
 description: Request to maintain a Homebridge plugin that has been listed as unmaintained.
 title: 'Maintain Request: homebridge-'
 labels:
-  - request-maintain
+  - request-maintainer
 body:
   - type: markdown
     attributes:

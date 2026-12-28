@@ -2,7 +2,7 @@ name: Plugin Transfer Request
 description: Co-maintain your plugin with Homebridge under the `@homebridge-plugins/` name, or hand it over.
 title: 'Transfer Request: homebridge-'
 labels:
-  - request-transfer
+  - request-co-maintained
 body:
   - type: markdown
     attributes:

@@ -21,9 +21,7 @@
  *
  * Both write their result as JSON to stdout and to RESULT_FILE when set.
  *
- * It also reads the verification request form's "Plugin Icon (Optional)" field, for
- * stage 2: applying an attached icon when a verification request gets `verified`.
- * The workflow does not trigger on that yet.
+ * It also reads the "Plugin Icon (Optional)" field of the old verification request form.
  */
 
 import { Buffer } from 'node:buffer'

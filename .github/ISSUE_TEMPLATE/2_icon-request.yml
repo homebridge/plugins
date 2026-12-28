@@ -1,5 +1,5 @@
 name: Plugin Icon Request
-description: Request an icon for a plugin that passed the Homebridge checks.
+description: Request an icon for a certified plugin.
 title: 'Plugin Icon Request: homebridge-'
 labels:
   - request-icon
@@ -10,7 +10,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        - The plugin must have **passed the Homebridge checks**, or be verified.
+        - The plugin must be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Plugins that were verified before can also have an icon.
         - Icons can only be requested by the developer of a plugin.
   - type: input
     id: plugin-name

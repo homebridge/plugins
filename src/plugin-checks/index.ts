@@ -148,7 +148,7 @@ class PluginChecks {
     comment += '\n\n### 📋 Next Steps\n\n'
 
     if (this.passed.length && !this.failed.length) {
-      comment += 'All checks passed successfully, nice work! Your plugin and/or icon will now be manually reviewed by the Homebridge team.'
+      comment += 'All checks passed.'
     } else {
       allPassed = false
       comment += '- **Once you have fixed these failures, comment `/check` on this issue to run the checks again — your request will not move forward until the checks are re-run.**\n'

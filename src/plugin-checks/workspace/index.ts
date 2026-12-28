@@ -1286,7 +1286,7 @@ export class CheckHomebridgePlugin {
 
       // High-severity vulnerabilities go to manual review
       if (high > 0) {
-        this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+        this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
       } else {
         this.note('no-high-vulnerabilities', 'pass', 'Security: no high-severity vulnerabilities in dependencies')
       }
@@ -1320,7 +1320,7 @@ export class CheckHomebridgePlugin {
 
             // High-severity vulnerabilities go to manual review
             if (high > 0) {
-              this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies (manual review recommended)`)
+              this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
             } else {
               this.note('no-high-vulnerabilities', 'pass', 'Security: no high-severity vulnerabilities in dependencies')
             }

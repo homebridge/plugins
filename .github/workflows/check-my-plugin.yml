@@ -2,7 +2,8 @@ name: Get Certified
 
 # Runs the checks for a "Get Certified" request: when it is opened, and for each comment with `/check`.
 #
-# An old verification request moves to these checks when someone from the team adds the label `request-check` to it.
+# An old verification request moves to these checks when someone from the team adds the label `request-certified` to it, or
+# when someone comments `/check` on it.
 #
 # The `check` job runs the code of the plugin, so it can only read. The other jobs run on other computers. They only
 # get the files with the result, and check those before they use them.
@@ -21,9 +22,9 @@ jobs:
   start:
     # A new request gets its labels from the form, and that is an event too. So a label only counts on an old request
     if: >-
-      contains(github.event.issue.labels.*.name, 'request-check')
-      && (github.event.action == 'opened'
-      || (github.event.action == 'labeled' && github.event.label.name == 'request-check' && contains(github.event.issue.labels.*.name, 'request-verification'))
+      (contains(github.event.issue.labels.*.name, 'request-certified') || contains(github.event.issue.labels.*.name, 'request-verification'))
+      && ((github.event_name == 'issues' && github.event.action == 'opened')
+      || (github.event.action == 'labeled' && github.event.label.name == 'request-certified' && contains(github.event.issue.labels.*.name, 'request-verification'))
       || (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/check')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -69,7 +70,7 @@ jobs:
           name: report-0
           path: src/plugin-checks/results/
 
-  # Only for a plugin that is on the list already. A new one waits for the label `plugin-approved`
+  # Only for a plugin that is on the list already. A new one waits for the label `certified-approved`
   save:
     needs:
       - start
@@ -103,6 +104,7 @@ jobs:
     needs:
       - start
       - check
+      - save
     if: always() && needs.start.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -122,7 +124,8 @@ jobs:
       - uses: actions/github-script@v9
         env:
           PLUGIN: ${{ needs.start.outputs.plugin }}
+          SAVED: ${{ needs.save.result == 'success' }}
         with:
           script: |
             const { report } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
-            await report({ github, context }, `${process.env.RUNNER_TEMP}/report`, process.env.PLUGIN)
+            await report({ github, context }, `${process.env.RUNNER_TEMP}/report`, process.env.PLUGIN, process.env.SAVED === 'true')

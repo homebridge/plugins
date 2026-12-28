@@ -5,7 +5,7 @@ import path from 'node:path'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { authorize, buildComment, confirm, findReason, findReport, readFork, report, start } from './check-request.js'
+import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start } from './check-request.js'
 
 const BODY = '### Plugin Name\n\nhomebridge-example\n\n### Based On Another Plugin (Optional)\n\nhomebridge-original\n\n### What Is Different (Optional)\n\nAdds fans'
 function bot(body) {
@@ -28,7 +28,7 @@ function makeReport(change = {}) {
   }
 }
 
-function setUp({ labels = ['request-check'], label, action = 'opened', comment, comments = [], permission = 'read', body = BODY } = {}) {
+function setUp({ labels = ['request-certified'], label, action = 'opened', comment, comments = [], permission = 'read', body = BODY } = {}) {
   const calls = []
   const record = name => vi.fn(async (options) => {
     calls.push([name, options.body ?? options.name ?? options.labels ?? options.state ?? options.content])
@@ -212,6 +212,11 @@ describe('starting the checks', () => {
     expect(x.calls).toEqual([
       ['react', 'eyes'],
       ['remove', 'awaiting-final-review'],
+      ['remove', 'awaiting-changes'],
+      [
+        'add',
+        ['pending'],
+      ],
     ])
   })
 
@@ -219,8 +224,8 @@ describe('starting the checks', () => {
     npm('author')
     const x = setUp({
       action: 'labeled',
-      label: 'request-check',
-      labels: ['request-verification', 'request-check', 'awaiting-final-review'],
+      label: 'request-certified',
+      labels: ['request-verification', 'request-certified', 'awaiting-final-review'],
       body: '### Plugin Name\n\nhomebridge-example\n\n### Link To GitHub Repo\n\nhttps://github.com/author/homebridge-example',
     })
     await start(x)
@@ -229,20 +234,105 @@ describe('starting the checks', () => {
       ['remove', 'request-verification'],
       ['remove', 'awaiting-final-review'],
     ])
-    expect(x.said()).toContain('has moved to the new checks. They are running now')
+    expect(x.said()).toMatch(/has moved to the new checks.*\n\nThe checks are running now/)
+  })
+
+  it('moves an old verification request when someone writes `/check` on it', async () => {
+    npm('author')
+    const x = setUp({
+      labels: ['request-verification', 'awaiting-changes'],
+      comment: {
+        id: 1,
+        user: { type: 'User' },
+        body: '/check',
+      },
+    })
+    await start(x)
+    expect(x.outputs.run).toBe('true')
+    expect(x.calls.slice(0, 2)).toEqual([
+      [
+        'add',
+        ['request-certified'],
+      ],
+      ['remove', 'request-verification'],
+    ])
+    expect(x.said()).toContain('has moved to the new checks')
+  })
+
+  it('leaves an old verification request alone for any other comment', async () => {
+    const x = setUp({
+      labels: ['request-verification'],
+      comment: {
+        user: { type: 'User', login: 'author' },
+        body: 'Any news?',
+      },
+    })
+    await start(x)
+    expect(x.calls).toEqual([])
+  })
+
+  it('explains it when `/check` of the author is in a longer line', async () => {
+    const x = setUp({
+      comment: {
+        user: { type: 'User', login: 'author' },
+        body: 'Fixed, /check please',
+      },
+    })
+    await start(x)
+    expect(x.outputs.run).toBe('false')
+    expect(x.said()).toContain('have **not** started')
+    expect(x.calls).toHaveLength(1)
+  })
+
+  it('lets the team start the checks for someone who could not be confirmed', async () => {
+    npm('another')
+    const x = setUp({
+      comment: {
+        id: 1,
+        user: { type: 'User', login: 'helper' },
+        body: '/check',
+      },
+    })
+    x.github.rest.repos.getCollaboratorPermissionLevel = async ({ username }) => ({
+      data: {
+        permission: username === 'helper'
+          ? 'write'
+          : 'read',
+      },
+    })
+    await start(x)
+    expect(x.outputs.run).toBe('true')
+  })
+
+  it.each([
+    ['/check', 'check'],
+    ['`/check`', 'check'],
+    ['Fixed it\r\n  /check\r\n', 'check'],
+    ['I ran `/check` twice', 'unclear'],
+    ['> comment `/check` on a line by itself\n\nThanks!', null],
+    ['> /check', null],
+    ['See https://example.com/check and src/check/index.js, or /check-all', null],
+  ])('reads %j as %s', (body, command) => {
+    expect(readCommand(body)).toBe(command)
   })
 
   it('does not say that the checks of an old request are running when they did not start', async () => {
     npm('another')
     const x = setUp({
       action: 'labeled',
-      label: 'request-check',
-      labels: ['request-verification', 'request-check', 'awaiting-final-review'],
+      label: 'request-certified',
+      labels: ['request-verification', 'request-certified', 'awaiting-final-review'],
     })
     await start(x)
     expect(x.outputs.run).toBe('false')
-    expect(x.calls.map(([name]) => name)).toEqual(['remove', 'remove', 'comment', 'add'])
-    expect(x.said()).toContain('has moved to the new checks.\n\nThe checks did not start')
+    expect(x.calls.map(([name]) => name)).toEqual([
+      'remove',
+      'remove',
+      'remove',
+      'comment',
+      'add',
+    ])
+    expect(x.said()).toMatch(/has moved to the new checks.*\n\nThe checks did not start/)
     expect(x.said()).not.toContain('running now')
   })
 
@@ -290,7 +380,12 @@ describe('starting the checks', () => {
     const x = setUp()
     await start(x)
     expect(x.outputs.run).toBe('false')
-    expect(x.said()).toContain('Only the plugin\'s developer')
+    expect(x.said()).toContain('Only the developer of a plugin')
+    expect(x.calls).toContainEqual(['remove', 'pending'])
+    expect(x.calls).toContainEqual([
+      'add',
+      ['awaiting-changes'],
+    ])
   })
 
   it.each([
@@ -348,6 +443,61 @@ describe('showing the result', () => {
     expect(calls.find(x => x[0] === 'add')?.[1][0]).toBe(label)
   })
 
+  it('says that a person looks at a new plugin, and not that it is certified', () => {
+    const text = buildComment(makeReport(), '', { listed: false })
+    expect(text).toContain('not certified yet')
+    expect(text).toContain('looks at each new plugin first')
+  })
+
+  it('does not say that a version is certified when the plugin is on hold, or when it was not saved', () => {
+    const held = buildComment(makeReport(), '', { listed: true, hold: 'It deletes accessories' })
+    expect(held).toContain('still on hold:\n\n> It deletes accessories')
+    expect(held).not.toContain('is certified')
+    const lost = buildComment(makeReport(), '', { listed: true, saved: false })
+    expect(lost).toContain('could not be saved')
+    expect(lost).not.toContain('is certified')
+  })
+
+  it.each([
+    [true, true],
+    [false, false],
+  ])('closes the request of a plugin on the list that passed, when it was saved: %s', async (saved, closed) => {
+    const plugin = '@homebridge-plugins/homebridge-noip'
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-listed-'))
+    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport({ plugin })))
+    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
+    const x = setUp()
+    await report(x, folder, plugin, saved)
+    expect(x.calls.some(([name, state]) => name === 'state' && state === 'closed')).toBe(closed)
+  })
+
+  it('asks the team to look when a plugin on hold passed', async () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-hold-'))
+    const before = process.cwd()
+    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport()))
+    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
+    for (const [file, data] of Object.entries({
+      'plugin-checks.json': { 'homebridge-example': {} },
+      'plugin-holds.json': {
+        'homebridge-example': { reason: 'It deletes accessories' },
+      },
+    })) {
+      fs.writeFileSync(path.join(folder, file), JSON.stringify(data))
+    }
+    process.chdir(folder)
+    try {
+      const x = setUp()
+      await report(x, folder, 'homebridge-example', true)
+      expect(x.said()).toContain('still on hold')
+      expect(x.calls).toContainEqual([
+        'add',
+        ['awaiting-final-review'],
+      ])
+    } finally {
+      process.chdir(before)
+    }
+  })
+
   it('says so when there is no result, or one of another plugin', async () => {
     expect((await run()).said()).toContain('did not finish')
     expect((await run(makeReport({ plugin: 'homebridge-other' }))).said()).toContain('did not finish')
@@ -359,9 +509,9 @@ describe('the labels of the team', () => {
     bot(buildComment(makeReport(), '', { listed: false })),
   ]
   const ready = {
-    label: 'plugin-approved',
+    label: 'certified-approved',
     action: 'labeled',
-    labels: ['request-check', 'awaiting-final-review'],
+    labels: ['request-certified', 'awaiting-final-review'],
     comments,
   }
 
@@ -377,13 +527,13 @@ describe('the labels of the team', () => {
     await authorize(x)
     expect(x.outputs.command).toBe('')
     expect(x.core.setFailed).toHaveBeenCalled()
-    expect(x.calls).toContainEqual(['remove', 'plugin-approved'])
+    expect(x.calls).toContainEqual(['remove', 'certified-approved'])
   })
 
   it('refuses while a new check is running, or after a problem', async () => {
     const x = setUp({
       ...ready,
-      labels: ['request-check'],
+      labels: ['request-certified'],
       permission: 'write',
     })
     await authorize(x)
@@ -422,6 +572,8 @@ describe('the labels of the team', () => {
     })
     expect(good.said()).toContain('is now **Certified by Homebridge**')
     expect(good.said().match(/\[!\[certified-by-homebridge\]/g)).toHaveLength(6)
+    // We send no message about new versions, so do not promise one
+    expect(good.said()).not.toMatch(/hear from us|let you know/)
     expect(good.calls.at(-1)).toEqual(['state', 'closed'])
 
     const bad = setUp(ready)

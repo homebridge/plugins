@@ -175,7 +175,7 @@ describe('formatLevels', () => {
 
     expect(text).toMatch(/^### 🔴 Problem found\n\nChecked version: `1\.2\.3`/)
     expect(text).toContain('**Must be fixed**\n\n- licence message')
-    expect(text).toContain('do anything**\n\n- no-secret-files message')
+    expect(text).toContain('look at this later, when the points above are fixed**\n\n- no-secret-files message')
     expect(text).toContain('**Warnings that users will see**\n\n- not-archived message')
   })
 

@@ -2,10 +2,10 @@ name: Plugin Decision
 
 # The team decides about a "Get Certified" request with a label:
 #
-#   plugin-approved  Puts the plugin on the list and closes the request. It accepts the points that the latest check left
-#                    to a person, so the same points in the same files do not stop the next version.
-#   plugin-on-hold   Stops the plugin, whatever the checks say. Users see the reason: what the same person wrote after
-#                    "Reason:" in a comment, or else a general sentence. Removing the label ends it.
+#   certified-approved  Puts the plugin on the list and closes the request. It accepts the points that the latest
+#                       check left to a person, so the same points in the same files do not stop the next version.
+#   plugin-on-hold      Stops the plugin, whatever the checks say. Users see the reason: what the same person wrote after
+#                       "Reason:" in a comment, or else a general sentence. Removing the label ends it.
 #
 # A plugin without a request can be stopped with the "Run workflow" button.
 on:
@@ -37,8 +37,8 @@ jobs:
   authorize:
     if: >-
       github.event_name == 'issues'
-      && contains(github.event.issue.labels.*.name, 'request-check')
-      && (github.event.label.name == 'plugin-on-hold' || (github.event.label.name == 'plugin-approved' && github.event.action == 'labeled'))
+      && contains(github.event.issue.labels.*.name, 'request-certified')
+      && (github.event.label.name == 'plugin-on-hold' || (github.event.label.name == 'certified-approved' && github.event.action == 'labeled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

@@ -1,5 +1,5 @@
 name: Homebridge Plugin Checks
-description: Check if a Homebridge plugin meets the minimum requirements for the Homebridge Verified program.
+description: Check if a Homebridge plugin meets the requirements to be Certified by Homebridge.
 inputs:
   token:
     description: GITHUB_TOKEN or a repo scoped PAT.

@@ -3,9 +3,9 @@
  *
  * All that a person has to do is add a label:
  *
- *   plugin-approved  Puts the plugin on the list, with the result of the latest check
- *   plugin-on-hold   Stops the plugin. Removing the label ends that
- *   request-check    Moves an old verification request to these checks
+ *   certified-approved  Puts the plugin on the list, with the result of the latest check
+ *   plugin-on-hold      Stops the plugin. Removing the label ends that
+ *   request-certified   Moves an old verification request to these checks. `/check` on that request does the same
  *
  * The result of a check is kept in the comment that shows it, so an approval is always about what the comment says.
  */
@@ -16,19 +16,21 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { badgeMarkdown } from './badges.js'
-import { readRecords, readReport } from './plugin-records.js'
+import { readHold, readRecords, readReport } from './plugin-records.js'
 import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const MARKER = '<!-- plugin-check '
 const MAX_COMMENT = 60_000
 const MAX_FORK_NOTE = 140
-const MOVED = 'Homebridge now checks plugins automatically, in place of the old verification. This request has moved to the new checks.'
+const REPO = 'https://github.com/homebridge/plugins'
+const AGAIN = 'comment `/check` on a line by itself'
+const MOVED = `Homebridge now [checks plugins automatically](${REPO}/wiki/Certified-by-Homebridge#why-we-changed). This replaces the old verification by hand. Your request has moved to the new checks, so you do not need to open a new one.`
 const DEFAULT_REASON = 'The Homebridge team is looking at a problem with this plugin.'
 
 const LABELS = {
-  request: 'request-check',
+  request: 'request-certified',
   oldRequest: 'request-verification',
-  approved: 'plugin-approved',
+  approved: 'certified-approved',
   hold: 'plugin-on-hold',
   review: 'awaiting-final-review',
   changes: 'awaiting-changes',
@@ -53,11 +55,35 @@ export function readFork(body) {
 }
 
 function badges(plugin) {
-  return `You can add one of these badges to your README. It always shows the result of the newest version, so you only add it once:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}`
+  return `<details>\n<summary>Show it in your README with a badge</summary>\n\nA badge always shows the result of the newest version, so you only add it once. There are three styles:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}\n\n</details>`
+}
+
+/** What happens now, and who has to do something. */
+function nextStep({ plugin, result }, { listed, hold, saved = true }) {
+  if (result === 'failed') {
+    return `**What to do now**\n\n1. Fix the points under "Must be fixed".\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
+      ? '\n\nNew versions are also checked automatically, but that can take some hours.'
+      : ''}\n\nDo you have a question, or is a result wrong? Write it here.`
+  }
+  if (result === 'unfinished') {
+    return `To try again, ${AGAIN}. Does it happen again? Then tell us here.`
+  }
+  if (result === 'needs-person') {
+    return 'Someone from the Homebridge team will look at the points above, and then answer here. You do not need to do anything.'
+  }
+  if (!listed) {
+    return 'The plugin is not certified yet. Someone from the Homebridge team looks at each new plugin first, and then answers here. You do not need to do anything.'
+  }
+  if (hold) {
+    return `This version passed the checks, but the plugin is still on hold:\n\n> ${hold}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
+  }
+  return saved
+    ? `This version is certified, so this request is done. You do not need to do anything.\n\n${badges(plugin)}`
+    : `This version passed the checks, but the result could not be saved. This is not a problem with the plugin. To try again, ${AGAIN}.`
 }
 
 /** The comment with the result. The text can hold output of the plugin, so what is kept always goes before it. */
-export function buildComment(report, text, { listed, fork = {} }) {
+export function buildComment(report, text, { fork = {}, ...options }) {
   const findings = list => list.map(({ check, where }) => ({
     check,
     ...(where && { where }),
@@ -72,16 +98,8 @@ export function buildComment(report, text, { listed, fork = {} }) {
     warnings: findings(report.warnings),
     ...fork,
   })).toString('base64')
-  const next = {
-    'passed': listed
-      ? `This version is now certified. You do not need to do anything.\n\n<details>\n<summary>Show it in your README with a badge</summary>\n\n${badges(report.plugin)}\n\n</details>`
-      : 'Someone from the team will have a look at the plugin and then add it. You do not need to do anything.',
-    'needs-person': 'Someone from the team will look at the points above. You do not need to do anything.',
-    'failed': 'When this is fixed and the new version is on npm, comment `/check` on a line by itself to check it again.',
-    'unfinished': 'Comment `/check` on a line by itself to try again.',
-  }[report.result]
   const start = `${MARKER}${kept} -->\n## \`${report.plugin}\`\n\n`
-  const end = `\n\n---\n\n${next}`
+  const end = `\n\n---\n\n${nextStep(report, options)}`
   const room = MAX_COMMENT - start.length - end.length
   if (room < 0) {
     throw new RequestError('The result is too long for a comment.')
@@ -141,35 +159,71 @@ async function canWrite(github, repo, username) {
   }
 }
 
+/** What a comment asks for. An answer by email repeats our own text after `>`, so that does not count. */
+export function readCommand(body) {
+  const text = body.replace(/\r/g, '').split('\n').filter(x => !x.trimStart().startsWith('>')).join('\n')
+  if (/^[\t ]*(`?)\/check\1[\t ]*$/m.test(text)) {
+    return 'check'
+  }
+  return /(?:^|[\s"'(`])\/check(?![\w/-])/.test(text)
+    ? 'unclear'
+    : null
+}
+
 /** Decides if the checks have to run for a new issue or comment, and for which plugin. */
 export async function start({ github, context, core }) {
   core.setOutput('run', 'false')
   const { issue, comment } = context.payload
-  if (issue.pull_request || !labelsOf(context).includes(LABELS.request)) {
+  const labels = labelsOf(context)
+  // Someone from the team added the new label to an old request, or someone wrote `/check` on it
+  const moved = labels.includes(LABELS.oldRequest)
+  if (issue.pull_request || !(labels.includes(LABELS.request) || (moved && comment))) {
     return
   }
-  if (comment && (comment.user.type === 'Bot' || !/^[\t ]*\/check[\t ]*$/m.test(comment.body.replace(/\r/g, '')))) {
-    return
+  const target = issueOf(context)
+  if (comment) {
+    const command = comment.user.type === 'Bot'
+      ? null
+      : readCommand(comment.body)
+    if (command === 'unclear' && comment.user.login === issue.user.login) {
+      await github.rest.issues.createComment({
+        ...target,
+        body: 'Do you want to check the plugin again? The checks have **not** started, as `/check` was in a longer line.\n\nPlease add a new comment with only `/check`.',
+      })
+    }
+    if (command !== 'check') {
+      return
+    }
   }
 
-  const target = issueOf(context)
-  const moved = context.payload.action === 'labeled'
   if (moved) {
-    // Without the old label, `/check` no longer starts the old checks
+    if (!labels.includes(LABELS.request)) {
+      await github.rest.issues.addLabels({
+        ...target,
+        labels: [LABELS.request],
+      })
+    }
     await removeLabel(github, target, LABELS.oldRequest)
   }
   try {
     const plugin = getPluginName(issue.body ?? '')
     process.env.ISSUE_AUTHOR = issue.user.login
-    process.env.AUTHOR_IS_MAINTAINER = String(await canWrite(github, context.repo, issue.user.login))
+    // With `/check`, the team can also start the checks for someone who could not be confirmed as the developer
+    process.env.AUTHOR_IS_MAINTAINER = String(await canWrite(github, context.repo, issue.user.login)
+      || (!!comment && await canWrite(github, context.repo, comment.user.login)))
     await checkRequester(plugin)
     if (comment) {
       await github.rest.reactions.createForIssueComment({ ...context.repo, comment_id: comment.id, content: 'eyes' })
     }
     // An approval must wait for the new result
     await removeLabel(github, target, LABELS.review)
+    await removeLabel(github, target, LABELS.changes)
+    await github.rest.issues.addLabels({
+      ...target,
+      labels: [LABELS.pending],
+    })
     if (moved) {
-      await github.rest.issues.createComment({ ...target, body: `${MOVED} They are running now, and you do not need to do anything.` })
+      await github.rest.issues.createComment({ ...target, body: `${MOVED}\n\nThe checks are running now. The result comes here after a few minutes.` })
     }
     core.setOutput('plugin', plugin)
     core.setOutput('run', 'true')
@@ -177,14 +231,13 @@ export async function start({ github, context, core }) {
     if (!(e instanceof RequestError)) {
       throw e
     }
-    if (moved) {
-      await removeLabel(github, target, LABELS.review)
-    }
+    await removeLabel(github, target, LABELS.review)
+    await removeLabel(github, target, LABELS.pending)
     await github.rest.issues.createComment({
       ...target,
       body: `${moved
         ? `${MOVED}\n\n`
-        : ''}The checks did not start:\n\n> ${e.message}\n\nWhen this is fixed, comment \`/check\` on a line by itself.`,
+        : ''}The checks did not start:\n\n> ${e.message}\n\nIs something in the request not right? Edit the text at the top of this page. Then ${AGAIN}.`,
     })
     await github.rest.issues.addLabels({
       ...target,
@@ -198,8 +251,9 @@ async function postResult(github, issue, report, text, options) {
     ...issue,
     body: buildComment(report, text, options),
   })
-  const asks = report.result === 'needs-person' || (report.result === 'passed' && !options.listed)
+  const asks = report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold))
   if (report.result === 'unfinished') {
+    // `pending` stays, so the team can see that there is no result
     return
   }
   await removeLabel(github, issue, LABELS.pending)
@@ -219,11 +273,13 @@ async function postResult(github, issue, report, text, options) {
   if (asks) {
     // A plugin on the list has a closed request. Open it, so the team sees that it needs them
     await github.rest.issues.update({ ...issue, state: 'open' })
+  } else if (report.result === 'passed' && options.saved !== false) {
+    await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' })
   }
 }
 
-/** Shows the result of the checks on the request. `folder` holds what the checks saved. */
-export async function report({ github, context }, folder, plugin) {
+/** Shows the result of the checks on the request. `folder` holds what the checks wrote, `saved` is false when that is not on the list. */
+export async function report({ github, context }, folder, plugin, saved) {
   const issue = issueOf(context)
   let result
   try {
@@ -232,12 +288,14 @@ export async function report({ github, context }, folder, plugin) {
   if (result?.plugin !== plugin) {
     await github.rest.issues.createComment({
       ...issue,
-      body: 'The checks did not finish. This is not a problem with the plugin.\n\nComment `/check` on a line by itself to try again.',
+      body: `The checks did not finish. This is not a problem with the plugin.\n\nTo try again, ${AGAIN}. Does it happen again? Then tell us here.`,
     })
     return
   }
   await postResult(github, issue, result, fs.readFileSync(path.join(folder, 'report.md'), 'utf8'), {
     listed: Object.hasOwn(readRecords(), plugin),
+    hold: readHold(plugin),
+    saved,
     fork: readFork(context.payload.issue.body),
   })
 }
@@ -251,7 +309,10 @@ export async function reportChanges({ github, context, core }, folder, changes) 
     try {
       const saved = readReport(JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')))
       const text = fs.readFileSync(path.join(folder, path.dirname(file), 'report.md'), 'utf8')
-      await postResult(github, { ...context.repo, issue_number: issue }, saved, text, { listed: true })
+      await postResult(github, { ...context.repo, issue_number: issue }, saved, text, {
+        listed: true,
+        hold: readHold(plugin),
+      })
     } catch (e) {
       // One closed or locked request must not stop the others
       core.warning(`${plugin}: could not comment on #${issue}: ${e.message}`)
@@ -306,7 +367,9 @@ export async function confirm({ github, context }, command, result) {
   if (!result?.ok) {
     await github.rest.issues.createComment({
       ...issue,
-      body: `This could not be saved:\n\n> ${result?.error ?? 'The workflow stopped too early; see its log.'}`,
+      body: `This could not be saved:\n\n> ${result?.error ?? 'The workflow stopped too early; see its log.'}${context.payload.action === 'labeled'
+        ? `\n\nThe label \`${label.name}\` is gone again. When this is solved, someone from the team can add it once more.`
+        : ''}`,
     })
     if (context.payload.action === 'labeled') {
       await removeLabel(github, issue, label.name)
@@ -317,10 +380,10 @@ export async function confirm({ github, context }, command, result) {
   const { plugin, version, reason } = result
   const body = {
     approve: result.added
-      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. You only hear from us here when something needs your attention.\n\n${badges(plugin)}`
-      : `Version ${version} of \`${plugin}\` is approved. The Homebridge UI shows this within a day, from v5.31.1.`,
-    hold: `\`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}`,
-    unhold: `\`${plugin}\` is no longer on hold.`,
+      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. The shield in the Homebridge UI and the badge always show the latest result. Do they show a problem? Then ${AGAIN} here, and you get the details.\n\n**What you can do now**\n\n- Ask for your own [icon](${REPO}/issues/new?template=2_icon-request.yml) in the Homebridge UI.\n- Show a [Donate heart](https://github.com/homebridge/homebridge/wiki/Donation-Links) in the Homebridge UI.\n- Ask us to [co-maintain](${REPO}/wiki/Co-maintained-with-Homebridge) the plugin with you.\n- Talk to other developers in \`#plugin-development\` on the [Homebridge Discord](https://discord.gg/A7nCjbz).\n\n${badges(plugin)}`
+      : `Version ${version} of \`${plugin}\` is now certified. The Homebridge UI shows this within a day, from v5.31.1.`,
+    hold: `\`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}\n\nIs the problem solved, or do you have a question? Write it here, and someone from the Homebridge team will look.`,
+    unhold: `\`${plugin}\` is no longer on hold. The Homebridge UI shows the result of the checks again.`,
   }[command]
   await github.rest.issues.createComment({ ...issue, body })
   if (command === 'approve') {

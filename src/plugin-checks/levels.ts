@@ -229,7 +229,9 @@ export function formatLevels(
   }
 
   add('Must be fixed', report.mustFix.map(describe))
-  add('A person from the team will look at this. You do not need to do anything', report.needsPerson.map(describe))
+  add(report.result === 'failed'
+    ? 'A person from the team will look at this later, when the points above are fixed'
+    : 'A person from the team will look at this', report.needsPerson.map(describe))
   add('Could not be checked. This is not a problem with the plugin', report.result === 'failed'
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
