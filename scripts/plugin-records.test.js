@@ -201,13 +201,13 @@ describe('choosing what to check', () => {
       'new-version': '1.1.0',
       'never-checked': '1.0.0',
     }
-    expect(choosePlugins(records, latest, 10, now)).toEqual([
+    expect(choosePlugins(records, latest, 10, now, 1)).toEqual([
       'new-version',
       'never-checked',
       'oldest',
       'old',
     ])
-    expect(choosePlugins(records, latest, 1, now)).toEqual(['new-version'])
+    expect(choosePlugins(records, latest, 1, now, 1)).toEqual(['new-version'])
   })
 
   it('takes all plugins again after a new check, until each has a result with that number', () => {
