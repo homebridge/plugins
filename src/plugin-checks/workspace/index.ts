@@ -124,6 +124,7 @@ interface TestResults {
   configSchema: ConfigSchema | null
   // `os` of the package.json. Empty when it has none
   supportedSystems: string[]
+  supportedProcessors: string[]
   // Which GitHub repository the action should check. The checks themselves run
   // outside this container, so no token is ever handed to the plugin's code
   gitHub?: {
@@ -187,13 +188,15 @@ interface HttpRequest {
   scenario: string
 }
 
-/** `os` of a package.json: a list of names, or of names with a `!` before them for what does not work. */
-export function supportsLinux(systems: string[]): boolean {
-  return !systems.includes('!linux') && (systems.includes('linux') || systems.every(x => x.startsWith('!')))
+/** `os` or `cpu` of a package.json: a list of names, or of names with a `!` before them for what does not work. */
+export function supports(list: string[], name: string): boolean {
+  return !list.includes(`!${name}`) && (list.includes(name) || list.every(x => x.startsWith('!')))
 }
 
 export class CheckHomebridgePlugin {
   private static readonly CONSTANTS = {
+    // What a setting gets when its name does not say what it needs
+    TEST_VALUE: 'test-value',
     URLS: {
       NODE_DIST: 'https://nodejs.org/dist/index.json',
       NPM_REGISTRY: 'https://registry.npmjs.org',
@@ -241,6 +244,7 @@ export class CheckHomebridgePlugin {
   private gitHubDirectory = ''
   private configSchema: ConfigSchema | null = null
   private supportedSystems: string[] = []
+  private supportedProcessors: string[] = []
   private allHttpRequests: HttpRequest[] = []
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
@@ -386,6 +390,7 @@ export class CheckHomebridgePlugin {
     this.packageVersion = read.version
     this.configSchema = read.configSchema
     this.supportedSystems = read.supportedSystems
+    this.supportedProcessors = read.supportedProcessors
 
     await this.createTestArea()
     await this.install()
@@ -405,6 +410,19 @@ export class CheckHomebridgePlugin {
       console.log('Tested Runtime Behavior', this.failed.length)
     } else {
       console.log(`Skipping runtime tests due to ${failures} earlier test failures`)
+    }
+  }
+
+  private collectDiskWrites(writes: unknown): void {
+    // A setting for a folder gets our own text, so then it is not the choice of the plugin to write there
+    const fromSetting = join(this.testPath, CheckHomebridgePlugin.CONSTANTS.TEST_VALUE)
+    for (const write of Array.isArray(writes)
+      ? writes
+      : []) {
+      const path = write?.path
+      if (typeof path === 'string' && path !== fromSetting && !path.startsWith(`${fromSetting}/`)) {
+        this.diskWritePaths.add(path)
+      }
     }
   }
 
@@ -581,10 +599,13 @@ export class CheckHomebridgePlugin {
 
   private noteFailedInstall(message: string): void {
     const systems = this.supportedSystems
-    if (supportsLinux(systems)) {
-      this.fail('installs', message)
-    } else {
+    const processors = this.supportedProcessors
+    if (!supports(systems, 'linux')) {
       this.cannotRunHere(message, `os: ${systems.join(', ')}`, `Installation: the plugin does not support Linux, as \`os\` in \`package.json\` is \`${JSON.stringify(systems)}\`.`)
+    } else if (!supports(processors, process.arch)) {
+      this.cannotRunHere(message, `cpu: ${processors.join(', ')}`, `Installation: the plugin does not support \`${process.arch}\` processors, as \`cpu\` in \`package.json\` is \`${JSON.stringify(processors)}\`.`)
+    } else {
+      this.fail('installs', message)
     }
   }
 
@@ -598,6 +619,7 @@ export class CheckHomebridgePlugin {
       }
 
       this.supportedSystems = [packageJSON.os ?? []].flat().filter(x => typeof x === 'string')
+      this.supportedProcessors = [packageJSON.cpu ?? []].flat().filter(x => typeof x === 'string')
 
       await this.validateLicence(packageJSON)
       this.validateHomepage(packageJSON)
@@ -1579,6 +1601,7 @@ export class CheckHomebridgePlugin {
       pluginAlias: this.configSchema?.pluginAlias ?? '',
       configSchema: this.configSchema,
       supportedSystems: this.supportedSystems,
+      supportedProcessors: this.supportedProcessors,
       gitHub: this.gitHubRepo && this.gitHubAuthor
         ? {
             author: this.gitHubAuthor,
@@ -1647,13 +1670,7 @@ export class CheckHomebridgePlugin {
       }
 
       // Collect writes outside the Homebridge storage directory
-      if (result && Array.isArray(result.diskWrites)) {
-        for (const w of result.diskWrites) {
-          if (w && typeof w.path === 'string') {
-            this.diskWritePaths.add(w.path)
-          }
-        }
-      }
+      this.collectDiskWrites(result?.diskWrites)
     }
 
     // After all initial tests, run network failure test if HTTP requests were detected
@@ -2414,7 +2431,7 @@ export class CheckHomebridgePlugin {
     if (propName.toLowerCase().includes('token') || propName.toLowerCase().includes('key')) {
       return 'test-api-key-12345'
     }
-    return 'test-value'
+    return CheckHomebridgePlugin.CONSTANTS.TEST_VALUE
   }
 
   /**

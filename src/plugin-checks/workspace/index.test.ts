@@ -8,7 +8,7 @@ import fs from 'fs-extra'
 import { request } from 'undici'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CheckHomebridgePlugin, supportsLinux } from './index.ts'
+import { CheckHomebridgePlugin, supports } from './index.ts'
 
 vi.mock('undici', () => ({
   request: vi.fn(),
@@ -665,24 +665,33 @@ describe('the findings for the three levels', () => {
       false,
     ],
   ])('knows if a plugin for %j works on Linux', (systems, works) => {
-    expect(supportsLinux(systems)).toBe(works)
+    expect(supports(systems, 'linux')).toBe(works)
   })
 
   it.each([
     [
       'any',
       [],
+      [],
       { installs: 'problem' },
     ],
     [
       'Mac',
       ['darwin'],
+      [],
       { 'runs-here': 'problem' },
     ],
-  ])('only blames a plugin for %s computers when it could have been installed here', (_name, systems, expected) => {
+    [
+      'other',
+      ['linux'],
+      [`!${process.arch}`],
+      { 'runs-here': 'problem' },
+    ],
+  ])('only blames a plugin for %s computers when it could have been installed here', (_name, systems, processors, expected) => {
     const { checker, outcomes, clean } = checkerFor()
     clean()
     checker.supportedSystems = systems
+    checker.supportedProcessors = processors
     checker.noteFailedInstall('Installation: failed to install [1]')
 
     expect(outcomes()).toEqual(expected)
@@ -690,14 +699,34 @@ describe('the findings for the three levels', () => {
     expect(checker.failed).toEqual(['Installation: failed to install [1]'])
   })
 
+  it('does not blame a plugin for writing to the folder that our settings gave it', () => {
+    const { checker, clean } = checkerFor()
+    clean()
+    checker.testPath = '/workspace/test-area'
+    checker.collectDiskWrites([
+      '/workspace/test-area/test-value',
+      '/workspace/test-area/test-value/spec',
+      '/workspace/test-area/test-value-2',
+      '/etc/test-value',
+    ].map(path => ({ path })))
+    checker.collectDiskWrites(undefined)
+
+    expect([...checker.diskWritePaths]).toEqual(['/workspace/test-area/test-value-2', '/etc/test-value'])
+  })
+
   it('reads which systems the plugin supports', async () => {
     const { checker, clean } = checkerFor({
-      'package.json': { os: 'darwin', engines: {} },
+      'package.json': {
+        os: 'darwin',
+        cpu: ['x64'],
+        engines: {},
+      },
     })
     await checker.testPackageJson()
     clean()
 
     expect(checker.supportedSystems).toEqual(['darwin'])
+    expect(checker.supportedProcessors).toEqual(['x64'])
   })
 
   it.each([
