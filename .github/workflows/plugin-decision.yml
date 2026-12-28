@@ -1,6 +1,6 @@
 name: Plugin Decision
 
-# The team decides about a "Check My Plugin" request with a label:
+# The team decides about a "Get Certified" request with a label:
 #
 #   plugin-approved  Puts the plugin on the list and closes the request. It accepts the points that the latest check left
 #                    to a person, so the same points in the same files do not stop the next version.

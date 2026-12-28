@@ -1,6 +1,6 @@
-name: Check My Plugin
+name: Get Certified
 
-# Runs the checks for a "Check My Plugin" request: when it is opened, and for each comment with `/check`.
+# Runs the checks for a "Get Certified" request: when it is opened, and for each comment with `/check`.
 #
 # An old verification request moves to these checks when someone from the team adds the label `request-check` to it.
 #

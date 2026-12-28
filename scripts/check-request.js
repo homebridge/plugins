@@ -1,5 +1,5 @@
 /**
- * The steps of the "Check my plugin" workflows that talk to GitHub. `actions/github-script` runs them.
+ * The steps of the "Get Certified" workflows that talk to GitHub. `actions/github-script` runs them.
  *
  * All that a person has to do is add a label:
  *

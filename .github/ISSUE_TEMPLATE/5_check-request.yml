@@ -1,6 +1,6 @@
-name: Check My Plugin
-description: Ask for the Homebridge checks, so that the Homebridge UI can show that your plugin passed them.
-title: 'Check: homebridge-'
+name: Get Certified
+description: Ask for the Homebridge checks. A plugin that passes them is Certified by Homebridge.
+title: 'Get Certified: homebridge-'
 labels:
   - request-check
   - pending

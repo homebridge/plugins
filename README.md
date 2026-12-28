@@ -35,7 +35,7 @@ The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certifi
 
 ### For Plugin Developers
 
-Open a [Check My Plugin](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. After that, each new stable version is checked automatically.
+Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. After that, each new stable version is checked automatically.
 
 Certified plugins:
 
