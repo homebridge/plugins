@@ -169,6 +169,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:48:00.841Z"
   },
+  "homebridge-koolnova": {
+    "version": "1.4.3",
+    "by": "bwp91",
+    "date": "2026-12-28T21:33:30.526Z"
+  },
   "homebridge-lg-thinq-system-boiler": {
     "version": "0.1.4",
     "by": "bwp91",
