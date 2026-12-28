@@ -4,6 +4,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:18.652Z"
   },
+  "@chazepps/homebridge-hejhome": {
+    "version": "4.0.4",
+    "by": "bwp91",
+    "date": "2026-12-28T22:55:24.774Z"
+  },
   "@dylannlaw/homebridge-daikin-air-purifier": {
     "version": "2.1.5",
     "by": "bwp91",
