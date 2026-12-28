@@ -184,6 +184,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:05:29.951Z"
   },
+  "homebridge-stadler-form-noah": {
+    "version": "0.1.9",
+    "by": "bwp91",
+    "date": "2026-12-28T20:51:22.500Z"
+  },
   "homebridge-tado-x-heating-override-switch": {
     "version": "0.2.8",
     "by": "bwp91",
