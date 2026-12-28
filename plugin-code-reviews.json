@@ -9,6 +9,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:47:56.572Z"
   },
+  "@homebridge-plugins/homebridge-meross": {
+    "version": "10.23.1",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:06.534Z"
+  },
   "@homebridge-plugins/homebridge-resideo": {
     "version": "3.3.0",
     "by": "bwp91",
