@@ -15,7 +15,7 @@ describe('the text of a badge', () => {
       },
     ],
     [
-      'certified',
+      'certified, with a warning',
       {
         check: { ok: true },
         warn: ['archived'],
@@ -51,17 +51,50 @@ describe('the text of a badge', () => {
     expect(describeBadge(plugin).message).toBe(message)
   })
 
-  it('only has the colour of Homebridge when the plugin is certified', () => {
-    const color = plugin => describeBadge(plugin).color
-    expect(new Set([
-      color({
+  it.each([
+    [
+      'certified',
+      {
         check: { ok: true },
-      }),
-      color({
+      },
+    ],
+    [
+      'warning',
+      {
+        check: { ok: true },
+        warn: ['security'],
+      },
+    ],
+    [
+      'warning',
+      {
+        check: {},
+        warn: ['security'],
+      },
+    ],
+    // A problem is worse than a warning
+    [
+      'problem-found',
+      {
         check: { ok: false },
-      }),
-      color({}),
-    ]).size).toBe(3)
+        warn: ['old'],
+      },
+    ],
+    [
+      'problem-found',
+      {
+        check: { ok: true },
+        hold: 'It breaks Homebridge.',
+        warn: ['held'],
+      },
+    ],
+    [
+      'not-checked',
+      {},
+    ],
+  ])('has the colour of the shield "%s" for %j', (shield, plugin) => {
+    const svg = fs.readFileSync(path.join(import.meta.dirname, `../assets/shields/${shield}.svg`), 'utf8')
+    expect(svg).toContain(`fill="${describeBadge(plugin).color}"`)
   })
 })
 
@@ -112,7 +145,7 @@ describe('the files of the badges', () => {
         schemaVersion: 1,
         label: 'homebridge',
         message: 'certified',
-        color: '#491F59',
+        color: '#4caf50',
       })
   })
 })

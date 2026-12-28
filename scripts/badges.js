@@ -10,18 +10,28 @@ import { PLUGIN_NAME } from './request-form.js'
 
 const LINK = 'https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge'
 const DATA = 'https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges'
-const PURPLE = '#491F59'
-const RED = '#C62828'
-const GREY = '#6C757D'
+// The colours of the shields in `assets/shields`, which are those of the Homebridge UI
+const GREEN = '#4caf50'
+const ORANGE = '#ff9800'
+const RED = '#d32f2f'
+const GREY = '#999'
 
 /** What a badge says. `plugin` is what the Homebridge UI gets, so the badge and the shield there always agree. */
-export function describeBadge({ check, hold }) {
+export function describeBadge({ check, hold, warn }) {
+  const isWarning = !!warn?.length
   const [message, color] = hold
     ? ['on hold', RED]
     : {
-        true: ['certified', PURPLE],
+        true: isWarning
+          ? ['certified, with a warning', ORANGE]
+          : ['certified', GREEN],
         false: ['not certified', RED],
-      }[check?.ok] ?? ['not certified yet', GREY]
+      }[check?.ok] ?? [
+        'not certified yet',
+        isWarning
+          ? ORANGE
+          : GREY,
+      ]
   return {
     schemaVersion: 1,
     label: 'homebridge',
