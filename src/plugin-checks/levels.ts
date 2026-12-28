@@ -4,11 +4,10 @@ import type { CheckId, Finding, Outcome } from './workspace/findings.js'
  * How much a problem matters:
  * - `must`: the plugin does not pass
  * - `person`: someone on the team has to look at it first
- * - `advice`: only a tip for the author
  * - `warning`: users see it next to the result. It can start or stop without a new version of the plugin, so it is not
  *   part of the result of a version
  */
-export type Level = 'must' | 'person' | 'advice' | 'warning'
+export type Level = 'must' | 'person' | 'warning'
 
 interface Check {
   level: Level
@@ -38,31 +37,30 @@ export const CHECKS: Record<CheckId, Check> = {
   'frees-port': { level: 'must', title: 'It does not keep a port in use after a restart', maySkip: true },
   'source-public': { level: 'must', title: 'Its source code is public on GitHub' },
   'issues-enabled': { level: 'must', title: 'Users can report issues on GitHub' },
+  'homepage': { level: 'must', title: 'It has a `homepage`' },
+  'bugs-url': { level: 'must', title: 'It has a `bugs.url`' },
+  'extra-keywords': { level: 'must', title: 'It has more keywords, so users can find it' },
+  'transport-keywords': { level: 'must', title: 'It has the `supports-hap` or `supports-matter` keyword' },
+  'name-setting': { level: 'must', title: 'It has a `name` setting' },
+  'github-releases': { level: 'must', title: 'It has releases on GitHub' },
+  'github-version': { level: 'must', title: 'GitHub has the version that is on npm, or a newer one' },
+  'clean-shutdown': { level: 'must', title: 'It stops in time when Homebridge stops', maySkip: true },
   'fork-alias': { level: 'must', title: 'A fork has another `pluginAlias` than the original', maySkip: true },
 
   'no-secret-files': { level: 'person', title: 'It does not read private keys, SSH files or other secrets' },
   'no-env-files': { level: 'person', title: 'It does not read `.env` files' },
   'no-dynamic-code': { level: 'person', title: 'It does not run text as code, such as with `eval()`' },
+  'no-dynamic-require': { level: 'person', title: 'It does not choose which code to load while it runs' },
   'no-unsafe-commands': { level: 'person', title: 'It does not build commands from outside input' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights' },
   'runs-here': { level: 'person', title: 'It can run on the computer that does these checks' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
-  'homepage': { level: 'advice', title: 'It has a `homepage`' },
-  'bugs-url': { level: 'advice', title: 'It has a `bugs.url`' },
-  'extra-keywords': { level: 'advice', title: 'It has more keywords, so users can find it' },
-  'transport-keywords': { level: 'advice', title: 'It has the `supports-hap` or `supports-matter` keyword' },
-  'name-setting': { level: 'advice', title: 'It has a `name` setting' },
-  'github-releases': { level: 'advice', title: 'It has releases on GitHub' },
-  'github-version': { level: 'advice', title: 'npm and GitHub have the same version' },
-  'no-dynamic-require': { level: 'advice', title: 'It does not choose which code to load while it runs' },
-  'no-high-vulnerabilities': { level: 'advice', title: 'Its dependencies have no serious security problems' },
-  'clean-shutdown': { level: 'advice', title: 'It stops in time when Homebridge stops' },
-
   'not-deprecated': { level: 'warning', title: 'It is not deprecated on npm' },
   'not-archived': { level: 'warning', title: 'Its GitHub repository is not archived' },
   'no-critical-vulnerabilities': { level: 'warning', title: 'Its dependencies have no critical security problems' },
+  'no-high-vulnerabilities': { level: 'warning', title: 'Its dependencies have no serious security problems' },
 }
 
 /**
@@ -77,7 +75,6 @@ export interface LevelsReport {
   result: LevelsResult
   mustFix: Finding[]
   needsPerson: Finding[]
-  advice: Finding[]
   warnings: Finding[]
   skipped: Finding[]
   unfinished: Array<{ check: CheckId, message: string }>
@@ -192,7 +189,6 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
           : 'passed',
     mustFix,
     needsPerson,
-    advice: problems('advice'),
     warnings: problems('warning'),
     skipped: checks.flatMap(([id]) => of(id, 'skipped')).filter(x => !unfinished.some(y => y.check === x.check)),
     unfinished,
@@ -232,7 +228,6 @@ export function formatLevels(
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   add('Warnings that users will see', report.warnings.map(describe))
-  add('Advice. This does not stop the plugin', report.advice.map(describe))
   add('Did not apply', report.skipped.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   if (report.passed.length) {
     parts.push(`<details>\n<summary>Checks that are fine: ${report.passed.length}</summary>\n\n${report.passed.map(x => `- ${CHECKS[x].title}`).join('\n')}\n\n</details>`)

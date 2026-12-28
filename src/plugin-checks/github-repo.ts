@@ -2,6 +2,8 @@ import type { CheckId, Finding } from './workspace/findings.js'
 
 import { Buffer } from 'node:buffer'
 
+import semver from 'semver'
+
 /**
  * The GitHub repository checks.
  *
@@ -36,6 +38,8 @@ export type Fetch = (url: string, init: { headers: Record<string, string> }) => 
 const GITHUB_API = 'https://api.github.com'
 const USER_AGENT = 'Homebridge Plugin Checks'
 const GITHUB_ACCEPT = 'application/vnd.github+json'
+// Tools such as semantic-release keep this in the repo, and set the real version when they publish
+const PLACEHOLDER_VERSION = /^0\.0\.0(?:-|$)/
 const NAME_PART = /^[\w.-]+$/
 
 function isSafePart(part: unknown): part is string {
@@ -88,6 +92,10 @@ export function githubHeaders(token: string): Record<string, string> {
   }
 }
 
+function isNewer(version: string, than: string): boolean {
+  return !!semver.valid(version) && !!semver.valid(than) && semver.gt(version, than)
+}
+
 export async function checkGitHubRepo(
   target: GitHubRepoTarget,
   token: string,
@@ -108,7 +116,7 @@ export async function checkGitHubRepo(
   const headers = githubHeaders(token)
   const repoUrl = repoApiUrl(target.author, target.repo)
 
-  // The version in the repo's package.json should match the one on npm
+  // When the repo has an older version than npm, the published code is not there. A newer one is only being prepared
   if (!target.npmVersion) {
     pass('github-version', 'GitHub Repo: version sync check skipped (package not yet published to NPM)')
   } else {
@@ -131,6 +139,10 @@ export async function checkGitHubRepo(
             fail('github-version', 'GitHub Repo: package.json does not contain a version property')
           } else if (gitHubVersion === target.npmVersion) {
             pass('github-version', `GitHub Repo: version in package.json (v${gitHubVersion}) matches NPM version (v${target.npmVersion})`)
+          } else if (isNewer(gitHubVersion, target.npmVersion)) {
+            pass('github-version', `GitHub Repo: version in package.json (v${gitHubVersion}) is newer than the one on NPM (v${target.npmVersion})`)
+          } else if (PLACEHOLDER_VERSION.test(gitHubVersion)) {
+            pass('github-version', `GitHub Repo: version in package.json (v${gitHubVersion}) is only filled in when the plugin is published`)
           } else {
             fail('github-version', `GitHub Repo: version mismatch - NPM has v${target.npmVersion} but GitHub package.json has v${gitHubVersion}`)
           }

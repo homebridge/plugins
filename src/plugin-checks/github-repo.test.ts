@@ -95,6 +95,39 @@ describe('checking the github repository from the action', () => {
     ])
   })
 
+  it.each([
+    [
+      '1.3.0',
+      'pass',
+    ],
+    [
+      '1.2.4-beta.0',
+      'pass',
+    ],
+    [
+      '0.0.0-development',
+      'pass',
+    ],
+    [
+      '1.2.3-beta.4',
+      'problem',
+    ],
+    [
+      '1.2.2',
+      'problem',
+    ],
+    [
+      'next',
+      'problem',
+    ],
+  ])('compares version %s on GitHub with 1.2.3 on npm: %s', async (version, outcome) => {
+    const { fetcher } = fakeGitHub({
+      [`${base}/contents/package.json`]: packageJson(version),
+    })
+    const { findings } = await checkGitHubRepo(target, 'secret', fetcher)
+    expect(findings.find(x => x.check === 'github-version')?.outcome).toBe(outcome)
+  })
+
   it('reads package.json from a monorepo directory', async () => {
     const { calls, fetcher } = fakeGitHub({
       [`${base}/contents/packages/plugin/package.json`]: packageJson('1.2.3'),

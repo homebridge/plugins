@@ -93,14 +93,11 @@ describe('sortIntoLevels', () => {
     expect(report.needsPerson.map(x => x.check)).toEqual([id])
   })
 
-  it.each(ids.filter(id => ['advice', 'warning'].includes(CHECKS[id].level)))('still passes with a problem with %s', (id) => {
+  it.each(ids.filter(id => CHECKS[id].level === 'warning'))('still passes with a problem with %s', (id) => {
     const report = sortIntoLevels(findings({ [id]: 'problem' }))
 
     expect(report.result).toBe('passed')
-    expect([
-      ...report.advice,
-      ...report.warnings,
-    ].map(x => x.check)).toEqual([id])
+    expect(report.warnings.map(x => x.check)).toEqual([id])
     expect(report.passed).not.toContain(id)
   })
 
@@ -115,8 +112,8 @@ describe('sortIntoLevels', () => {
     expect(sortIntoLevels(findings({ 'no-secret-files': 'error' })).result).toBe('unfinished')
   })
 
-  it('does not blame the plugin when a check for advice did not work', () => {
-    expect(sortIntoLevels(findings({ 'github-releases': 'error' })).result).toBe('passed')
+  it('does not blame the plugin when a check for a warning did not work', () => {
+    expect(sortIntoLevels(findings({ 'no-high-vulnerabilities': 'error' })).result).toBe('passed')
   })
 
   it('passes when a check does not apply to the plugin, and says so', () => {
@@ -173,14 +170,12 @@ describe('formatLevels', () => {
     const text = formatLevels(sortIntoLevels(findings({
       'licence': 'problem',
       'no-secret-files': 'problem',
-      'homepage': 'problem',
       'not-archived': 'problem',
     })), '1.2.3')
 
     expect(text).toMatch(/^### 🔴 Problem found\n\nChecked version: `1\.2\.3`/)
     expect(text).toContain('**Must be fixed**\n\n- licence message')
     expect(text).toContain('do anything**\n\n- no-secret-files message')
-    expect(text).toContain('**Advice. This does not stop the plugin**\n\n- homepage message')
     expect(text).toContain('**Warnings that users will see**\n\n- not-archived message')
   })
 

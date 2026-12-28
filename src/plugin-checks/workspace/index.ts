@@ -676,8 +676,8 @@ export class CheckHomebridgePlugin {
   }
 
   /**
-   * The Verified checks only find the repository from `bugs.url`. With the three levels, that field is advice, so
-   * `repository` counts too.
+   * The Verified checks only find the repository from `bugs.url`. With the levels, `repository` counts
+   * too, so the author also gets the results of the GitHub checks when that field is missing.
    */
   private findRepository(packageJSON: PackageJSON): void {
     if (this.gitHubAuthor && this.gitHubRepo) {
@@ -1698,6 +1698,11 @@ export class CheckHomebridgePlugin {
     await this.testShutdownAndReload()
   }
 
+  private noteShutdown(outcome: Outcome, message: string): void {
+    this.note('clean-shutdown', outcome, message)
+    this.note('frees-port', outcome, message)
+  }
+
   /**
    * Start Homebridge with a working config, SIGTERM it, and check it exits
    * cleanly; then start it again on the same port to detect a leaked
@@ -1706,7 +1711,7 @@ export class CheckHomebridgePlugin {
   private async testShutdownAndReload(): Promise<void> {
     const baseConfig = this.generateFullValidConfig() || this.generateMinimalRequiredConfig()
     if (!baseConfig) {
-      this.note('frees-port', 'skipped', 'Runtime: there are no settings to test a restart with')
+      this.noteShutdown('skipped', 'Runtime: there are no settings to test a restart with')
       return
     }
 
@@ -1732,7 +1737,7 @@ export class CheckHomebridgePlugin {
         // Could not start with this config; startup is already covered by the
         // scenario tests, so don't double-penalise here.
         console.log('Shutdown test skipped - Homebridge did not start with generated config')
-        this.note('frees-port', 'skipped', 'Runtime: Homebridge did not start, so a restart could not be tested')
+        this.noteShutdown('skipped', 'Runtime: Homebridge did not start, so a restart could not be tested')
         return
       }
 
@@ -1760,7 +1765,7 @@ export class CheckHomebridgePlugin {
       }
     } catch (e) {
       console.log('Could not run shutdown/reload test:', this.handleError(e))
-      this.note('frees-port', 'error', `Runtime: the restart could not be tested as ${this.handleError(e)}`)
+      this.noteShutdown('error', `Runtime: the restart could not be tested as ${this.handleError(e)}`)
     } finally {
       if (await fs.pathExists(storagePath)) {
         await fs.remove(storagePath)

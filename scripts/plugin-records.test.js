@@ -209,7 +209,7 @@ describe('what the Homebridge UI gets', () => {
     expect(describeForUi({
       last,
       passed,
-      warnings: ['not-archived', 'no-high-vulnerabilities'],
+      warnings: ['not-archived', 'no-critical-vulnerabilities', 'no-high-vulnerabilities'],
     })).toEqual({
       check: {
         version: '1.3.0',
@@ -218,7 +218,7 @@ describe('what the Homebridge UI gets', () => {
         why: ['loads'],
       },
       passed: { version: '1.2.0', date: '2026-12-27' },
-      warn: ['archived'],
+      warn: ['archived', 'security'],
     })
   })
 

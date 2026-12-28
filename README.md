@@ -94,7 +94,7 @@ See the [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmain
 
 ## Declaring Supported Transports
 
-Plugins can declare which transports they publish accessories over, using two `package.json` keywords alongside the `homebridge-plugin` keyword:
+A plugin must declare which transports it publishes accessories over to be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Use one or both of these `package.json` keywords alongside the `homebridge-plugin` keyword:
 
 - `supports-hap` — the plugin publishes accessories over HAP (HomeKit)
 - `supports-matter` — the plugin registers Matter accessories itself
@@ -109,7 +109,7 @@ Plugins can declare which transports they publish accessories over, using two `p
 }
 ```
 
-If you declare one transport keyword, declare all the transports you support — the Homebridge UI reads a declaration as complete. From Homebridge UI v5.28.0:
+Declare all the transports you support — the Homebridge UI reads a declaration as complete. From Homebridge UI v5.28.0:
 
 - Plugins declaring `supports-matter` show a Matter badge on their plugin card.
 - A plugin declaring `supports-matter` without `supports-hap` is treated as Matter-only — its new child bridges default to Matter enabled and HAP disabled, so users are not shown a HAP QR code that would pair an empty bridge.

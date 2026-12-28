@@ -165,6 +165,7 @@ export function describeForUi(entry, hold) {
       'not-deprecated': 'deprecated',
       'not-archived': 'archived',
       'no-critical-vulnerabilities': 'security',
+      'no-high-vulnerabilities': 'security',
     })[x]).filter(Boolean),
   ]
   const day = date => date.slice(0, 10)
@@ -188,7 +189,11 @@ export function describeForUi(entry, hold) {
     }),
     ...(entry?.forkOf && { forkOf: entry.forkOf }),
     ...(entry?.forkNote && { forkNote: entry.forkNote }),
-    ...(warn.length && { warn }),
+    ...(warn.length && {
+      warn: [
+        ...new Set(warn),
+      ],
+    }),
   }
 }
 
