@@ -24,6 +24,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:21.567Z"
   },
+  "@homebridge-plugins/homebridge-lutron": {
+    "version": "3.2.6",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:26.318Z"
+  },
   "@homebridge-plugins/homebridge-meross": {
     "version": "10.23.1",
     "by": "bwp91",
