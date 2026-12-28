@@ -24,6 +24,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:28:57.846Z"
   },
+  "@homebridge-plugins/homebridge-ewelink": {
+    "version": "12.20.4",
+    "by": "bwp91",
+    "date": "2026-12-28T19:56:41.455Z"
+  },
   "@homebridge-plugins/homebridge-govee": {
     "version": "11.43.1",
     "by": "bwp91",
