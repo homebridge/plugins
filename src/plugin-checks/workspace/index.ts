@@ -122,7 +122,7 @@ interface TestResults {
   version: string
   detailedFailures?: DetailedFailure[]
   httpRequests?: HttpRequest[]
-  // The same results for the three levels, see `findings.ts`
+  // The same results for the report, see `findings.ts`
   findings: Finding[]
   pluginAlias: string
   // What the step that runs the plugin needs. It must not read this from files the plugin could have changed
@@ -210,7 +210,7 @@ export class CheckHomebridgePlugin {
       USER_AGENT: 'Homebridge Plugin Checks',
       NPM_ACCEPT: 'application/vnd.npm.install-v1+json',
     },
-    // The Node versions a plugin must support, as listed on the Verified-Plugins wiki page
+    // The Node versions a plugin must support, as listed on the wiki page Certified-by-Homebridge
     NODE_MAJORS: [22, 24, 26],
     // A dependency from git can run code even with `--ignore-scripts`
     NPM_WITHOUT_CODE: ['--ignore-scripts', '--allow-git=none'],
@@ -255,8 +255,6 @@ export class CheckHomebridgePlugin {
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
   private homebridgeInstalled = false
-  // The report with the three levels needs every result. The Verified checks stop at the first problem
-  private readonly runAllChecks = process.env.RUN_ALL_CHECKS === 'true'
 
   constructor() {
     const pluginName = process.env.HOMEBRIDGE_PLUGIN_NAME
@@ -284,22 +282,21 @@ export class CheckHomebridgePlugin {
     this.note(check, 'problem', message, where)
   }
 
-  /** The check itself did not work. The Verified checks have no name for that, so there it is a failure. */
+  /** The check itself did not work, so this says nothing about the plugin. */
   private couldNotCheck(check: CheckId, message: string): void {
     this.failed.push(message)
     this.note(check, 'error', message)
   }
 
   /**
-   * The plugin needs something that the computer with these checks does not have, so a person has to look. The Verified
-   * checks have no name for that, so there it is a failure.
+   * The plugin needs something that the computer with these checks does not have, so a person has to look.
    */
   private cannotRunHere(message: string, reason: string, explanation: string): void {
     this.failed.push(message)
     this.note('runs-here', 'problem', `${explanation} So the plugin was not started, and a person has to look at it`, [reason])
   }
 
-  /** Only for the three levels: this does not change the results of the Verified checks. */
+  /** What the report uses. The other lists are only for the log. */
   private note(check: CheckId, outcome: Outcome, message: string, where?: string[]): void {
     this.findings.push({
       check,
@@ -412,9 +409,9 @@ export class CheckHomebridgePlugin {
     }
     this.note('runs-here', 'pass', 'Runtime: the plugin can run on the computer that does these checks')
 
-    // Only run expensive runtime tests if all other tests passed
+    // Also after a problem, so the author sees every problem at once. Without `pluginAlias` there is nothing to start
     const failures = read.failed.length + this.failed.length
-    if (failures === 0 || (this.runAllChecks && this.configSchema?.pluginAlias)) {
+    if (failures === 0 || this.configSchema?.pluginAlias) {
       console.log('Proceeding with runtime testing...')
       await this.testRuntimeBehavior()
       console.log('Tested Runtime Behavior', this.failed.length)
@@ -675,7 +672,7 @@ export class CheckHomebridgePlugin {
           this.gitHubRepo = ''
           // Without a GitHub repo the GitHub checks below cannot run, so this
           // must fail rather than be skipped
-          this.failed.push(`GitHub Repo: the source code must be on a public GitHub repository with issues enabled, but \`bugs.url\` (\`${bugsUrl}\`) does not point to one — set it to the repository's issues page, e.g. \`https://github.com/owner/repo/issues\` (see [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins))`)
+          this.failed.push(`GitHub Repo: the source code must be on a public GitHub repository with issues enabled, but \`bugs.url\` (\`${bugsUrl}\`) does not point to one — set it to the repository's issues page, e.g. \`https://github.com/owner/repo/issues\` (see [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge))`)
         }
       } else {
         this.fail('bugs-url', 'Package JSON: `bugs.url` exists but does not start with `https://`')
@@ -686,8 +683,7 @@ export class CheckHomebridgePlugin {
   }
 
   /**
-   * The Verified checks only find the repository from `bugs.url`. With the levels, `repository` counts
-   * too, so the author also gets the results of the GitHub checks when that field is missing.
+   * `repository` counts too, so the author also gets the results of the GitHub checks when `bugs.url` is missing.
    */
   private findRepository(packageJSON: PackageJSON): void {
     if (this.gitHubAuthor && this.gitHubRepo) {
@@ -699,7 +695,7 @@ export class CheckHomebridgePlugin {
     const [, author, repo] = url?.match(RE_GITHUB_REPOSITORY) ?? []
     if (!author || !repo) {
       this.note('source-public', 'problem', 'GitHub Repo: neither `repository` nor `bugs.url` in `package.json` points to a GitHub repository. The source code must be public on GitHub, with issues enabled')
-    } else if (this.runAllChecks) {
+    } else {
       this.gitHubAuthor = author
       this.gitHubRepo = repo
     }
@@ -1284,7 +1280,7 @@ export class CheckHomebridgePlugin {
         this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
       }
 
-      // High-severity vulnerabilities go to manual review
+      // Users see a warning about these
       if (high > 0) {
         this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
       } else {
@@ -1318,7 +1314,7 @@ export class CheckHomebridgePlugin {
               this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
             }
 
-            // High-severity vulnerabilities go to manual review
+            // Users see a warning about these
             if (high > 0) {
               this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
             } else {
@@ -1343,7 +1339,7 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  /** These are only for the three levels. The Verified checks do not have them. */
+  /** Is all code open, and is the plugin free to use? */
   private async testOpenAndFree(): Promise<void> {
     try {
       const { dependencies, optionalDependencies } = await this.readPackageJson()
@@ -1524,14 +1520,11 @@ export class CheckHomebridgePlugin {
         }
       }
 
-      // Group all findings by severity for manual review
+      // A person looks at all of these. They do not stop the plugin by themselves
       const criticalFindings = findings.filter(f => f.severity === 'critical')
       const highFindings = findings.filter(f => f.severity === 'high')
       const mediumFindings = findings.filter(f => f.severity === 'medium')
 
-      // All findings go to manual review - nothing fails automatically
-
-      // Add critical findings to manual review
       if (criticalFindings.length > 0) {
         const patterns = [
           ...new Set(criticalFindings.map(f => f.message)),
@@ -1548,7 +1541,6 @@ export class CheckHomebridgePlugin {
         }
       }
 
-      // Add high severity findings to manual review
       if (highFindings.length > 0) {
         const patterns = [
           ...new Set(highFindings.map(f => f.message)),
@@ -1565,7 +1557,6 @@ export class CheckHomebridgePlugin {
         }
       }
 
-      // Add medium severity findings to manual review
       if (mediumFindings.length > 0) {
         const patterns = [
           ...new Set(mediumFindings.map(f => f.message)),
@@ -1592,7 +1583,7 @@ export class CheckHomebridgePlugin {
       if (findings.length === 0) {
         this.passed.push('Security: no unsafe code patterns detected')
       } else {
-        this.passed.push('Security: code patterns flagged for manual review')
+        this.passed.push('Security: a person has to look at some code')
       }
     } catch (e) {
       // Don't fail the whole test if we can't scan
@@ -1636,10 +1627,10 @@ export class CheckHomebridgePlugin {
         }
       }
 
-      // Move all permission issues to manual review instead of failing
+      // A person looks at these
       if (issues.length > 0) {
         this.review('no-script-privileges', `Security: permission/privilege concerns detected - ${issues.join(', ')}`)
-        this.passed.push('Security: permission checks flagged for manual review')
+        this.passed.push('Security: a person has to look at some permissions')
       } else {
         this.pass('no-script-privileges', 'Security: no privilege escalation attempts detected')
       }
@@ -1769,7 +1760,7 @@ export class CheckHomebridgePlugin {
     // After all initial tests, run network failure test if HTTP requests were detected
     await this.runNetworkFailureTestIfNeeded()
 
-    // Surface any out-of-storage writes for manual review (criteria: plugins
+    // A person looks at writes outside the storage directory (criteria: plugins
     // should only write inside the Homebridge storage directory).
     if (this.diskWritePaths.size > 0) {
       const paths = [...this.diskWritePaths].slice(0, 8).join(', ')

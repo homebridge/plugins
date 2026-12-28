@@ -1,5 +1,6 @@
 /**
- * This is a quick script to do some basic checks on Homebridge plugins
+ * Checks one plugin, and saves the result in the `results` folder. It never writes to GitHub: the workflows do that
+ * later, on another computer than the plugin.
  */
 
 /* eslint-disable no-console */
@@ -8,10 +9,8 @@ import type { Finding } from './workspace/findings.js'
 
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
-import process from 'node:process'
 
-import { debug, getInput } from '@actions/core'
-import { getOctokit } from '@actions/github'
+import { getInput } from '@actions/core'
 import fs from 'fs-extra'
 
 import { runStep } from './containers.js'
@@ -25,7 +24,6 @@ const __dirname = import.meta.dirname
 interface CheckResults {
   passed: string[]
   failed: string[]
-  manualReview?: string[]
   version: string
   detailedFailures?: DetailedFailure[]
   httpRequests?: Array<{
@@ -41,23 +39,13 @@ interface CheckResults {
 
 class PluginChecks {
   private static readonly DOCKER_IMAGE_NAME = 'check'
-  private static readonly LABELS = {
-    PENDING: 'pending',
-    AWAITING_CHANGES: 'awaiting-changes',
-    AWAITING_FINAL_REVIEW: 'awaiting-final-review',
-  } as const
 
   private pluginName!: string
-  private passed: string[] = []
   private failed: string[] = []
-  private manualReview: string[] = []
   private version: string = ''
   private detailedFailures: CheckResults['detailedFailures'] = []
   private httpRequests: CheckResults['httpRequests'] = []
   private findings: Finding[] = []
-  // Try out the three levels that will replace the Verified checks (see `levels.ts`). This only shows the report and
-  // saves it in the results folder. It never writes to GitHub
-  private readonly useLevels = getInput('levels') === 'true'
 
   async run() {
     try {
@@ -71,93 +59,7 @@ class PluginChecks {
       this.failed.push(this.handleError(e))
     }
 
-    if (this.useLevels) {
-      await this.reportLevels()
-      return
-    }
-
-    // Construct the comment
-    let comment: string = ''
-    let allPassed: boolean = true
-
-    if (this.failed.length) {
-      comment += '### 🔴 Failed Checks\n\n'
-
-      // Group failures: runtime failures first (with details), then other failures
-      const runtimeFailures = this.detailedFailures?.filter(f => f.isRuntimeFailure) || []
-      const otherFailures = this.failed.filter(failure =>
-        !this.detailedFailures?.some(df => df.message === failure && df.isRuntimeFailure),
-      )
-
-      // Show runtime failures with detailed explanations
-      if (runtimeFailures.length > 0) {
-        comment += '**Runtime Issues:**\n\n'
-
-        for (const failure of runtimeFailures) {
-          comment += describeRuntimeFailure(failure)
-        }
-
-        if (otherFailures.length > 0) {
-          comment += '**Other Issues:**\n\n'
-          comment += otherFailures.map(e => `- ${e}`).join('\n')
-          comment += '\n\n'
-        }
-      } else {
-        // No runtime failures, show regular failure list
-        comment += this.failed.map(e => `- ${e}`).join('\n')
-        comment += '\n\n'
-      }
-    }
-
-    if (this.passed.length) {
-      comment += '### 🟢 Passed Checks\n\n'
-      comment += this.passed.map(e => `- ${e}`).join('\n')
-      comment += '\n\n'
-    }
-
-    if (this.manualReview.length) {
-      comment += '### 🔍 For Manual Review\n\n'
-      comment += 'The following items were detected and require manual review. We understand that these items may be false positives.\n\n'
-      comment += this.manualReview.map(e => `- ${e}`).join('\n')
-      comment += '\n\n'
-    }
-
-    comment += '### ℹ️ Check Details\n\n'
-    if (this.version) {
-      comment += `- These checks were run against \`v${this.version}\` of the plugin.\n`
-    } else {
-      comment += '- The version of the plugin tested could not be determined.\n'
-    }
-
-    // Add workflow run link if available
-    const runId = process.env.GITHUB_RUN_ID
-    const serverUrl = process.env.GITHUB_SERVER_URL || 'https://github.com'
-    const repository = process.env.GITHUB_REPOSITORY
-    if (runId && repository) {
-      comment += `- Link to the run workflow: [visit →](${serverUrl}/${repository}/actions/runs/${runId}).\n`
-    } else {
-      comment += '- Link to the run workflow could not be determined.\n'
-    }
-
-    // Add HTTP requests summary if available
-    const httpSummary = this.formatHttpRequestsSummary()
-    if (httpSummary) {
-      comment += httpSummary
-    }
-
-    comment += '\n\n### 📋 Next Steps\n\n'
-
-    if (this.passed.length && !this.failed.length) {
-      comment += 'All checks passed.'
-    } else {
-      allPassed = false
-      comment += '- **Once you have fixed these failures, comment `/check` on this issue to run the checks again — your request will not move forward until the checks are re-run.**\n'
-      comment += '- If updating your `package.json` and `config.schema.json` files, don\'t forget to publish a new version to NPM.\n'
-      comment += '- Remember this is an automatic script: if you think something has been marked as a failure in error, let us know with a reply.\n'
-      comment += '- Feel free to ask any questions you have by replying to this issue.'
-    }
-
-    await this.addComment(allPassed, comment)
+    await this.reportLevels()
   }
 
   private async reportLevels(): Promise<void> {
@@ -191,52 +93,6 @@ class PluginChecks {
     console.log(comment)
   }
 
-  async addComment(successful: boolean, comment: string) {
-    const octokit = getOctokit(getInput('token'))
-
-    const repository = process.env.GITHUB_REPOSITORY
-    if (!repository) {
-      throw new Error('GITHUB_REPOSITORY environment variable not set')
-    }
-    const [owner, repo] = repository.split('/')
-    if (!owner || !repo) {
-      throw new Error('Invalid GITHUB_REPOSITORY format')
-    }
-    debug(`repository: ${repository}`)
-
-    const issueNumber = getInput('issue-number')
-
-    // We will have an issue number if this is running as a GH action from an issue
-    // Otherwise this will be running from a scheduled action to spot-check already-verified plugins
-    if (issueNumber) {
-      const restParams = {
-        owner,
-        repo,
-        issue_number: Number.parseInt(issueNumber, 10),
-      }
-
-      // Add a comment to the issue
-      await octokit.rest.issues.createComment({
-        ...restParams,
-        body: comment,
-      })
-
-      // Update labels based on success/failure
-      await this.updateLabels(octokit, restParams, successful)
-    } else {
-      if (successful) {
-        console.log('****************************')
-        console.log(`Checks passed for plugin: ${this.pluginName}`)
-        console.log('****************************')
-      } else {
-        console.log('****************************')
-        console.error(`Checks failed for plugin: ${this.pluginName}:\n ${comment}`)
-        console.log('****************************')
-        process.exit(1)
-      }
-    }
-  }
-
   async runTests() {
     // create container
     try {
@@ -261,7 +117,6 @@ class PluginChecks {
     const settings = {
       image: PluginChecks.DOCKER_IMAGE_NAME,
       plugin: this.pluginName,
-      runAllChecks: this.useLevels,
       folder,
     }
 
@@ -288,17 +143,14 @@ class PluginChecks {
       const target = parseGitHubRepoTarget(read.gitHub, this.pluginName)
       if (target) {
         const gitHub = await checkGitHubRepo(target, getInput('token'))
-        this.passed.push(...gitHub.passed)
         this.failed.push(...gitHub.failed)
         this.findings.push(...gitHub.findings)
-        if (this.useLevels) {
-          this.findings.push(...await checkFork({
-            name: this.pluginName,
-            pluginAlias: String(read.pluginAlias ?? ''),
-            author: target.author,
-            repo: target.repo,
-          }, await fs.readJson(resolve(__dirname, '../../has-scope-plugins.json')), getInput('token')))
-        }
+        this.findings.push(...await checkFork({
+          name: this.pluginName,
+          pluginAlias: String(read.pluginAlias ?? ''),
+          author: target.author,
+          repo: target.repo,
+        }, await fs.readJson(resolve(__dirname, '../../has-scope-plugins.json')), getInput('token')))
       } else {
         this.failed.push('GitHub Repo: could not check the repository as its details were not understood')
       }
@@ -319,9 +171,7 @@ class PluginChecks {
   }
 
   private addResults(results: CheckResults): void {
-    this.passed.push(...results.passed)
     this.failed.push(...results.failed)
-    this.manualReview.push(...(results.manualReview || []))
   }
 
   private handleError(e: unknown): string {
@@ -385,39 +235,6 @@ class PluginChecks {
     }
 
     return summary
-  }
-
-  private async updateLabels(
-    octokit: any,
-    restParams: any,
-    successful: boolean,
-  ): Promise<void> {
-    const labels = await octokit.rest.issues.listLabelsOnIssue(restParams)
-    const existingLabels = new Set(labels.data.map((l: any) => l.name))
-
-    const labelsToAdd = successful
-      ? [PluginChecks.LABELS.AWAITING_FINAL_REVIEW]
-      : [PluginChecks.LABELS.AWAITING_CHANGES]
-    const labelsToRemove = successful
-      ? [PluginChecks.LABELS.AWAITING_CHANGES, PluginChecks.LABELS.PENDING]
-      : [PluginChecks.LABELS.PENDING, PluginChecks.LABELS.AWAITING_FINAL_REVIEW]
-
-    // Add labels that don't exist
-    for (const label of labelsToAdd) {
-      if (!existingLabels.has(label)) {
-        await octokit.rest.issues.addLabels({
-          ...restParams,
-          labels: [label],
-        })
-      }
-    }
-
-    // Remove labels that exist
-    for (const label of labelsToRemove) {
-      if (existingLabels.has(label)) {
-        await octokit.rest.issues.removeLabel({ ...restParams, name: label })
-      }
-    }
   }
 }
 

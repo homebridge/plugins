@@ -85,7 +85,7 @@ describe('validateNodeVersion', () => {
 })
 
 describe('testCodeSafety', () => {
-  // The manual review flags for a plugin with this source code
+  // What a person has to look at, for a plugin with this source code
   async function flagsFor(source: string): Promise<string> {
     process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
     const checker: any = new CheckHomebridgePlugin()
@@ -453,7 +453,6 @@ describe('the findings for the three levels', () => {
   ])('finds the repository without a bugs url: %s', (url) => {
     const { checker, clean } = checkerFor()
     clean()
-    checker.runAllChecks = true
     checker.findRepository({
       repository: { url },
     })
@@ -470,19 +469,10 @@ describe('the findings for the three levels', () => {
   ])('reports a plugin without a repository on GitHub: %s', (url) => {
     const { checker, outcomes, clean } = checkerFor()
     clean()
-    checker.runAllChecks = true
     checker.findRepository({ repository: url })
 
     expect(checker.gitHubRepo).toBe('')
     expect(outcomes()).toEqual({ 'source-public': 'problem' })
-  })
-
-  it('does not use the repository field for the Verified checks', () => {
-    const { checker, clean } = checkerFor()
-    clean()
-    checker.findRepository({ repository: 'owner/homebridge-example' })
-
-    expect(checker.gitHubRepo).toBe('')
   })
 
   it.each([
@@ -865,38 +855,36 @@ describe('the findings for the three levels', () => {
   })
 
   it.each([
-    ['nothing is wrong', [], false, 1],
+    ['nothing is wrong', [], 1],
     [
       'it cannot run here',
       [],
-      true,
       0,
       false,
     ],
     [
       'the files of the plugin have a problem',
       ['Package JSON: `homepage` missing'],
-      false,
-      0,
-    ],
-    [
-      'the files of the plugin have a problem, but every result is needed',
-      ['Package JSON: `homepage` missing'],
-      true,
       1,
     ],
-  ])('decides whether to start Homebridge when %s', async (_name, failed, all, times, canRun = true) => {
+    [
+      'the files have a problem and there is no plugin alias',
+      ['Config Schema JSON: missing'],
+      0,
+      true,
+      {},
+    ],
+  ])('decides whether to start Homebridge when %s', async (_name, failed, times, canRun = true, configSchema: object = { pluginAlias: 'Example' }) => {
     const { checker, clean } = checkerFor()
     clean()
     const steps = ['createTestArea', 'install']
     steps.forEach(name => checker[name] = async () => {})
     checker.testPluginLoads = async () => canRun
     checker.testRuntimeBehavior = vi.fn()
-    checker.runAllChecks = all
     const readJson = vi.spyOn(fs, 'readJson').mockResolvedValue({
       version: '1.2.3',
       failed,
-      configSchema: { pluginAlias: 'Example' },
+      configSchema,
     })
     const getuid = vi.spyOn(process as any, 'getuid').mockReturnValue(0)
     try {

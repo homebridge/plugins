@@ -7,12 +7,6 @@ inputs:
   plugin:
     description: The name of the plugin to check.
     required: true
-  issue-number:
-    description: The issue number to comment on.
-    default: ${{ github.event.issue.number }}
-  levels:
-    description: Set to true to only show the report with the three levels, and not write to GitHub.
-    default: 'false'
 runs:
   using: node24
   main: index.js

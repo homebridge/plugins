@@ -27,7 +27,7 @@ export interface GitHubRepoTarget {
 export interface GitHubRepoResults {
   passed: string[]
   failed: string[]
-  // The same results for the three levels, see `levels.ts`
+  // The same results for the report, see `levels.ts`
   findings: Finding[]
 }
 
@@ -170,7 +170,6 @@ export async function checkGitHubRepo(
   } else if (gitHubName === target.name) {
     findings.push({ check: 'github-name', outcome: 'pass', message: 'GitHub Repo: name in package.json matches the plugin' })
   } else {
-    // Not in `failed`, as the old Verified checks do not have this
     findings.push({
       check: 'github-name',
       outcome: 'problem',

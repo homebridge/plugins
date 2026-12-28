@@ -82,7 +82,7 @@ Good to know:
 - The GitHub repository and the npm package move to the organization, and stay there.
 - The checks are the same as for all other plugins. A plugin does not have to be co-maintained to be certified.
 
-Open a [transfer request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) has more information, and a list of these plugins.
+Open a [co-maintain request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) has more information, and a list of these plugins.
 
 ### Hand Over a Plugin
 

@@ -34,7 +34,7 @@ const runDocker: Docker = (args, { show, timeout } = {}) => execFileSync('docker
  */
 export async function runStep(
   step: Step,
-  { image, plugin, runAllChecks, folder }: { image: string, plugin: string, runAllChecks: boolean, folder: string },
+  { image, plugin, folder }: { image: string, plugin: string, folder: string },
   docker: Docker = runDocker,
 ): Promise<string | null> {
   const container = docker([
@@ -46,8 +46,6 @@ export async function runStep(
     `CHECK_STEP=${step}`,
     '-e',
     `HOMEBRIDGE_PLUGIN_NAME=${plugin}`,
-    '-e',
-    `RUN_ALL_CHECKS=${runAllChecks}`,
     image,
   ]).trim()
 

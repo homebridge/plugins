@@ -1,6 +1,6 @@
-name: Plugin Transfer Request
+name: Co-maintain or Hand Over a Plugin
 description: Co-maintain your plugin with Homebridge under the `@homebridge-plugins/` name, or hand it over.
-title: 'Transfer Request: homebridge-'
+title: 'Co-maintain or Hand Over: homebridge-'
 labels:
   - request-co-maintained
 body:
@@ -10,10 +10,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        - You must be the developer of the plugin to request the transfer.
-        - You must be willing to transfer the NPM package to the Homebridge organization.
-        - You will be granted maintainer role on the GitHub repository, and NPM publishing via GitHub Actions.
-        - Your plugin will be published under the Homebridge Plugins organization on NPM (@homebridge-plugins/homebridge-xyz).
+        - You must be the developer of the plugin.
+        - You must be willing to move the GitHub repository and the NPM package to the Homebridge Plugins organization.
+        - You keep the maintainer role on the GitHub repository, and can publish new versions through GitHub Actions.
+        - A co-maintained plugin gets the name `@homebridge-plugins/homebridge-xyz` on NPM.
+        - More information: [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge).
   - type: input
     id: plugin-name
     attributes:
@@ -60,10 +61,10 @@ body:
       required: true
   - type: dropdown
     attributes:
-      label: Are you requesting a `@homebridge-plugins/` scope for this plugin?
+      label: Should the plugin be co-maintained with Homebridge, under the `@homebridge-plugins/` name?
       options:
-        - Yes - I am requesting a @homebridge-plugins/ scope for this plugin
-        - No - I am not requesting a @homebridge-plugins/ scope for this plugin
+        - Yes - I would like it to be co-maintained with Homebridge
+        - No - I would like to keep the current name
       default: 0
     validations:
       required: true

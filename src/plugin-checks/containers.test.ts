@@ -42,7 +42,6 @@ describe('runStep', () => {
     return runStep(step, {
       image: 'check',
       plugin: 'homebridge-example',
-      runAllChecks: true,
       folder,
     }, docker)
   }
@@ -74,7 +73,7 @@ describe('runStep', () => {
       join(folder, 'read.json'),
       'container-1:/results/read.json',
     ])
-    expect(commands[0].filter(x => x.startsWith('-'))).toEqual(['--security-opt', '-e', '-e', '-e'])
+    expect(commands[0].filter(x => x.startsWith('-'))).toEqual(['--security-opt', '-e', '-e'])
     expect(JSON.stringify(commands)).not.toContain('secret')
   })
 
