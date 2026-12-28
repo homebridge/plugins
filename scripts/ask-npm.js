@@ -6,32 +6,25 @@ const PAUSE_SECONDS = 30
 const MAX_PAUSE_SECONDS = 8 * 60
 
 /**
- * Asks npm for the newest version of each plugin, a few at a time. A plugin without an answer is left out.
+ * Asks npm all questions, a few at a time. `questions` has the address of each one. `read` gets the answer and makes the
+ * result of it. A question without an answer is left out.
  *
- * It asks for the whole package, like `npm install` does. npm has that in its cache. The smaller addresses, such as
- * `/<name>/latest`, are not in the cache, and npm refuses them after some hundreds of requests (HTTP 429).
- * If npm still refuses, all requests wait as long as it says, and the refused ones are done again.
- *
- * `pick` gets the `package.json` of the version. Without `full` it has no more than what an install needs.
+ * If npm wants fewer requests (HTTP 429), all requests wait as long as it says, and the refused ones are done again.
  */
-export async function askNpm(names, pick, { full = false, wait = sleep } = {}) {
+export async function askAll(questions, read, { accept = 'application/json', wait = sleep } = {}) {
   const answers = {}
-  const queue = [...names]
+  const queue = Object.keys(questions)
   let paused = 0
   let pause
 
-  const ask = async (name) => {
-    const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}`, {
-      headers: {
-        accept: full
-          ? 'application/json'
-          : 'application/vnd.npm.install-v1+json',
-      },
+  const ask = async (key) => {
+    const res = await fetch(questions[key], {
+      headers: { accept },
       signal: AbortSignal.timeout(30_000),
     })
     const seconds = Number(res.headers.get('retry-after')) || PAUSE_SECONDS
     if (res.status === 429 && (pause || paused + seconds <= MAX_PAUSE_SECONDS)) {
-      queue.push(name)
+      queue.push(key)
       if (!pause) {
         paused += seconds
         console.error(`npm wants fewer requests, so wait ${seconds} seconds`)
@@ -45,23 +38,45 @@ export async function askNpm(names, pick, { full = false, wait = sleep } = {}) {
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`)
     }
-    const { 'dist-tags': tags, versions } = await res.json()
-    answers[name] = pick(versions[tags.latest])
+    answers[key] = read(await res.json(), key)
   }
 
   await Promise.all(Array.from({ length: AT_THE_SAME_TIME }, async () => {
     while (queue.length > 0) {
       await pause
-      const name = queue.shift()
-      if (name === undefined) {
+      const key = queue.shift()
+      if (key === undefined) {
         break
       }
       try {
-        await ask(name)
+        await ask(key)
       } catch (e) {
-        console.error(`${name}: could not ask npm as ${e.message}`)
+        console.error(`${key}: could not ask npm as ${e.message}`)
       }
     }
   }))
   return answers
+}
+
+/**
+ * Asks npm for the newest version of each plugin. A plugin without an answer is left out.
+ *
+ * It asks for the whole package, like `npm install` does. npm has that in its cache. The smaller addresses, such as
+ * `/<name>/latest`, are not in the cache, and npm refuses them after some hundreds of requests.
+ *
+ * `pick` gets the `package.json` of the version, and the whole package. Without `full` they have no more than what an
+ * install needs.
+ */
+export function askNpm(names, pick, { full = false, wait } = {}) {
+  return askAll(
+    Object.fromEntries(names.map(name => [
+      name,
+      `https://registry.npmjs.org/${encodeURIComponent(name)}`,
+    ])),
+    pkg => pick(pkg.versions[pkg['dist-tags'].latest], pkg),
+    {
+      wait,
+      ...(!full && { accept: 'application/vnd.npm.install-v1+json' }),
+    },
+  )
 }

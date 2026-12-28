@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 
+import { describeDownloads } from './plugin-downloads.js'
 import { describeForUi } from './plugin-records.js'
 
 /**
@@ -47,6 +48,7 @@ const checks = sortObjectFile('plugin-checks.json')
 const holds = sortObjectFile('plugin-holds.json')
 sortObjectFile('accepted-findings.json')
 const stars = sortObjectFile('plugin-stars.json')
+const downloads = sortObjectFile('plugin-downloads.json')
 
 // The day that a person reviewed each plugin. A plugin that was just verified gets the date of today
 const reviewed = JSON.parse(fs.readFileSync('plugin-reviewed.json', 'utf8'))
@@ -190,6 +192,7 @@ const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
     ...(verified.includes(key) && { reviewed: reviewed[key] }),
     ...describeForUi(checks[key], holds[key]),
     ...(Object.hasOwn(stars, key) && { stars: stars[key] }),
+    ...describeDownloads(downloads[key]),
   }
   return obj
 }, {})

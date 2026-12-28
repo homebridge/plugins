@@ -1,11 +1,12 @@
 /**
- * What the team knows about each plugin that asked for the checks. Four files:
+ * What the team knows about each plugin that asked for the checks. Five files:
  *
  *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
  *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
  *   plugin-stars.json       The stars of the GitHub repo of each plugin. Only written by this script.
+ *   plugin-downloads.json   The downloads of each plugin, from npm and of its bundles. Only written by this script.
  *
  * The workflows run it like this, and it can also be run by hand:
  *
@@ -21,6 +22,8 @@
  *       Lists the plugins to check today, as a JSON array.
  *   node scripts/plugin-records.js stars
  *       Reads the stars of all plugins on the list. Needs GITHUB_TOKEN.
+ *   node scripts/plugin-records.js downloads
+ *       Adds the new downloads of all plugins on the list. Uses GITHUB_TOKEN when set.
  *
  * It writes its result as JSON to stdout, and to RESULT_FILE when set.
  */
@@ -31,6 +34,7 @@ import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
 import { askNpm } from './ask-npm.js'
+import { addBundles, getNpmDownloads, readBundleStatistics, sumBundles } from './plugin-downloads.js'
 import { askGitHub, getRepo, getStars, updateStars } from './plugin-stars.js'
 import { PLUGIN_NAME, RequestError } from './request-form.js'
 
@@ -203,6 +207,7 @@ const CHECKS_FILE = 'plugin-checks.json'
 const HOLDS_FILE = 'plugin-holds.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
+const DOWNLOADS_FILE = 'plugin-downloads.json'
 
 /** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
 export function readRecords() {
@@ -365,6 +370,38 @@ const commands = {
       plugins: plugins.length,
       withStars: Object.keys(after).length,
       withoutAnswer: plugins.filter(name => !Object.hasOwn(stars, name)).length,
+    }
+  },
+
+  async downloads() {
+    const today = new Date().toISOString().slice(0, 10)
+    const plugins = Object.keys(readRecords())
+    const before = read(DOWNLOADS_FILE)
+    const npmBefore = Object.fromEntries(Object.entries(before).map(([name, { npm }]) => [name, npm]))
+    const newScoped = plugins.filter(name => name.startsWith('@') && !npmBefore[name])
+    const [npm, sums] = await Promise.all([
+      askNpm(newScoped, (_, { time }) => time.created.slice(0, 10), { full: true })
+        .then(created => getNpmDownloads(plugins, npmBefore, created, today)),
+      readBundleStatistics(process.env.GITHUB_TOKEN).then(sumBundles).catch((e) => {
+        console.error(`Could not read the statistics of the bundles as ${e.message}`)
+      }),
+    ])
+    write(DOWNLOADS_FILE, Object.fromEntries(plugins.map((name) => {
+      const bundles = sums
+        ? addBundles(before[name]?.bundles, sums[name], today)
+        : before[name]?.bundles
+      return [
+        name,
+        {
+          ...(npm[name] && { npm: npm[name] }),
+          ...(bundles && { bundles }),
+        },
+      ]
+    })))
+    return {
+      plugins: plugins.length,
+      withNpm: Object.keys(npm).length,
+      bundlesRead: !!sums,
     }
   },
 }

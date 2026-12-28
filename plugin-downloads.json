@@ -1,0 +1,8674 @@
+{
+  "@0x5e/homebridge-tuya-platform": {
+    "npm": {
+      "total": 136035,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18525,
+      "seen": 18525,
+      "days": {}
+    }
+  },
+  "@2qt2bestr8/homebridge-awtrix-ng": {},
+  "@350d/homebridge-http-lock": {
+    "npm": {
+      "total": 1898,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 62,
+      "seen": 62,
+      "days": {}
+    }
+  },
+  "@350d/homebridge-seam": {
+    "npm": {
+      "total": 18190,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 686,
+      "seen": 686,
+      "days": {}
+    }
+  },
+  "@atdr/homebridge-philipsair-platform": {
+    "npm": {
+      "total": 9977,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 120,
+      "seen": 120,
+      "days": {}
+    }
+  },
+  "@balansse/homebridge-vivint": {
+    "npm": {
+      "total": 25165,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 799,
+      "seen": 799,
+      "days": {}
+    }
+  },
+  "@blckdvc/homebridge-diagral-eone": {
+    "npm": {
+      "total": 1081,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "@blckdvc/homebridge-tahoma": {
+    "npm": {
+      "total": 1157,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "@boozilla/homebridge-shome": {
+    "npm": {
+      "total": 4329,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 183,
+      "seen": 183,
+      "days": {}
+    }
+  },
+  "@busse/homebridge-pluggit": {
+    "npm": {
+      "total": 5104,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 57,
+      "seen": 57,
+      "days": {}
+    }
+  },
+  "@cecnic1989/homebridge-frigidaire-dehumidifier": {
+    "npm": {
+      "total": 3961,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 39,
+      "seen": 39,
+      "days": {}
+    }
+  },
+  "@chazepps/homebridge-hejhome": {
+    "npm": {
+      "total": 9508,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 110,
+      "seen": 110,
+      "days": {}
+    }
+  },
+  "@cteq3132/homebridge-heatzy-pilote-as-thermostat": {
+    "npm": {
+      "total": 2905,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "@danielgindi/homebridge-bcp-charger": {
+    "npm": {
+      "total": 2205,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "@dppeak/homebridge-sleepiq": {
+    "npm": {
+      "total": 2911,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 80,
+      "seen": 80,
+      "days": {}
+    }
+  },
+  "@dr_chai/homebridge-airthings": {
+    "npm": {
+      "total": 1095,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 40,
+      "seen": 40,
+      "days": {}
+    }
+  },
+  "@dylannlaw/homebridge-daikin-air-purifier": {
+    "npm": {
+      "total": 4597,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "@elshaer/homebridge-hdl-buspro-enhanced": {
+    "npm": {
+      "total": 10880,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "@flipped-energy/homebridge-flipped-energy": {
+    "npm": {
+      "total": 1046,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "@george.talusan/homebridge-eufy-robovac": {
+    "npm": {
+      "total": 5881,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1143,
+      "seen": 1143,
+      "days": {}
+    }
+  },
+  "@hansfriedrich/homebridge-feller-wiser": {
+    "npm": {
+      "total": 7904,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 83,
+      "seen": 83,
+      "days": {}
+    }
+  },
+  "@hernas/homebridge-panasonic-heat-pump": {
+    "npm": {
+      "total": 6418,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "@hernas/homebridge-salus-sq610": {
+    "npm": {
+      "total": 2533,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 75,
+      "seen": 75,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-air": {
+    "npm": {
+      "total": 22105,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 526,
+      "seen": 526,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-aladdin-connect": {
+    "npm": {
+      "total": 9492,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3991,
+      "seen": 3991,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-august": {
+    "npm": {
+      "total": 19248,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3713,
+      "seen": 3713,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-camera-ffmpeg": {
+    "npm": {
+      "total": 31319,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12923,
+      "seen": 12923,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-cloudflared-tunnel": {
+    "npm": {
+      "total": 8508,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 279,
+      "seen": 279,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-controlmyspa": {
+    "npm": {
+      "total": 7956,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 60,
+      "seen": 60,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-ecoplugs": {
+    "npm": {
+      "total": 2429,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-ecovacs": {
+    "npm": {
+      "total": 29410,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5817,
+      "seen": 5817,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-eufy": {
+    "npm": {
+      "total": 8921,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2586,
+      "seen": 2586,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-eufy-security": {
+    "npm": {
+      "total": 41165,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12990,
+      "seen": 12990,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-ewelink": {
+    "npm": {
+      "total": 41450,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29347,
+      "seen": 29347,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-govee": {
+    "npm": {
+      "total": 159663,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 96276,
+      "seen": 96276,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-hdhomerun": {
+    "npm": {
+      "total": 2513,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-homepod-radio": {
+    "npm": {
+      "total": 2963,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 672,
+      "seen": 672,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-lutron": {
+    "npm": {
+      "total": 11001,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3936,
+      "seen": 3936,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-matter": {
+    "npm": {
+      "total": 21418,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4925,
+      "seen": 4925,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-meater": {
+    "npm": {
+      "total": 8433,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 233,
+      "seen": 233,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-meross": {
+    "npm": {
+      "total": 34389,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 25936,
+      "seen": 25936,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-noip": {
+    "npm": {
+      "total": 10062,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 290,
+      "seen": 290,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-openeo": {
+    "npm": {
+      "total": 2371,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-printer": {
+    "npm": {
+      "total": 2541,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 79,
+      "seen": 79,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-pura": {
+    "npm": {
+      "total": 26670,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 368,
+      "seen": 368,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-rainbird": {
+    "npm": {
+      "total": 14109,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3089,
+      "seen": 3089,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-resideo": {
+    "npm": {
+      "total": 16845,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1688,
+      "seen": 1688,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-roomba": {
+    "npm": {
+      "total": 14584,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3821,
+      "seen": 3821,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-sharkiq": {
+    "npm": {
+      "total": 20344,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1404,
+      "seen": 1404,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-shelly-energy": {
+    "npm": {
+      "total": 2113,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 154,
+      "seen": 154,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-smarthq": {
+    "npm": {
+      "total": 43402,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4326,
+      "seen": 4326,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-tado": {
+    "npm": {
+      "total": 19204,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7853,
+      "seen": 7853,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-tuya": {
+    "npm": {
+      "total": 37387,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28713,
+      "seen": 28713,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-tuya-web": {
+    "npm": {
+      "total": 973,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1447,
+      "seen": 1447,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-unifi-smartpower": {
+    "npm": {
+      "total": 877,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 220,
+      "seen": 220,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-updater": {
+    "npm": {
+      "total": 13874,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2512,
+      "seen": 2512,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-virtual-accessories": {},
+  "@homebridge-plugins/homebridge-wattbox": {
+    "npm": {
+      "total": 1457,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "@homebridge-plugins/homebridge-wemo": {
+    "npm": {
+      "total": 16447,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9212,
+      "seen": 9212,
+      "days": {}
+    }
+  },
+  "@jackietreeh0rn/homebridge-blink-security": {
+    "npm": {
+      "total": 32341,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5771,
+      "seen": 5771,
+      "days": {}
+    }
+  },
+  "@jackietreeh0rn/homebridge-smartrent": {
+    "npm": {
+      "total": 12747,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 823,
+      "seen": 823,
+      "days": {}
+    }
+  },
+  "@jay-d-tyler/homebridge-somfy-protect": {
+    "npm": {
+      "total": 2689,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 376,
+      "seen": 376,
+      "days": {}
+    }
+  },
+  "@jay-d-tyler/homebridge-somfy-protect-automate": {
+    "npm": {
+      "total": 3411,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 47,
+      "seen": 47,
+      "days": {}
+    }
+  },
+  "@jerome71/homebridge-heatzy-platform": {
+    "npm": {
+      "total": 1013,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "@mdjhnson/homebridge-yoto": {
+    "npm": {
+      "total": 2775,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "@mikezucker/homebridge-kohler-generator": {
+    "npm": {
+      "total": 721,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "@ncovercash/homebridge-wled-presets": {
+    "npm": {
+      "total": 1956,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 69,
+      "seen": 69,
+      "days": {}
+    }
+  },
+  "@o-lukas/homebridge-smartthings-tv": {
+    "npm": {
+      "total": 49146,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10683,
+      "seen": 10683,
+      "days": {}
+    }
+  },
+  "@oblongmedulla/homebridge-pawport": {
+    "npm": {
+      "total": 1907,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "@omarshahine/homebridge-eight-sleep": {
+    "npm": {
+      "total": 236,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "@pellebot/homebridge-fritz-platform-hb2": {
+    "npm": {
+      "total": 4889,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 153,
+      "seen": 153,
+      "days": {}
+    }
+  },
+  "@pietrolubini/homebridge-ecoflow": {
+    "npm": {
+      "total": 10797,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 382,
+      "seen": 382,
+      "days": {}
+    }
+  },
+  "@prasad-edlabadkar/homebridge-wiser": {
+    "npm": {
+      "total": 3180,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 59,
+      "seen": 59,
+      "days": {}
+    }
+  },
+  "@prasad.edlabadkar/homebridge-smarteefi": {
+    "npm": {
+      "total": 709,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "@prs.io/homebridge-smartthings-webhook": {
+    "npm": {
+      "total": 1133,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 414,
+      "seen": 414,
+      "days": {}
+    }
+  },
+  "@pst-on-npm/homebridge-enocean": {
+    "npm": {
+      "total": 1768,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 31,
+      "seen": 31,
+      "days": {}
+    }
+  },
+  "@puchupala/homebridge-nature-remo-multi-toggle-light": {
+    "npm": {
+      "total": 1072,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "@qandnotu/homebridge-molekule": {
+    "npm": {
+      "total": 1840,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "@qandnotu/homebridge-pura": {
+    "npm": {
+      "total": 7927,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "@rsauget/homebridge-flexom": {
+    "npm": {
+      "total": 2930,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "@rygine/homebridge-omnilogic-local": {
+    "npm": {
+      "total": 1659,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "@smarterhomeapp/homebridge-vantage": {
+    "npm": {
+      "total": 3032,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 93,
+      "seen": 93,
+      "days": {}
+    }
+  },
+  "@string-bean/homebridge-drayton-wiser": {
+    "npm": {
+      "total": 2764,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 116,
+      "seen": 116,
+      "days": {}
+    }
+  },
+  "@switchbot/homebridge-switchbot": {
+    "npm": {
+      "total": 413401,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15308,
+      "seen": 15308,
+      "days": {}
+    }
+  },
+  "@toharush/homebridge-redalert": {
+    "npm": {
+      "total": 15401,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 215,
+      "seen": 215,
+      "days": {}
+    }
+  },
+  "@tplnet/homebridge-heos-multiroom-audio": {
+    "npm": {
+      "total": 9722,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "@tplnet/homebridge-tahoma": {
+    "npm": {
+      "total": 12030,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 24,
+      "seen": 24,
+      "days": {}
+    }
+  },
+  "@ubreu/homebridge-helios-kwl": {
+    "npm": {
+      "total": 3764,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 31,
+      "seen": 31,
+      "days": {}
+    }
+  },
+  "@ubreu/homebridge-ibricks": {
+    "npm": {
+      "total": 2121,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "@vandubois/homebridge-virtual-switch": {
+    "npm": {
+      "total": 4103,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1296,
+      "seen": 1296,
+      "days": {}
+    }
+  },
+  "@viguza/homebridge-ezviz": {
+    "npm": {
+      "total": 11074,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1240,
+      "seen": 1240,
+      "days": {}
+    }
+  },
+  "@xenuiswatching/homebridge-hubspace": {
+    "npm": {
+      "total": 2686,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 554,
+      "seen": 554,
+      "days": {}
+    }
+  },
+  "homebridge-3em-energy-meter": {
+    "npm": {
+      "total": 5487,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1067,
+      "seen": 1067,
+      "days": {}
+    }
+  },
+  "homebridge-433-arduino": {
+    "npm": {
+      "total": 8841,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 96,
+      "seen": 96,
+      "days": {}
+    }
+  },
+  "homebridge-abode-lights": {
+    "npm": {
+      "total": 6491,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 113,
+      "seen": 113,
+      "days": {}
+    }
+  },
+  "homebridge-ac-freedom": {
+    "npm": {
+      "total": 9063,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 251,
+      "seen": 251,
+      "days": {}
+    }
+  },
+  "homebridge-actron-neo": {
+    "npm": {
+      "total": 7270,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 157,
+      "seen": 157,
+      "days": {}
+    }
+  },
+  "homebridge-actron-que": {
+    "npm": {
+      "total": 12398,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 48,
+      "seen": 48,
+      "days": {}
+    }
+  },
+  "homebridge-adb": {
+    "npm": {
+      "total": 35302,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1394,
+      "seen": 1394,
+      "days": {}
+    }
+  },
+  "homebridge-adguardhome": {
+    "npm": {
+      "total": 13698,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1565,
+      "seen": 1565,
+      "days": {}
+    }
+  },
+  "homebridge-adt-pulse": {
+    "npm": {
+      "total": 51561,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1092,
+      "seen": 1092,
+      "days": {}
+    }
+  },
+  "homebridge-advanced-timer": {
+    "npm": {
+      "total": 6708,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 341,
+      "seen": 341,
+      "days": {}
+    }
+  },
+  "homebridge-aeg-robot-matter": {
+    "npm": {
+      "total": 4949,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-agent-atv": {
+    "npm": {
+      "total": 1781,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-agile-octopus-rates": {
+    "npm": {
+      "total": 5926,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 150,
+      "seen": 150,
+      "days": {}
+    }
+  },
+  "homebridge-ahoy-dtu": {
+    "npm": {
+      "total": 4080,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 34,
+      "seen": 34,
+      "days": {}
+    }
+  },
+  "homebridge-aiper": {
+    "npm": {
+      "total": 1812,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 24,
+      "seen": 24,
+      "days": {}
+    }
+  },
+  "homebridge-aiper-surfer2": {
+    "npm": {
+      "total": 940,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-air-q": {
+    "npm": {
+      "total": 1737,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 83,
+      "seen": 83,
+      "days": {}
+    }
+  },
+  "homebridge-airconditioner-mitsubishi-au-nz": {
+    "npm": {
+      "total": 4077,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 253,
+      "seen": 253,
+      "days": {}
+    }
+  },
+  "homebridge-airfi": {
+    "npm": {
+      "total": 6425,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-airmega-iocare": {
+    "npm": {
+      "total": 3079,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 79,
+      "seen": 79,
+      "days": {}
+    }
+  },
+  "homebridge-airport-express-connected": {
+    "npm": {
+      "total": 9225,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 282,
+      "seen": 282,
+      "days": {}
+    }
+  },
+  "homebridge-airthings": {
+    "npm": {
+      "total": 14389,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1647,
+      "seen": 1647,
+      "days": {}
+    }
+  },
+  "homebridge-airtouch2plus": {
+    "npm": {
+      "total": 657,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-airtouch5-platform": {
+    "npm": {
+      "total": 3739,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 123,
+      "seen": 123,
+      "days": {}
+    }
+  },
+  "homebridge-airzone-cloud": {
+    "npm": {
+      "total": 6963,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 376,
+      "seen": 376,
+      "days": {}
+    }
+  },
+  "homebridge-ajax-sia": {
+    "npm": {
+      "total": 3391,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 65,
+      "seen": 65,
+      "days": {}
+    }
+  },
+  "homebridge-alexa": {
+    "npm": {
+      "total": 434851,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10879,
+      "seen": 10879,
+      "days": {}
+    }
+  },
+  "homebridge-alexa-player": {
+    "npm": {
+      "total": 13495,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1327,
+      "seen": 1327,
+      "days": {}
+    }
+  },
+  "homebridge-alexa-smarthome": {
+    "npm": {
+      "total": 32063,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9575,
+      "seen": 9575,
+      "days": {}
+    }
+  },
+  "homebridge-alorair-lite": {
+    "npm": {
+      "total": 1888,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-alphaess": {
+    "npm": {
+      "total": 22990,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 145,
+      "seen": 145,
+      "days": {}
+    }
+  },
+  "homebridge-amazondash-mac": {
+    "npm": {
+      "total": 9713,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 130,
+      "seen": 130,
+      "days": {}
+    }
+  },
+  "homebridge-ambiback": {
+    "npm": {
+      "total": 2302,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 26,
+      "seen": 26,
+      "days": {}
+    }
+  },
+  "homebridge-ambient-realtime": {
+    "npm": {
+      "total": 4141,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 187,
+      "seen": 187,
+      "days": {}
+    }
+  },
+  "homebridge-ambient-weather-sensors": {
+    "npm": {
+      "total": 3566,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 276,
+      "seen": 276,
+      "days": {}
+    }
+  },
+  "homebridge-androidtv": {
+    "npm": {
+      "total": 15721,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1924,
+      "seen": 1924,
+      "days": {}
+    }
+  },
+  "homebridge-anthemreceiver": {
+    "npm": {
+      "total": 7818,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 134,
+      "seen": 134,
+      "days": {}
+    }
+  },
+  "homebridge-apc-back-ups-hs500": {
+    "npm": {
+      "total": 7152,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 55,
+      "seen": 55,
+      "days": {}
+    }
+  },
+  "homebridge-appletv-enhanced": {
+    "npm": {
+      "total": 128506,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12556,
+      "seen": 12556,
+      "days": {}
+    }
+  },
+  "homebridge-appliance-monitor": {
+    "npm": {
+      "total": 20243,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 118,
+      "seen": 118,
+      "days": {}
+    }
+  },
+  "homebridge-aqara-ir-controller": {
+    "npm": {
+      "total": 1303,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 356,
+      "seen": 356,
+      "days": {}
+    }
+  },
+  "homebridge-aqicn": {
+    "npm": {
+      "total": 4553,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "homebridge-aqua-temp-connect": {
+    "npm": {
+      "total": 687,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-arctic-spas": {
+    "npm": {
+      "total": 825,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-arduino-esp-platform": {
+    "npm": {
+      "total": 2240,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "homebridge-argo": {
+    "npm": {
+      "total": 3124,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 24,
+      "seen": 24,
+      "days": {}
+    }
+  },
+  "homebridge-aromadd-bluetooth": {
+    "npm": {
+      "total": 1002,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-atlas": {
+    "npm": {
+      "total": 1090,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-atomberg-fan": {
+    "npm": {
+      "total": 470,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 107,
+      "seen": 107,
+      "days": {}
+    }
+  },
+  "homebridge-automower": {
+    "npm": {
+      "total": 11118,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 208,
+      "seen": 208,
+      "days": {}
+    }
+  },
+  "homebridge-automower-platform": {
+    "npm": {
+      "total": 28549,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 522,
+      "seen": 522,
+      "days": {}
+    }
+  },
+  "homebridge-aux-cloud": {
+    "npm": {
+      "total": 20233,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 96,
+      "seen": 96,
+      "days": {}
+    }
+  },
+  "homebridge-avpro-edge-matrix": {
+    "npm": {
+      "total": 717,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-awair-local": {
+    "npm": {
+      "total": 13433,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 66,
+      "seen": 66,
+      "days": {}
+    }
+  },
+  "homebridge-awair2": {
+    "npm": {
+      "total": 31474,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 822,
+      "seen": 822,
+      "days": {}
+    }
+  },
+  "homebridge-away-mode": {
+    "npm": {
+      "total": 9093,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 333,
+      "seen": 333,
+      "days": {}
+    }
+  },
+  "homebridge-aws-iot": {
+    "npm": {
+      "total": 4184,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 120,
+      "seen": 120,
+      "days": {}
+    }
+  },
+  "homebridge-balboa-spa": {
+    "npm": {
+      "total": 34352,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 256,
+      "seen": 256,
+      "days": {}
+    }
+  },
+  "homebridge-bambu-lab": {
+    "npm": {
+      "total": 1342,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 547,
+      "seen": 547,
+      "days": {}
+    }
+  },
+  "homebridge-beautyrest-local": {
+    "npm": {
+      "total": 1715,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-bed-control": {
+    "npm": {
+      "total": 3589,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 249,
+      "seen": 249,
+      "days": {}
+    }
+  },
+  "homebridge-beoplay": {
+    "npm": {
+      "total": 18487,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 74,
+      "seen": 74,
+      "days": {}
+    }
+  },
+  "homebridge-bewave-mqtt": {
+    "npm": {
+      "total": 3552,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 26,
+      "seen": 26,
+      "days": {}
+    }
+  },
+  "homebridge-bgh-smartcontrol": {
+    "npm": {
+      "total": 1353,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-bigassfans-2": {
+    "npm": {
+      "total": 9642,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 189,
+      "seen": 189,
+      "days": {}
+    }
+  },
+  "homebridge-biocat": {
+    "npm": {
+      "total": 1133,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-blaq": {
+    "npm": {
+      "total": 10481,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 169,
+      "seen": 169,
+      "days": {}
+    }
+  },
+  "homebridge-blauberg-vento": {
+    "npm": {
+      "total": 1946,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 94,
+      "seen": 94,
+      "days": {}
+    }
+  },
+  "homebridge-ble-thermobeacon": {
+    "npm": {
+      "total": 3590,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 58,
+      "seen": 58,
+      "days": {}
+    }
+  },
+  "homebridge-blinds": {
+    "npm": {
+      "total": 18991,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 460,
+      "seen": 460,
+      "days": {}
+    }
+  },
+  "homebridge-blinds-cmd": {
+    "npm": {
+      "total": 7449,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 142,
+      "seen": 142,
+      "days": {}
+    }
+  },
+  "homebridge-blink-for-home-new": {
+    "npm": {
+      "total": 11611,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 700,
+      "seen": 700,
+      "days": {}
+    }
+  },
+  "homebridge-blueair-purifier": {
+    "npm": {
+      "total": 10625,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2330,
+      "seen": 2330,
+      "days": {}
+    }
+  },
+  "homebridge-bluos": {
+    "npm": {
+      "total": 5267,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-bocco-notification": {
+    "npm": {
+      "total": 527,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-bold": {
+    "npm": {
+      "total": 8413,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 334,
+      "seen": 334,
+      "days": {}
+    }
+  },
+  "homebridge-bold-ble": {
+    "npm": {
+      "total": 1650,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 149,
+      "seen": 149,
+      "days": {}
+    }
+  },
+  "homebridge-bond": {
+    "npm": {
+      "total": 53910,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4225,
+      "seen": 4225,
+      "days": {}
+    }
+  },
+  "homebridge-bondbridge": {
+    "npm": {
+      "total": 6415,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 348,
+      "seen": 348,
+      "days": {}
+    }
+  },
+  "homebridge-bosch-nefit-easy": {
+    "npm": {
+      "total": 3394,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 42,
+      "seen": 42,
+      "days": {}
+    }
+  },
+  "homebridge-boschcontrolpanel_bgseries": {
+    "npm": {
+      "total": 11957,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 258,
+      "seen": 258,
+      "days": {}
+    }
+  },
+  "homebridge-bravia": {
+    "npm": {
+      "total": 59643,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1950,
+      "seen": 1950,
+      "days": {}
+    }
+  },
+  "homebridge-bravia-enhanced": {
+    "npm": {
+      "total": 8451,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 603,
+      "seen": 603,
+      "days": {}
+    }
+  },
+  "homebridge-brewer": {
+    "npm": {
+      "total": 6365,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 68,
+      "seen": 68,
+      "days": {}
+    }
+  },
+  "homebridge-brink-flair": {
+    "npm": {
+      "total": 2133,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-brother-printer": {
+    "npm": {
+      "total": 6769,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 66,
+      "seen": 66,
+      "days": {}
+    }
+  },
+  "homebridge-browsercam": {
+    "npm": {
+      "total": 7748,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 250,
+      "seen": 250,
+      "days": {}
+    }
+  },
+  "homebridge-bthome": {
+    "npm": {
+      "total": 3527,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 843,
+      "seen": 843,
+      "days": {}
+    }
+  },
+  "homebridge-caddx-interlogix": {
+    "npm": {
+      "total": 9784,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 66,
+      "seen": 66,
+      "days": {}
+    }
+  },
+  "homebridge-calendar-scheduler": {
+    "npm": {
+      "total": 9988,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 811,
+      "seen": 811,
+      "days": {}
+    }
+  },
+  "homebridge-calendar-state": {
+    "npm": {
+      "total": 4234,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 58,
+      "seen": 58,
+      "days": {}
+    }
+  },
+  "homebridge-camera-ffmpeg": {
+    "npm": {
+      "total": 1071437,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8721,
+      "seen": 8721,
+      "days": {}
+    }
+  },
+  "homebridge-camera-ui": {
+    "npm": {
+      "total": 220223,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18352,
+      "seen": 18352,
+      "days": {}
+    }
+  },
+  "homebridge-carrier-infinity": {
+    "npm": {
+      "total": 21531,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 684,
+      "seen": 684,
+      "days": {}
+    }
+  },
+  "homebridge-centri-mypropane": {
+    "npm": {
+      "total": 458,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-centsys": {
+    "npm": {
+      "total": 1894,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-cgd-garage-door": {
+    "npm": {
+      "total": 2849,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 47,
+      "seen": 47,
+      "days": {}
+    }
+  },
+  "homebridge-chargecore": {
+    "npm": {
+      "total": 2509,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-christie-projector": {
+    "npm": {
+      "total": 2686,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-clearlight-sauna": {
+    "npm": {
+      "total": 2961,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-comed-hourlypricing": {
+    "npm": {
+      "total": 3076,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 91,
+      "seen": 91,
+      "days": {}
+    }
+  },
+  "homebridge-comelit-doorbell": {
+    "npm": {
+      "total": 19358,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 46,
+      "seen": 46,
+      "days": {}
+    }
+  },
+  "homebridge-comelit-platform": {
+    "npm": {
+      "total": 10103,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 69,
+      "seen": 69,
+      "days": {}
+    }
+  },
+  "homebridge-comelit-sb-platform": {
+    "npm": {
+      "total": 10365,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-comelit-vedo-platform": {
+    "npm": {
+      "total": 8833,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 44,
+      "seen": 44,
+      "days": {}
+    }
+  },
+  "homebridge-concert": {
+    "npm": {
+      "total": 5778,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-connectlife-ac": {
+    "npm": {
+      "total": 3284,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 492,
+      "seen": 492,
+      "days": {}
+    }
+  },
+  "homebridge-connectlife-aircon": {
+    "npm": {
+      "total": 2302,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 439,
+      "seen": 439,
+      "days": {}
+    }
+  },
+  "homebridge-cool-automation": {
+    "npm": {
+      "total": 5470,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 238,
+      "seen": 238,
+      "days": {}
+    }
+  },
+  "homebridge-coviva-hager": {
+    "npm": {
+      "total": 11310,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 63,
+      "seen": 63,
+      "days": {}
+    }
+  },
+  "homebridge-cozylife-light": {
+    "npm": {
+      "total": 1156,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 32,
+      "seen": 32,
+      "days": {}
+    }
+  },
+  "homebridge-crestron-home": {
+    "npm": {
+      "total": 6211,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 85,
+      "seen": 85,
+      "days": {}
+    }
+  },
+  "homebridge-cron-scheduler": {
+    "npm": {
+      "total": 3030,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 335,
+      "seen": 335,
+      "days": {}
+    }
+  },
+  "homebridge-cuby": {
+    "npm": {
+      "total": 3953,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-cuby-helios": {
+    "npm": {
+      "total": 680,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-cync-app": {
+    "npm": {
+      "total": 16310,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 901,
+      "seen": 901,
+      "days": {}
+    }
+  },
+  "homebridge-daelim-smarthome": {
+    "npm": {
+      "total": 17745,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 138,
+      "seen": 138,
+      "days": {}
+    }
+  },
+  "homebridge-dafang-mqtt-republish": {
+    "npm": {
+      "total": 5668,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 42,
+      "seen": 42,
+      "days": {}
+    }
+  },
+  "homebridge-dahua-alarm": {
+    "npm": {
+      "total": 9082,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 97,
+      "seen": 97,
+      "days": {}
+    }
+  },
+  "homebridge-dahua-alerts": {
+    "npm": {
+      "total": 17390,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 577,
+      "seen": 577,
+      "days": {}
+    }
+  },
+  "homebridge-dahua-camera-ultimate": {
+    "npm": {
+      "total": 1067,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 235,
+      "seen": 235,
+      "days": {}
+    }
+  },
+  "homebridge-dahua-gate-release": {
+    "npm": {
+      "total": 5435,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 26,
+      "seen": 26,
+      "days": {}
+    }
+  },
+  "homebridge-dahua-ultimate": {
+    "npm": {
+      "total": 10239,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 279,
+      "seen": 279,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-cloud": {
+    "npm": {
+      "total": 26255,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1508,
+      "seen": 1508,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-local": {
+    "npm": {
+      "total": 47222,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4175,
+      "seen": 4175,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-local-platform": {
+    "npm": {
+      "total": 11317,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1139,
+      "seen": 1139,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-oneplus": {
+    "npm": {
+      "total": 9170,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1635,
+      "seen": 1635,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-smart-ac": {
+    "npm": {
+      "total": 4548,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 507,
+      "seen": 507,
+      "days": {}
+    }
+  },
+  "homebridge-daikin-tempsensor-nocloud": {
+    "npm": {
+      "total": 9496,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 189,
+      "seen": 189,
+      "days": {}
+    }
+  },
+  "homebridge-davis-2": {
+    "npm": {
+      "total": 2289,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 21,
+      "seen": 21,
+      "days": {}
+    }
+  },
+  "homebridge-decaid": {
+    "npm": {
+      "total": 687,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-deconz": {
+    "npm": {
+      "total": 55455,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10264,
+      "seen": 10264,
+      "days": {}
+    }
+  },
+  "homebridge-deebotecovacs": {
+    "npm": {
+      "total": 25823,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 724,
+      "seen": 724,
+      "days": {}
+    }
+  },
+  "homebridge-delay-countdown-switch": {
+    "npm": {
+      "total": 1757,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 41,
+      "seen": 41,
+      "days": {}
+    }
+  },
+  "homebridge-delay-switch": {
+    "npm": {
+      "total": 50341,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4607,
+      "seen": 4607,
+      "days": {}
+    }
+  },
+  "homebridge-delonghi-coffeelink": {
+    "npm": {
+      "total": 1222,
+      "until": "2026-12-25"
+    }
+  },
+  "homebridge-delonghi-comfort": {
+    "npm": {
+      "total": 1249,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 68,
+      "seen": 68,
+      "days": {}
+    }
+  },
+  "homebridge-denon-heos": {
+    "npm": {
+      "total": 24088,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1196,
+      "seen": 1196,
+      "days": {}
+    }
+  },
+  "homebridge-denon-tv": {
+    "npm": {
+      "total": 1099822,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11277,
+      "seen": 11277,
+      "days": {}
+    }
+  },
+  "homebridge-device-alive": {
+    "npm": {
+      "total": 7893,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 272,
+      "seen": 272,
+      "days": {}
+    }
+  },
+  "homebridge-deye": {
+    "npm": {
+      "total": 3258,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 148,
+      "seen": 148,
+      "days": {}
+    }
+  },
+  "homebridge-dibby-wemo": {
+    "npm": {
+      "total": 7402,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 74,
+      "seen": 74,
+      "days": {}
+    }
+  },
+  "homebridge-digitalstrom-plugin": {
+    "npm": {
+      "total": 4432,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 70,
+      "seen": 70,
+      "days": {}
+    }
+  },
+  "homebridge-dolphin": {
+    "npm": {
+      "total": 6648,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 89,
+      "seen": 89,
+      "days": {}
+    }
+  },
+  "homebridge-doorbell-telegram-photo": {
+    "npm": {
+      "total": 13779,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 49,
+      "seen": 49,
+      "days": {}
+    }
+  },
+  "homebridge-doorbird": {
+    "npm": {
+      "total": 11729,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 664,
+      "seen": 664,
+      "days": {}
+    }
+  },
+  "homebridge-dreambox": {
+    "npm": {
+      "total": 14914,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 69,
+      "seen": 69,
+      "days": {}
+    }
+  },
+  "homebridge-dreame-mf10": {
+    "npm": {
+      "total": 1158,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-dreamscreen-rm": {
+    "npm": {
+      "total": 2258,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 37,
+      "seen": 37,
+      "days": {}
+    }
+  },
+  "homebridge-dreo": {
+    "npm": {
+      "total": 15599,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7425,
+      "seen": 7425,
+      "days": {}
+    }
+  },
+  "homebridge-dummy": {
+    "npm": {
+      "total": 647261,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 77765,
+      "seen": 77765,
+      "days": {}
+    }
+  },
+  "homebridge-dune-hd": {
+    "npm": {
+      "total": 4595,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 72,
+      "seen": 72,
+      "days": {}
+    }
+  },
+  "homebridge-dynamicapi": {
+    "npm": {
+      "total": 19191,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-dyson-bp01": {
+    "npm": {
+      "total": 22990,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 195,
+      "seen": 195,
+      "days": {}
+    }
+  },
+  "homebridge-dyson-pure-cool": {
+    "npm": {
+      "total": 134774,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 20003,
+      "seen": 20003,
+      "days": {}
+    }
+  },
+  "homebridge-dyson-solarcycle-morph": {
+    "npm": {
+      "total": 8561,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "homebridge-e-note-ion": {
+    "npm": {
+      "total": 2122,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-easee": {
+    "npm": {
+      "total": 9557,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 249,
+      "seen": 249,
+      "days": {}
+    }
+  },
+  "homebridge-easy-mqtt": {
+    "npm": {
+      "total": 26934,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4071,
+      "seen": 4071,
+      "days": {}
+    }
+  },
+  "homebridge-ecobee-status": {
+    "npm": {
+      "total": 4052,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 610,
+      "seen": 610,
+      "days": {}
+    }
+  },
+  "homebridge-ecoflow-river-3-plus": {
+    "npm": {
+      "total": 678,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-ecoforest-thermostat": {
+    "npm": {
+      "total": 1032,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-econet-rheem": {
+    "npm": {
+      "total": 23436,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1129,
+      "seen": 1129,
+      "days": {}
+    }
+  },
+  "homebridge-ecowitt-weather-sensors": {
+    "npm": {
+      "total": 10176,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 812,
+      "seen": 812,
+      "days": {}
+    }
+  },
+  "homebridge-edomoticz": {
+    "npm": {
+      "total": 688883,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 675,
+      "seen": 675,
+      "days": {}
+    }
+  },
+  "homebridge-eg4": {
+    "npm": {
+      "total": 931,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-egreat-androidtv": {
+    "npm": {
+      "total": 3609,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "homebridge-electra-smart-v2": {
+    "npm": {
+      "total": 5354,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 56,
+      "seen": 56,
+      "days": {}
+    }
+  },
+  "homebridge-electricitymaps": {
+    "npm": {
+      "total": 574,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 38,
+      "seen": 38,
+      "days": {}
+    }
+  },
+  "homebridge-electrolux-live": {
+    "npm": {
+      "total": 981,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-eliot-smart-control": {
+    "npm": {
+      "total": 6925,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-elkm1": {
+    "npm": {
+      "total": 9587,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 148,
+      "seen": 148,
+      "days": {}
+    }
+  },
+  "homebridge-eltako-minisafe2": {
+    "npm": {
+      "total": 4786,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 67,
+      "seen": 67,
+      "days": {}
+    }
+  },
+  "homebridge-emerald-hws": {
+    "npm": {
+      "total": 2837,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-emporia": {
+    "npm": {
+      "total": 1155,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 68,
+      "seen": 68,
+      "days": {}
+    }
+  },
+  "homebridge-enphase-envoy": {
+    "npm": {
+      "total": 1569755,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2728,
+      "seen": 2728,
+      "days": {}
+    }
+  },
+  "homebridge-enviroindoor": {
+    "npm": {
+      "total": 4752,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-enviroplus": {
+    "npm": {
+      "total": 6813,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 56,
+      "seen": 56,
+      "days": {}
+    }
+  },
+  "homebridge-envirourban": {
+    "npm": {
+      "total": 3911,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 20,
+      "seen": 20,
+      "days": {}
+    }
+  },
+  "homebridge-envisalink": {
+    "npm": {
+      "total": 33835,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 425,
+      "seen": 425,
+      "days": {}
+    }
+  },
+  "homebridge-envisalink-ademco": {
+    "npm": {
+      "total": 18106,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 775,
+      "seen": 775,
+      "days": {}
+    }
+  },
+  "homebridge-eosstb": {
+    "npm": {
+      "total": 76867,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 213,
+      "seen": 213,
+      "days": {}
+    }
+  },
+  "homebridge-esphome-haier-ac": {
+    "npm": {
+      "total": 1917,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 108,
+      "seen": 108,
+      "days": {}
+    }
+  },
+  "homebridge-eufy-security": {
+    "npm": {
+      "total": 188196,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17284,
+      "seen": 17284,
+      "days": {}
+    }
+  },
+  "homebridge-eveatmo": {
+    "npm": {
+      "total": 48693,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1016,
+      "seen": 1016,
+      "days": {}
+    }
+  },
+  "homebridge-evohome": {
+    "npm": {
+      "total": 32820,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 618,
+      "seen": 618,
+      "days": {}
+    }
+  },
+  "homebridge-exivo": {
+    "npm": {
+      "total": 4315,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-faber-range-hood": {
+    "npm": {
+      "total": 1913,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-fake-homekey": {
+    "npm": {
+      "total": 1780,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-fhem": {
+    "npm": {
+      "total": 157661,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1703,
+      "seen": 1703,
+      "days": {}
+    }
+  },
+  "homebridge-fibaro-hc3": {
+    "npm": {
+      "total": 14257,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 388,
+      "seen": 388,
+      "days": {}
+    }
+  },
+  "homebridge-fibaro-home-center": {
+    "npm": {
+      "total": 39615,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1311,
+      "seen": 1311,
+      "days": {}
+    }
+  },
+  "homebridge-flair": {
+    "npm": {
+      "total": 10788,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 187,
+      "seen": 187,
+      "days": {}
+    }
+  },
+  "homebridge-flobymoen": {
+    "npm": {
+      "total": 9571,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 956,
+      "seen": 956,
+      "days": {}
+    }
+  },
+  "homebridge-flume": {
+    "npm": {
+      "total": 25370,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1608,
+      "seen": 1608,
+      "days": {}
+    }
+  },
+  "homebridge-fordpass": {
+    "npm": {
+      "total": 18529,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 436,
+      "seen": 436,
+      "days": {}
+    }
+  },
+  "homebridge-foscam-controls": {
+    "npm": {
+      "total": 484,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 58,
+      "seen": 58,
+      "days": {}
+    }
+  },
+  "homebridge-fp2": {
+    "npm": {
+      "total": 679,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 69,
+      "seen": 69,
+      "days": {}
+    }
+  },
+  "homebridge-freeathome-local-api": {
+    "npm": {
+      "total": 25605,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 450,
+      "seen": 450,
+      "days": {}
+    }
+  },
+  "homebridge-freebox-player-delta-hb2": {
+    "npm": {
+      "total": 888,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-freebox-player-pop": {
+    "npm": {
+      "total": 2104,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-fronius-ohmpilot": {
+    "npm": {
+      "total": 2288,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-ftp-motion": {
+    "npm": {
+      "total": 5974,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 123,
+      "seen": 123,
+      "days": {}
+    }
+  },
+  "homebridge-fujitsu-airstage": {
+    "npm": {
+      "total": 5212,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 415,
+      "seen": 415,
+      "days": {}
+    }
+  },
+  "homebridge-futurehome": {
+    "npm": {
+      "total": 1707,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 45,
+      "seen": 45,
+      "days": {}
+    }
+  },
+  "homebridge-garagedooropenercloud": {
+    "npm": {
+      "total": 8134,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 105,
+      "seen": 105,
+      "days": {}
+    }
+  },
+  "homebridge-genie-aladdin-connect": {
+    "npm": {
+      "total": 14140,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1255,
+      "seen": 1255,
+      "days": {}
+    }
+  },
+  "homebridge-giv-iog-local": {
+    "npm": {
+      "total": 55395,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 62,
+      "seen": 62,
+      "days": {}
+    }
+  },
+  "homebridge-glances": {
+    "npm": {
+      "total": 3347,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 85,
+      "seen": 85,
+      "days": {}
+    }
+  },
+  "homebridge-godox-tl": {
+    "npm": {
+      "total": 1438,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-gogogate2": {
+    "npm": {
+      "total": 11300,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 91,
+      "seen": 91,
+      "days": {}
+    }
+  },
+  "homebridge-goodwe-es": {
+    "npm": {
+      "total": 1646,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "homebridge-google-nest-sdm": {
+    "npm": {
+      "total": 43790,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8049,
+      "seen": 8049,
+      "days": {}
+    }
+  },
+  "homebridge-gouly": {
+    "npm": {
+      "total": 1974,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-gpio-doorbell": {
+    "npm": {
+      "total": 19628,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 101,
+      "seen": 101,
+      "days": {}
+    }
+  },
+  "homebridge-gpio-electric-rim-lock": {
+    "npm": {
+      "total": 1752,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-gpio-rgb-ledstrip": {
+    "npm": {
+      "total": 3822,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 43,
+      "seen": 43,
+      "days": {}
+    }
+  },
+  "homebridge-gpio-rgbw-ledstrip": {
+    "npm": {
+      "total": 5759,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 66,
+      "seen": 66,
+      "days": {}
+    }
+  },
+  "homebridge-gree-ac": {
+    "npm": {
+      "total": 17964,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3573,
+      "seen": 3573,
+      "days": {}
+    }
+  },
+  "homebridge-green-mountain-grills": {
+    "npm": {
+      "total": 2326,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 25,
+      "seen": 25,
+      "days": {}
+    }
+  },
+  "homebridge-grizzl-e": {
+    "npm": {
+      "total": 2501,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-grohe-sense": {
+    "npm": {
+      "total": 5955,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 123,
+      "seen": 123,
+      "days": {}
+    }
+  },
+  "homebridge-gruenbeck-softliq": {
+    "npm": {
+      "total": 0,
+      "until": "2026-12-25"
+    }
+  },
+  "homebridge-grumptech-timetriggers": {
+    "npm": {
+      "total": 3557,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-gsh": {
+    "npm": {
+      "total": 287701,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8891,
+      "seen": 8891,
+      "days": {}
+    }
+  },
+  "homebridge-haieracbridge-platform": {
+    "npm": {
+      "total": 7256,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 175,
+      "seen": 175,
+      "days": {}
+    }
+  },
+  "homebridge-hap-homematic": {
+    "npm": {
+      "total": 7265,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 72,
+      "seen": 72,
+      "days": {}
+    }
+  },
+  "homebridge-harmony": {
+    "npm": {
+      "total": 193753,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5937,
+      "seen": 5937,
+      "days": {}
+    }
+  },
+  "homebridge-harmony-home-control": {
+    "npm": {
+      "total": 701,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-harvest-pod": {
+    "npm": {
+      "total": 6581,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-harvia-sauna": {
+    "npm": {
+      "total": 520,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-hatch-baby-rest": {
+    "npm": {
+      "total": 31968,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2567,
+      "seen": 2567,
+      "days": {}
+    }
+  },
+  "homebridge-health-monitor": {
+    "npm": {
+      "total": 3652,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-heurespleines-heurescreuses": {
+    "npm": {
+      "total": 1200,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-hikconnect": {
+    "npm": {
+      "total": 7753,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2150,
+      "seen": 2150,
+      "days": {}
+    }
+  },
+  "homebridge-hikvision-ultimate": {
+    "npm": {
+      "total": 3313,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 905,
+      "seen": 905,
+      "days": {}
+    }
+  },
+  "homebridge-hilo": {
+    "npm": {
+      "total": 35620,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 324,
+      "seen": 324,
+      "days": {}
+    }
+  },
+  "homebridge-hive-thermostat": {
+    "npm": {
+      "total": 4032,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 159,
+      "seen": 159,
+      "days": {}
+    }
+  },
+  "homebridge-holiday-switch": {
+    "npm": {
+      "total": 487,
+      "until": "2026-12-25"
+    }
+  },
+  "homebridge-homeassistant-garagedoor": {
+    "npm": {
+      "total": 5761,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 43,
+      "seen": 43,
+      "days": {}
+    }
+  },
+  "homebridge-homeassistant-things": {
+    "npm": {
+      "total": 4449,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 540,
+      "seen": 540,
+      "days": {}
+    }
+  },
+  "homebridge-homeconnect": {
+    "npm": {
+      "total": 230739,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27661,
+      "seen": 27661,
+      "days": {}
+    }
+  },
+  "homebridge-homekit-control": {
+    "npm": {
+      "total": 10595,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1765,
+      "seen": 1765,
+      "days": {}
+    }
+  },
+  "homebridge-homepod-israel-hebrew": {
+    "npm": {
+      "total": 8071,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-homepod-mini-music-sensor": {
+    "npm": {
+      "total": 4397,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 173,
+      "seen": 173,
+      "days": {}
+    }
+  },
+  "homebridge-homewizard-energy-socket": {
+    "npm": {
+      "total": 7732,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 356,
+      "seen": 356,
+      "days": {}
+    }
+  },
+  "homebridge-homewizard-power-consumption": {
+    "npm": {
+      "total": 2872,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 509,
+      "seen": 509,
+      "days": {}
+    }
+  },
+  "homebridge-homeworks": {
+    "npm": {
+      "total": 3065,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 37,
+      "seen": 37,
+      "days": {}
+    }
+  },
+  "homebridge-homiris": {
+    "npm": {
+      "total": 2551,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-honeywell-totalconnect": {
+    "npm": {
+      "total": 987,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 67,
+      "seen": 67,
+      "days": {}
+    }
+  },
+  "homebridge-hsd": {
+    "npm": {
+      "total": 2154,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 153,
+      "seen": 153,
+      "days": {}
+    }
+  },
+  "homebridge-http-curtain": {
+    "npm": {
+      "total": 4763,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 54,
+      "seen": 54,
+      "days": {}
+    }
+  },
+  "homebridge-http-garage-doors": {
+    "npm": {
+      "total": 3913,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 125,
+      "seen": 125,
+      "days": {}
+    }
+  },
+  "homebridge-http-json-thermometer": {
+    "npm": {
+      "total": 1698,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 64,
+      "seen": 64,
+      "days": {}
+    }
+  },
+  "homebridge-http-leak-sensor": {
+    "npm": {
+      "total": 707,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "homebridge-http-sensors-switches": {
+    "npm": {
+      "total": 9129,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1309,
+      "seen": 1309,
+      "days": {}
+    }
+  },
+  "homebridge-hubitat-tonesto7": {
+    "npm": {
+      "total": 57708,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1729,
+      "seen": 1729,
+      "days": {}
+    }
+  },
+  "homebridge-hubspace-platform": {
+    "npm": {
+      "total": 35510,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 779,
+      "seen": 779,
+      "days": {}
+    }
+  },
+  "homebridge-hue": {
+    "npm": {
+      "total": 859946,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28620,
+      "seen": 28620,
+      "days": {}
+    }
+  },
+  "homebridge-hue-daylight-sync": {
+    "npm": {
+      "total": 9566,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 114,
+      "seen": 114,
+      "days": {}
+    }
+  },
+  "homebridge-hunter-hydrawise": {
+    "npm": {
+      "total": 5289,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1451,
+      "seen": 1451,
+      "days": {}
+    }
+  },
+  "homebridge-hyperion-jub": {
+    "npm": {
+      "total": 1975,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 201,
+      "seen": 201,
+      "days": {}
+    }
+  },
+  "homebridge-hyundai-bluelink": {
+    "npm": {
+      "total": 10404,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 229,
+      "seen": 229,
+      "days": {}
+    }
+  },
+  "homebridge-hyundai-ht": {
+    "npm": {
+      "total": 979,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-iaqualink": {
+    "npm": {
+      "total": 1625,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 124,
+      "seen": 124,
+      "days": {}
+    }
+  },
+  "homebridge-iaqualink-matter": {
+    "npm": {
+      "total": 8485,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 70,
+      "seen": 70,
+      "days": {}
+    }
+  },
+  "homebridge-icloud-smtp": {
+    "npm": {
+      "total": 10193,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 59,
+      "seen": 59,
+      "days": {}
+    }
+  },
+  "homebridge-ies-heatpump": {
+    "npm": {
+      "total": 2291,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-infinitude-v2": {
+    "npm": {
+      "total": 5384,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-insnrg-pool": {
+    "npm": {
+      "total": 687,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-intelliclima": {
+    "npm": {
+      "total": 1454,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 32,
+      "seen": 32,
+      "days": {}
+    }
+  },
+  "homebridge-inteo-somfy-blinds": {
+    "npm": {
+      "total": 4335,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 57,
+      "seen": 57,
+      "days": {}
+    }
+  },
+  "homebridge-intercom": {
+    "npm": {
+      "total": 3100,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-intercom-automation-hat": {
+    "npm": {
+      "total": 5606,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 65,
+      "seen": 65,
+      "days": {}
+    }
+  },
+  "homebridge-intesis-accloud": {
+    "npm": {
+      "total": 3428,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-intratone": {
+    "npm": {
+      "total": 4141,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-intuis-energy": {
+    "npm": {
+      "total": 1548,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-iotas-v2": {
+    "npm": {
+      "total": 1453,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-ir-patio-heater": {
+    "npm": {
+      "total": 3117,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-irobot-v2": {
+    "npm": {
+      "total": 15898,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1898,
+      "seen": 1898,
+      "days": {}
+    }
+  },
+  "homebridge-itho-daalderop-hue": {
+    "npm": {
+      "total": 1612,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-itwinkle-tree": {
+    "npm": {
+      "total": 1000,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-jablotron": {
+    "npm": {
+      "total": 13104,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 249,
+      "seen": 249,
+      "days": {}
+    }
+  },
+  "homebridge-jci-hitachi-platform": {
+    "npm": {
+      "total": 10583,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 187,
+      "seen": 187,
+      "days": {}
+    }
+  },
+  "homebridge-jewish-calendar": {
+    "npm": {
+      "total": 3748,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 46,
+      "seen": 46,
+      "days": {}
+    }
+  },
+  "homebridge-juicebox": {
+    "npm": {
+      "total": 4802,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-kasa-hub": {
+    "npm": {
+      "total": 7635,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5271,
+      "seen": 5271,
+      "days": {}
+    }
+  },
+  "homebridge-kasa-python": {
+    "npm": {
+      "total": 44408,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14557,
+      "seen": 14557,
+      "days": {}
+    }
+  },
+  "homebridge-kdk-plugin": {
+    "npm": {
+      "total": 1705,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "homebridge-keurig": {
+    "npm": {
+      "total": 2275,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-keylights": {
+    "npm": {
+      "total": 10651,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1644,
+      "seen": 1644,
+      "days": {}
+    }
+  },
+  "homebridge-kidde-smoke-detectors": {
+    "npm": {
+      "total": 1162,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-kiwigrid": {
+    "npm": {
+      "total": 5063,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 24,
+      "seen": 24,
+      "days": {}
+    }
+  },
+  "homebridge-klereo-connect": {
+    "npm": {
+      "total": 977,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-kobold": {
+    "npm": {
+      "total": 5718,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 81,
+      "seen": 81,
+      "days": {}
+    }
+  },
+  "homebridge-kodi": {
+    "npm": {
+      "total": 10418,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 224,
+      "seen": 224,
+      "days": {}
+    }
+  },
+  "homebridge-konnected": {
+    "npm": {
+      "total": 14370,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 565,
+      "seen": 565,
+      "days": {}
+    }
+  },
+  "homebridge-koolnova": {
+    "npm": {
+      "total": 2661,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-kumo": {
+    "npm": {
+      "total": 23701,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 259,
+      "seen": 259,
+      "days": {}
+    }
+  },
+  "homebridge-la-marzocco": {
+    "npm": {
+      "total": 697,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 78,
+      "seen": 78,
+      "days": {}
+    }
+  },
+  "homebridge-lametric": {
+    "npm": {
+      "total": 1802,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "homebridge-lametric-time-messenger": {
+    "npm": {
+      "total": 5634,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-landroid-v2": {
+    "npm": {
+      "total": 1805,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 112,
+      "seen": 112,
+      "days": {}
+    }
+  },
+  "homebridge-lanternic": {
+    "npm": {
+      "total": 2004,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 62,
+      "seen": 62,
+      "days": {}
+    }
+  },
+  "homebridge-laskomex-doorbell": {
+    "npm": {
+      "total": 1215,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-ledup": {
+    "npm": {
+      "total": 844,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-legrand-radiant": {
+    "npm": {
+      "total": 1126,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-lennox": {
+    "npm": {
+      "total": 682,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 55,
+      "seen": 55,
+      "days": {}
+    }
+  },
+  "homebridge-lennox-icomfort-cloud": {
+    "npm": {
+      "total": 1011,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 87,
+      "seen": 87,
+      "days": {}
+    }
+  },
+  "homebridge-leridian-dynamics": {
+    "npm": {
+      "total": 1451,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-letpot": {
+    "npm": {
+      "total": 1644,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22,
+      "seen": 22,
+      "days": {}
+    }
+  },
+  "homebridge-level-sense": {
+    "npm": {
+      "total": 3655,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-levoit-air-purifier": {
+    "npm": {
+      "total": 23375,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4301,
+      "seen": 4301,
+      "days": {}
+    }
+  },
+  "homebridge-levoit-humidifiers": {
+    "npm": {
+      "total": 54794,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4211,
+      "seen": 4211,
+      "days": {}
+    }
+  },
+  "homebridge-lg-enervu": {
+    "npm": {
+      "total": 1293,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 46,
+      "seen": 46,
+      "days": {}
+    }
+  },
+  "homebridge-lg-thinq": {
+    "npm": {
+      "total": 111939,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11098,
+      "seen": 11098,
+      "days": {}
+    }
+  },
+  "homebridge-lg-thinq-system-boiler": {
+    "npm": {
+      "total": 909,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-lg-thinqconnect-ac": {
+    "npm": {
+      "total": 7072,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 759,
+      "seen": 759,
+      "days": {}
+    }
+  },
+  "homebridge-lgwebos-tv": {
+    "npm": {
+      "total": 1535436,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17679,
+      "seen": 17679,
+      "days": {}
+    }
+  },
+  "homebridge-lifx-plugin": {
+    "npm": {
+      "total": 14197,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1862,
+      "seen": 1862,
+      "days": {}
+    }
+  },
+  "homebridge-lighthouse": {
+    "npm": {
+      "total": 3493,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-lightwave-trv": {
+    "npm": {
+      "total": 940,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-linak": {
+    "npm": {
+      "total": 7895,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 64,
+      "seen": 64,
+      "days": {}
+    }
+  },
+  "homebridge-lindy-classic8": {
+    "npm": {
+      "total": 501,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-linksys-velop": {
+    "npm": {
+      "total": 5172,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-litter-robot-connect": {
+    "npm": {
+      "total": 4962,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 347,
+      "seen": 347,
+      "days": {}
+    }
+  },
+  "homebridge-logic-switch": {
+    "npm": {
+      "total": 716,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 96,
+      "seen": 96,
+      "days": {}
+    }
+  },
+  "homebridge-logo-platform": {
+    "npm": {
+      "total": 10924,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 204,
+      "seen": 204,
+      "days": {}
+    }
+  },
+  "homebridge-loxone-control": {
+    "npm": {
+      "total": 18243,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 75,
+      "seen": 75,
+      "days": {}
+    }
+  },
+  "homebridge-loxone-proxy": {
+    "npm": {
+      "total": 51292,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1099,
+      "seen": 1099,
+      "days": {}
+    }
+  },
+  "homebridge-luftdaten": {
+    "npm": {
+      "total": 1665,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-lutron-homeworks-qs": {
+    "npm": {
+      "total": 3642,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-luxtronik2": {
+    "npm": {
+      "total": 2401,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 75,
+      "seen": 75,
+      "days": {}
+    }
+  },
+  "homebridge-m2m": {
+    "npm": {
+      "total": 1804,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-magic-home-pro": {
+    "npm": {
+      "total": 5707,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 119,
+      "seen": 119,
+      "days": {}
+    }
+  },
+  "homebridge-magic-occupancy": {
+    "npm": {
+      "total": 23050,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1702,
+      "seen": 1702,
+      "days": {}
+    }
+  },
+  "homebridge-meaco": {
+    "npm": {
+      "total": 2141,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28,
+      "seen": 28,
+      "days": {}
+    }
+  },
+  "homebridge-melcloud-control": {
+    "npm": {
+      "total": 607849,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7606,
+      "seen": 7606,
+      "days": {}
+    }
+  },
+  "homebridge-meraki-control": {
+    "npm": {
+      "total": 207172,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 121,
+      "seen": 121,
+      "days": {}
+    }
+  },
+  "homebridge-meraki-mt-sensor-ng": {
+    "npm": {
+      "total": 1875,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-mercedesme": {
+    "npm": {
+      "total": 8764,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 174,
+      "seen": 174,
+      "days": {}
+    }
+  },
+  "homebridge-mertik-fireplace": {
+    "npm": {
+      "total": 3629,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 37,
+      "seen": 37,
+      "days": {}
+    }
+  },
+  "homebridge-messenger": {
+    "npm": {
+      "total": 16434,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1517,
+      "seen": 1517,
+      "days": {}
+    }
+  },
+  "homebridge-mhacwifi1-lan": {
+    "npm": {
+      "total": 3622,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 127,
+      "seen": 127,
+      "days": {}
+    }
+  },
+  "homebridge-mhi-wfrac": {
+    "npm": {
+      "total": 4336,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 506,
+      "seen": 506,
+      "days": {}
+    }
+  },
+  "homebridge-mi-desk-lamp-miio": {
+    "npm": {
+      "total": 917,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-mi-humidifier": {
+    "npm": {
+      "total": 22726,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 798,
+      "seen": 798,
+      "days": {}
+    }
+  },
+  "homebridge-mi-hygrothermograph-hb2": {
+    "npm": {
+      "total": 1472,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 133,
+      "seen": 133,
+      "days": {}
+    }
+  },
+  "homebridge-midea-platform": {
+    "npm": {
+      "total": 47807,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9988,
+      "seen": 9988,
+      "days": {}
+    }
+  },
+  "homebridge-mieleathome": {
+    "npm": {
+      "total": 14178,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1419,
+      "seen": 1419,
+      "days": {}
+    }
+  },
+  "homebridge-mihomegateway": {
+    "npm": {
+      "total": 6922,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 255,
+      "seen": 255,
+      "days": {}
+    }
+  },
+  "homebridge-milighthub-platform": {
+    "npm": {
+      "total": 9115,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 152,
+      "seen": 152,
+      "days": {}
+    }
+  },
+  "homebridge-miot": {
+    "npm": {
+      "total": 177604,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22737,
+      "seen": 22737,
+      "days": {}
+    }
+  },
+  "homebridge-mitsubishi-heatpump": {
+    "npm": {
+      "total": 2401,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 69,
+      "seen": 69,
+      "days": {}
+    }
+  },
+  "homebridge-mitsubishi-wfrac": {
+    "npm": {
+      "total": 1471,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-mobilelink": {
+    "npm": {
+      "total": 4101,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 185,
+      "seen": 185,
+      "days": {}
+    }
+  },
+  "homebridge-modern-forms-fans-v2": {
+    "npm": {
+      "total": 2739,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 78,
+      "seen": 78,
+      "days": {}
+    }
+  },
+  "homebridge-moehlenhoff-alpha2": {
+    "npm": {
+      "total": 674,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-monster-smart-lighting": {
+    "npm": {
+      "total": 3370,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 43,
+      "seen": 43,
+      "days": {}
+    }
+  },
+  "homebridge-moodo": {
+    "npm": {
+      "total": 39429,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 70,
+      "seen": 70,
+      "days": {}
+    }
+  },
+  "homebridge-moonraker": {
+    "npm": {
+      "total": 1559,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 131,
+      "seen": 131,
+      "days": {}
+    }
+  },
+  "homebridge-moonside": {
+    "npm": {
+      "total": 590,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 39,
+      "seen": 39,
+      "days": {}
+    }
+  },
+  "homebridge-mova": {
+    "npm": {
+      "total": 3877,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 119,
+      "seen": 119,
+      "days": {}
+    }
+  },
+  "homebridge-mqtt-ceiling-fan-remote": {
+    "npm": {
+      "total": 1943,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 82,
+      "seen": 82,
+      "days": {}
+    }
+  },
+  "homebridge-mqtt-tasmota": {
+    "npm": {
+      "total": 17830,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1024,
+      "seen": 1024,
+      "days": {}
+    }
+  },
+  "homebridge-mqttsmokesensor": {
+    "npm": {
+      "total": 3741,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 53,
+      "seen": 53,
+      "days": {}
+    }
+  },
+  "homebridge-much-smarther": {
+    "npm": {
+      "total": 1626,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-multiple-switch": {
+    "npm": {
+      "total": 6020,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 176,
+      "seen": 176,
+      "days": {}
+    }
+  },
+  "homebridge-multiswitcheroo": {
+    "npm": {
+      "total": 3382,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 188,
+      "seen": 188,
+      "days": {}
+    }
+  },
+  "homebridge-music": {
+    "npm": {
+      "total": 31019,
+      "until": "2026-12-25"
+    }
+  },
+  "homebridge-musiccast-multiroom": {
+    "npm": {
+      "total": 5898,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 496,
+      "seen": 496,
+      "days": {}
+    }
+  },
+  "homebridge-my-tadiran": {
+    "npm": {
+      "total": 1164,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-my-wallbox": {
+    "npm": {
+      "total": 12287,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 277,
+      "seen": 277,
+      "days": {}
+    }
+  },
+  "homebridge-myhome-concept": {
+    "npm": {
+      "total": 976,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2,
+      "seen": 2,
+      "days": {}
+    }
+  },
+  "homebridge-myleviton": {
+    "npm": {
+      "total": 16407,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 603,
+      "seen": 603,
+      "days": {}
+    }
+  },
+  "homebridge-mylink": {
+    "npm": {
+      "total": 6577,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 260,
+      "seen": 260,
+      "days": {}
+    }
+  },
+  "homebridge-myplace": {
+    "npm": {
+      "total": 8765,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 459,
+      "seen": 459,
+      "days": {}
+    }
+  },
+  "homebridge-myplaceiq": {
+    "npm": {
+      "total": 1714,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17,
+      "seen": 17,
+      "days": {}
+    }
+  },
+  "homebridge-myq-camera": {
+    "npm": {
+      "total": 3661,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 207,
+      "seen": 207,
+      "days": {}
+    }
+  },
+  "homebridge-mysmartblinds-bridge": {
+    "npm": {
+      "total": 18719,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 82,
+      "seen": 82,
+      "days": {}
+    }
+  },
+  "homebridge-mystrataheat": {
+    "npm": {
+      "total": 1704,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-nanit-pro": {
+    "npm": {
+      "total": 4108,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 296,
+      "seen": 296,
+      "days": {}
+    }
+  },
+  "homebridge-nanoleaf-scene-bridge": {
+    "npm": {
+      "total": 2313,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "homebridge-narwal-freo": {
+    "npm": {
+      "total": 1756,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 37,
+      "seen": 37,
+      "days": {}
+    }
+  },
+  "homebridge-navilink": {
+    "npm": {
+      "total": 5396,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-nb": {
+    "npm": {
+      "total": 46063,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5417,
+      "seen": 5417,
+      "days": {}
+    }
+  },
+  "homebridge-neakasa": {
+    "npm": {
+      "total": 3124,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 59,
+      "seen": 59,
+      "days": {}
+    }
+  },
+  "homebridge-nee-vo-propane": {
+    "npm": {
+      "total": 753,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-neptun-smart": {
+    "npm": {
+      "total": 1190,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 40,
+      "seen": 40,
+      "days": {}
+    }
+  },
+  "homebridge-ness-d16x": {
+    "npm": {
+      "total": 3271,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 44,
+      "seen": 44,
+      "days": {}
+    }
+  },
+  "homebridge-nest": {
+    "npm": {
+      "total": 392911,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18639,
+      "seen": 18639,
+      "days": {}
+    }
+  },
+  "homebridge-nest-accfactory": {
+    "npm": {
+      "total": 53324,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6320,
+      "seen": 6320,
+      "days": {}
+    }
+  },
+  "homebridge-netatmo-home-control": {
+    "npm": {
+      "total": 1273,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 110,
+      "seen": 110,
+      "days": {}
+    }
+  },
+  "homebridge-netro": {
+    "npm": {
+      "total": 3714,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 25,
+      "seen": 25,
+      "days": {}
+    }
+  },
+  "homebridge-network-presence": {
+    "npm": {
+      "total": 10477,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1756,
+      "seen": 1756,
+      "days": {}
+    }
+  },
+  "homebridge-nextdns": {
+    "npm": {
+      "total": 1295,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-nexus21": {
+    "npm": {
+      "total": 437,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-ngbs-icon-thermostat": {
+    "npm": {
+      "total": 3233,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 78,
+      "seen": 78,
+      "days": {}
+    }
+  },
+  "homebridge-nhc-1": {
+    "npm": {
+      "total": 4139,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 32,
+      "seen": 32,
+      "days": {}
+    }
+  },
+  "homebridge-node-alarm-dot-com": {
+    "npm": {
+      "total": 33586,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2822,
+      "seen": 2822,
+      "days": {}
+    }
+  },
+  "homebridge-nolongerevil-nest": {
+    "npm": {
+      "total": 4334,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 462,
+      "seen": 462,
+      "days": {}
+    }
+  },
+  "homebridge-nordpool-baltics": {
+    "npm": {
+      "total": 8119,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 167,
+      "seen": 167,
+      "days": {}
+    }
+  },
+  "homebridge-notify-alerts": {
+    "npm": {
+      "total": 2175,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 390,
+      "seen": 390,
+      "days": {}
+    }
+  },
+  "homebridge-notify-switch": {
+    "npm": {
+      "total": 4455,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-notifyevents": {
+    "npm": {
+      "total": 4693,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 652,
+      "seen": 652,
+      "days": {}
+    }
+  },
+  "homebridge-notion-honey": {
+    "npm": {
+      "total": 1411,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-nuheat2": {
+    "npm": {
+      "total": 6741,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 110,
+      "seen": 110,
+      "days": {}
+    }
+  },
+  "homebridge-nukiio": {
+    "npm": {
+      "total": 50259,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 603,
+      "seen": 603,
+      "days": {}
+    }
+  },
+  "homebridge-nuvo": {
+    "npm": {
+      "total": 8615,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 27,
+      "seen": 27,
+      "days": {}
+    }
+  },
+  "homebridge-octoprint-motion": {
+    "npm": {
+      "total": 7595,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 196,
+      "seen": 196,
+      "days": {}
+    }
+  },
+  "homebridge-octopus-energy-live": {
+    "npm": {
+      "total": 6748,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 149,
+      "seen": 149,
+      "days": {}
+    }
+  },
+  "homebridge-omlet": {
+    "npm": {
+      "total": 2478,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 38,
+      "seen": 38,
+      "days": {}
+    }
+  },
+  "homebridge-omnik": {
+    "npm": {
+      "total": 1522,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-omnilink-platform": {
+    "npm": {
+      "total": 23385,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 396,
+      "seen": 396,
+      "days": {}
+    }
+  },
+  "homebridge-omnilogic-pool": {
+    "npm": {
+      "total": 2004,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 39,
+      "seen": 39,
+      "days": {}
+    }
+  },
+  "homebridge-ondilo-ico": {
+    "npm": {
+      "total": 2161,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 37,
+      "seen": 37,
+      "days": {}
+    }
+  },
+  "homebridge-open-sesame": {
+    "npm": {
+      "total": 10915,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 262,
+      "seen": 262,
+      "days": {}
+    }
+  },
+  "homebridge-openclaw": {
+    "npm": {
+      "total": 814,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 38,
+      "seen": 38,
+      "days": {}
+    }
+  },
+  "homebridge-openrgb": {
+    "npm": {
+      "total": 6372,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 268,
+      "seen": 268,
+      "days": {}
+    }
+  },
+  "homebridge-opensprinkler-api": {
+    "npm": {
+      "total": 8671,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 97,
+      "seen": 97,
+      "days": {}
+    }
+  },
+  "homebridge-openwebif-tv": {
+    "npm": {
+      "total": 1526056,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1723,
+      "seen": 1723,
+      "days": {}
+    }
+  },
+  "homebridge-openwrt-control": {
+    "npm": {
+      "total": 37070,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 79,
+      "seen": 79,
+      "days": {}
+    }
+  },
+  "homebridge-oppo-udp": {
+    "npm": {
+      "total": 12840,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 70,
+      "seen": 70,
+      "days": {}
+    }
+  },
+  "homebridge-orbit-irrigation": {
+    "npm": {
+      "total": 32853,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4886,
+      "seen": 4886,
+      "days": {}
+    }
+  },
+  "homebridge-otgw": {
+    "npm": {
+      "total": 34017,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 57,
+      "seen": 57,
+      "days": {}
+    }
+  },
+  "homebridge-otodo-vav": {
+    "npm": {
+      "total": 1418,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-overda-uranus": {
+    "npm": {
+      "total": 6977,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-owfs": {
+    "npm": {
+      "total": 7448,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 26,
+      "seen": 26,
+      "days": {}
+    }
+  },
+  "homebridge-p1": {
+    "npm": {
+      "total": 53597,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 500,
+      "seen": 500,
+      "days": {}
+    }
+  },
+  "homebridge-pagerduty": {
+    "npm": {
+      "total": 2795,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-palgate": {
+    "npm": {
+      "total": 5494,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 422,
+      "seen": 422,
+      "days": {}
+    }
+  },
+  "homebridge-panamax-43xx": {
+    "npm": {
+      "total": 2086,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-panasonic-ac-platform": {
+    "npm": {
+      "total": 49306,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1398,
+      "seen": 1398,
+      "days": {}
+    }
+  },
+  "homebridge-panasonic-miraie-ac-platform": {
+    "npm": {
+      "total": 2600,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 135,
+      "seen": 135,
+      "days": {}
+    }
+  },
+  "homebridge-panasonic-smart-app": {
+    "npm": {
+      "total": 4549,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 179,
+      "seen": 179,
+      "days": {}
+    }
+  },
+  "homebridge-pax-calima": {
+    "npm": {
+      "total": 8822,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 20,
+      "seen": 20,
+      "days": {}
+    }
+  },
+  "homebridge-pc-volume": {
+    "npm": {
+      "total": 8673,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 90,
+      "seen": 90,
+      "days": {}
+    }
+  },
+  "homebridge-peloton": {
+    "npm": {
+      "total": 1510,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 21,
+      "seen": 21,
+      "days": {}
+    }
+  },
+  "homebridge-pentair-cloud": {
+    "npm": {
+      "total": 5776,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 50,
+      "seen": 50,
+      "days": {}
+    }
+  },
+  "homebridge-pentair-intellicenter-ai": {
+    "npm": {
+      "total": 9064,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 357,
+      "seen": 357,
+      "days": {}
+    }
+  },
+  "homebridge-pentair-screenlogic": {
+    "npm": {
+      "total": 2179,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 450,
+      "seen": 450,
+      "days": {}
+    }
+  },
+  "homebridge-persistent-alarm": {
+    "npm": {
+      "total": 3830,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-petkit-pet-feeder": {
+    "npm": {
+      "total": 5227,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 199,
+      "seen": 199,
+      "days": {}
+    }
+  },
+  "homebridge-petkit-platform": {
+    "npm": {
+      "total": 1944,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 428,
+      "seen": 428,
+      "days": {}
+    }
+  },
+  "homebridge-petsafe-smart-feed": {
+    "npm": {
+      "total": 8133,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 135,
+      "seen": 135,
+      "days": {}
+    }
+  },
+  "homebridge-philips-air": {
+    "npm": {
+      "total": 19034,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1191,
+      "seen": 1191,
+      "days": {}
+    }
+  },
+  "homebridge-philips-airplus-cloud": {
+    "npm": {
+      "total": 4472,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 131,
+      "seen": 131,
+      "days": {}
+    }
+  },
+  "homebridge-philips-android-tv": {
+    "npm": {
+      "total": 17101,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1495,
+      "seen": 1495,
+      "days": {}
+    }
+  },
+  "homebridge-philips-dline-sicp": {
+    "npm": {
+      "total": 1448,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-philipsairplus-platform": {
+    "npm": {
+      "total": 7649,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-philipstv-saphitvos": {
+    "npm": {
+      "total": 560,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 118,
+      "seen": 118,
+      "days": {}
+    }
+  },
+  "homebridge-pichler-pkom4": {
+    "npm": {
+      "total": 42374,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 42,
+      "seen": 42,
+      "days": {}
+    }
+  },
+  "homebridge-pico": {
+    "npm": {
+      "total": 6867,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 404,
+      "seen": 404,
+      "days": {}
+    }
+  },
+  "homebridge-pico-w-bridge": {
+    "npm": {
+      "total": 1197,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "homebridge-pihole": {
+    "npm": {
+      "total": 45070,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4825,
+      "seen": 4825,
+      "days": {}
+    }
+  },
+  "homebridge-pima-force": {
+    "npm": {
+      "total": 4976,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-pitboss": {
+    "npm": {
+      "total": 638,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17,
+      "seen": 17,
+      "days": {}
+    }
+  },
+  "homebridge-platform-maxcube": {
+    "npm": {
+      "total": 22679,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 159,
+      "seen": 159,
+      "days": {}
+    }
+  },
+  "homebridge-platform-orbit": {
+    "npm": {
+      "total": 15978,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 273,
+      "seen": 273,
+      "days": {}
+    }
+  },
+  "homebridge-playstation": {
+    "npm": {
+      "total": 18921,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5875,
+      "seen": 5875,
+      "days": {}
+    }
+  },
+  "homebridge-playstation-title-game": {
+    "npm": {
+      "total": 2200,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 219,
+      "seen": 219,
+      "days": {}
+    }
+  },
+  "homebridge-plex-metadata": {
+    "npm": {
+      "total": 972,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 94,
+      "seen": 94,
+      "days": {}
+    }
+  },
+  "homebridge-plugin-govee": {
+    "npm": {
+      "total": 17721,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1679,
+      "seen": 1679,
+      "days": {}
+    }
+  },
+  "homebridge-plugin-homewhiz": {
+    "npm": {
+      "total": 1156,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 48,
+      "seen": 48,
+      "days": {}
+    }
+  },
+  "homebridge-plugin-klares4": {
+    "npm": {
+      "total": 11585,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 91,
+      "seen": 91,
+      "days": {}
+    }
+  },
+  "homebridge-polestar-c3": {
+    "npm": {
+      "total": 1957,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-pollen": {
+    "npm": {
+      "total": 1298,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28,
+      "seen": 28,
+      "days": {}
+    }
+  },
+  "homebridge-porsche-taycan": {
+    "npm": {
+      "total": 5554,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 75,
+      "seen": 75,
+      "days": {}
+    }
+  },
+  "homebridge-powerpetdoor": {
+    "npm": {
+      "total": 1348,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-powershades": {
+    "npm": {
+      "total": 1348,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10,
+      "seen": 10,
+      "days": {}
+    }
+  },
+  "homebridge-powerview-gen1-gen2": {
+    "npm": {
+      "total": 3193,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 32,
+      "seen": 32,
+      "days": {}
+    }
+  },
+  "homebridge-prana-local": {
+    "npm": {
+      "total": 686,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-prayer-times": {
+    "npm": {
+      "total": 1440,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28,
+      "seen": 28,
+      "days": {}
+    }
+  },
+  "homebridge-presence-switch-slack": {
+    "npm": {
+      "total": 3187,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 20,
+      "seen": 20,
+      "days": {}
+    }
+  },
+  "homebridge-printer": {
+    "npm": {
+      "total": 6519,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 870,
+      "seen": 870,
+      "days": {}
+    }
+  },
+  "homebridge-programmable-http-switch": {
+    "npm": {
+      "total": 4428,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 309,
+      "seen": 309,
+      "days": {}
+    }
+  },
+  "homebridge-prosegur": {
+    "npm": {
+      "total": 2934,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 40,
+      "seen": 40,
+      "days": {}
+    }
+  },
+  "homebridge-prusa-connect-camera": {
+    "npm": {
+      "total": 4545,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 52,
+      "seen": 52,
+      "days": {}
+    }
+  },
+  "homebridge-prusa-link": {
+    "npm": {
+      "total": 2147,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 137,
+      "seen": 137,
+      "days": {}
+    }
+  },
+  "homebridge-pulse8-appletv-cec": {
+    "npm": {
+      "total": 1928,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-purpleair": {
+    "npm": {
+      "total": 2587,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 59,
+      "seen": 59,
+      "days": {}
+    }
+  },
+  "homebridge-purpleair-sensor": {
+    "npm": {
+      "total": 10788,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 400,
+      "seen": 400,
+      "days": {}
+    }
+  },
+  "homebridge-pushover-notification": {
+    "npm": {
+      "total": 1114,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 187,
+      "seen": 187,
+      "days": {}
+    }
+  },
+  "homebridge-qbittorrent-plugin": {
+    "npm": {
+      "total": 1072,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-qolsys": {
+    "npm": {
+      "total": 8385,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 452,
+      "seen": 452,
+      "days": {}
+    }
+  },
+  "homebridge-ra2-select": {
+    "npm": {
+      "total": 1736,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 50,
+      "seen": 50,
+      "days": {}
+    }
+  },
+  "homebridge-rachio-irrigation": {
+    "npm": {
+      "total": 15757,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6027,
+      "seen": 6027,
+      "days": {}
+    }
+  },
+  "homebridge-rademacher-homepilot": {
+    "npm": {
+      "total": 44938,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2260,
+      "seen": 2260,
+      "days": {}
+    }
+  },
+  "homebridge-radiora2": {
+    "npm": {
+      "total": 11443,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 189,
+      "seen": 189,
+      "days": {}
+    }
+  },
+  "homebridge-rainsoft-remind": {
+    "npm": {
+      "total": 2911,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-raspberry-monitor": {
+    "npm": {
+      "total": 682,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-ratgdo": {
+    "npm": {
+      "total": 19492,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7100,
+      "seen": 7100,
+      "days": {}
+    }
+  },
+  "homebridge-read-your-meter-pro": {
+    "npm": {
+      "total": 2096,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-red-alert-via-kumta": {
+    "npm": {
+      "total": 3107,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 71,
+      "seen": 71,
+      "days": {}
+    }
+  },
+  "homebridge-remootio": {
+    "npm": {
+      "total": 12364,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 185,
+      "seen": 185,
+      "days": {}
+    }
+  },
+  "homebridge-renson-healthbox3": {
+    "npm": {
+      "total": 1037,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-rgb-ledstrip": {
+    "npm": {
+      "total": 1167,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 63,
+      "seen": 63,
+      "days": {}
+    }
+  },
+  "homebridge-ring": {
+    "npm": {
+      "total": 843201,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 87415,
+      "seen": 87415,
+      "days": {}
+    }
+  },
+  "homebridge-rinnai-controlr": {
+    "npm": {
+      "total": 6861,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 190,
+      "seen": 190,
+      "days": {}
+    }
+  },
+  "homebridge-rinnai-touch-platform": {
+    "npm": {
+      "total": 24112,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 448,
+      "seen": 448,
+      "days": {}
+    }
+  },
+  "homebridge-rivian": {
+    "npm": {
+      "total": 1241,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 44,
+      "seen": 44,
+      "days": {}
+    }
+  },
+  "homebridge-robonect": {
+    "npm": {
+      "total": 13166,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 94,
+      "seen": 94,
+      "days": {}
+    }
+  },
+  "homebridge-roborock-matter": {
+    "npm": {
+      "total": 35632,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 2682,
+      "seen": 2682,
+      "days": {}
+    }
+  },
+  "homebridge-rointe-unofficial": {
+    "npm": {
+      "total": 3265,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 54,
+      "seen": 54,
+      "days": {}
+    }
+  },
+  "homebridge-rpc3control": {
+    "npm": {
+      "total": 1933,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-rpi": {
+    "npm": {
+      "total": 93403,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5283,
+      "seen": 5283,
+      "days": {}
+    }
+  },
+  "homebridge-rpi-rf-switch": {
+    "npm": {
+      "total": 6601,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 90,
+      "seen": 90,
+      "days": {}
+    }
+  },
+  "homebridge-rti-inovattive": {
+    "npm": {
+      "total": 1179,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-samsung-local": {
+    "npm": {
+      "total": 41164,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 421,
+      "seen": 421,
+      "days": {}
+    }
+  },
+  "homebridge-samsung-tizen": {
+    "npm": {
+      "total": 187033,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 22385,
+      "seen": 22385,
+      "days": {}
+    }
+  },
+  "homebridge-samsung-windfree-ac": {
+    "npm": {
+      "total": 5018,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 443,
+      "seen": 443,
+      "days": {}
+    }
+  },
+  "homebridge-samsungtv-2014": {
+    "npm": {
+      "total": 13178,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 573,
+      "seen": 573,
+      "days": {}
+    }
+  },
+  "homebridge-samsungtvht": {
+    "npm": {
+      "total": 24671,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 999,
+      "seen": 999,
+      "days": {}
+    }
+  },
+  "homebridge-sanremo-cube-coffeemachine": {
+    "npm": {
+      "total": 2012,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-saphi-tv": {
+    "npm": {
+      "total": 16550,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 254,
+      "seen": 254,
+      "days": {}
+    }
+  },
+  "homebridge-satel-integra": {
+    "npm": {
+      "total": 1018,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 46,
+      "seen": 46,
+      "days": {}
+    }
+  },
+  "homebridge-scentair": {
+    "npm": {
+      "total": 1459,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-scout": {
+    "npm": {
+      "total": 12670,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-script2": {
+    "npm": {
+      "total": 32127,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 367,
+      "seen": 367,
+      "days": {}
+    }
+  },
+  "homebridge-seasons": {
+    "npm": {
+      "total": 4959,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 39,
+      "seen": 39,
+      "days": {}
+    }
+  },
+  "homebridge-securitysystem": {
+    "npm": {
+      "total": 129622,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3926,
+      "seen": 3926,
+      "days": {}
+    }
+  },
+  "homebridge-securlan": {
+    "npm": {
+      "total": 1417,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-selve": {
+    "npm": {
+      "total": 7686,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-sense-energy-monitor": {
+    "npm": {
+      "total": 1609,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 144,
+      "seen": 144,
+      "days": {}
+    }
+  },
+  "homebridge-sensi": {
+    "npm": {
+      "total": 1252,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 241,
+      "seen": 241,
+      "days": {}
+    }
+  },
+  "homebridge-sensibo-ac": {
+    "npm": {
+      "total": 48847,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3104,
+      "seen": 3104,
+      "days": {}
+    }
+  },
+  "homebridge-sensit-tank-monitor": {
+    "npm": {
+      "total": 2675,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 23,
+      "seen": 23,
+      "days": {}
+    }
+  },
+  "homebridge-sensorpush": {
+    "npm": {
+      "total": 788,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 42,
+      "seen": 42,
+      "days": {}
+    }
+  },
+  "homebridge-shelly": {
+    "npm": {
+      "total": 108156,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10947,
+      "seen": 10947,
+      "days": {}
+    }
+  },
+  "homebridge-shelly-3em": {
+    "npm": {
+      "total": 1705,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 483,
+      "seen": 483,
+      "days": {}
+    }
+  },
+  "homebridge-shelly-matter": {
+    "npm": {
+      "total": 12353,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1441,
+      "seen": 1441,
+      "days": {}
+    }
+  },
+  "homebridge-shelly-ng": {
+    "npm": {
+      "total": 20663,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8979,
+      "seen": 8979,
+      "days": {}
+    }
+  },
+  "homebridge-shelly-pulse": {
+    "npm": {
+      "total": 854,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-shelly-zepra": {
+    "npm": {
+      "total": 2247,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 40,
+      "seen": 40,
+      "days": {}
+    }
+  },
+  "homebridge-shortcuts-buttons": {
+    "npm": {
+      "total": 5476,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 411,
+      "seen": 411,
+      "days": {}
+    }
+  },
+  "homebridge-sht3x": {
+    "npm": {
+      "total": 3817,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 25,
+      "seen": 25,
+      "days": {}
+    }
+  },
+  "homebridge-siemens-rds": {
+    "npm": {
+      "total": 1061,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-signalk": {
+    "npm": {
+      "total": 11844,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 198,
+      "seen": 198,
+      "days": {}
+    }
+  },
+  "homebridge-simpler-wled": {
+    "npm": {
+      "total": 4036,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 315,
+      "seen": 315,
+      "days": {}
+    }
+  },
+  "homebridge-simplisafe3": {
+    "npm": {
+      "total": 120948,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4511,
+      "seen": 4511,
+      "days": {}
+    }
+  },
+  "homebridge-sinricpro": {
+    "npm": {
+      "total": 2750,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 61,
+      "seen": 61,
+      "days": {}
+    }
+  },
+  "homebridge-skyworth-airton": {
+    "npm": {
+      "total": 930,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-sleepme": {
+    "npm": {
+      "total": 4511,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 68,
+      "seen": 68,
+      "days": {}
+    }
+  },
+  "homebridge-sleepme-dockpro": {
+    "npm": {
+      "total": 2491,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 64,
+      "seen": 64,
+      "days": {}
+    }
+  },
+  "homebridge-sleeptracker-bed": {
+    "npm": {
+      "total": 1278,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 21,
+      "seen": 21,
+      "days": {}
+    }
+  },
+  "homebridge-sleepys-elite": {
+    "npm": {
+      "total": 2796,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17,
+      "seen": 17,
+      "days": {}
+    }
+  },
+  "homebridge-sma-home-manager": {
+    "npm": {
+      "total": 5845,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 499,
+      "seen": 499,
+      "days": {}
+    }
+  },
+  "homebridge-smart-irrigation": {
+    "npm": {
+      "total": 14499,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 241,
+      "seen": 241,
+      "days": {}
+    }
+  },
+  "homebridge-smart-occupancy": {
+    "npm": {
+      "total": 2477,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 121,
+      "seen": 121,
+      "days": {}
+    }
+  },
+  "homebridge-smarthomeng": {
+    "npm": {
+      "total": 7123,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 33,
+      "seen": 33,
+      "days": {}
+    }
+  },
+  "homebridge-smartika": {
+    "npm": {
+      "total": 505,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-smartthings-ik": {
+    "npm": {
+      "total": 57475,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7919,
+      "seen": 7919,
+      "days": {}
+    }
+  },
+  "homebridge-smartthings-oauth": {
+    "npm": {
+      "total": 23825,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8089,
+      "seen": 8089,
+      "days": {}
+    }
+  },
+  "homebridge-smtp-motion": {
+    "npm": {
+      "total": 3755,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 104,
+      "seen": 104,
+      "days": {}
+    }
+  },
+  "homebridge-snowsense": {
+    "npm": {
+      "total": 6517,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 97,
+      "seen": 97,
+      "days": {}
+    }
+  },
+  "homebridge-sofabaton-x1s": {
+    "npm": {
+      "total": 5869,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 56,
+      "seen": 56,
+      "days": {}
+    }
+  },
+  "homebridge-solaredge-modbus-tcp": {
+    "npm": {
+      "total": 2158,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 73,
+      "seen": 73,
+      "days": {}
+    }
+  },
+  "homebridge-solaxcloud-api": {
+    "npm": {
+      "total": 20931,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 266,
+      "seen": 266,
+      "days": {}
+    }
+  },
+  "homebridge-solis-cloud-api": {
+    "npm": {
+      "total": 3536,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-solis5g-battery": {
+    "npm": {
+      "total": 3974,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 45,
+      "seen": 45,
+      "days": {}
+    }
+  },
+  "homebridge-somfy-hotwired": {
+    "npm": {
+      "total": 3448,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 94,
+      "seen": 94,
+      "days": {}
+    }
+  },
+  "homebridge-somfy-rfxcom": {
+    "npm": {
+      "total": 1109,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 53,
+      "seen": 53,
+      "days": {}
+    }
+  },
+  "homebridge-somfy-tahoma": {
+    "npm": {
+      "total": 1466,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 934,
+      "seen": 934,
+      "days": {}
+    }
+  },
+  "homebridge-somfy-tahoma-screen": {
+    "npm": {
+      "total": 3920,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1420,
+      "seen": 1420,
+      "days": {}
+    }
+  },
+  "homebridge-somneo": {
+    "npm": {
+      "total": 8661,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 150,
+      "seen": 150,
+      "days": {}
+    }
+  },
+  "homebridge-sonos": {
+    "npm": {
+      "total": 55595,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1423,
+      "seen": 1423,
+      "days": {}
+    }
+  },
+  "homebridge-sonos-alert": {
+    "npm": {
+      "total": 943,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 85,
+      "seen": 85,
+      "days": {}
+    }
+  },
+  "homebridge-sonos-control": {
+    "npm": {
+      "total": 3270,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 677,
+      "seen": 677,
+      "days": {}
+    }
+  },
+  "homebridge-sonos-control-pro": {
+    "npm": {
+      "total": 3962,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 665,
+      "seen": 665,
+      "days": {}
+    }
+  },
+  "homebridge-sonos-multiroom": {
+    "npm": {
+      "total": 9416,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 550,
+      "seen": 550,
+      "days": {}
+    }
+  },
+  "homebridge-sonos-starter-track": {
+    "npm": {
+      "total": 4777,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 230,
+      "seen": 230,
+      "days": {}
+    }
+  },
+  "homebridge-sony-adcp": {
+    "npm": {
+      "total": 2056,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 28,
+      "seen": 28,
+      "days": {}
+    }
+  },
+  "homebridge-sony-audio": {
+    "npm": {
+      "total": 7176,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 550,
+      "seen": 550,
+      "days": {}
+    }
+  },
+  "homebridge-sp108e-platform": {
+    "npm": {
+      "total": 1962,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 63,
+      "seen": 63,
+      "days": {}
+    }
+  },
+  "homebridge-spanet": {
+    "npm": {
+      "total": 1721,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 72,
+      "seen": 72,
+      "days": {}
+    }
+  },
+  "homebridge-spotify-speaker": {
+    "npm": {
+      "total": 3329,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 431,
+      "seen": 431,
+      "days": {}
+    }
+  },
+  "homebridge-spruce-irrigation": {
+    "npm": {
+      "total": 1822,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15,
+      "seen": 15,
+      "days": {}
+    }
+  },
+  "homebridge-ssh-platform": {
+    "npm": {
+      "total": 1076,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 56,
+      "seen": 56,
+      "days": {}
+    }
+  },
+  "homebridge-stadler-form-noah": {
+    "npm": {
+      "total": 1059,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-stagekit": {
+    "npm": {
+      "total": 3320,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-stagg-ekg-plus": {
+    "npm": {
+      "total": 12851,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 53,
+      "seen": 53,
+      "days": {}
+    }
+  },
+  "homebridge-stagg-ekg-pro": {
+    "npm": {
+      "total": 2929,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 21,
+      "seen": 21,
+      "days": {}
+    }
+  },
+  "homebridge-star-projector": {
+    "npm": {
+      "total": 6248,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 328,
+      "seen": 328,
+      "days": {}
+    }
+  },
+  "homebridge-sternet-smart-lan": {
+    "npm": {
+      "total": 2267,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 31,
+      "seen": 31,
+      "days": {}
+    }
+  },
+  "homebridge-stormaudio-isp": {
+    "npm": {
+      "total": 272,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-stream-sensors": {
+    "npm": {
+      "total": 1658,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 54,
+      "seen": 54,
+      "days": {}
+    }
+  },
+  "homebridge-sunsa": {
+    "npm": {
+      "total": 2794,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 252,
+      "seen": 252,
+      "days": {}
+    }
+  },
+  "homebridge-sunsynk": {
+    "npm": {
+      "total": 8661,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 171,
+      "seen": 171,
+      "days": {}
+    }
+  },
+  "homebridge-superfan": {
+    "npm": {
+      "total": 1278,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-swidget-fans": {
+    "npm": {
+      "total": 2403,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 8,
+      "seen": 8,
+      "days": {}
+    }
+  },
+  "homebridge-switch-button": {
+    "npm": {
+      "total": 3081,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 283,
+      "seen": 283,
+      "days": {}
+    }
+  },
+  "homebridge-switchbot-bluetooth-platform": {
+    "npm": {
+      "total": 11838,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1100,
+      "seen": 1100,
+      "days": {}
+    }
+  },
+  "homebridge-switchbot-for-mac": {
+    "npm": {
+      "total": 15962,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 245,
+      "seen": 245,
+      "days": {}
+    }
+  },
+  "homebridge-switchbot-sensor-ble": {
+    "npm": {
+      "total": 2069,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 371,
+      "seen": 371,
+      "days": {}
+    }
+  },
+  "homebridge-switcher-platform": {
+    "npm": {
+      "total": 20753,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1764,
+      "seen": 1764,
+      "days": {}
+    }
+  },
+  "homebridge-synology-monitor": {
+    "npm": {
+      "total": 1789,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 98,
+      "seen": 98,
+      "days": {}
+    }
+  },
+  "homebridge-tadiran-ac": {
+    "npm": {
+      "total": 3852,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 281,
+      "seen": 281,
+      "days": {}
+    }
+  },
+  "homebridge-tado-x": {
+    "npm": {
+      "total": 1537,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-tado-x-heating-override-switch": {
+    "npm": {
+      "total": 1076,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-tapo-alarm-buttons": {
+    "npm": {
+      "total": 2070,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-tapo-camera": {
+    "npm": {
+      "total": 38058,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17271,
+      "seen": 17271,
+      "days": {}
+    }
+  },
+  "homebridge-tasmota": {
+    "npm": {
+      "total": 44627,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1446,
+      "seen": 1446,
+      "days": {}
+    }
+  },
+  "homebridge-tasmota-control": {
+    "npm": {
+      "total": 111293,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3749,
+      "seen": 3749,
+      "days": {}
+    }
+  },
+  "homebridge-tasmota-zbbridge": {
+    "npm": {
+      "total": 27229,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 513,
+      "seen": 513,
+      "days": {}
+    }
+  },
+  "homebridge-tcc": {
+    "npm": {
+      "total": 50313,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3177,
+      "seen": 3177,
+      "days": {}
+    }
+  },
+  "homebridge-television-universal-control": {
+    "npm": {
+      "total": 4791,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 91,
+      "seen": 91,
+      "days": {}
+    }
+  },
+  "homebridge-teltocharge": {
+    "npm": {
+      "total": 2479,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4,
+      "seen": 4,
+      "days": {}
+    }
+  },
+  "homebridge-temperature-sensor-dht": {
+    "npm": {
+      "total": 1940,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 275,
+      "seen": 275,
+      "days": {}
+    }
+  },
+  "homebridge-tempo": {
+    "npm": {
+      "total": 3310,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 253,
+      "seen": 253,
+      "days": {}
+    }
+  },
+  "homebridge-tempstick": {
+    "npm": {
+      "total": 2047,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 55,
+      "seen": 55,
+      "days": {}
+    }
+  },
+  "homebridge-tempurpedic": {
+    "npm": {
+      "total": 5434,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 24,
+      "seen": 24,
+      "days": {}
+    }
+  },
+  "homebridge-tesmart": {
+    "npm": {
+      "total": 3702,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12,
+      "seen": 12,
+      "days": {}
+    }
+  },
+  "homebridge-tessie": {
+    "npm": {
+      "total": 4124,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 632,
+      "seen": 632,
+      "days": {}
+    }
+  },
+  "homebridge-tesvor-matter": {
+    "npm": {
+      "total": 1156,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-tesy-heater-mqtt": {
+    "npm": {
+      "total": 1402,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19,
+      "seen": 19,
+      "days": {}
+    }
+  },
+  "homebridge-texecom-connect": {
+    "npm": {
+      "total": 6085,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 136,
+      "seen": 136,
+      "days": {}
+    }
+  },
+  "homebridge-texecom-full": {
+    "npm": {
+      "total": 10482,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 110,
+      "seen": 110,
+      "days": {}
+    }
+  },
+  "homebridge-thermobit": {
+    "npm": {
+      "total": 9157,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 16,
+      "seen": 16,
+      "days": {}
+    }
+  },
+  "homebridge-thermoworks": {
+    "npm": {
+      "total": 1511,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-tibber-price": {
+    "npm": {
+      "total": 2937,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 340,
+      "seen": 340,
+      "days": {}
+    }
+  },
+  "homebridge-tibberswitch": {
+    "npm": {
+      "total": 4063,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 190,
+      "seen": 190,
+      "days": {}
+    }
+  },
+  "homebridge-tidbyt": {
+    "npm": {
+      "total": 16582,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 93,
+      "seen": 93,
+      "days": {}
+    }
+  },
+  "homebridge-tivo-control": {
+    "npm": {
+      "total": 2285,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 54,
+      "seen": 54,
+      "days": {}
+    }
+  },
+  "homebridge-toniebox2": {
+    "npm": {
+      "total": 4968,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 9,
+      "seen": 9,
+      "days": {}
+    }
+  },
+  "homebridge-tovala": {
+    "npm": {
+      "total": 1734,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-tp-link-access-control": {
+    "npm": {
+      "total": 2564,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 867,
+      "seen": 867,
+      "days": {}
+    }
+  },
+  "homebridge-tplink-smarthome": {
+    "npm": {
+      "total": 213559,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 33219,
+      "seen": 33219,
+      "days": {}
+    }
+  },
+  "homebridge-trane-nexia": {
+    "npm": {
+      "total": 1760,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 146,
+      "seen": 146,
+      "days": {}
+    }
+  },
+  "homebridge-trinnov-altitude": {
+    "npm": {
+      "total": 2371,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-tryfi": {
+    "npm": {
+      "total": 1611,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-tsvesync": {
+    "npm": {
+      "total": 28363,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4649,
+      "seen": 4649,
+      "days": {}
+    }
+  },
+  "homebridge-ttlock": {
+    "npm": {
+      "total": 4125,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 640,
+      "seen": 640,
+      "days": {}
+    }
+  },
+  "homebridge-tuya": {
+    "npm": {
+      "total": 69814,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 19335,
+      "seen": 19335,
+      "days": {}
+    }
+  },
+  "homebridge-tuya-ir": {
+    "npm": {
+      "total": 15166,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1671,
+      "seen": 1671,
+      "days": {}
+    }
+  },
+  "homebridge-tuya-ir-hub": {
+    "npm": {
+      "total": 698,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 18,
+      "seen": 18,
+      "days": {}
+    }
+  },
+  "homebridge-tuya-matter": {
+    "npm": {
+      "total": 2576,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 794,
+      "seen": 794,
+      "days": {}
+    }
+  },
+  "homebridge-tuya-platform": {
+    "npm": {
+      "total": 82491,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12942,
+      "seen": 12942,
+      "days": {}
+    }
+  },
+  "homebridge-tuya-platform-talrhvfork": {
+    "npm": {
+      "total": 13759,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 711,
+      "seen": 711,
+      "days": {}
+    }
+  },
+  "homebridge-twinkly-plus": {
+    "npm": {
+      "total": 1589,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 990,
+      "seen": 990,
+      "days": {}
+    }
+  },
+  "homebridge-uconnect": {
+    "npm": {
+      "total": 1523,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 159,
+      "seen": 159,
+      "days": {}
+    }
+  },
+  "homebridge-ueboom": {
+    "npm": {
+      "total": 7414,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 141,
+      "seen": 141,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-access": {
+    "npm": {
+      "total": 16074,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3331,
+      "seen": 3331,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-poe-control": {
+    "npm": {
+      "total": 4315,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 525,
+      "seen": 525,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-protect": {
+    "npm": {
+      "total": 342287,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 94106,
+      "seen": 94106,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-protect-alarm-hub": {
+    "npm": {
+      "total": 962,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 82,
+      "seen": 82,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-protect-camera-motion": {
+    "npm": {
+      "total": 44609,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 620,
+      "seen": 620,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-protect-webhook": {
+    "npm": {
+      "total": 5108,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 155,
+      "seen": 155,
+      "days": {}
+    }
+  },
+  "homebridge-unifi-smartpower": {
+    "npm": {
+      "total": 7753,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 225,
+      "seen": 225,
+      "days": {}
+    }
+  },
+  "homebridge-universal-tasmota-irhvac": {
+    "npm": {
+      "total": 2317,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 34,
+      "seen": 34,
+      "days": {}
+    }
+  },
+  "homebridge-ups": {
+    "npm": {
+      "total": 17237,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3508,
+      "seen": 3508,
+      "days": {}
+    }
+  },
+  "homebridge-v2c-trydan": {
+    "npm": {
+      "total": 1121,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 11,
+      "seen": 11,
+      "days": {}
+    }
+  },
+  "homebridge-valor-fireplace": {
+    "npm": {
+      "total": 3101,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 20,
+      "seen": 20,
+      "days": {}
+    }
+  },
+  "homebridge-velux": {
+    "npm": {
+      "total": 5238,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 241,
+      "seen": 241,
+      "days": {}
+    }
+  },
+  "homebridge-velux-active": {
+    "npm": {
+      "total": 1782,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 327,
+      "seen": 327,
+      "days": {}
+    }
+  },
+  "homebridge-verisure": {
+    "npm": {
+      "total": 19631,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 766,
+      "seen": 766,
+      "days": {}
+    }
+  },
+  "homebridge-videodoorbell": {
+    "npm": {
+      "total": 12013,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 431,
+      "seen": 431,
+      "days": {}
+    }
+  },
+  "homebridge-vieramatic": {
+    "npm": {
+      "total": 64102,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 859,
+      "seen": 859,
+      "days": {}
+    }
+  },
+  "homebridge-viessmann-vicare": {
+    "npm": {
+      "total": 16938,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 387,
+      "seen": 387,
+      "days": {}
+    }
+  },
+  "homebridge-voltie-charger": {
+    "npm": {
+      "total": 2354,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 14,
+      "seen": 14,
+      "days": {}
+    }
+  },
+  "homebridge-volvo-xc90": {
+    "npm": {
+      "total": 12479,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 38,
+      "seen": 38,
+      "days": {}
+    }
+  },
+  "homebridge-vthermo": {
+    "npm": {
+      "total": 3094,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3,
+      "seen": 3,
+      "days": {}
+    }
+  },
+  "homebridge-warmup4ie-v2": {
+    "npm": {
+      "total": 4806,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 62,
+      "seen": 62,
+      "days": {}
+    }
+  },
+  "homebridge-washingmachine-pow": {
+    "npm": {
+      "total": 5857,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 47,
+      "seen": 47,
+      "days": {}
+    }
+  },
+  "homebridge-wattbox": {
+    "npm": {
+      "total": 3012,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 30,
+      "seen": 30,
+      "days": {}
+    }
+  },
+  "homebridge-wattbox-ip": {
+    "npm": {
+      "total": 3857,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 52,
+      "seen": 52,
+      "days": {}
+    }
+  },
+  "homebridge-watts-home": {
+    "npm": {
+      "total": 1167,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6,
+      "seen": 6,
+      "days": {}
+    }
+  },
+  "homebridge-weather-noaa": {
+    "npm": {
+      "total": 5848,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 589,
+      "seen": 589,
+      "days": {}
+    }
+  },
+  "homebridge-weather-plus": {
+    "npm": {
+      "total": 110380,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 10208,
+      "seen": 10208,
+      "days": {}
+    }
+  },
+  "homebridge-weatherflow-tempest": {
+    "npm": {
+      "total": 11085,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1096,
+      "seen": 1096,
+      "days": {}
+    }
+  },
+  "homebridge-weatherxm": {
+    "npm": {
+      "total": 1989,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13,
+      "seen": 13,
+      "days": {}
+    }
+  },
+  "homebridge-webos-tv": {
+    "npm": {
+      "total": 157914,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 13919,
+      "seen": 13919,
+      "days": {}
+    }
+  },
+  "homebridge-website-change-check": {
+    "npm": {
+      "total": 13076,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 48,
+      "seen": 48,
+      "days": {}
+    }
+  },
+  "homebridge-whatsapp-israel-hebrew": {
+    "npm": {
+      "total": 2502,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-winix-purifiers": {
+    "npm": {
+      "total": 20148,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3479,
+      "seen": 3479,
+      "days": {}
+    }
+  },
+  "homebridge-wiz-lan": {
+    "npm": {
+      "total": 65957,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12833,
+      "seen": 12833,
+      "days": {}
+    }
+  },
+  "homebridge-wled-ws": {
+    "npm": {
+      "total": 8518,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5319,
+      "seen": 5319,
+      "days": {}
+    }
+  },
+  "homebridge-wol": {
+    "npm": {
+      "total": 142957,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 6613,
+      "seen": 6613,
+      "days": {}
+    }
+  },
+  "homebridge-ws": {
+    "npm": {
+      "total": 75558,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3113,
+      "seen": 3113,
+      "days": {}
+    }
+  },
+  "homebridge-wyze-smart-home": {
+    "npm": {
+      "total": 42945,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 12827,
+      "seen": 12827,
+      "days": {}
+    }
+  },
+  "homebridge-x-sense-v2": {
+    "npm": {
+      "total": 2319,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 339,
+      "seen": 339,
+      "days": {}
+    }
+  },
+  "homebridge-xbloom": {
+    "npm": {
+      "total": 1229,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7,
+      "seen": 7,
+      "days": {}
+    }
+  },
+  "homebridge-xbox-tv": {
+    "npm": {
+      "total": 1430577,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7757,
+      "seen": 7757,
+      "days": {}
+    }
+  },
+  "homebridge-xfinityhome": {
+    "npm": {
+      "total": 27386,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 214,
+      "seen": 214,
+      "days": {}
+    }
+  },
+  "homebridge-xiaomi-aqara-ac-cooler": {
+    "npm": {
+      "total": 2053,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 165,
+      "seen": 165,
+      "days": {}
+    }
+  },
+  "homebridge-xiaomi-fan": {
+    "npm": {
+      "total": 40299,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3125,
+      "seen": 3125,
+      "days": {}
+    }
+  },
+  "homebridge-xiaomi-mi-air-purifier": {
+    "npm": {
+      "total": 18233,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3298,
+      "seen": 3298,
+      "days": {}
+    }
+  },
+  "homebridge-xiaomi-roborock-matter": {
+    "npm": {
+      "total": 3492,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 424,
+      "seen": 424,
+      "days": {}
+    }
+  },
+  "homebridge-xiaomi-roborock-vacuum": {
+    "npm": {
+      "total": 203882,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 7500,
+      "seen": 7500,
+      "days": {}
+    }
+  },
+  "homebridge-yamaha-receiver": {
+    "npm": {
+      "total": 7066,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 1910,
+      "seen": 1910,
+      "days": {}
+    }
+  },
+  "homebridge-yeelight-bedside-ble": {
+    "npm": {
+      "total": 578,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 5,
+      "seen": 5,
+      "days": {}
+    }
+  },
+  "homebridge-yeelighter": {
+    "npm": {
+      "total": 80882,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3499,
+      "seen": 3499,
+      "days": {}
+    }
+  },
+  "homebridge-yet-another-ping": {
+    "npm": {
+      "total": 2416,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 233,
+      "seen": 233,
+      "days": {}
+    }
+  },
+  "homebridge-yindl": {
+    "npm": {
+      "total": 3067,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 29,
+      "seen": 29,
+      "days": {}
+    }
+  },
+  "homebridge-yolink": {
+    "npm": {
+      "total": 29648,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 3744,
+      "seen": 3744,
+      "days": {}
+    }
+  },
+  "homebridge-ysa2": {
+    "npm": {
+      "total": 5119,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 34,
+      "seen": 34,
+      "days": {}
+    }
+  },
+  "homebridge-z2m": {
+    "npm": {
+      "total": 97759,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 17424,
+      "seen": 17424,
+      "days": {}
+    }
+  },
+  "homebridge-zidoo-androidtv": {
+    "npm": {
+      "total": 5493,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 232,
+      "seen": 232,
+      "days": {}
+    }
+  },
+  "homebridge-zigbee-nt": {
+    "npm": {
+      "total": 70605,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 4191,
+      "seen": 4191,
+      "days": {}
+    }
+  },
+  "homebridge-zp": {
+    "npm": {
+      "total": 202415,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 15247,
+      "seen": 15247,
+      "days": {}
+    }
+  },
+  "homebridge-zwave-usb": {
+    "npm": {
+      "total": 25277,
+      "until": "2026-12-25"
+    },
+    "bundles": {
+      "total": 524,
+      "seen": 524,
+      "days": {}
+    }
+  }
+}
