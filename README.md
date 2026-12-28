@@ -12,81 +12,51 @@ Information and resources for Homebridge plugins.
 
 Create [an issue](https://github.com/homebridge/plugins/issues/new/choose) to:
 
-- request verification for your plugin
-- request an icon for your verified plugin
+- ask for the Homebridge checks for your plugin
+- request an icon for a plugin that passed the checks
 - request a transfer into the Homebridge organization (you can choose whether to continue maintaining the plugin)
 - request to maintain an unmaintained plugin listed [here](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins#available-plugins)
 
 More info on these topics can be found below.
 
-## Plugin Verification
+## Certified By Homebridge
 
-The **Verified By Homebridge** program allows plugin developers to get their plugins reviewed and endorsed by the Homebridge project team.
+Homebridge checks plugins automatically. A plugin is **Certified by Homebridge** when it is on our list and its newest version passed the checks. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
 
-<details>
-  <summary>View/Hide Information</summary>
+- 🟢 **Certified by Homebridge:** the newest version meets our requirements. We recommend these plugins over plugins that are not certified.
+- 🟠 **Warning:** for example, the plugin is deprecated.
+- 🔴 **Problem found:** the newest version has a problem, or the Homebridge team has put the plugin on hold.
+- ⚪ **Not checked:** this does not mean that something is wrong.
 
-### Benefits
+The [Plugin Checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) wiki page explains the shield, lists everything that is checked, and has the rules for forks.
 
-- Have your plugin reviewed by the Homebridge team.
-- Increase the visibility of your plugin.
-- Increase the level of trust end users place in your plugin.
-- The **Verified** shield icon will turn green next to your plugin in the [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x).
-- The [**Donate**](https://github.com/homebridge/homebridge-config-ui-x/wiki/Developers:-Donation-Links) heart icon will turn pink and enable on your plugin tile in the Homebridge UI.
-- Your plugin is bumped to the top of the search results in the Homebridge UI.
-- You can optionally upload an icon for your plugin which will be displayed in the Homebridge UI.
+### For Plugin Developers
 
-### Requirements
+Open a [Check My Plugin](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. After that, each new stable version is checked automatically.
 
-The Homebridge project team will check that your plugin meets the verification criteria, which are listed on the [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) wiki page.
+Certified plugins:
 
-### How To Request Verification
+- have a green shield, and a higher place in the search results of the Homebridge UI
+- can show the [**Donate**](https://github.com/homebridge/homebridge/wiki/Donation-Links) heart
+- get a [bundle](#plugin-bundles), which makes installing them faster
+- can have their own [icon](https://github.com/homebridge/plugins/issues/new?template=2_icon-request.yml)
+- can show a [**Certified by Homebridge** badge](https://github.com/homebridge/plugins/wiki/Plugin-Checks#badges) in their README
 
-If you would like your plugin verified, please open an [issue](https://github.com/homebridge/plugins/issues/new/choose) on this repository and fill in the template. The Homebridge project team will then review your plugin and provide constructive feedback if required.
+You keep full control of your GitHub repository and npm package. If you need help, ask on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
-If you feel that your plugin should replace the verification status of an existing plugin, let us know and this will be dealt with on an individual basis.
+If you no longer wish to maintain your plugin, please tell us. We can help to find a new owner, or take over the repository until there is a new maintainer.
 
-If you need assistance meeting the verification requirements, please reach out on the [Homebridge Discord](https://discord.gg/A7nCjbz).
+### Verified By Homebridge
 
-### Post Verification
+**Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. [Verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) stay on the list and are checked like all others.
 
-Once your plugin has been verified you will remain in full control of the GitHub repository and npm package. Your plugin will appear on the 'Verified By Homebridge' plugin list and the '**Verified**' badge will appear next to your plugin when the next update to the [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) is published.
+The old program had limits, which the new one solves:
 
-You may optionally add one of the **Verified By Homebridge** badges to your plugin's README:
+- **One plugin for each brand.** A better fork was refused when the original was already verified. Now every plugin can be certified.
+- **One review, and never again.** A later version could have a problem and still be verified. Now each new stable version is checked.
+- **Long waits.** A person had to do every review, so requests waited for weeks or months. Now the author has the result after a few minutes.
 
-[![verified-by-homebridge](https://img.shields.io/badge/_-verified-blueviolet?color=%23491F59&style=flat&logoColor=%23FFFFFF&logo=homebridge)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-
-```markdown
-[![verified-by-homebridge](https://img.shields.io/badge/_-verified-blueviolet?color=%23491F59&style=flat&logoColor=%23FFFFFF&logo=homebridge)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-```
-
-[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-
-```markdown
-[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-```
-
-[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=for-the-badge&logoColor=%23FFFFFF&logo=homebridge)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-
-```markdown
-[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=for-the-badge&logoColor=%23FFFFFF&logo=homebridge)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-```
-
-If you decide you no longer wish to maintain your plugin, please reach out to the Homebridge team on the [Homebridge Discord](https://discord.gg/A7nCjbz). We can assist in finding a new owner, or take over the repository until a new maintainer can be found.
-
-### Un-verification
-
-Your plugin may be subject to another review or be removed from the verification list when deemed necessary by the Homebridge team - this could be (but not limited to) the following scenarios:
-
-- We notice an increased amount of issues arising from your plugin, which results in a suboptimal experience for the user, for example, a Homebridge crash loop.
-- Your plugin has been unmaintained for some time, and a fork or new plugin offering improved functionality is created.
-
-We will generally do our best to contact existing developers of plugins before removing verification status. However, we may **immediately** remove verification status in (but not limited to) the following scenarios:
-
-- We notice any sort of user analysis tracking in a verified plugin
-- A new plugin requests verification which replaces the functionality of any existing plugin, and we notice that the existing plugin has not been maintained for an extended period of time (and we deem it likely that any contact attempt with the developer would be unsuccessful).
-
-</details>
+[Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed) has more examples, and what the checks still cannot do.
 
 ## Transfer to the Homebridge Plugins Organization
 
@@ -122,9 +92,9 @@ Only add `supports-matter` if your plugin registers Matter accessories itself �
 
 See the [Matter Plugins](https://github.com/homebridge/homebridge/wiki/Matter-Plugins) wiki page for the full convention.
 
-## Verified Plugin Bundles
+## Plugin Bundles
 
-The purpose of this is to help make the plugin installation process faster and more reliable for verified plugins.
+The purpose of this is to help make the plugin installation process faster and more reliable.
 
 <details>
   <summary>View/Hide Information</summary>
@@ -137,13 +107,13 @@ While `npm` works for the most part, later versions have become increasingly res
 
 When using `npm` to install a plugin, it has to individually fetch the metadata, and download, verify and extract the tarball for every dependency a plugin has. This can result in hundreds of HTTP requests every time a plugin is installed or updated. An error during any of these operations will often result in the plugin failing to install or update.
 
-This project pre-bundles verified plugins, making them available to download, with all their dependencies, in a single tarball. Additionally, a SHA256 sum of the tarball is available so the integrity of the bundle can be verified after being downloaded to the user's system.
+This project pre-bundles the plugins that passed the checks or were verified, making them available to download, with all their dependencies, in a single tarball. Additionally, a SHA256 sum of the tarball is available so the integrity of the bundle can be verified after being downloaded to the user's system.
 
 A plugin installed via a bundle from this repo can be downloaded and installed in seconds, compared to the minutes it might take for some plugins on the same hardware.
 
 ### How The Bundle Generation Process Works
 
-Every 24 hours, a job is executed using GitHub Actions to check for updates made to any [verified Homebridge plugins](https://homebridge.io/w/Verified-Plugins).
+Every 24 hours, a job is executed using GitHub Actions to check for updates made to these plugins.
 
 Plugins that require updates are then:
 
@@ -167,7 +137,7 @@ Bundles are only used on certain systems:
 When a user requests a plugin to be installed or updated via the Homebridge UI the following workflow is executed:
 
 1. Check if running on a compatible system
-2. Check the plugin is verified
+2. Check that the plugin passed the checks or was verified
 3. Check if a download bundle is available for the requested version
 4. Download the `.sha256` checksum for the bundle
 5. Download the `.tar.gz` tarball
@@ -195,7 +165,7 @@ If you are accessing the file programmatically, you will need to add a `nonce` q
 
 #### How do I get my plugin included?
 
-All verified Homebridge plugins are automatically included.
+Plugins with a version that passed the [checks](https://github.com/homebridge/plugins/wiki/Plugin-Checks) are automatically included, and so are plugins that were verified. A plugin on hold is not.
 
 #### What happens if a user attempts to install the latest version of my plugin before the bundle is created?
 
