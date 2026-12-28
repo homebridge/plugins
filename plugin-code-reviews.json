@@ -39,6 +39,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:06.534Z"
   },
+  "@homebridge-plugins/homebridge-rainbird": {
+    "version": "3.1.12",
+    "by": "bwp91",
+    "date": "2026-12-28T19:29:03.304Z"
+  },
   "@homebridge-plugins/homebridge-resideo": {
     "version": "3.3.0",
     "by": "bwp91",
