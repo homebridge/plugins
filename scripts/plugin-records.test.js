@@ -152,7 +152,7 @@ describe('accepting findings', () => {
   })
 })
 
-describe('choosing what to check today', () => {
+describe('choosing what to check', () => {
   const now = Date.parse('2026-12-27T10:00:00Z')
   const entry = (version, checked) => ({
     last: { version },

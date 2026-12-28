@@ -1,11 +1,12 @@
-name: Plugin Checks (Daily)
+name: Plugin Checks (New Versions)
 
 # Checks the new stable versions of all plugins on the list, and saves the results.
 # When there is room left, it also checks plugins again that were not looked at for a week, as a version can get
 # warnings later, such as a security problem in a dependency.
 on:
   schedule:
-    - cron: '30 3 * * *'
+    # GitHub often starts these hours late, so more often than this makes little difference
+    - cron: '23 1,7,13,19 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -14,6 +15,9 @@ on:
         type: string
 
 permissions: {}
+
+# A late run waits for the one before it, so that no plugin is checked twice
+concurrency: plugin-checks-new-versions
 
 jobs:
   due:
@@ -27,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Not the commit from when the run was planned, as the run before it can have saved new results
+          ref: latest
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:

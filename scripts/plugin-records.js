@@ -19,7 +19,7 @@
  *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
  *   node scripts/plugin-records.js unhold <plugin>
  *   node scripts/plugin-records.js due <how many>
- *       Lists the plugins to check today, as a JSON array.
+ *       Lists the plugins to check now, as a JSON array.
  *   node scripts/plugin-records.js stars
  *       Reads the stars of all plugins on the list. Needs GITHUB_TOKEN.
  *   node scripts/plugin-records.js downloads
@@ -78,7 +78,7 @@ function unique(list) {
  * `change` is the new result when the author or the team has to know about it.
  */
 export function recordReport(entry, report, { again = false } = {}) {
-  // It says nothing about the plugin. It stays due, so the checks try again tomorrow
+  // It says nothing about the plugin. It stays due, so the next run tries again
   if (report.result === 'unfinished') {
     return { entry, change: null }
   }
