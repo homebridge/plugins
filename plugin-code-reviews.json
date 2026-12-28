@@ -134,6 +134,11 @@
     "by": "bwp91",
     "date": "2026-12-28T23:51:53.867Z"
   },
+  "homebridge-bgh-smartcontrol": {
+    "version": "0.1.5",
+    "by": "bwp91",
+    "date": "2026-12-28T23:51:55.489Z"
+  },
   "homebridge-chargecore": {
     "version": "1.0.7",
     "by": "bwp91",
