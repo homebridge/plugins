@@ -74,6 +74,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:48:15.401Z"
   },
+  "homebridge-chargecore": {
+    "version": "1.0.7",
+    "by": "bwp91",
+    "date": "2026-12-28T19:56:33.612Z"
+  },
   "homebridge-eliot-smart-control": {
     "version": "1.15.8",
     "by": "bwp91",
