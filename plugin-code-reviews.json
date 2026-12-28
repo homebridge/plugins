@@ -1,4 +1,9 @@
 {
+  "homebridge-intuis-energy": {
+    "version": "0.3.2",
+    "by": "bwp91",
+    "date": "2026-12-28T18:47:48.554Z"
+  },
   "homebridge-tcc": {
     "version": "0.3.5",
     "by": "bwp91",
