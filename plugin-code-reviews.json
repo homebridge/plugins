@@ -219,6 +219,11 @@
     "by": "bwp91",
     "date": "2026-12-28T21:33:33.569Z"
   },
+  "homebridge-meaco": {
+    "version": "1.3.5",
+    "by": "bwp91",
+    "date": "2026-12-28T23:04:47.624Z"
+  },
   "homebridge-mitsubishi-heatpump": {
     "version": "3.0.0",
     "by": "bwp91",
