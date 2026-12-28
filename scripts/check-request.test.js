@@ -218,9 +218,56 @@ describe('starting the checks', () => {
     })
     await start(x)
     expect(x.outputs).toEqual({ run: 'true', plugin: 'homebridge-example' })
-    expect(x.calls[0]).toEqual(['remove', 'request-verification'])
-    expect(x.said()).toContain('has moved to the new checks')
-    expect(x.calls.at(-1)).toEqual(['remove', 'awaiting-final-review'])
+    expect(x.calls.slice(0, 2)).toEqual([
+      ['remove', 'request-verification'],
+      ['remove', 'awaiting-final-review'],
+    ])
+    expect(x.said()).toContain('has moved to the new checks. They are running now')
+  })
+
+  it('does not say that the checks of an old request are running when they did not start', async () => {
+    npm('another')
+    const x = setUp({
+      action: 'labeled',
+      label: 'request-check',
+      labels: ['request-verification', 'request-check', 'awaiting-final-review'],
+    })
+    await start(x)
+    expect(x.outputs.run).toBe('false')
+    expect(x.calls.map(([name]) => name)).toEqual(['remove', 'remove', 'comment', 'add'])
+    expect(x.said()).toContain('has moved to the new checks.\n\nThe checks did not start')
+    expect(x.said()).not.toContain('running now')
+  })
+
+  it.each([
+    [
+      'the main developer',
+      'Author',
+      'true',
+    ],
+    [
+      'someone with fewer commits',
+      'another',
+      'false',
+    ],
+  ])('looks at the commits when the members of an organization are hidden: %s', async (_, login, run) => {
+    vi.stubGlobal('fetch', async url => new URL(url).hostname === 'registry.npmjs.org'
+      ? Response.json({
+          repository: { url: 'git+https://github.com/Some-Org/homebridge-example.git' },
+          maintainers: [
+            { name: 'publisher' },
+          ],
+        })
+      : url === 'https://api.github.com/repos/some-org/homebridge-example/contributors?per_page=10'
+        ? Response.json([
+            { login: 'helper[bot]', type: 'Bot' },
+            { login, type: 'User' },
+            { login: 'author', type: 'User' },
+          ])
+        : new Response(null, { status: 404 }))
+    const x = setUp()
+    await start(x)
+    expect(x.outputs.run).toBe(run)
   })
 
   it('does not say that a new request has moved', async () => {

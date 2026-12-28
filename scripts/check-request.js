@@ -22,7 +22,7 @@ import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } 
 const MARKER = '<!-- plugin-check '
 const MAX_COMMENT = 60_000
 const MAX_FORK_NOTE = 140
-const MOVED = 'Homebridge now checks plugins automatically, in place of the old verification. This request has moved to the new checks. They are running now, and you do not need to do anything.'
+const MOVED = 'Homebridge now checks plugins automatically, in place of the old verification. This request has moved to the new checks.'
 const DEFAULT_REASON = 'The Homebridge team is looking at a problem with this plugin.'
 
 const LABELS = {
@@ -149,10 +149,10 @@ export async function start({ github, context, core }) {
   }
 
   const target = issueOf(context)
-  if (context.payload.action === 'labeled') {
+  const moved = context.payload.action === 'labeled'
+  if (moved) {
     // Without the old label, `/check` no longer starts the old checks
     await removeLabel(github, target, LABELS.oldRequest)
-    await github.rest.issues.createComment({ ...target, body: MOVED })
   }
   try {
     const plugin = getPluginName(issue.body ?? '')
@@ -164,15 +164,23 @@ export async function start({ github, context, core }) {
     }
     // An approval must wait for the new result
     await removeLabel(github, target, LABELS.review)
+    if (moved) {
+      await github.rest.issues.createComment({ ...target, body: `${MOVED} They are running now, and you do not need to do anything.` })
+    }
     core.setOutput('plugin', plugin)
     core.setOutput('run', 'true')
   } catch (e) {
     if (!(e instanceof RequestError)) {
       throw e
     }
+    if (moved) {
+      await removeLabel(github, target, LABELS.review)
+    }
     await github.rest.issues.createComment({
       ...target,
-      body: `The checks did not start:\n\n> ${e.message}\n\nWhen this is fixed, comment \`/check\` on a line by itself.`,
+      body: `${moved
+        ? `${MOVED}\n\n`
+        : ''}The checks did not start:\n\n> ${e.message}\n\nWhen this is fixed, comment \`/check\` on a line by itself.`,
     })
     await github.rest.issues.addLabels({
       ...target,

@@ -41,21 +41,35 @@ export function getPluginName(body) {
   return name
 }
 
-// The GitHub account that owns the package's repository, from its npm `repository` field
-function getRepoOwner(repository) {
+// The owner and name of the package's GitHub repository, from its npm `repository` field
+function getRepo(repository) {
   const url = typeof repository === 'string'
     ? repository
     : repository?.url || ''
-  const match = url.match(/github\.com[/:]([\w.-]+)\//i) || url.match(/^(?:github:)?([\w.-]+)\/[\w.-]+$/)
+  const match = url.match(/github\.com[/:]([\w.-]+)\/([\w.-]+)/i) || url.match(/^(?:github:)?([\w.-]+)\/([\w.-]+)$/)
   return match
-    ? match[1].toLowerCase()
-    : null
+    ? {
+        owner: match[1].toLowerCase(),
+        name: match[2].replace(/\.git$/, ''),
+      }
+    : {}
+}
+
+// Asks GitHub something that the rules below need
+function askGitHub(address) {
+  return fetch(`https://api.github.com/${address}`, {
+    headers: process.env.GITHUB_TOKEN
+      ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+      : {},
+    redirect: 'manual',
+    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+  })
 }
 
 // Checks the package exists, and that the requester (ISSUE_AUTHOR) is its developer: the
-// owner of its GitHub repo, an npm maintainer with the same username, or a public member
-// of the org that owns the repo. Maintainers of this repo (AUTHOR_IS_MAINTAINER) may make
-// requests for any plugin.
+// owner of its GitHub repo, an npm maintainer with the same username, a public member of
+// the org that owns the repo, or the person with the most commits in it. Maintainers of
+// this repo (AUTHOR_IS_MAINTAINER) may make requests for any plugin.
 export async function checkRequester(plugin) {
   const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(plugin)}/latest`, {
     signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
@@ -73,7 +87,7 @@ export async function checkRequester(plugin) {
     return 'a maintainer of this repo'
   }
 
-  const owner = getRepoOwner(pkg.repository)
+  const { owner, name } = getRepo(pkg.repository)
   if (owner && owner === author) {
     return 'the owner of the plugin\'s repository'
   }
@@ -82,15 +96,15 @@ export async function checkRequester(plugin) {
     return 'an npm maintainer of the plugin'
   }
   if (owner) {
-    const member = await fetch(`https://api.github.com/orgs/${encodeURIComponent(owner)}/members/${encodeURIComponent(author)}`, {
-      headers: process.env.GITHUB_TOKEN
-        ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
-        : {},
-      redirect: 'manual',
-      signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
-    })
+    const member = await askGitHub(`orgs/${encodeURIComponent(owner)}/members/${encodeURIComponent(author)}`)
     if (member.status === 204) {
       return `a member of ${owner}`
+    }
+    // Many people hide that they are a member. GitHub gives the most commits first
+    const people = await askGitHub(`repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/contributors?per_page=10`)
+    const main = people.status === 200 && (await people.json()).find(x => x.type === 'User')
+    if (main && main.login.toLowerCase() === author) {
+      return 'the main developer of the plugin\'s repository'
     }
   }
 
