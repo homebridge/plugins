@@ -5266,6 +5266,21 @@
       ]
     }
   },
+  "homebridge-hue-motion-restore": {
+    "issue": 1254,
+    "checked": "2026-12-28T15:30:58.157Z",
+    "warnings": [],
+    "last": {
+      "version": "0.8.3",
+      "date": "2026-12-28T15:30:58.157Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.8.3",
+      "date": "2026-12-28T15:30:58.157Z"
+    }
+  },
   "homebridge-hunter-hydrawise": {
     "checked": "2026-12-27T15:34:53.669Z",
     "warnings": [],
