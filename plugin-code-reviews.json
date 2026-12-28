@@ -304,6 +304,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:47:03.972Z"
   },
+  "homebridge-toniebox2": {
+    "version": "1.10.1",
+    "by": "bwp91",
+    "date": "2026-12-28T23:04:42.019Z"
+  },
   "homebridge-tuya-ir-hub": {
     "version": "0.3.0",
     "by": "bwp91",
