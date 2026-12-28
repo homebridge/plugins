@@ -34,7 +34,8 @@ const require = createRequire(import.meta.url)
 const RE_ENCODED_AT = /%40/g
 const RE_EVAL = /\beval\s*\(/
 const RE_FUNCTION_CTOR = /new\s+Function\s*\(/
-const RE_DYNAMIC_REQUIRE = /require\s*\([^'"][^)]*\)/
+// Not `this.require()`: a plugin may give its own function that name
+const RE_DYNAMIC_REQUIRE = /(?:\bmodule\.|(?<![\w$.]))require\s*\([^'")][^)]*\)/
 const RE_EXEC_UNSAFE = /child_process\.(?:exec|execSync)\s*\([^'"]/
 const RE_SSH_DIR = /\.ssh[/\\]/
 const RE_AWS_DIR = /\.aws[/\\]/

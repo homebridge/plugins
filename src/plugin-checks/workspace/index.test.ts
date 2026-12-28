@@ -844,6 +844,22 @@ describe('the findings for the three levels', () => {
     ])
   })
 
+  it.each([
+    ['a name from a setting', 'require(config.codec)', true],
+    ['a name that is put together', 'const x = load(module.require(folder + name))', true],
+    ['a fixed name', 'require("./lib/a.js")', false],
+    ['a function of the plugin with the same name', 'onGet(() => state(this.require()))', false],
+    ['a longer name', 'app.addRequire(name); mustrequire(name)', false],
+  ])('looks at which code is loaded: %s', async (_name, code, flagged) => {
+    const { checker, clean } = checkerFor({ 'a.js': code })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+    expect(checker.findings.some((x: any) => x.check === 'no-dynamic-require' && x.outcome !== 'pass')).toBe(flagged)
+  })
+
   it('says that a website did not answer, instead of blaming the plugin', async () => {
     const { checker, outcomes, clean } = checkerFor()
     clean()
