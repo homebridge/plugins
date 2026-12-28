@@ -259,6 +259,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:51:22.500Z"
   },
+  "homebridge-synology-monitor": {
+    "version": "1.4.5",
+    "by": "bwp91",
+    "date": "2026-12-28T22:16:24.573Z"
+  },
   "homebridge-tado-x-heating-override-switch": {
     "version": "0.2.8",
     "by": "bwp91",
