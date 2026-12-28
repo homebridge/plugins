@@ -27,7 +27,7 @@ labels:
 
           Your plugin is now also eligible to display a *:heart: Donate* button on its tile in the Homebridge UI. See https://github.com/homebridge/homebridge/wiki/Donation-Links for instructions.
 
-          Interested in getting a `@homebridge-plugins/` scope for your plugin? See our [Homebridge Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) program.
+          Interested in getting a `@homebridge-plugins/` scope for your plugin? See [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Scoped-Plugins).
 
           If for any reason in the future you can no longer maintain your plugin, please consider transferring it to our [Homebridge Plugins](https://github.com/homebridge-plugins) organization.
 

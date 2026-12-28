@@ -14,8 +14,9 @@ Create [an issue](https://github.com/homebridge/plugins/issues/new/choose) to:
 
 - ask for the Homebridge checks for your plugin
 - request an icon for a plugin that passed the checks
-- request a transfer into the Homebridge organization (you can choose whether to continue maintaining the plugin)
-- request to maintain an unmaintained plugin listed [here](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins#available-plugins)
+- ask to [co-maintain your plugin with Homebridge](#co-maintained-with-homebridge), under the `@homebridge-plugins/` name
+- hand over a plugin that you no longer want to maintain
+- request to maintain an unmaintained plugin listed [here](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins)
 
 More info on these topics can be found below.
 
@@ -58,9 +59,28 @@ The old program had limits, which the new one solves:
 
 [Why we changed](https://github.com/homebridge/plugins/wiki/Plugin-Checks#why-we-changed) has more examples, and what the checks still cannot do.
 
-## Transfer to the Homebridge Plugins Organization
+## Co-Maintained With Homebridge
 
-See the [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins) wiki page for more information about transferring an unmaintained plugin to the Homebridge project.
+You can move your plugin to the Homebridge Plugins organization, and keep working on it yourself. It is then published as `@homebridge-plugins/homebridge-example`. We used to call these **scoped plugins**.
+
+What you get:
+
+- **Your plugin has a future.** If you have no more time one day, the Homebridge team can find someone to continue. Users do not have to look for a fork.
+- **More trust.** The name shows users that the author and the Homebridge team look after the plugin together.
+- **An easy move for your users.** The Homebridge UI helps them to switch from the old name. Their accessories, rooms, scenes and automations stay.
+- **Releases from GitHub.** You publish to npm with GitHub Actions.
+
+Good to know:
+
+- You stay the maintainer. The Homebridge team also has access to the repository.
+- The GitHub repository and the npm package move to the organization, and stay there.
+- The checks are the same as for all other plugins. A plugin does not have to be co-maintained to be certified.
+
+Open a [transfer request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) has more information, and a list of these plugins.
+
+### Hand Over a Plugin
+
+If you no longer want to maintain your plugin, use the same form. See the [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins) wiki page.
 
 ## Maintain a Plugin
 

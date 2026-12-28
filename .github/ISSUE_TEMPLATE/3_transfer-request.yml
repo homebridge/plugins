@@ -1,5 +1,5 @@
 name: Plugin Transfer Request
-description: Request to transfer your plugin into the Homebridge Plugins organization for a scoped plugin.
+description: Co-maintain your plugin with Homebridge under the `@homebridge-plugins/` name, or hand it over.
 title: 'Transfer Request: homebridge-'
 labels:
   - request-transfer
