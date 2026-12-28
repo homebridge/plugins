@@ -208,6 +208,29 @@ describe('starting the checks', () => {
     ])
   })
 
+  it('moves an old verification request, which has the same field for the name', async () => {
+    npm('author')
+    const x = setUp({
+      action: 'labeled',
+      label: 'request-check',
+      labels: ['request-verification', 'request-check', 'awaiting-final-review'],
+      body: '### Plugin Name\n\nhomebridge-example\n\n### Link To GitHub Repo\n\nhttps://github.com/author/homebridge-example',
+    })
+    await start(x)
+    expect(x.outputs).toEqual({ run: 'true', plugin: 'homebridge-example' })
+    expect(x.calls[0]).toEqual(['remove', 'request-verification'])
+    expect(x.said()).toContain('has moved to the new checks')
+    expect(x.calls.at(-1)).toEqual(['remove', 'awaiting-final-review'])
+  })
+
+  it('does not say that a new request has moved', async () => {
+    npm('author')
+    const x = setUp()
+    await start(x)
+    expect(x.outputs.run).toBe('true')
+    expect(x.said()).toBe('')
+  })
+
   it('tells someone else why nothing happens', async () => {
     npm('another')
     const x = setUp()

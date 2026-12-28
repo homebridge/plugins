@@ -2,12 +2,15 @@ name: Check My Plugin
 
 # Runs the checks for a "Check My Plugin" request: when it is opened, and for each comment with `/check`.
 #
+# An old verification request moves to these checks when someone from the team adds the label `request-check` to it.
+#
 # The `check` job runs the code of the plugin, so it can only read. The other jobs run on other computers. They only
 # get the files with the result, and check those before they use them.
 on:
   issues:
     types:
       - opened
+      - labeled
   issue_comment:
     types:
       - created
@@ -16,7 +19,12 @@ permissions: {}
 
 jobs:
   start:
-    if: contains(github.event.issue.labels.*.name, 'request-check') && (github.event_name == 'issues' || contains(github.event.comment.body, '/check'))
+    # A new request gets its labels from the form, and that is an event too. So a label only counts on an old request
+    if: >-
+      contains(github.event.issue.labels.*.name, 'request-check')
+      && (github.event.action == 'opened'
+      || (github.event.action == 'labeled' && github.event.label.name == 'request-check' && contains(github.event.issue.labels.*.name, 'request-verification'))
+      || (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/check')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

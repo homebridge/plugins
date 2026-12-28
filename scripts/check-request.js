@@ -5,6 +5,7 @@
  *
  *   plugin-approved  Puts the plugin on the list, with the result of the latest check
  *   plugin-on-hold   Stops the plugin. Removing the label ends that
+ *   request-check    Moves an old verification request to these checks
  *
  * The result of a check is kept in the comment that shows it, so an approval is always about what the comment says.
  */
@@ -21,10 +22,12 @@ import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } 
 const MARKER = '<!-- plugin-check '
 const MAX_COMMENT = 60_000
 const MAX_FORK_NOTE = 140
+const MOVED = 'Homebridge now checks plugins automatically, in place of the old verification. This request has moved to the new checks. They are running now, and you do not need to do anything.'
 const DEFAULT_REASON = 'The Homebridge team is looking at a problem with this plugin.'
 
 const LABELS = {
   request: 'request-check',
+  oldRequest: 'request-verification',
   approved: 'plugin-approved',
   hold: 'plugin-on-hold',
   review: 'awaiting-final-review',
@@ -146,6 +149,11 @@ export async function start({ github, context, core }) {
   }
 
   const target = issueOf(context)
+  if (context.payload.action === 'labeled') {
+    // Without the old label, `/check` no longer starts the old checks
+    await removeLabel(github, target, LABELS.oldRequest)
+    await github.rest.issues.createComment({ ...target, body: MOVED })
+  }
   try {
     const plugin = getPluginName(issue.body ?? '')
     process.env.ISSUE_AUTHOR = issue.user.login
