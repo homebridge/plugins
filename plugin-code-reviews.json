@@ -54,6 +54,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:04.083Z"
   },
+  "@homebridge-plugins/homebridge-shelly-energy": {
+    "version": "1.1.1",
+    "by": "bwp91",
+    "date": "2026-12-28T19:29:09.942Z"
+  },
   "@homebridge-plugins/homebridge-smarthq": {
     "version": "0.11.2",
     "by": "bwp91",
