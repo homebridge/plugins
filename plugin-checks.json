@@ -408,11 +408,11 @@
     }
   },
   "@homebridge-plugins/homebridge-eufy": {
-    "checked": "2026-12-27T14:48:07.519Z",
+    "checked": "2026-12-28T00:27:49.780Z",
     "warnings": [],
     "last": {
-      "version": "5.1.2",
-      "date": "2026-12-27T14:48:07.519Z",
+      "version": "5.1.3",
+      "date": "2026-12-28T00:27:49.780Z",
       "result": "failed",
       "problems": [
         "node-versions"
@@ -768,17 +768,17 @@
     }
   },
   "@homebridge-plugins/homebridge-wemo": {
-    "checked": "2026-12-27T14:10:05.171Z",
+    "checked": "2026-12-28T00:27:35.019Z",
     "warnings": [],
     "last": {
-      "version": "7.7.7",
-      "date": "2026-12-27T14:10:05.171Z",
+      "version": "7.7.8",
+      "date": "2026-12-28T00:27:35.019Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "7.7.7",
-      "date": "2026-12-27T14:10:05.171Z"
+      "version": "7.7.8",
+      "date": "2026-12-28T00:27:35.019Z"
     }
   },
   "@jackietreeh0rn/homebridge-blink-security": {
@@ -1186,14 +1186,13 @@
     }
   },
   "@viguza/homebridge-ezviz": {
-    "checked": "2026-12-27T16:10:02.973Z",
+    "checked": "2026-12-28T00:28:50.577Z",
     "warnings": [],
     "last": {
-      "version": "2.3.0",
-      "date": "2026-12-27T16:10:02.973Z",
+      "version": "2.4.2",
+      "date": "2026-12-28T00:28:50.577Z",
       "result": "failed",
       "problems": [
-        "node-versions",
         "schema-required-list"
       ]
     }
@@ -2974,17 +2973,17 @@
     }
   },
   "homebridge-delonghi-coffeelink": {
-    "checked": "2026-12-27T14:12:14.373Z",
+    "checked": "2026-12-28T00:28:54.788Z",
     "warnings": [],
     "last": {
-      "version": "0.5.4",
-      "date": "2026-12-27T14:12:14.373Z",
+      "version": "0.6.1",
+      "date": "2026-12-28T00:28:54.788Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "0.5.4",
-      "date": "2026-12-27T14:12:14.373Z"
+      "version": "0.6.1",
+      "date": "2026-12-28T00:28:54.788Z"
     }
   },
   "homebridge-delonghi-comfort": {
@@ -3356,13 +3355,13 @@
     }
   },
   "homebridge-edomoticz": {
-    "checked": "2026-12-27T14:24:42.598Z",
+    "checked": "2026-12-28T00:28:25.619Z",
     "warnings": [
       "no-critical-vulnerabilities"
     ],
     "last": {
-      "version": "3.0.11",
-      "date": "2026-12-27T14:24:42.598Z",
+      "version": "3.0.12",
+      "date": "2026-12-28T00:28:25.619Z",
       "result": "failed",
       "problems": [
         "schema-required-list"
