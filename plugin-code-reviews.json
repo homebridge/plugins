@@ -124,6 +124,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:56:33.612Z"
   },
+  "homebridge-davis-2": {
+    "version": "1.1.1",
+    "by": "bwp91",
+    "date": "2026-12-28T22:55:29.657Z"
+  },
   "homebridge-dyson-solarcycle-morph": {
     "version": "1.9.3",
     "by": "bwp91",
