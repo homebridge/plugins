@@ -79,6 +79,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:49.011Z"
   },
+  "@rygine/homebridge-omnilogic-local": {
+    "version": "1.1.0",
+    "by": "bwp91",
+    "date": "2026-12-28T20:40:01.559Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
