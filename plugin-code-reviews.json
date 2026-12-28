@@ -24,6 +24,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:04.083Z"
   },
+  "@homebridge-plugins/homebridge-smarthq": {
+    "version": "0.11.2",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:10.827Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
