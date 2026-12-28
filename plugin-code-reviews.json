@@ -1,4 +1,9 @@
 {
+  "@blckdvc/homebridge-diagral-eone": {
+    "version": "0.2.1",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:18.652Z"
+  },
   "@homebridge-plugins/homebridge-august": {
     "version": "3.5.3",
     "by": "bwp91",
