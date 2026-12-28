@@ -134,6 +134,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:37:20.384Z"
   },
+  "homebridge-script2": {
+    "version": "1.0.11",
+    "by": "bwp91",
+    "date": "2026-12-28T20:05:07.022Z"
+  },
   "homebridge-tado-x-heating-override-switch": {
     "version": "0.2.8",
     "by": "bwp91",
