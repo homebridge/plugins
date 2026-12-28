@@ -22,6 +22,8 @@ More info on these topics can be found below.
 
 ## Certified By Homebridge
 
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
+
 Homebridge checks plugins automatically. A plugin is **Certified by Homebridge** when it is on our list and its newest version passed the checks. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
 
 - 🟢 **Certified by Homebridge:** the newest version meets our requirements. We recommend these plugins over plugins that are not certified.
@@ -61,6 +63,8 @@ The old program had limits, which the new one solves:
 
 ## Co-Maintained With Homebridge
 
+<img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-co-maintained.svg" width="96" alt="">
+
 You can move your plugin to the Homebridge Plugins organization, and keep working on it yourself. It is then published as `@homebridge-plugins/homebridge-example`. We used to call these **scoped plugins**.
 
 What you get:
@@ -76,7 +80,7 @@ Good to know:
 - The GitHub repository and the npm package move to the organization, and stay there.
 - The checks are the same as for all other plugins. A plugin does not have to be co-maintained to be certified.
 
-Open a [transfer request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Scoped-Plugins) has more information, and a list of these plugins.
+Open a [transfer request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) has more information, and a list of these plugins.
 
 ### Hand Over a Plugin
 
