@@ -4,6 +4,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:14:59.353Z"
   },
+  "@homebridge-plugins/homebridge-cloudflared-tunnel": {
+    "version": "2.1.8",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:13.021Z"
+  },
   "@homebridge-plugins/homebridge-controlmyspa": {
     "version": "1.3.1",
     "by": "bwp91",
