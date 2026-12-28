@@ -319,6 +319,27 @@ describe('what the Homebridge UI gets', () => {
     expect(shown).not.toHaveProperty('passed')
   })
 
+  it('is not certified when the code of that version has a problem, until the next version', () => {
+    const entry = version => ({
+      last: {
+        version,
+        date,
+        result: 'passed',
+        problems: [],
+      },
+      passed: { version, date },
+    })
+    expect(describeForUi(entry('1.2.0'), undefined, { version: '1.2.0' })).toEqual({
+      check: {
+        version: '1.2.0',
+        date: '2026-12-27',
+        ok: false,
+        why: ['code-review'],
+      },
+    })
+    expect(describeForUi(entry('1.3.0'), undefined, { version: '1.2.0' }).check.ok).toBe(true)
+  })
+
   it('has nothing to say about a plugin that was never checked', () => {
     expect(describeForUi(undefined, undefined)).toEqual({})
     expect(describeForUi({}, undefined)).toEqual({})
@@ -427,6 +448,29 @@ describe('the command', () => {
       error: expect.stringContaining('fixed first'),
     })
     expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
+  })
+
+  it('keeps a problem from a code review until it is taken back, only for the version that was read', () => {
+    save('plugin-checks.json', {
+      [PLUGIN]: {
+        last: { version: '1.2.0' },
+      },
+    })
+    expect(run([
+      'review-problem',
+      PLUGIN,
+      '1.1.0',
+      'someone',
+    ])).toMatchObject({ ok: false })
+    expect(run([
+      'review-problem',
+      PLUGIN,
+      '1.2.0',
+      'someone',
+    ])).toMatchObject({ ok: true })
+    expect(load('plugin-code-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0', by: 'someone' })
+    expect(run(['review-fine', PLUGIN])).toMatchObject({ ok: true })
+    expect(load('plugin-code-reviews.json')).toEqual({})
   })
 
   it('needs a reason for a hold', () => {

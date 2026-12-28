@@ -47,6 +47,7 @@ const changelogsSorted = sortObjectFile('plugin-changelogs.json')
 
 const checks = sortObjectFile('plugin-checks.json')
 const holds = sortObjectFile('plugin-holds.json')
+const codeReviews = sortObjectFile('plugin-code-reviews.json')
 sortObjectFile('accepted-findings.json')
 const stars = sortObjectFile('plugin-stars.json')
 const downloads = sortObjectFile('plugin-downloads.json')
@@ -191,7 +192,7 @@ const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
     ...((fullJson[key].scoped || key === 'homebridge-config-ui-x') && { care: 'team' }),
     ...(unmaintained && { care: 'needs-maintainer' }),
     ...(verified.includes(key) && { reviewed: reviewed[key] }),
-    ...describeForUi(checks[key], holds[key]),
+    ...describeForUi(checks[key], holds[key], codeReviews[key]),
     ...(Object.hasOwn(stars, key) && { stars: stars[key] }),
     ...describeDownloads(downloads[key]),
   }

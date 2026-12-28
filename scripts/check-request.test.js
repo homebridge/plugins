@@ -498,6 +498,29 @@ describe('showing the result', () => {
     }
   })
 
+  it('does not say certified when the code of this version has a problem', async () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-review-'))
+    const before = process.cwd()
+    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport()))
+    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
+    fs.writeFileSync(path.join(folder, 'plugin-checks.json'), '{"homebridge-example":{}}')
+    process.chdir(folder)
+    try {
+      const said = async (version) => {
+        fs.writeFileSync('plugin-code-reviews.json', JSON.stringify({
+          'homebridge-example': { version },
+        }))
+        const x = setUp()
+        await report(x, folder, 'homebridge-example', true)
+        return x.said()
+      }
+      expect(await said(makeReport().version)).toContain('**not certified**')
+      expect(await said('0.0.1')).toContain('This version is certified')
+    } finally {
+      process.chdir(before)
+    }
+  })
+
   it('says so when there is no result, or one of another plugin', async () => {
     expect((await run()).said()).toContain('did not finish')
     expect((await run(makeReport({ plugin: 'homebridge-other' }))).said()).toContain('did not finish')

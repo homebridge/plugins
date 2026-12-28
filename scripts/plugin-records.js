@@ -1,8 +1,10 @@
 /**
- * What the team knows about each plugin that asked for the checks. Five files:
+ * What the team knows about each plugin that asked for the checks. Six files:
  *
  *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
  *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
+ *   plugin-code-reviews.json  Versions with a serious problem that was found by reading their code. Such a version is
+ *                           not certified, whatever the checks say. A new version starts again without it.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
  *   plugin-stars.json       The stars of the GitHub repo of each plugin. Only written by this script.
@@ -18,6 +20,9 @@
  *       Puts the plugin on the list, accepts what the report says a person has to look at, and ends a hold.
  *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
  *   node scripts/plugin-records.js unhold <plugin>
+ *   node scripts/plugin-records.js review-problem <plugin> <version> <who>
+ *   node scripts/plugin-records.js review-fine <plugin>
+ *       Says that reading the code of a version found a serious problem, or takes that back.
  *   node scripts/plugin-records.js due <how many>
  *       Lists the plugins to check now, as a JSON array.
  *       After a new check, raise the number in `src/plugin-checks/checks-number.json`. Then this lists all plugins again,
@@ -175,8 +180,13 @@ export function choosePlugins(records, latest, limit, now = Date.now(), number =
   ].slice(0, limit)
 }
 
+/** A review is about one version, so it says nothing about the next one. */
+function hasReviewProblem(entry, review) {
+  return !!review && review.version === entry?.last?.version
+}
+
 /** What the Homebridge UI needs to know about the checks of a plugin. */
-export function describeForUi(entry, hold) {
+export function describeForUi(entry, hold, review) {
   // A short word for each result, as every Homebridge UI downloads this file
   const warn = [
     ...(hold
@@ -191,7 +201,16 @@ export function describeForUi(entry, hold) {
     })[x]).filter(Boolean),
   ]
   const day = date => date.slice(0, 10)
-  const last = entry?.last
+  const last = hasReviewProblem(entry, review)
+    ? {
+        ...entry.last,
+        result: 'failed',
+        problems: unique([
+          ...entry.last.problems,
+          'code-review',
+        ]),
+      }
+    : entry?.last
   return {
     ...(last && {
       check: {
@@ -233,6 +252,7 @@ function write(file, data) {
 
 const CHECKS_FILE = 'plugin-checks.json'
 const HOLDS_FILE = 'plugin-holds.json'
+const REVIEWS_FILE = 'plugin-code-reviews.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
 const DOWNLOADS_FILE = 'plugin-downloads.json'
@@ -243,6 +263,12 @@ export function readHold(plugin) {
   return Object.hasOwn(holds, plugin)
     ? holds[plugin].reason
     : undefined
+}
+
+/** If a serious problem was found by reading the code of this version. */
+export function readReviewProblem(plugin, version) {
+  const reviews = read(REVIEWS_FILE)
+  return Object.hasOwn(reviews, plugin) && reviews[plugin].version === version
 }
 
 /** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
@@ -348,6 +374,7 @@ const commands = {
       delete holds[plugin]
       write(HOLDS_FILE, holds)
     }
+    await commands['review-fine'](plugin)
     return { plugin, version, added, held }
   },
 
@@ -377,6 +404,32 @@ const commands = {
     delete holds[plugin]
     write(HOLDS_FILE, holds)
     return { plugin, held }
+  },
+
+  'review-problem': async function (plugin, version, who) {
+    checkName(plugin)
+    // The review can take longer than the next check
+    if (readRecords()[plugin]?.last?.version !== version) {
+      throw new RequestError(`Version ${version} is not the latest version that was checked.`)
+    }
+    const reviews = read(REVIEWS_FILE)
+    reviews[plugin] = {
+      version,
+      by: who,
+      date: new Date().toISOString(),
+    }
+    write(REVIEWS_FILE, reviews)
+    return { plugin, version }
+  },
+
+  'review-fine': async function (plugin) {
+    checkName(plugin)
+    const reviews = read(REVIEWS_FILE)
+    if (Object.hasOwn(reviews, plugin)) {
+      delete reviews[plugin]
+      write(REVIEWS_FILE, reviews)
+    }
+    return { plugin }
   },
 
   async due(limit) {

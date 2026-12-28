@@ -16,7 +16,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { badgeMarkdown } from './badges.js'
-import { readHold, readRecords, readReport } from './plugin-records.js'
+import { readHold, readRecords, readReport, readReviewProblem } from './plugin-records.js'
 import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const MARKER = '<!-- plugin-check '
@@ -59,7 +59,7 @@ function badges(plugin) {
 }
 
 /** What happens now, and who has to do something. */
-function nextStep({ plugin, result }, { listed, hold, saved = true }) {
+function nextStep({ plugin, result }, { listed, hold, reviewProblem, saved = true }) {
   if (result === 'failed') {
     return `**What to do now**\n\n1. Fix the points under "Must be fixed".\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
@@ -76,6 +76,9 @@ function nextStep({ plugin, result }, { listed, hold, saved = true }) {
   }
   if (hold) {
     return `This version passed the checks, but the plugin is still on hold:\n\n> ${hold}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
+  }
+  if (reviewProblem) {
+    return 'This version passed the automatic checks, but it is **not certified**. We also read the code of plugins, and found a serious problem in this version.\n\nWrite here if you want to know what it is. When it is solved, publish a new version to npm. The shield and the badge then change by themselves after some hours.'
   }
   return saved
     ? `This version is certified, so this request is done. You do not need to do anything.\n\n${badges(plugin)}`
@@ -251,7 +254,7 @@ async function postResult(github, issue, report, text, options) {
     ...issue,
     body: buildComment(report, text, options),
   })
-  const asks = report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold))
+  const asks = report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold || options.reviewProblem))
   if (report.result === 'unfinished') {
     // `pending` stays, so the team can see that there is no result
     return
@@ -295,6 +298,7 @@ export async function report({ github, context }, folder, plugin, saved) {
   await postResult(github, issue, result, fs.readFileSync(path.join(folder, 'report.md'), 'utf8'), {
     listed: Object.hasOwn(readRecords(), plugin),
     hold: readHold(plugin),
+    reviewProblem: readReviewProblem(plugin, result.version),
     saved,
     fork: readFork(context.payload.issue.body),
   })

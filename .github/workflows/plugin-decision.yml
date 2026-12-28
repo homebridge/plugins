@@ -8,6 +8,9 @@ name: Plugin Decision
 #                       "Reason:" in a comment, or else a general sentence. Removing the label ends it.
 #
 # A plugin without a request can be stopped with the "Run workflow" button.
+#
+# The same button is for the code reviews of new versions. `review-problem` means that a serious problem was found in the
+# code of one version, so that version is not certified. `review-fine` takes that back.
 on:
   issues:
     types:
@@ -22,9 +25,15 @@ on:
         options:
           - hold
           - unhold
+          - review-problem
+          - review-fine
       plugin:
         description: Plugin name
         required: true
+        type: string
+      version:
+        description: The version that was read, for review-problem
+        required: false
         type: string
       reason:
         description: Why it is on hold. Users see this
@@ -82,6 +91,7 @@ jobs:
         env:
           COMMAND: ${{ inputs.command || needs.authorize.outputs.command }}
           PLUGIN: ${{ inputs.plugin || needs.authorize.outputs.plugin }}
+          VERSION: ${{ inputs.version }}
           REASON: ${{ inputs.reason || needs.authorize.outputs.reason }}
           REPORT: ${{ needs.authorize.outputs.report }}
           WHO: ${{ github.event.sender.login }}
@@ -93,7 +103,8 @@ jobs:
               printf '%s' "$REPORT" > "$RUNNER_TEMP/report.json"
               arguments=("$RUNNER_TEMP/report.json" "$WHO" "$ISSUE_NUMBER") ;;
             hold) arguments=("$PLUGIN" "$WHO" "$REASON" "$ISSUE_NUMBER") ;;
-            unhold) arguments=("$PLUGIN") ;;
+            unhold | review-fine) arguments=("$PLUGIN") ;;
+            review-problem) arguments=("$PLUGIN" "$VERSION" "$WHO") ;;
             *) exit 1 ;;
           esac
           body="By $WHO${ISSUE_NUMBER:+, from homebridge/plugins#$ISSUE_NUMBER}"
