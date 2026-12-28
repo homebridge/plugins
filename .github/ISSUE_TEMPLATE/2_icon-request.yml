@@ -1,5 +1,5 @@
 name: Plugin Icon Request
-description: Request an icon for your verified plugin.
+description: Request an icon for a plugin that passed the Homebridge checks.
 title: 'Plugin Icon Request: homebridge-'
 labels:
   - request-icon
@@ -10,8 +10,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        - A plugin must be **verified** before requesting an icon.
-        - Icons can only be request by the developer of a plugin.
+        - The plugin must have **passed the Homebridge checks**, or be verified.
+        - Icons can only be requested by the developer of a plugin.
   - type: input
     id: plugin-name
     attributes:
