@@ -89,6 +89,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:49.011Z"
   },
+  "@pellebot/homebridge-fritz-platform-hb2": {
+    "version": "1.4.5",
+    "by": "bwp91",
+    "date": "2026-12-28T21:22:49.753Z"
+  },
   "@rygine/homebridge-omnilogic-local": {
     "version": "1.1.0",
     "by": "bwp91",
