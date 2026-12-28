@@ -34,6 +34,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:48:08.870Z"
   },
+  "homebridge-tasmota": {
+    "version": "0.2.5",
+    "by": "bwp91",
+    "date": "2026-12-28T18:48:22.266Z"
+  },
   "homebridge-tcc": {
     "version": "0.3.5",
     "by": "bwp91",
