@@ -34,6 +34,13 @@ describe('the list of checks', () => {
     expect(reported.length).toBeGreaterThan(50)
     expect(reported.filter(id => !Object.hasOwn(CHECKS, id))).toEqual([])
   })
+
+  it('has a new number when a check was added', () => {
+    const { checks } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
+    const now = ids.filter(id => CHECKS[id].level !== 'warning').toSorted()
+    // Does this fail? Change the list, and raise the number by one. Else older results stay as they are
+    expect(checks).toEqual(now)
+  })
 })
 
 describe('acceptFindings', () => {

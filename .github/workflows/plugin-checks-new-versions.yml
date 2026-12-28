@@ -1,6 +1,7 @@
 name: Plugin Checks (New Versions)
 
 # Checks the new stable versions of all plugins on the list, and saves the results.
+# After a new check (see checks-number.json), all plugins get it, 100 in each run.
 # When there is room left, it also checks plugins again that were not looked at for a week, as a version can get
 # warnings later, such as a security problem in a dependency.
 on:

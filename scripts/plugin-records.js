@@ -20,6 +20,8 @@
  *   node scripts/plugin-records.js unhold <plugin>
  *   node scripts/plugin-records.js due <how many>
  *       Lists the plugins to check now, as a JSON array.
+ *       After a new check, raise the number in `src/plugin-checks/checks-number.json`. Then this lists all plugins again,
+ *       until each one has a result with that number.
  *   node scripts/plugin-records.js stars
  *       Reads the stars of all plugins on the list. Needs GITHUB_TOKEN.
  *   node scripts/plugin-records.js downloads
@@ -47,6 +49,10 @@ const RESULTS = [
 const VERSION = /^\d+\.\d+\.\d[\w.+-]*$/
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 const MAX_REASON = 500
+/** Goes up when there is a new check, or a stricter one. Each result keeps the number that it was made with. */
+export const CHECKS_NUMBER = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8')).number
+/** The first results have no number yet. */
+const numberOf = result => result?.checks ?? 1
 
 /** The report was made next to the code of the plugin, so only take what has the right shape. */
 export function readReport(value) {
@@ -56,6 +62,8 @@ export function readReport(value) {
   if (!PLUGIN_NAME.test(value?.plugin ?? '')
     || !RESULTS.includes(value.result)
     || !isText(value.date)
+    // A number that is too high would mean that the plugin is never tested again
+    || !(value.checks === undefined || (Number.isInteger(value.checks) && value.checks >= 1 && value.checks <= CHECKS_NUMBER))
     || !(VERSION.test(value.version) || (value.version === '' && value.result !== 'passed'))
     || ![value.mustFix, value.needsPerson, value.warnings].every(isFindings)) {
     throw new RequestError('The result of the checks could not be read.')
@@ -72,8 +80,8 @@ function unique(list) {
 /**
  * Saves a report in the entry of a plugin.
  *
- * A version keeps the result it got first, as nothing in it can change. Only the warnings can. `again` is for when
- * someone asked for a new check of the same version.
+ * A version keeps the result it got first, as nothing in it can change. Only the warnings can. It gets a new result when
+ * our checks have changed since then. `again` is for when someone asked for a new check of the same version.
  *
  * `change` is the new result when the author or the team has to know about it.
  */
@@ -87,7 +95,8 @@ export function recordReport(entry, report, { again = false } = {}) {
     checked: report.date,
     warnings: unique(report.warnings.map(x => x.check)),
   }
-  if (entry.last?.version === report.version && !again) {
+  const sameVersion = entry.last?.version === report.version
+  if (sameVersion && !again && numberOf(report) <= numberOf(entry.last)) {
     return { entry: seen, change: null }
   }
 
@@ -96,6 +105,7 @@ export function recordReport(entry, report, { again = false } = {}) {
     : report.needsPerson).map(x => x.check))
   const last = {
     version: report.version,
+    checks: numberOf(report),
     date: report.date,
     result: report.result,
     problems,
@@ -105,10 +115,16 @@ export function recordReport(entry, report, { again = false } = {}) {
       ...seen,
       last,
       ...(report.result === 'passed' && {
-        passed: { version: report.version, date: report.date },
+        passed: {
+          version: report.version,
+          checks: numberOf(report),
+          date: report.date,
+        },
       }),
     },
-    change: report.result === entry.last?.result && report.result === 'passed'
+    // The same version with the same problems is no news, also when there are new checks
+    change: report.result === entry.last?.result
+      && (report.result === 'passed' || (sameVersion && !again && String(problems) === String(entry.last.problems)))
       ? null
       : report.result,
   }
@@ -140,17 +156,22 @@ export function acceptReport(accepted, report, who, date) {
   return result
 }
 
-/** The plugins to check: first all with a new version, then the ones that were not looked at for a week. */
-export function choosePlugins(records, latest, limit, now = Date.now()) {
+/**
+ * The plugins to check: first all with a new version, then the ones with a result from before the newest checks, then
+ * the ones that were not looked at for a week.
+ */
+export function choosePlugins(records, latest, limit, now = Date.now(), number = CHECKS_NUMBER) {
   const names = Object.keys(records)
   const isNew = name => latest[name] && latest[name] !== records[name].last?.version
   const checked = name => Date.parse(records[name].checked) || 0
-  const old = names
-    .filter(name => latest[name] && !isNew(name) && now - checked(name) > WEEK_MS)
+  const others = names
+    .filter(name => latest[name] && !isNew(name))
     .toSorted((a, b) => checked(a) - checked(b))
+  const isOutdated = name => numberOf(records[name].last) < number
   return [
     ...names.filter(isNew),
-    ...old,
+    ...others.filter(isOutdated),
+    ...others.filter(name => !isOutdated(name) && now - checked(name) > WEEK_MS),
   ].slice(0, limit)
 }
 
@@ -182,7 +203,8 @@ export function describeForUi(entry, hold) {
       },
     }),
     ...(hold && { hold: hold.reason }),
-    ...(entry?.passed && !hold && entry.passed.version !== last?.version && {
+    // Nobody knows if an older version would also pass the newest checks
+    ...(entry?.passed && !hold && entry.passed.version !== last?.version && numberOf(entry.passed) >= numberOf(last) && {
       passed: {
         version: entry.passed.version,
         date: day(entry.passed.date),

@@ -76,7 +76,9 @@ class PluginChecks {
       ? []
       : this.failed
 
+    const { number } = await fs.readJson(resolve(__dirname, 'checks-number.json'))
     await fs.writeJson(resolve(__dirname, 'results', 'levels.json'), {
+      checks: number,
       plugin: this.pluginName,
       version: this.version,
       date: new Date().toISOString(),

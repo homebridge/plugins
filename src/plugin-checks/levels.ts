@@ -16,6 +16,11 @@ interface Check {
   maySkip?: true
 }
 
+/**
+ * Did you add a `must` or `person` check, or make one stricter? Then raise the number in `checks-number.json` by one, and
+ * change its list. Only then are the plugins that were already checked tested again, and the new result counts at once.
+ * Try the new check on all plugins first.
+ */
 export const CHECKS: Record<CheckId, Check> = {
   'installs': { level: 'must', title: 'It installs' },
   'licence': { level: 'must', title: 'It has a licence' },

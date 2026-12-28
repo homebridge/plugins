@@ -6,7 +6,7 @@ import process from 'node:process'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { acceptReport, choosePlugins, describeForUi, readReport, recordReport } from './plugin-records.js'
+import { acceptReport, CHECKS_NUMBER, choosePlugins, describeForUi, readReport, recordReport } from './plugin-records.js'
 
 const PLUGIN = 'homebridge-example'
 
@@ -68,6 +68,10 @@ describe('reading a report', () => {
         ],
       }),
     ],
+    [
+      'a number of the checks that does not exist yet',
+      makeReport({ checks: CHECKS_NUMBER + 1 }),
+    ],
   ])('refuses %s', (_, report) => {
     expect(() => readReport(report)).toThrow('could not be read')
   })
@@ -107,6 +111,28 @@ describe('recording a report', () => {
   it('changes the result of a version when someone asked for it', () => {
     const { entry } = recordReport({}, makeReport(failed))
     expect(recordReport(entry, makeReport(), { again: true }).entry.last.result).toBe('passed')
+  })
+
+  it('changes the result of a version at once when there are new checks', () => {
+    const { entry } = recordReport({}, makeReport())
+    const stricter = makeReport({ ...failed, checks: 2 })
+    const next = recordReport(entry, stricter)
+    expect(next.change).toBe('failed')
+    expect(next.entry.last).toMatchObject({ version: '1.2.0', checks: 2, result: 'failed' })
+    // The weekly check after that
+    expect(recordReport(next.entry, makeReport({ checks: 2 })).entry.last.result).toBe('failed')
+    // A run that was already busy with the old checks
+    expect(recordReport(next.entry, makeReport()).entry.last.result).toBe('failed')
+  })
+
+  it('tells nobody when new checks find only the problems that were known', () => {
+    const { entry } = recordReport({}, makeReport(failed))
+    expect(recordReport(entry, makeReport({ ...failed, checks: 2 })).change).toBeNull()
+    const more = [
+      ...failed.mustFix,
+      { check: 'licence' },
+    ]
+    expect(recordReport(entry, makeReport({ ...failed, mustFix: more, checks: 2 })).change).toBe('failed')
   })
 
   it('ignores a check that did not finish', () => {
@@ -183,6 +209,30 @@ describe('choosing what to check', () => {
     ])
     expect(choosePlugins(records, latest, 1, now)).toEqual(['new-version'])
   })
+
+  it('takes all plugins again after a new check, until each has a result with that number', () => {
+    const today = '2026-12-27T09:00:00Z'
+    const records = {
+      'done': {
+        last: { version: '1.0.0', checks: 2 },
+        checked: today,
+      },
+      'done-long-ago': {
+        last: { version: '1.0.0', checks: 2 },
+        checked: '2026-12-01T10:00:00Z',
+      },
+      'before-the-numbers': entry('1.0.0', today),
+      'new-version': entry('1.0.0', today),
+    }
+    const latest = {
+      'done': '1.0.0',
+      'done-long-ago': '1.0.0',
+      'before-the-numbers': '1.0.0',
+      'new-version': '1.1.0',
+    }
+    expect(choosePlugins(records, latest, 10, now, 2)).toEqual(['new-version', 'before-the-numbers', 'done-long-ago'])
+    expect(choosePlugins(records, latest, 10, now, 1)).toEqual(['new-version', 'done-long-ago'])
+  })
 })
 
 describe('what the Homebridge UI gets', () => {
@@ -225,6 +275,21 @@ describe('what the Homebridge UI gets', () => {
       passed: { version: '1.2.0', date: '2026-12-27' },
       warn: ['archived', 'old', 'security'],
     })
+  })
+
+  it('does not show an older version that only passed the checks from before', () => {
+    const last = {
+      version: '1.3.0',
+      checks: 2,
+      date,
+      result: 'failed',
+      problems: ['loads'],
+    }
+    expect(describeForUi({ last, passed })).not.toHaveProperty('passed')
+    expect(describeForUi({
+      last,
+      passed: { ...passed, checks: 2 },
+    })).toHaveProperty('passed')
   })
 
   it('does not call it a problem when a person has to look', () => {
