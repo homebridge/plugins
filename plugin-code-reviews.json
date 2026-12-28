@@ -14,6 +14,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:47:53.952Z"
   },
+  "@homebridge-plugins/homebridge-sharkiq": {
+    "version": "1.6.10",
+    "by": "bwp91",
+    "date": "2026-12-28T19:15:04.083Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
