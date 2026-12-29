@@ -1142,6 +1142,23 @@
       ]
     }
   },
+  "@orenasher/homebridge-denon-soundmode": {
+    "issue": 1329,
+    "checked": "2026-12-29T07:43:54.934Z",
+    "warnings": [],
+    "last": {
+      "version": "1.9.5",
+      "checks": 4,
+      "date": "2026-12-29T07:43:54.934Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.9.5",
+      "checks": 4,
+      "date": "2026-12-29T07:43:54.934Z"
+    }
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "checked": "2026-12-29T03:03:02.063Z",
     "warnings": [

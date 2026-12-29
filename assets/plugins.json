@@ -931,6 +931,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@orenasher/homebridge-denon-soundmode": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "name": null,
     "hidden": false,
