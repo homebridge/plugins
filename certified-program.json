@@ -6013,8 +6013,12 @@
   "homebridge-somfy-rts-shutters": {
     "applied": "2026-07-06",
     "issue": 1114,
+    "version": "0.5.7",
+    "checks": 5,
+    "tested": "2026-12-29T16:22:29.901Z",
+    "checked": "2026-12-29T16:22:29.901Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-somfy-tahoma": {
