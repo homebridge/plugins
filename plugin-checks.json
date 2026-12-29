@@ -6934,6 +6934,23 @@
       ]
     }
   },
+  "homebridge-liebherr-smartdevice": {
+    "issue": 1493,
+    "checked": "2026-12-29T00:27:20.744Z",
+    "warnings": [],
+    "last": {
+      "version": "0.1.2",
+      "checks": 1,
+      "date": "2026-12-29T00:27:20.744Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.1.2",
+      "checks": 1,
+      "date": "2026-12-29T00:27:20.744Z"
+    }
+  },
   "homebridge-lifx-plugin": {
     "checked": "2026-12-28T20:51:17.563Z",
     "warnings": [],
