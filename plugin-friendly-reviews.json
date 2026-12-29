@@ -1,1 +1,38 @@
-{}
+{
+  "homebridge-enbrighten": {
+    "version": "1.0.1",
+    "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-fhemgate": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-liebherr-smartdevice": {
+    "version": "0.1.2",
+    "date": "2026-12-29T11:39:17.772Z"
+  },
+  "homebridge-mi-desk-lamp-miio": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-roborock-room-clean": {
+    "version": "1.22.1",
+    "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-tuya-ceiling-fan": {
+    "version": "0.2.9",
+    "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-voiceiq-gen2": {
+    "version": "1.4.6",
+    "date": "2026-12-29T11:39:17.772Z"
+  },
+  "homebridge-xiaomi-camera-native": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:39:17.771Z"
+  },
+  "homebridge-yamaha-avr-2": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:39:17.773Z"
+  }
+}
