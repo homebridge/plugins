@@ -179,6 +179,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:39:49.011Z"
   },
+  "@homebridge-plugins/homebridge-virtual-accessories": {
+    "version": "3.17.10",
+    "by": "bwp91",
+    "date": "2026-12-29T11:01:44.773Z"
+  },
   "@homebridge-plugins/homebridge-wemo": {
     "version": "7.7.9",
     "by": "bwp91",
