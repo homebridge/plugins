@@ -37,6 +37,7 @@ jobs:
       author_is_maintainer: ${{ steps.check.outputs.author_is_maintainer }}
       ready: ${{ steps.check.outputs.ready }}
       expected_sha256: ${{ steps.check.outputs.expected_sha256 }}
+      confirmed_plugin: ${{ steps.check.outputs.confirmed_plugin }}
       refusal: ${{ steps.check.outputs.refusal }}
     steps:
       - name: Check the approver, and that the request passed its check
@@ -103,6 +104,8 @@ jobs:
             }
             core.setOutput('ready', 'true');
             core.setOutput('expected_sha256', check.sha256);
+            // The team said with `/check` that the requester develops this plugin
+            core.setOutput('confirmed_plugin', check.confirmed || '');
             await summary
               .addRaw(`✅ **Ready:** the latest check passed (${checkComment.updated_at}) and the issue has not been edited since.`, true)
               .addList([
@@ -143,6 +146,7 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           AUTHOR_IS_MAINTAINER: ${{ needs.authorize.outputs.author_is_maintainer }}
           EXPECTED_SHA256: ${{ needs.authorize.outputs.expected_sha256 }}
+          CONFIRMED_PLUGIN: ${{ needs.authorize.outputs.confirmed_plugin }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ICON_FILE: ${{ runner.temp }}/icon.png
           RESULT_FILE: ${{ runner.temp }}/icon-result.json

@@ -11,6 +11,9 @@ name: Icon Request Check
 # A request for a plugin that was never certified, and not verified before that, is reported as needing changes, but the
 # marker still records the request and image as valid. Icon Approved does not look at
 # that, so a maintainer can still approve one as a one-off.
+#
+# When the requester could not be confirmed as the developer of the plugin, `/check` by the team confirms them. The marker
+# keeps that for the same plugin.
 on:
   issues:
     types:
@@ -50,6 +53,8 @@ jobs:
       body: ${{ steps.load.outputs.body }}
       author: ${{ steps.load.outputs.author }}
       author_is_maintainer: ${{ steps.load.outputs.author_is_maintainer }}
+      team_check: ${{ steps.load.outputs.team_check }}
+      confirmed_plugin: ${{ steps.load.outputs.confirmed_plugin }}
     steps:
       - name: Load the issue
         id: load
@@ -79,16 +84,27 @@ jobs:
               return;
             }
 
-            let permission = 'none';
-            try {
-              ({ data: { permission } } = await github.rest.repos.getCollaboratorPermissionLevel({ ...repo, username: issue.user.login }));
-            } catch {}
+            const canWrite = async (username) => {
+              try {
+                const { data } = await github.rest.repos.getCollaboratorPermissionLevel({ ...repo, username });
+                return ['admin', 'maintain', 'write'].includes(data.permission);
+              } catch {
+                return false;
+              }
+            };
+
+            // The team can say that the requester is the developer. An earlier check keeps for which plugin they did
+            const comments = await github.paginate(github.rest.issues.listComments, { ...repo, issue_number: number });
+            const before = comments.findLast(c => c.user.login === 'github-actions[bot]' && c.body.includes('<!-- icon-request-check '))
+              ?.body.match(/<!-- icon-request-check (\{.*?\}) -->/);
 
             core.setOutput('run', 'true');
             core.setOutput('number', String(number));
             core.setOutput('body', issue.body || '');
             core.setOutput('author', issue.user.login);
-            core.setOutput('author_is_maintainer', String(['admin', 'maintain', 'write'].includes(permission)));
+            core.setOutput('author_is_maintainer', String(await canWrite(issue.user.login)));
+            core.setOutput('team_check', String(context.eventName === 'issue_comment' && await canWrite(context.payload.comment.user.login)));
+            core.setOutput('confirmed_plugin', (before && JSON.parse(before[1]).confirmed) || '');
 
   check:
     needs: load
@@ -123,6 +139,8 @@ jobs:
           ISSUE_BODY: ${{ needs.load.outputs.body }}
           ISSUE_AUTHOR: ${{ needs.load.outputs.author }}
           AUTHOR_IS_MAINTAINER: ${{ needs.load.outputs.author_is_maintainer }}
+          TEAM_CHECK: ${{ needs.load.outputs.team_check }}
+          CONFIRMED_PLUGIN: ${{ needs.load.outputs.confirmed_plugin }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ICON_FILE: ${{ runner.temp }}/icon.png
           RESULT_FILE: ${{ runner.temp }}/icon-result.json
@@ -177,7 +195,7 @@ jobs:
             // Hidden data the Icon Approved workflow reads when the icon is approved. `ok`
             // means the request and image are valid, even for a plugin that is not
             // verified, so a maintainer can still approve that as a one-off.
-            const data = { ok: result.ok === true, verified: result.verified ?? null, sha256: result.sourceSha256 || null, plugin: result.plugin || null };
+            const data = { ok: result.ok === true, verified: result.verified ?? null, sha256: result.sourceSha256 || null, plugin: result.plugin || null, confirmed: result.confirmed || null };
             let body = `<!-- ${MARKER} ${JSON.stringify(data)} -->\n`;
             if (result.ok) {
               const size = result.width === 100 && result.height === 100

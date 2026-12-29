@@ -10,9 +10,11 @@
  *            Input:  ISSUE_BODY (untrusted), ISSUE_AUTHOR, AUTHOR_IS_MAINTAINER,
  *                    GITHUB_TOKEN (read-only), ICON_FILE (where to write the PNG),
  *                    EXPECTED_SHA256 (optional: refuse unless the downloaded image
- *                    is the one the check approved)
+ *                    is the one the check approved), TEAM_CHECK and CONFIRMED_PLUGIN
+ *                    (optional: the team said that the requester is the developer)
  *            Output: { ok, plugin, source, sourceSha256, width, height, requester,
- *                    replaces } or { ok: false, error }
+ *                    replaces } or { ok: false, error }. Both have `confirmed`, the
+ *                    plugin that the team confirmed the requester for, if there is one
  *
  *   commit   Re-checks the prepared PNG without decoding it, then writes it to icons/
  *            and adds it to plugin-icons.json. Runs in the job that pushes.
@@ -29,7 +31,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import process from 'node:process'
 
-import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
+import { checkRequester, getPluginName, getSection, isConfirmed, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const ICON_SIZE = 100
 const MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024
@@ -173,9 +175,15 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'))
 }
 
+let confirmed
+
 async function prepare() {
   const body = process.env.ISSUE_BODY || ''
   const plugin = getPluginName(body)
+  // Also kept when something else is wrong, so the team has to say it only once
+  confirmed = isConfirmed(plugin)
+    ? plugin
+    : undefined
   const requester = await checkRequester(plugin)
   const source = getIconUrl(body)
   const image = await download(source)
@@ -249,6 +257,10 @@ try {
       ? e.message
       : 'The icon could not be applied because of an unexpected error; see the workflow log.',
   }
+}
+
+if (confirmed) {
+  result.confirmed = confirmed
 }
 
 console.log(JSON.stringify(result, null, 2))

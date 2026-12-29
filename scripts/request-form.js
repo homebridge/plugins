@@ -66,6 +66,11 @@ function askGitHub(address, redirect = 'manual') {
   })
 }
 
+/** If the team said that the requester develops this plugin: with a `/check` now, or with one before for the same plugin. */
+export function isConfirmed(plugin) {
+  return process.env.TEAM_CHECK === 'true' || process.env.CONFIRMED_PLUGIN === plugin
+}
+
 // Checks the package exists, and that the requester (ISSUE_AUTHOR) is its developer: the
 // owner of its GitHub repo, an npm maintainer with the same username, a public member of
 // the org that owns the repo, or the person with the most commits in it. Maintainers of
@@ -107,6 +112,10 @@ export async function checkRequester(plugin) {
     if (main && main.login.toLowerCase() === author) {
       return 'the main developer of the plugin\'s repository'
     }
+  }
+
+  if (isConfirmed(plugin)) {
+    return 'the developer, as the Homebridge team confirmed'
   }
 
   throw new RequestError(`Could not confirm that @${process.env.ISSUE_AUTHOR} develops \`${plugin}\` `
