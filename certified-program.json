@@ -3129,6 +3129,7 @@
   "homebridge-concert": {
     "applied": "2026-08-05",
     "verified": true,
+    "issue": 1157,
     "open": [
       "first-check"
     ]
