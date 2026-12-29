@@ -583,13 +583,13 @@
   "@homebridge-plugins/homebridge-matter": {
     "applied": "2025-10-20",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.8.2",
     "checks": 5,
     "tested": "2026-12-29T15:40:07.208Z",
     "checked": "2026-12-29T15:40:07.208Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.8.2",
+    "open": []
   },
   "@homebridge-plugins/homebridge-meater": {
     "applied": "2024-11-01",
@@ -1009,9 +1009,8 @@
     "checks": 5,
     "tested": "2026-12-29T15:53:16.270Z",
     "checked": "2026-12-29T15:53:16.270Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.20.1",
+    "open": []
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "applied": "2026-12-19",
