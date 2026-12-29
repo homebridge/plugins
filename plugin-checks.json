@@ -34,6 +34,23 @@
       "date": "2026-12-28T23:29:51.442Z"
     }
   },
+  "@2qt2bestr8/homebridge-fritz-platform": {
+    "issue": 1458,
+    "checked": "2026-12-29T00:26:55.078Z",
+    "warnings": [],
+    "last": {
+      "version": "7.0.1",
+      "checks": 1,
+      "date": "2026-12-29T00:26:55.078Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "7.0.1",
+      "checks": 1,
+      "date": "2026-12-29T00:26:55.078Z"
+    }
+  },
   "@2qt2bestr8/homebridge-tuya-auto": {
     "issue": 1468,
     "checked": "2026-12-29T00:19:58.933Z",
