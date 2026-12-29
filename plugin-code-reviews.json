@@ -44,6 +44,11 @@
     "by": "bwp91",
     "date": "2026-12-29T10:32:17.483Z"
   },
+  "@hansfriedrich/homebridge-feller-wiser": {
+    "version": "2.0.1",
+    "by": "bwp91",
+    "date": "2026-12-29T10:32:28.544Z"
+  },
   "@homebridge-plugins/homebridge-august": {
     "version": "3.5.4",
     "by": "bwp91",
