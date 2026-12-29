@@ -2949,8 +2949,12 @@
   "homebridge-busy-light": {
     "applied": "2026-12-29",
     "issue": 1540,
+    "version": "1.0.2",
+    "checks": 5,
+    "tested": "2026-12-29T18:21:38.239Z",
+    "checked": "2026-12-29T18:21:38.239Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-caddx-interlogix": {
