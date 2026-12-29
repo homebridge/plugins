@@ -15,9 +15,9 @@
     "date": "2026-12-28T21:22:34.784Z"
   },
   "@homebridge-plugins/homebridge-august": {
-    "version": "3.5.3",
+    "version": "3.5.4",
     "by": "bwp91",
-    "date": "2026-12-28T19:14:59.353Z"
+    "date": "2026-12-29T09:26:56.577Z"
   },
   "@homebridge-plugins/homebridge-cloudflared-tunnel": {
     "version": "2.1.8",
