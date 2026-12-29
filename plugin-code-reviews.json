@@ -164,6 +164,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:15:10.827Z"
   },
+  "@homebridge-plugins/homebridge-tado": {
+    "version": "10.2.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:01:17.912Z"
+  },
   "@homebridge-plugins/homebridge-updater": {
     "version": "3.2.1",
     "by": "bwp91",
