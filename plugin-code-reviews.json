@@ -59,6 +59,11 @@
     "by": "bwp91",
     "date": "2026-12-29T10:32:28.544Z"
   },
+  "@hernas/homebridge-panasonic-heat-pump": {
+    "version": "2.0.3",
+    "by": "bwp91",
+    "date": "2026-12-29T10:43:02.489Z"
+  },
   "@homebridge-plugins/homebridge-august": {
     "version": "3.5.4",
     "by": "bwp91",
