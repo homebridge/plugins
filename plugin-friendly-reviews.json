@@ -1,31 +1,539 @@
 {
+  "@2qt2bestr8/homebridge-awtrix-ng": {
+    "version": "1.1.1",
+    "date": "2026-12-29T11:49:27.745Z"
+  },
+  "@2qt2bestr8/homebridge-fritz-platform": {
+    "version": "7.0.2",
+    "date": "2026-12-29T11:49:27.744Z"
+  },
+  "@2qt2bestr8/homebridge-tuya-auto": {
+    "version": "1.6.0",
+    "date": "2026-12-29T11:49:27.744Z"
+  },
+  "@atdr/homebridge-philipsair-platform": {
+    "version": "2.4.1",
+    "date": "2026-12-29T11:49:27.739Z"
+  },
+  "@flipped-energy/homebridge-flipped-energy": {
+    "version": "0.1.4",
+    "date": "2026-12-29T11:49:27.721Z"
+  },
+  "@hernas/homebridge-salus-sq610": {
+    "version": "2.0.4",
+    "date": "2026-12-29T11:49:27.761Z"
+  },
+  "@homebridge-plugins/homebridge-air": {
+    "version": "2.3.5",
+    "date": "2026-12-29T11:49:27.718Z"
+  },
+  "@homebridge-plugins/homebridge-cloudflared-tunnel": {
+    "version": "2.1.9",
+    "date": "2026-12-29T11:49:27.748Z"
+  },
+  "@homebridge-plugins/homebridge-controlmyspa": {
+    "version": "1.3.2",
+    "date": "2026-12-29T11:49:27.720Z"
+  },
+  "@homebridge-plugins/homebridge-ecovacs": {
+    "version": "8.5.3",
+    "date": "2026-12-29T11:49:27.747Z"
+  },
+  "@homebridge-plugins/homebridge-ewelink": {
+    "version": "12.20.5",
+    "date": "2026-12-29T11:49:27.759Z"
+  },
+  "@homebridge-plugins/homebridge-hdhomerun": {
+    "version": "1.0.5",
+    "date": "2026-12-29T11:49:27.749Z"
+  },
+  "@homebridge-plugins/homebridge-lutron": {
+    "version": "3.2.7",
+    "date": "2026-12-29T11:49:27.750Z"
+  },
+  "@homebridge-plugins/homebridge-matter": {
+    "version": "1.8.2",
+    "date": "2026-12-29T11:49:27.728Z"
+  },
+  "@homebridge-plugins/homebridge-meater": {
+    "version": "2.2.5",
+    "date": "2026-12-29T11:49:27.736Z"
+  },
+  "@homebridge-plugins/homebridge-meross": {
+    "version": "10.23.2",
+    "date": "2026-12-29T11:49:27.751Z"
+  },
+  "@homebridge-plugins/homebridge-noip": {
+    "version": "4.2.10",
+    "date": "2026-12-29T11:49:27.750Z"
+  },
+  "@homebridge-plugins/homebridge-openeo": {
+    "version": "1.0.3",
+    "date": "2026-12-29T11:49:27.732Z"
+  },
+  "@homebridge-plugins/homebridge-printer": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.752Z"
+  },
+  "@homebridge-plugins/homebridge-resideo": {
+    "version": "3.3.2",
+    "date": "2026-12-29T11:49:27.753Z"
+  },
+  "@homebridge-plugins/homebridge-sharkiq": {
+    "version": "1.6.11",
+    "date": "2026-12-29T11:49:27.754Z"
+  },
+  "@homebridge-plugins/homebridge-shelly-energy": {
+    "version": "1.1.2",
+    "date": "2026-12-29T11:49:27.728Z"
+  },
+  "@homebridge-plugins/homebridge-smarthq": {
+    "version": "0.11.3",
+    "date": "2026-12-29T11:49:27.756Z"
+  },
+  "@homebridge-plugins/homebridge-updater": {
+    "version": "3.2.2",
+    "date": "2026-12-29T11:49:27.755Z"
+  },
+  "@jay-d-tyler/homebridge-somfy-protect-automate": {
+    "version": "2.1.1",
+    "date": "2026-12-29T11:49:27.761Z"
+  },
+  "@jerome71/homebridge-heatzy-platform": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:49:27.762Z"
+  },
+  "@omarshahine/homebridge-eight-sleep": {
+    "version": "1.0.0",
+    "date": "2026-12-29T11:49:27.763Z"
+  },
+  "@orenasher/homebridge-denon-soundmode": {
+    "version": "1.9.6",
+    "date": "2026-12-29T11:49:27.756Z"
+  },
+  "@tplnet/homebridge-heos-multiroom-audio": {
+    "version": "3.1.0",
+    "date": "2026-12-29T11:49:27.715Z"
+  },
+  "homebridge-agent-atv": {
+    "version": "0.2.3",
+    "date": "2026-12-29T11:49:27.757Z"
+  },
+  "homebridge-aiper": {
+    "version": "1.0.22",
+    "date": "2026-12-29T11:49:27.763Z"
+  },
+  "homebridge-airfi": {
+    "version": "2.2.0",
+    "date": "2026-12-29T11:49:27.704Z"
+  },
+  "homebridge-airmega-iocare": {
+    "version": "2.1.0",
+    "date": "2026-12-29T11:49:27.764Z"
+  },
+  "homebridge-airport-express-connected": {
+    "version": "1.4.2",
+    "date": "2026-12-29T11:49:27.763Z"
+  },
+  "homebridge-anthemreceiver-plus": {
+    "version": "1.2.3",
+    "date": "2026-12-29T11:49:27.713Z"
+  },
+  "homebridge-aqicn": {
+    "version": "1.2.1",
+    "date": "2026-12-29T11:49:27.764Z"
+  },
+  "homebridge-aqua-temp-connect": {
+    "version": "1.0.3",
+    "date": "2026-12-29T11:49:27.766Z"
+  },
+  "homebridge-arctic-spas": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.765Z"
+  },
+  "homebridge-aromadd-bluetooth": {
+    "version": "0.0.4",
+    "date": "2026-12-29T11:49:27.729Z"
+  },
+  "homebridge-atlas": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.766Z"
+  },
+  "homebridge-beautyrest-local": {
+    "version": "1.7.0",
+    "date": "2026-12-29T11:49:27.721Z"
+  },
+  "homebridge-bluos": {
+    "version": "2.1.3",
+    "date": "2026-12-29T11:49:27.722Z"
+  },
+  "homebridge-brilliant-local": {
+    "version": "0.5.2",
+    "date": "2026-12-29T11:49:27.707Z"
+  },
+  "homebridge-brother-printer": {
+    "version": "0.14.2",
+    "date": "2026-12-29T11:49:27.733Z"
+  },
+  "homebridge-christie-projector": {
+    "version": "1.0.16",
+    "date": "2026-12-29T11:49:27.724Z"
+  },
+  "homebridge-cmdswitch3": {
+    "version": "1.0.0",
+    "date": "2026-12-29T11:49:27.709Z"
+  },
+  "homebridge-concert": {
+    "version": "2.2.1",
+    "date": "2026-12-29T11:49:27.740Z"
+  },
+  "homebridge-connection-monitor": {
+    "version": "2.0.8",
+    "date": "2026-12-29T11:49:27.711Z"
+  },
+  "homebridge-coway-iocare": {
+    "version": "1.6.0",
+    "date": "2026-12-29T11:49:27.710Z"
+  },
+  "homebridge-cozylife-light": {
+    "version": "0.2.1",
+    "date": "2026-12-29T11:49:27.729Z"
+  },
+  "homebridge-cuby-helios": {
+    "version": "1.1.1",
+    "date": "2026-12-29T11:49:27.733Z"
+  },
+  "homebridge-decent": {
+    "version": "0.1.9",
+    "date": "2026-12-29T11:49:27.742Z"
+  },
+  "homebridge-delonghi-coffeelink": {
+    "version": "0.6.1",
+    "date": "2026-12-29T11:49:27.740Z"
+  },
+  "homebridge-diffuser-spray": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.745Z"
+  },
+  "homebridge-dreame-mf10": {
+    "version": "1.0.1",
+    "date": "2026-12-29T11:49:27.715Z"
+  },
+  "homebridge-ecoflow-river-3-plus": {
+    "version": "0.12.1",
+    "date": "2026-12-29T11:49:27.715Z"
+  },
   "homebridge-enbrighten": {
     "version": "1.0.1",
     "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-fake-homekey": {
+    "version": "0.2.1",
+    "date": "2026-12-29T11:49:27.736Z"
   },
   "homebridge-fhemgate": {
     "version": "1.0.2",
     "date": "2026-12-29T11:39:17.773Z"
   },
+  "homebridge-fronius-ohmpilot": {
+    "version": "3.0.2",
+    "date": "2026-12-29T11:49:27.724Z"
+  },
+  "homebridge-generac": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.706Z"
+  },
+  "homebridge-govee-direct": {
+    "version": "0.3.7",
+    "date": "2026-12-29T11:49:27.709Z"
+  },
+  "homebridge-govee-scene-extractor": {
+    "version": "0.5.13",
+    "date": "2026-12-29T11:49:27.713Z"
+  },
+  "homebridge-grizzl-e": {
+    "version": "0.1.12",
+    "date": "2026-12-29T11:49:27.716Z"
+  },
+  "homebridge-gruenbeck-softliq": {
+    "version": "0.3.0",
+    "date": "2026-12-29T11:49:27.714Z"
+  },
+  "homebridge-harmony-home-control": {
+    "version": "0.1.1",
+    "date": "2026-12-29T11:49:27.737Z"
+  },
+  "homebridge-hatch-control": {
+    "version": "0.3.2",
+    "date": "2026-12-29T11:49:27.705Z"
+  },
+  "homebridge-health-monitor": {
+    "version": "0.3.7",
+    "date": "2026-12-29T11:49:27.716Z"
+  },
+  "homebridge-hilo-challenge": {
+    "version": "0.3.0",
+    "date": "2026-12-29T11:49:27.711Z"
+  },
+  "homebridge-holiday-switch": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.714Z"
+  },
+  "homebridge-hue-motion-restore": {
+    "version": "0.8.3",
+    "date": "2026-12-29T11:49:27.706Z"
+  },
+  "homebridge-intratone": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.725Z"
+  },
+  "homebridge-intuis-energy": {
+    "version": "0.3.3",
+    "date": "2026-12-29T11:49:27.741Z"
+  },
+  "homebridge-itwinkle-tree": {
+    "version": "1.0.3",
+    "date": "2026-12-29T11:49:27.725Z"
+  },
+  "homebridge-jumi-lights": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:49:27.706Z"
+  },
+  "homebridge-keurig": {
+    "version": "0.3.3",
+    "date": "2026-12-29T11:49:27.737Z"
+  },
+  "homebridge-kidde-smoke-detectors": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.730Z"
+  },
+  "homebridge-laskomex-doorbell": {
+    "version": "1.6.3",
+    "date": "2026-12-29T11:49:27.730Z"
+  },
+  "homebridge-ledup": {
+    "version": "1.1.1",
+    "date": "2026-12-29T11:49:27.716Z"
+  },
+  "homebridge-ledvance-native": {
+    "version": "1.0.0",
+    "date": "2026-12-29T11:49:27.713Z"
+  },
+  "homebridge-lg-thinq-connect": {
+    "version": "3.3.2",
+    "date": "2026-12-29T11:49:27.707Z"
+  },
+  "homebridge-lgtv-controls": {
+    "version": "2.9.7",
+    "date": "2026-12-29T11:49:27.758Z"
+  },
   "homebridge-liebherr-smartdevice": {
     "version": "0.1.2",
     "date": "2026-12-29T11:39:17.772Z"
+  },
+  "homebridge-lightwave-trv": {
+    "version": "1.2.4",
+    "date": "2026-12-29T11:49:27.722Z"
+  },
+  "homebridge-lindy-classic8": {
+    "version": "0.1.9",
+    "date": "2026-12-29T11:49:27.717Z"
+  },
+  "homebridge-linksys-velop": {
+    "version": "1.13.0",
+    "date": "2026-12-29T11:49:27.733Z"
+  },
+  "homebridge-loop-sensor": {
+    "version": "1.3.7",
+    "date": "2026-12-29T11:49:27.711Z"
+  },
+  "homebridge-mertik-wifi-fireplace": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:49:27.710Z"
   },
   "homebridge-mi-desk-lamp-miio": {
     "version": "1.1.0",
     "date": "2026-12-29T11:39:17.773Z"
   },
+  "homebridge-moehlenhoff-alpha2": {
+    "version": "1.0.2",
+    "date": "2026-12-29T11:49:27.726Z"
+  },
+  "homebridge-mqttthing-ex": {
+    "version": "2.1.3",
+    "date": "2026-12-29T11:49:27.758Z"
+  },
+  "homebridge-much-smarther": {
+    "version": "0.2.2",
+    "date": "2026-12-29T11:49:27.735Z"
+  },
+  "homebridge-navilink": {
+    "version": "1.3.1",
+    "date": "2026-12-29T11:49:27.740Z"
+  },
+  "homebridge-notion-honey": {
+    "version": "0.1.3",
+    "date": "2026-12-29T11:49:27.726Z"
+  },
+  "homebridge-pagerduty": {
+    "version": "2.3.1",
+    "date": "2026-12-29T11:49:27.731Z"
+  },
+  "homebridge-peloton": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.722Z"
+  },
+  "homebridge-plex-intermission": {
+    "version": "1.1.7",
+    "date": "2026-12-29T11:49:27.742Z"
+  },
+  "homebridge-powerview-gen1-gen2": {
+    "version": "5.5.0",
+    "date": "2026-12-29T11:49:27.719Z"
+  },
+  "homebridge-qbittorrent-plugin": {
+    "version": "2.0.1",
+    "date": "2026-12-29T11:49:27.723Z"
+  },
+  "homebridge-raspberry-monitor": {
+    "version": "1.0.1",
+    "date": "2026-12-29T11:49:27.705Z"
+  },
+  "homebridge-read-your-meter-pro": {
+    "version": "1.0.5",
+    "date": "2026-12-29T11:49:27.736Z"
+  },
+  "homebridge-resideo-connect": {
+    "version": "0.9.4",
+    "date": "2026-12-29T11:49:27.708Z"
+  },
+  "homebridge-resideo-native": {
+    "version": "1.0.3",
+    "date": "2026-12-29T11:49:27.712Z"
+  },
   "homebridge-roborock-room-clean": {
     "version": "1.22.1",
     "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-roborock-vacuum": {
+    "version": "2.8.0",
+    "date": "2026-12-29T11:49:27.743Z"
+  },
+  "homebridge-rozcom-door": {
+    "version": "1.2.7",
+    "date": "2026-12-29T11:49:27.746Z"
+  },
+  "homebridge-rpc3control": {
+    "version": "0.1.6",
+    "date": "2026-12-29T11:49:27.719Z"
+  },
+  "homebridge-securlan": {
+    "version": "1.2.1",
+    "date": "2026-12-29T11:49:27.738Z"
+  },
+  "homebridge-selve": {
+    "version": "4.1.0",
+    "date": "2026-12-29T11:49:27.731Z"
+  },
+  "homebridge-sensibo-easy": {
+    "version": "1.3.0",
+    "date": "2026-12-29T11:49:27.707Z"
+  },
+  "homebridge-shelly-zepra": {
+    "version": "2.0.3",
+    "date": "2026-12-29T11:49:27.726Z"
+  },
+  "homebridge-siemens-rds": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.738Z"
+  },
+  "homebridge-skyworth-airton": {
+    "version": "1.0.1",
+    "date": "2026-12-29T11:49:27.723Z"
+  },
+  "homebridge-solis-cloud-api": {
+    "version": "4.0.1",
+    "date": "2026-12-29T11:49:27.723Z"
+  },
+  "homebridge-sonos-control-pro": {
+    "version": "3.7.0",
+    "date": "2026-12-29T11:49:27.717Z"
+  },
+  "homebridge-sony-adcp": {
+    "version": "1.1.0",
+    "date": "2026-12-29T11:49:27.731Z"
+  },
+  "homebridge-superfan": {
+    "version": "0.1.4",
+    "date": "2026-12-29T11:49:27.734Z"
+  },
+  "homebridge-swidget-erv": {
+    "version": "0.1.2",
+    "date": "2026-12-29T11:49:27.709Z"
+  },
+  "homebridge-tado-x": {
+    "version": "0.20.0",
+    "date": "2026-12-29T11:49:27.717Z"
+  },
+  "homebridge-tcc-fan-plus": {
+    "version": "3.0.2",
+    "date": "2026-12-29T11:49:27.708Z"
+  },
+  "homebridge-teltocharge": {
+    "version": "0.3.5",
+    "date": "2026-12-29T11:49:27.727Z"
+  },
+  "homebridge-tempurpedic": {
+    "version": "5.2.3",
+    "date": "2026-12-29T11:49:27.735Z"
+  },
+  "homebridge-thermoworks": {
+    "version": "1.0.5",
+    "date": "2026-12-29T11:49:27.727Z"
+  },
+  "homebridge-trinnov-altitude": {
+    "version": "1.0.38",
+    "date": "2026-12-29T11:49:27.732Z"
   },
   "homebridge-tuya-ceiling-fan": {
     "version": "0.2.9",
     "date": "2026-12-29T11:39:17.773Z"
   },
+  "homebridge-unifi-protect-alarm": {
+    "version": "0.6.13",
+    "date": "2026-12-29T11:49:27.746Z"
+  },
+  "homebridge-v2c-trydan": {
+    "version": "0.7.0",
+    "date": "2026-12-29T11:49:27.718Z"
+  },
   "homebridge-voiceiq-gen2": {
     "version": "1.4.6",
     "date": "2026-12-29T11:39:17.772Z"
+  },
+  "homebridge-warmup4ie-v2": {
+    "version": "4.0.0",
+    "date": "2026-12-29T11:49:27.720Z"
+  },
+  "homebridge-watts-home": {
+    "version": "0.2.4",
+    "date": "2026-12-29T11:49:27.718Z"
+  },
+  "homebridge-whirlpool-sixth-sense": {
+    "version": "1.0.4",
+    "date": "2026-12-29T11:49:27.712Z"
+  },
+  "homebridge-windy-camera": {
+    "version": "2.7.0",
+    "date": "2026-12-29T11:49:27.710Z"
+  },
+  "homebridge-winpc-tv": {
+    "version": "2.1.5",
+    "date": "2026-12-29T11:49:27.759Z"
+  },
+  "homebridge-wisewell": {
+    "version": "0.6.7",
+    "date": "2026-12-29T11:49:27.743Z"
   },
   "homebridge-xiaomi-camera-native": {
     "version": "1.0.2",
@@ -34,5 +542,17 @@
   "homebridge-yamaha-avr-2": {
     "version": "1.0.2",
     "date": "2026-12-29T11:39:17.773Z"
+  },
+  "homebridge-yeelight-bedside-ble": {
+    "version": "0.2.0",
+    "date": "2026-12-29T11:49:27.739Z"
+  },
+  "homebridge-yeelight-lan": {
+    "version": "1.0.6",
+    "date": "2026-12-29T11:49:27.708Z"
+  },
+  "homebridge-ysa2": {
+    "version": "2.5.6",
+    "date": "2026-12-29T11:49:27.727Z"
   }
 }
