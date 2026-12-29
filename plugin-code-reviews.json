@@ -274,6 +274,11 @@
     "by": "bwp91",
     "date": "2026-12-28T23:51:53.867Z"
   },
+  "homebridge-aqara-ir-controller": {
+    "version": "1.0.5",
+    "by": "bwp91",
+    "date": "2026-12-29T11:49:29.545Z"
+  },
   "homebridge-bgh-smartcontrol": {
     "version": "0.1.5",
     "by": "bwp91",
