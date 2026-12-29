@@ -7006,6 +7006,23 @@
       ]
     }
   },
+  "homebridge-lgtv-controls": {
+    "issue": 1439,
+    "checked": "2026-12-29T08:35:26.672Z",
+    "warnings": [],
+    "last": {
+      "version": "2.9.6",
+      "checks": 4,
+      "date": "2026-12-29T08:35:26.672Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "2.9.6",
+      "checks": 4,
+      "date": "2026-12-29T08:35:26.672Z"
+    }
+  },
   "homebridge-lgwebos-tv": {
     "checked": "2026-12-29T07:29:54.117Z",
     "warnings": [],

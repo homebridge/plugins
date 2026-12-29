@@ -5467,6 +5467,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-lgtv-controls": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-lgwebos-tv": {
     "name": "LG webOS TV",
     "hidden": false,
