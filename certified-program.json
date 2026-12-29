@@ -1199,19 +1199,14 @@
   },
   "@rjames86/homebridge-opensprinkler": {
     "applied": "2026-10-11",
+    "certified": "2026-12-29",
     "issue": 1265,
     "version": "0.1.5",
     "checks": 5,
     "tested": "2026-12-29T16:46:30.892Z",
     "checked": "2026-12-29T16:46:30.892Z",
-    "codeProblem": {
-      "version": "0.1.4",
-      "by": "bwp91",
-      "date": "2026-12-29T16:10:52.245Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.5",
+    "open": []
   },
   "@rsauget/homebridge-flexom": {
     "applied": "2022-01-02",
