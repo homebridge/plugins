@@ -6852,7 +6852,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:45:06.790Z",
     "checked": "2026-12-29T20:45:06.790Z",
-    "codeRead": "0.3.0",
+    "codeRead": "0.4.0",
     "open": []
   },
   "homebridge-lifx-plugin": {
@@ -7562,7 +7562,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:45:30.245Z",
     "checked": "2026-12-29T20:45:30.245Z",
-    "codeRead": "0.4.1",
+    "codeRead": "0.4.2",
     "open": []
   },
   "homebridge-mqtt-ceiling-fan-remote": {
@@ -11323,9 +11323,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:07:55.216Z",
     "checked": "2026-12-29T21:07:55.216Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.2",
+    "open": []
   },
   "homebridge-swidget-fans": {
     "applied": "2026-03-21",
@@ -11577,9 +11576,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:14:41.900Z",
     "checked": "2026-12-29T21:14:41.900Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.0.3",
+    "open": []
   },
   "homebridge-television-universal-control": {
     "applied": "2020-11-10",
