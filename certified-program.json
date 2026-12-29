@@ -7769,14 +7769,14 @@
   },
   "homebridge-myalarmcom": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1551,
     "version": "2.2.15",
     "checks": 5,
     "tested": "2026-12-29T23:12:52.444Z",
     "checked": "2026-12-29T23:12:52.444Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.2.15",
+    "open": []
   },
   "homebridge-myhome-concept": {
     "applied": "2026-12-11",
