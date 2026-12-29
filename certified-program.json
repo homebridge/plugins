@@ -9052,19 +9052,14 @@
   },
   "homebridge-tuya-plus": {
     "applied": "2026-05-06",
+    "certified": "2026-12-29",
     "issue": 1028,
     "version": "4.21.0",
     "checks": 5,
     "tested": "2026-12-29T18:28:39.473Z",
     "checked": "2026-12-29T18:28:39.473Z",
-    "codeProblem": {
-      "version": "4.20.0",
-      "by": "bwp91",
-      "date": "2026-12-29T16:10:55.102Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.21.0",
+    "open": []
   },
   "homebridge-tuya-smartlife": {
     "applied": "2026-07-01",
