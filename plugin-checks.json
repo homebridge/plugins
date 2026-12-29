@@ -5025,6 +5025,23 @@
       ]
     }
   },
+  "homebridge-govee-direct": {
+    "issue": 1416,
+    "checked": "2026-12-29T00:20:46.016Z",
+    "warnings": [],
+    "last": {
+      "version": "0.3.7",
+      "checks": 1,
+      "date": "2026-12-29T00:20:46.016Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.3.7",
+      "checks": 1,
+      "date": "2026-12-29T00:20:46.016Z"
+    }
+  },
   "homebridge-gpio-doorbell": {
     "checked": "2026-12-28T22:34:47.629Z",
     "warnings": [
