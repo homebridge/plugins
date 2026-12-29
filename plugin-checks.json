@@ -576,19 +576,19 @@
     }
   },
   "@homebridge-plugins/homebridge-ewelink": {
-    "checked": "2026-12-29T08:53:48.379Z",
+    "checked": "2026-12-29T09:36:57.845Z",
     "warnings": [],
     "last": {
-      "version": "12.20.4",
+      "version": "12.20.5",
       "checks": 4,
-      "date": "2026-12-29T08:53:48.379Z",
+      "date": "2026-12-29T09:36:57.845Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "12.20.4",
+      "version": "12.20.5",
       "checks": 4,
-      "date": "2026-12-29T08:53:48.379Z"
+      "date": "2026-12-29T09:36:57.845Z"
     }
   },
   "@homebridge-plugins/homebridge-govee": {
@@ -7870,19 +7870,19 @@
     "issue": 1145,
     "forkOf": "homebridge-mqttthing",
     "forkNote": "TypeScript rewrite with one shared MQTT connection per broker, a custom settings screen and fixes for long-standing bugs",
-    "checked": "2026-12-29T09:10:48.518Z",
+    "checked": "2026-12-29T09:36:56.105Z",
     "warnings": [],
     "last": {
-      "version": "2.1.2",
+      "version": "2.1.3",
       "checks": 4,
-      "date": "2026-12-29T09:10:48.518Z",
+      "date": "2026-12-29T09:36:56.105Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "2.1.2",
+      "version": "2.1.3",
       "checks": 4,
-      "date": "2026-12-29T09:10:48.518Z"
+      "date": "2026-12-29T09:36:56.105Z"
     }
   },
   "homebridge-much-smarther": {
