@@ -6562,8 +6562,12 @@
   "homebridge-tuya-easy": {
     "applied": "2026-12-01",
     "issue": 1418,
+    "version": "1.5.12",
+    "checks": 5,
+    "tested": "2026-12-29T16:22:40.178Z",
+    "checked": "2026-12-29T16:22:40.178Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tuya-ir": {
