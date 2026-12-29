@@ -55,7 +55,7 @@ export function readFork(body) {
 }
 
 function badges(plugin) {
-  return `<details>\n<summary>Show it in your README with a badge</summary>\n\nA badge always shows the result of the newest version, so you only add it once. There are three styles:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}\n\n</details>`
+  return `<details>\n<summary>Show it in your README with a badge</summary>\n\nYou can use the badge now, and you only add it once. It is orange while something is still open, and turns green by itself when all is done. There are three styles:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}\n\n</details>`
 }
 
 /** For a plugin that is done with the checks, but whose code was not read yet: they are only the first half. */
@@ -68,7 +68,7 @@ function nextStep(report, { entry, saved = true }) {
   if (result === 'failed') {
     return `**What to do now**\n\n1. Fix the points under "Must be fixed". A certified plugin has none of these.\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${isRead
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
-      : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.`
+      : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.\n\n${badges(plugin)}`
   }
   if (result === 'unfinished') {
     return `To try again, ${AGAIN}. Does it happen again? Then tell us here.`
@@ -85,11 +85,11 @@ function nextStep(report, { entry, saved = true }) {
   if (result === 'needs-person') {
     return isRead
       ? 'Someone from the Homebridge team will look at the points above, and then answer here. You do not need to do anything.'
-      : `${STEPS}\n\nIn step 2, we also look at the points above. You do not need to do anything now.`
+      : `${STEPS}\n\nIn step 2, we also look at the points above. You do not need to do anything now.\n\n${badges(plugin)}`
   }
   return isRead
     ? `This version is certified, so this request is done. You do not need to do anything.\n\n${badges(plugin)}`
-    : `${STEPS}\n\nYou do not need to do anything now.`
+    : `${STEPS}\n\nYou do not need to do anything now.\n\n${badges(plugin)}`
 }
 
 /** The comment with the result. The text can hold output of the plugin, so what is kept always goes before it. */

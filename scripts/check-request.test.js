@@ -155,11 +155,19 @@ describe('the comment with the result', () => {
     expect(findReport(comments).result).toBe('failed')
   })
 
-  it('shows the badge when a plugin is certified, and not before that', () => {
-    const badge = '[![certified-by-homebridge]'
-    expect(buildComment(makeReport(), '', { entry: CERTIFIED })).toContain(badge)
-    expect(buildComment(makeReport(), '', { entry: NEW })).not.toContain(badge)
-    expect(buildComment(makeReport({ result: 'failed' }), '', { entry: CERTIFIED })).not.toContain(badge)
+  it.each([
+    ['passed', NEW],
+    ['passed', CERTIFIED],
+    ['needs-person', NEW],
+    ['failed', NEW],
+  ])('gives the author the badge with the result `%s`, also before the plugin is certified', (result, entry) => {
+    const text = buildComment(makeReport({ result }), '', { entry })
+    expect(text).toContain('[![certified-by-homebridge]')
+    expect(text).toContain('It is orange while something is still open, and turns green by itself')
+  })
+
+  it('gives no badge when there is no result', () => {
+    expect(buildComment(makeReport({ result: 'unfinished' }), '', { entry: NEW })).not.toContain('[![certified-by-homebridge]')
   })
 
   it('refuses a result with something strange in it', () => {
