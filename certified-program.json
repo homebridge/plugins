@@ -8976,19 +8976,14 @@
   },
   "homebridge-tuya-easy": {
     "applied": "2026-12-01",
+    "certified": "2026-12-29",
     "issue": 1418,
     "version": "1.5.14",
     "checks": 5,
     "tested": "2026-12-29T18:49:43.030Z",
     "checked": "2026-12-29T18:49:43.030Z",
-    "codeProblem": {
-      "version": "1.5.13",
-      "by": "bwp91",
-      "date": "2026-12-29T17:42:09.721Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.5.14",
+    "open": []
   },
   "homebridge-tuya-ir": {
     "applied": "2022-05-15",
