@@ -10428,13 +10428,13 @@
   "homebridge-shelly-zepra": {
     "applied": "2026-11-20",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.0.3",
     "checks": 5,
     "tested": "2026-12-29T20:45:16.377Z",
     "checked": "2026-12-29T20:45:16.377Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.0.3",
+    "open": []
   },
   "homebridge-shortcuts-buttons": {
     "applied": "2024-05-04",
@@ -10813,13 +10813,13 @@
   "homebridge-solis-cloud-api": {
     "applied": "2026-11-17",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "4.0.1",
     "checks": 5,
     "tested": "2026-12-29T20:56:35.017Z",
     "checked": "2026-12-29T20:56:35.017Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.0.1",
+    "open": []
   },
   "homebridge-solis5g-battery": {
     "applied": "2022-10-03",
@@ -11004,13 +11004,13 @@
   "homebridge-sonos-control-pro": {
     "applied": "2026-08-04",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "3.8.0",
     "checks": 5,
     "tested": "2026-12-29T20:59:44.066Z",
     "checked": "2026-12-29T20:59:44.066Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.8.0",
+    "open": []
   },
   "homebridge-sonos-multiroom": {
     "applied": "2020-04-07",
@@ -11609,13 +11609,13 @@
   "homebridge-teltocharge": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.3.5",
     "checks": 5,
     "tested": "2026-12-29T21:15:16.344Z",
     "checked": "2026-12-29T21:15:16.344Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.5",
+    "open": []
   },
   "homebridge-temperature-sensor-dht": {
     "applied": "2022-07-14",
@@ -11664,13 +11664,13 @@
   "homebridge-tempurpedic": {
     "applied": "2026-08-04",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "5.2.3",
     "checks": 5,
     "tested": "2026-12-29T21:16:43.539Z",
     "checked": "2026-12-29T21:16:43.539Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "5.2.3",
+    "open": []
   },
   "homebridge-tesmart": {
     "applied": "2025-10-20",
