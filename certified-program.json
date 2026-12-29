@@ -5480,8 +5480,12 @@
   "homebridge-kwikset-halo-revived": {
     "applied": "2026-12-29",
     "issue": 1535,
+    "version": "1.1.0",
+    "checks": 5,
+    "tested": "2026-12-29T17:48:48.940Z",
+    "checked": "2026-12-29T17:48:48.940Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-la-marzocco": {
