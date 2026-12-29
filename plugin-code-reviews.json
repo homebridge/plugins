@@ -229,6 +229,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:13:22.866Z"
   },
+  "@pst-on-npm/homebridge-enocean": {
+    "version": "1.5.2",
+    "by": "bwp91",
+    "date": "2026-12-29T11:13:32.533Z"
+  },
   "@rygine/homebridge-omnilogic-local": {
     "version": "1.1.0",
     "by": "bwp91",
