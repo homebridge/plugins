@@ -9435,14 +9435,14 @@
   },
   "homebridge-roomba-pro": {
     "applied": "2026-09-12",
+    "certified": "2026-12-29",
     "issue": 1221,
     "version": "0.1.6",
     "checks": 5,
     "tested": "2026-12-29T20:07:42.104Z",
     "checked": "2026-12-29T20:07:42.104Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.6",
+    "open": []
   },
   "homebridge-rozcom-door": {
     "applied": "2026-11-06",
