@@ -184,6 +184,11 @@
     "by": "bwp91",
     "date": "2026-12-29T09:41:02.382Z"
   },
+  "@jackietreeh0rn/homebridge-smartrent": {
+    "version": "3.0.16",
+    "by": "bwp91",
+    "date": "2026-12-29T11:01:34.028Z"
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "version": "1.4.5",
     "by": "bwp91",
