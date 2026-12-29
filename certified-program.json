@@ -3095,13 +3095,13 @@
   "homebridge-christie-projector": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.16",
     "checks": 5,
     "tested": "2026-12-29T16:55:12.422Z",
     "checked": "2026-12-29T16:55:12.422Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.16",
+    "open": []
   },
   "homebridge-clearlight-sauna": {
     "applied": "2026-05-06",
@@ -3124,9 +3124,8 @@
     "checks": 5,
     "tested": "2026-12-29T16:54:33.868Z",
     "checked": "2026-12-29T16:54:33.868Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.0",
+    "open": []
   },
   "homebridge-comed-hourlypricing": {
     "applied": "2024-09-22",
@@ -3684,9 +3683,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:07:51.573Z",
     "checked": "2026-12-29T17:07:51.573Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.9",
+    "open": []
   },
   "homebridge-deconz": {
     "applied": "2022-02-16",
@@ -3865,9 +3863,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:13:15.774Z",
     "checked": "2026-12-29T17:13:15.774Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-digitalstrom-plugin": {
     "applied": "2025-03-23",
@@ -4317,13 +4314,13 @@
   "homebridge-eliot-smart-control": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.15.8",
     "checks": 5,
     "tested": "2026-12-29T17:24:25.872Z",
     "checked": "2026-12-29T17:24:25.872Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.15.8",
+    "open": []
   },
   "homebridge-elkm1": {
     "applied": "2021-03-13",
@@ -4388,9 +4385,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:27:39.297Z",
     "checked": "2026-12-29T17:27:39.297Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.1",
+    "open": []
   },
   "homebridge-enphase-envoy": {
     "applied": "2020-07-28",
