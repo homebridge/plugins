@@ -7922,7 +7922,7 @@
   "homebridge-roborock-vacuum": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-roborock-vacuum.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
