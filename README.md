@@ -24,7 +24,7 @@ More info on these topics can be found below.
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-Homebridge checks plugins automatically. A plugin is **Certified by Homebridge** when it is on our list and its newest version passed the checks. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
+A plugin is **Certified by Homebridge** when it passed two steps: automatic checks, and [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
 
 |                                                                       Shield                                                                       | Result                      | Meaning                                                                                                    |
 | :------------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -37,7 +37,12 @@ The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certifi
 
 ### For Plugin Developers
 
-Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. When the plugin passes the checks, someone from the Homebridge team looks at it before it is certified. After that, each new stable version is checked automatically.
+Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. There are two steps:
+
+1. **Automatic checks.** They start by themselves, and you have the result after a few minutes.
+2. **A friendly look at your code.** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first.
+
+After that, each new stable version is checked automatically.
 
 Certified plugins:
 
@@ -59,7 +64,7 @@ The old program had limits, which the new one solves:
 
 - **One plugin for each brand.** A better fork was refused when the original was already verified. Now every plugin can be certified.
 - **One review, and never again.** A later version could have a problem and still be verified. Now each new stable version is checked.
-- **Long waits.** A person had to do every review, so requests waited for weeks or months. Now the author has the result after a few minutes.
+- **Long waits.** A person had to do every review, so requests waited for weeks or months. Now the author has the result of the checks after a few minutes.
 
 [Why we changed](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#why-we-changed) has more examples, and what the checks still cannot do.
 

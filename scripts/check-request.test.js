@@ -218,7 +218,7 @@ describe('starting the checks', () => {
     expect(x.outputs).toEqual({ run: 'true', plugin: 'homebridge-example' })
     expect(x.calls).toEqual([
       ['react', 'eyes'],
-      ['remove', 'awaiting-final-review'],
+      ['remove', 'awaiting-friendly-look'],
       ['remove', 'awaiting-changes'],
       [
         'add',
@@ -232,14 +232,14 @@ describe('starting the checks', () => {
     const x = setUp({
       action: 'labeled',
       label: 'request-certified',
-      labels: ['request-verification', 'request-certified', 'awaiting-final-review'],
+      labels: ['request-verification', 'request-certified', 'awaiting-friendly-look'],
       body: '### Plugin Name\n\nhomebridge-example\n\n### Link To GitHub Repo\n\nhttps://github.com/author/homebridge-example',
     })
     await start(x)
     expect(x.outputs).toEqual({ run: 'true', plugin: 'homebridge-example' })
     expect(x.calls.slice(0, 2)).toEqual([
       ['remove', 'request-verification'],
-      ['remove', 'awaiting-final-review'],
+      ['remove', 'awaiting-friendly-look'],
     ])
     expect(x.said()).toMatch(/has moved to the new checks.*\n\nThe checks are running now/)
   })
@@ -328,7 +328,7 @@ describe('starting the checks', () => {
     const x = setUp({
       action: 'labeled',
       label: 'request-certified',
-      labels: ['request-verification', 'request-certified', 'awaiting-final-review'],
+      labels: ['request-verification', 'request-certified', 'awaiting-friendly-look'],
     })
     await start(x)
     expect(x.outputs.run).toBe('false')
@@ -441,8 +441,8 @@ describe('showing the result', () => {
   }
 
   it.each([
-    ['passed', 'awaiting-final-review'],
-    ['needs-person', 'awaiting-final-review'],
+    ['passed', 'awaiting-friendly-look'],
+    ['needs-person', 'awaiting-friendly-look'],
     ['failed', 'awaiting-changes'],
     ['unfinished', undefined],
   ])('uses the right label for %s', async (result, label) => {
@@ -475,7 +475,7 @@ describe('showing the result', () => {
     }))
     expect(x.calls).toContainEqual([
       'add',
-      ['awaiting-final-review'],
+      ['awaiting-friendly-look'],
     ])
   })
 
@@ -488,7 +488,27 @@ describe('showing the result', () => {
   it('says that a person looks at a new plugin, and not that it is certified', () => {
     const text = buildComment(makeReport(), '', { listed: false })
     expect(text).toContain('not certified yet')
-    expect(text).toContain('looks at each new plugin first')
+    expect(text).toContain('step 1 of 2')
+    expect(text).toContain('Step 2: [a friendly look at your code]')
+  })
+
+  it('says that a friendly look follows, also when a person has to look or something must be fixed', () => {
+    const person = makeReport({
+      result: 'needs-person',
+      needsPerson: [
+        { check: 'no-dynamic-code' },
+      ],
+    })
+    expect(buildComment(person, '', { listed: false })).toContain('Step 2: [a friendly look at your code]')
+    expect(buildComment(person, '', { listed: true })).not.toContain('friendly look')
+    const failed = makeReport({
+      result: 'failed',
+      mustFix: [
+        { check: 'licence' },
+      ],
+    })
+    expect(buildComment(failed, '', { listed: false })).toContain('step 2 is [a friendly look at your code](https://github.com/homebridge/plugins/wiki/')
+    expect(buildComment(failed, '', { listed: true })).not.toContain('friendly look')
   })
 
   it('does not say that a version is certified when the plugin is on hold, or when it was not saved', () => {
@@ -533,7 +553,7 @@ describe('showing the result', () => {
       expect(x.said()).toContain('still on hold')
       expect(x.calls).toContainEqual([
         'add',
-        ['awaiting-final-review'],
+        ['awaiting-friendly-look'],
       ])
     } finally {
       process.chdir(before)
@@ -576,7 +596,7 @@ describe('the labels of the team', () => {
   const ready = {
     label: 'certified-approved',
     action: 'labeled',
-    labels: ['request-certified', 'awaiting-final-review'],
+    labels: ['request-certified', 'awaiting-friendly-look'],
     comments,
   }
 
@@ -603,7 +623,7 @@ describe('the labels of the team', () => {
     })
     await authorize(x)
     expect(x.outputs.command).toBe('')
-    expect(x.said()).toContain('awaiting-final-review')
+    expect(x.said()).toContain('awaiting-friendly-look')
   })
 
   it.each([

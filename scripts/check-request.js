@@ -32,7 +32,7 @@ const LABELS = {
   oldRequest: 'request-verification',
   approved: 'certified-approved',
   hold: 'plugin-on-hold',
-  review: 'awaiting-final-review',
+  review: 'awaiting-friendly-look',
   changes: 'awaiting-changes',
   pending: 'pending',
 }
@@ -63,6 +63,9 @@ function mustChange(report, listed) {
   return report.result === 'failed' || (!listed && report.result !== 'unfinished' && findNewMustFix(report).length > 0)
 }
 
+/** For a new plugin that is done with the checks: they are only the first half. */
+const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ✅ Step 1: the automatic checks\n- ⏳ Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
+
 /** What happens now, and who has to do something. */
 function nextStep(report, { listed, hold, reviewProblem, saved = true }) {
   const { plugin, result, warnings } = report
@@ -76,16 +79,18 @@ function nextStep(report, { listed, hold, reviewProblem, saved = true }) {
       ? ' A new plugin has to do this before we can certify it.'
       : ''}\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
-      : ''}\n\nDo you have a question, or is a result wrong? Write it here.`
+      : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.`
   }
   if (result === 'unfinished') {
     return `To try again, ${AGAIN}. Does it happen again? Then tell us here.`
   }
   if (result === 'needs-person') {
-    return 'Someone from the Homebridge team will look at the points above, and then answer here. You do not need to do anything.'
+    return listed
+      ? 'Someone from the Homebridge team will look at the points above, and then answer here. You do not need to do anything.'
+      : `${STEPS}\n\nIn step 2, we also look at the points above. You do not need to do anything now.`
   }
   if (!listed) {
-    return 'The plugin is not certified yet. Someone from the Homebridge team looks at each new plugin first, and then answers here. You do not need to do anything.'
+    return `${STEPS}\n\nYou do not need to do anything now.`
   }
   if (hold) {
     return `This version passed the checks, but the plugin is still on hold:\n\n> ${hold}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
