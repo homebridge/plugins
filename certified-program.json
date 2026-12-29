@@ -11891,13 +11891,13 @@
   "homebridge-toniebox2": {
     "applied": "2026-12-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.11.0",
     "checks": 5,
     "tested": "2026-12-29T21:28:59.410Z",
     "checked": "2026-12-29T21:28:59.410Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.11.0",
+    "open": []
   },
   "homebridge-tovala": {
     "applied": "2024-09-22",
@@ -11962,13 +11962,13 @@
   "homebridge-trinnov-altitude": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.38",
     "checks": 5,
     "tested": "2026-12-29T21:31:50.944Z",
     "checked": "2026-12-29T21:31:50.944Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.38",
+    "open": []
   },
   "homebridge-tryfi": {
     "applied": "2026-05-16",
@@ -12449,13 +12449,13 @@
   "homebridge-v2c-trydan": {
     "applied": "2026-11-28",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.7.0",
     "checks": 5,
     "tested": "2026-12-29T21:43:43.647Z",
     "checked": "2026-12-29T21:43:43.647Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.7.0",
+    "open": []
   },
   "homebridge-valor-fireplace": {
     "applied": "2026-02-01",
@@ -12629,13 +12629,13 @@
   "homebridge-warmup4ie-v2": {
     "applied": "2026-08-30",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "4.0.0",
     "checks": 5,
     "tested": "2026-12-29T21:47:27.272Z",
     "checked": "2026-12-29T21:47:27.272Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.0.0",
+    "open": []
   },
   "homebridge-washingmachine-pow": {
     "applied": "2020-11-10",
@@ -12862,9 +12862,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:54:15.279Z",
     "checked": "2026-12-29T21:54:15.279Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.6.7",
+    "open": []
   },
   "homebridge-wiz-lan": {
     "applied": "2024-12-29",
@@ -13138,9 +13137,8 @@
     "checks": 5,
     "tested": "2026-12-29T22:00:32.440Z",
     "checked": "2026-12-29T22:00:32.440Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.2",
+    "open": []
   },
   "homebridge-yamaha-receiver": {
     "applied": "2023-12-14",
@@ -13251,13 +13249,13 @@
   "homebridge-ysa2": {
     "applied": "2026-11-13",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.5.6",
     "checks": 5,
     "tested": "2026-12-29T22:03:51.163Z",
     "checked": "2026-12-29T22:03:51.163Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.5.6",
+    "open": []
   },
   "homebridge-z2m": {
     "applied": "2021-02-07",
