@@ -229,6 +229,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:26:39.835Z"
   },
+  "homebridge-adb": {
+    "version": "2.4.3",
+    "by": "bwp91",
+    "date": "2026-12-29T11:56:55.875Z"
+  },
   "homebridge-aeg-robot-matter": {
     "version": "1.0.2",
     "by": "bwp91",
