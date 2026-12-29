@@ -4486,7 +4486,7 @@
   "homebridge-govee-scene-extractor": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-govee-scene-extractor.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
