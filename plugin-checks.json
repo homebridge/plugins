@@ -4503,6 +4503,23 @@
       ]
     }
   },
+  "homebridge-enbrighten": {
+    "issue": 1436,
+    "checked": "2026-12-29T01:25:02.470Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.1",
+      "checks": 3,
+      "date": "2026-12-29T01:25:02.470Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.1",
+      "checks": 3,
+      "date": "2026-12-29T01:25:02.470Z"
+    }
+  },
   "homebridge-enphase-envoy": {
     "checked": "2026-12-28T23:06:28.965Z",
     "warnings": [],
