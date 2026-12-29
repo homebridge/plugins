@@ -631,6 +631,13 @@ describe('showing the result', () => {
       expect(x.calls.some(([name, state]) => name === 'state' && state === 'closed')).toBe(closed)
     })
 
+    it('leaves a request closed that was closed during the checks', async () => {
+      const x = await show(undefined)
+      expect(x.calls).toEqual([
+        ['remove', 'pending'],
+      ])
+    })
+
     it('asks the team to look when a plugin on hold passed', async () => {
       const x = await show({
         ...CERTIFIED,

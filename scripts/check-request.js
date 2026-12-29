@@ -317,8 +317,14 @@ export async function report({ github, context }, folder, plugin, saved) {
     })
     return
   }
+  const entry = readProgram()[plugin]
+  if (saved && !entry) {
+    // The request was closed during the checks, so the plugin left the program. Do not open it again
+    await removeLabel(github, issue, LABELS.pending)
+    return
+  }
   await postResult(github, issue, result, fs.readFileSync(path.join(folder, 'report.md'), 'utf8'), {
-    entry: readProgram()[plugin],
+    entry,
     saved,
     fork: readFork(context.payload.issue.body),
   })
