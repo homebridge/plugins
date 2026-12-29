@@ -7298,7 +7298,7 @@
   "homebridge-plex-intermission": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-plex-intermission.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
