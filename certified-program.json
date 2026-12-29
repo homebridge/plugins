@@ -32,10 +32,10 @@
     "applied": "2026-12-16",
     "certified": "2026-12-29",
     "issue": 1458,
-    "version": "7.0.3",
+    "version": "7.0.4",
     "checks": 5,
-    "tested": "2026-12-29T16:53:12.242Z",
-    "checked": "2026-12-29T16:53:12.242Z",
+    "tested": "2026-12-29T17:15:36.525Z",
+    "checked": "2026-12-29T17:15:36.525Z",
     "codeProblem": {
       "version": "7.0.3",
       "by": "bwp91",
