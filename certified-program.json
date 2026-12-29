@@ -419,10 +419,10 @@
   "@homebridge-plugins/homebridge-august": {
     "applied": "2024-11-01",
     "verified": true,
-    "version": "3.5.6",
+    "version": "3.5.7",
     "checks": 5,
-    "tested": "2026-12-29T15:35:40.975Z",
-    "checked": "2026-12-29T15:35:40.975Z",
+    "tested": "2026-12-29T18:24:31.976Z",
+    "checked": "2026-12-29T18:24:31.976Z",
     "codeProblem": {
       "version": "3.5.6",
       "by": "bwp91",
@@ -534,10 +534,10 @@
   "@homebridge-plugins/homebridge-ewelink": {
     "applied": "2024-10-20",
     "verified": true,
-    "version": "12.20.7",
+    "version": "12.20.8",
     "checks": 5,
-    "tested": "2026-12-29T15:36:58.816Z",
-    "checked": "2026-12-29T15:36:58.816Z",
+    "tested": "2026-12-29T18:26:30.233Z",
+    "checked": "2026-12-29T18:26:30.233Z",
     "codeProblem": {
       "version": "12.20.7",
       "by": "bwp91",
@@ -550,10 +550,10 @@
   "@homebridge-plugins/homebridge-govee": {
     "applied": "2024-10-20",
     "verified": true,
-    "version": "11.43.6",
+    "version": "11.43.7",
     "checks": 5,
-    "tested": "2026-12-29T15:36:54.878Z",
-    "checked": "2026-12-29T15:36:54.878Z",
+    "tested": "2026-12-29T18:24:18.455Z",
+    "checked": "2026-12-29T18:24:18.455Z",
     "codeProblem": {
       "version": "11.43.6",
       "by": "bwp91",
@@ -624,10 +624,10 @@
   "@homebridge-plugins/homebridge-meross": {
     "applied": "2024-10-23",
     "verified": true,
-    "version": "10.23.2",
+    "version": "10.23.3",
     "checks": 5,
-    "tested": "2026-12-29T15:40:21.235Z",
-    "checked": "2026-12-29T15:40:21.235Z",
+    "tested": "2026-12-29T18:24:52.753Z",
+    "checked": "2026-12-29T18:24:52.753Z",
     "codeProblem": {
       "version": "10.23.2",
       "by": "bwp91",
@@ -652,10 +652,10 @@
   "@homebridge-plugins/homebridge-openeo": {
     "applied": "2026-11-14",
     "verified": true,
-    "version": "1.0.3",
+    "version": "1.0.4",
     "checks": 5,
-    "tested": "2026-12-29T15:41:23.171Z",
-    "checked": "2026-12-29T15:41:23.171Z",
+    "tested": "2026-12-29T18:24:34.256Z",
+    "checked": "2026-12-29T18:24:34.256Z",
     "codeProblem": {
       "version": "1.0.3",
       "by": "bwp91",
@@ -693,10 +693,10 @@
   "@homebridge-plugins/homebridge-rainbird": {
     "applied": "2024-11-01",
     "verified": true,
-    "version": "3.1.16",
+    "version": "3.1.17",
     "checks": 5,
-    "tested": "2026-12-29T15:42:53.171Z",
-    "checked": "2026-12-29T15:42:53.171Z",
+    "tested": "2026-12-29T18:24:45.033Z",
+    "checked": "2026-12-29T18:24:45.033Z",
     "codeProblem": {
       "version": "3.1.16",
       "by": "bwp91",
@@ -760,10 +760,10 @@
   "@homebridge-plugins/homebridge-smarthq": {
     "applied": "2024-11-10",
     "verified": true,
-    "version": "0.11.5",
+    "version": "0.12.0",
     "checks": 5,
-    "tested": "2026-12-29T15:44:48.841Z",
-    "checked": "2026-12-29T15:44:48.841Z",
+    "tested": "2026-12-29T18:24:44.933Z",
+    "checked": "2026-12-29T18:24:44.933Z",
     "codeProblem": {
       "version": "0.11.5",
       "by": "bwp91",
@@ -875,10 +875,10 @@
   "@homebridge-plugins/homebridge-wemo": {
     "applied": "2025-03-22",
     "verified": true,
-    "version": "7.7.10",
+    "version": "7.7.11",
     "checks": 5,
-    "tested": "2026-12-29T15:48:17.013Z",
-    "checked": "2026-12-29T15:48:17.013Z",
+    "tested": "2026-12-29T18:25:33.135Z",
+    "checked": "2026-12-29T18:25:33.135Z",
     "codeProblem": {
       "version": "7.7.10",
       "by": "bwp91",
@@ -1592,10 +1592,10 @@
     "applied": "2026-12-28",
     "certified": "2026-12-29",
     "issue": 1497,
-    "version": "0.10.6",
+    "version": "0.10.7",
     "checks": 5,
-    "tested": "2026-12-29T16:22:55.975Z",
-    "checked": "2026-12-29T16:12:05.299Z",
+    "tested": "2026-12-29T18:26:38.528Z",
+    "checked": "2026-12-29T18:26:38.528Z",
     "codeRead": "0.10.6",
     "open": []
   },
@@ -2952,7 +2952,7 @@
     "version": "1.0.2",
     "checks": 5,
     "tested": "2026-12-29T18:21:38.239Z",
-    "checked": "2026-12-29T18:21:38.239Z",
+    "checked": "2026-12-29T18:25:58.147Z",
     "open": [
       "code-review"
     ]
