@@ -4614,13 +4614,13 @@
   "homebridge-fake-homekey": {
     "applied": "2026-11-11",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.2.1",
     "checks": 5,
     "tested": "2026-12-29T17:37:20.405Z",
     "checked": "2026-12-29T17:37:20.405Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.1",
+    "open": []
   },
   "homebridge-fhem": {
     "applied": "2021-03-30",
@@ -4847,13 +4847,13 @@
   "homebridge-fronius-ohmpilot": {
     "applied": "2026-10-31",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "3.0.2",
     "checks": 5,
     "tested": "2026-12-29T17:45:20.044Z",
     "checked": "2026-12-29T17:45:20.044Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.0.2",
+    "open": []
   },
   "homebridge-ftp-motion": {
     "applied": "2020-08-26",
@@ -5198,13 +5198,13 @@
   "homebridge-grizzl-e": {
     "applied": "2026-08-25",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.12",
     "checks": 5,
     "tested": "2026-12-29T17:53:48.750Z",
     "checked": "2026-12-29T17:53:48.750Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.12",
+    "open": []
   },
   "homebridge-grohe-sense": {
     "applied": "2020-08-22",
@@ -5317,13 +5317,13 @@
   "homebridge-harmony-home-control": {
     "applied": "2026-11-08",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.1",
     "checks": 5,
     "tested": "2026-12-29T18:00:10.492Z",
     "checked": "2026-12-29T18:00:10.492Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.1",
+    "open": []
   },
   "homebridge-harvest-pod": {
     "applied": "2026-12-23",
@@ -5380,13 +5380,13 @@
   "homebridge-health-monitor": {
     "applied": "2026-12-05",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.3.7",
     "checks": 5,
     "tested": "2026-12-29T18:02:44.131Z",
     "checked": "2026-12-29T18:02:44.131Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.7",
+    "open": []
   },
   "homebridge-heurespleines-heurescreuses": {
     "applied": "2025-12-01",
@@ -5482,13 +5482,13 @@
   "homebridge-holiday-switch": {
     "applied": "2026-12-27",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T18:04:17.432Z",
     "checked": "2026-12-29T18:04:17.432Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-homeassistant-garagedoor": {
     "applied": "2026-04-03",
