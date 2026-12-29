@@ -394,6 +394,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:26:10.729Z"
   },
+  "homebridge-crestron-home": {
+    "version": "1.2.4",
+    "by": "bwp91",
+    "date": "2026-12-29T12:26:14.065Z"
+  },
   "homebridge-davis-2": {
     "version": "1.1.1",
     "by": "bwp91",
