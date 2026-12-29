@@ -2319,7 +2319,9 @@ export class CheckHomebridgePlugin {
     const properties = schema.properties || {}
 
     // Handle both formats: schema.required array and individual property.required=true
-    const requiredFromArray = schema.required || []
+    const requiredFromArray = Array.isArray(schema.required)
+      ? schema.required
+      : []
     const requiredFromProperties: string[] = []
 
     // Find properties marked with required: true

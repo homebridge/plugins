@@ -608,6 +608,27 @@ describe('the findings for the three levels', () => {
     expect(checker.generateFullValidConfig()).toBeNull()
   })
 
+  it('makes the settings for the test when `required` of the whole schema is `true`, and not a list', () => {
+    // homebridge-texecom-full
+    const { checker, clean } = checkerFor()
+    clean()
+    checker.configSchema = {
+      pluginAlias: 'Example',
+      pluginType: 'platform',
+      schema: {
+        type: 'object',
+        required: true,
+        properties: {
+          name: { type: 'string', default: 'Example', required: true },
+          ip: { type: 'string' },
+        },
+      },
+    }
+
+    expect(checker.generateMinimalRequiredConfig()).toEqual({ platform: 'Example', name: 'Example' })
+    expect(checker.generateTestScenarios().map((x: any) => x.name)).toContain('platform only')
+  })
+
   it.each([
     [
       'next to the fields',
