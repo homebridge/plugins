@@ -7868,14 +7868,14 @@
   },
   "homebridge-myresideo": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1552,
     "version": "2.1.7",
     "checks": 5,
     "tested": "2026-12-29T23:13:02.971Z",
     "checked": "2026-12-29T23:13:02.971Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.1.7",
+    "open": []
   },
   "homebridge-mysmartblinds-bridge": {
     "applied": "2020-03-30",
