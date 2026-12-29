@@ -934,7 +934,7 @@
   "@orenasher/homebridge-denon-soundmode": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-denon-soundmode.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
