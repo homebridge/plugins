@@ -194,6 +194,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:29:22.505Z"
   },
+  "homebridge-gsh": {
+    "version": "4.2.2",
+    "by": "bwp91",
+    "date": "2026-12-29T09:40:43.174Z"
+  },
   "homebridge-hap-homematic": {
     "version": "1.4.0",
     "by": "bwp91",
