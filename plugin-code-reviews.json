@@ -1,4 +1,9 @@
 {
+  "@350d/homebridge-http-lock": {
+    "version": "3.0.4",
+    "by": "bwp91",
+    "date": "2026-12-29T10:32:04.383Z"
+  },
   "@blckdvc/homebridge-diagral-eone": {
     "version": "0.2.1",
     "by": "bwp91",
