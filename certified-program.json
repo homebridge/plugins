@@ -6145,13 +6145,13 @@
   "homebridge-intuis-energy": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.3.3",
     "checks": 5,
     "tested": "2026-12-29T18:31:40.602Z",
     "checked": "2026-12-29T18:31:40.602Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.3",
+    "open": []
   },
   "homebridge-iotas-v2": {
     "applied": "2026-05-12",
@@ -6349,13 +6349,13 @@
   "homebridge-keurig": {
     "applied": "2026-11-21",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.3.3",
     "checks": 5,
     "tested": "2026-12-29T18:40:00.628Z",
     "checked": "2026-12-29T18:40:00.628Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.3",
+    "open": []
   },
   "homebridge-keylights": {
     "applied": "2020-08-18",
@@ -6374,13 +6374,13 @@
   "homebridge-kidde-smoke-detectors": {
     "applied": "2026-11-26",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T18:41:31.115Z",
     "checked": "2026-12-29T18:41:31.115Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-kiwigrid": {
     "applied": "2020-07-29",
@@ -6485,13 +6485,13 @@
   "homebridge-koolnova": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.4.3",
     "checks": 5,
     "tested": "2026-12-29T18:45:23.436Z",
     "checked": "2026-12-29T18:45:23.436Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.3",
+    "open": []
   },
   "homebridge-kumo": {
     "applied": "2020-08-07",
@@ -7125,13 +7125,13 @@
   "homebridge-meaco": {
     "applied": "2026-10-24",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.3.5",
     "checks": 5,
     "tested": "2026-12-29T19:02:18.304Z",
     "checked": "2026-12-29T19:02:18.304Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.3.5",
+    "open": []
   },
   "homebridge-melcloud-control": {
     "applied": "2022-06-24",
