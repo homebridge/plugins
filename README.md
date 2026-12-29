@@ -169,15 +169,14 @@ Bundles are only used on certain systems:
 When a user requests a plugin to be installed or updated via the Homebridge UI the following workflow is executed:
 
 1. Check if running on a compatible system
-2. Check that the plugin was certified, or verified before that
-3. Check if a download bundle is available for the requested version
-4. Download the `.sha256` checksum for the bundle
-5. Download the `.tar.gz` tarball
-6. Check the integrity of the tarball against the checksum
-7. Create a backup of the existing plugin installation (if already installed)
-8. Extract the tarball
-9. Run `npm rebuild` in the plugin's root directory to have any post install scripts executed locally
-10. Update the local `package.json` with the plugin and its version
+2. Check if a download bundle is available for the requested version. Only plugins that are certified, or were verified before, have one
+3. Download the `.sha256` checksum for the bundle
+4. Download the `.tar.gz` tarball
+5. Check the integrity of the tarball against the checksum
+6. Create a backup of the existing plugin installation (if already installed)
+7. Extract the tarball
+8. Run `npm rebuild` in the plugin's root directory to have any post install scripts executed locally
+9. Update the local `package.json` with the plugin and its version
 
 If the extraction, or `npm rebuild` steps fail, the old version of the plugin will be restored.
 
