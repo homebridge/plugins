@@ -59,7 +59,7 @@ If you no longer wish to maintain your plugin, please tell us. We can help to fi
 
 ### Verified By Homebridge
 
-**Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. All [verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) are in the new program. They start from the beginning, like all others: they are yellow until they passed both steps. Their developers do not have to ask for this.
+**Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. All [verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) are in the new program. They start from the beginning, like all others: they are orange until they passed both steps. Their developers do not have to ask for this.
 
 The old program had limits, which the new one solves:
 
