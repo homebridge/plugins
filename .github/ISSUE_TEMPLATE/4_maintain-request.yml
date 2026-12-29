@@ -12,6 +12,7 @@ body:
       value: |
         - The GitHub repository will remain in the Homebridge Plugins organization.
         - You will be granted maintainer role on the GitHub repository, and NPM publishing via GitHub Actions.
+        - Someone from the Homebridge team reads your request, and answers on it. This can take a few days. You do not need to do anything until then.
   - type: input
     id: plugin-name
     attributes:
