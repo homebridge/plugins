@@ -2519,6 +2519,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-cmdswitch3": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-comed-hourlypricing": {
     "name": null,
     "hidden": false,
