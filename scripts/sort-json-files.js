@@ -181,11 +181,16 @@ const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
   const { u: unmaintained, ...props } = filteredJsonV2[key]
   delete props.v
   delete props.p
+  // The day that it was verified, or certified for the first time
+  const since = program[key]?.verified
+    ? program[key].applied
+    : program[key]?.certified
   obj[key] = {
     ...props,
     ...((fullJson[key].scoped || key === 'homebridge-config-ui-x') && { care: 'team' }),
     ...(unmaintained && { care: 'needs-maintainer' }),
-    ...(program[key]?.verified && { reviewed: program[key].applied }),
+    // Such a plugin keeps its donation links while something is open
+    ...(since && { reviewed: since }),
     // The checks do not fit the Homebridge UI itself
     ...(key !== 'homebridge-config-ui-x' && describeForUi(program[key])),
     ...(Object.hasOwn(stars, key) && { stars: stars[key] }),
