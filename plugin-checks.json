@@ -6970,6 +6970,23 @@
       ]
     }
   },
+  "homebridge-loop-sensor": {
+    "issue": 1325,
+    "checked": "2026-12-29T00:24:38.750Z",
+    "warnings": [],
+    "last": {
+      "version": "1.3.7",
+      "checks": 1,
+      "date": "2026-12-29T00:24:38.750Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.3.7",
+      "checks": 1,
+      "date": "2026-12-29T00:24:38.750Z"
+    }
+  },
   "homebridge-loxone-control": {
     "checked": "2026-12-28T19:02:00.786Z",
     "warnings": [
