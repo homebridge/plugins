@@ -183,9 +183,17 @@
     "version": "0.5.2",
     "date": "2026-12-29T11:49:27.707Z"
   },
+  "homebridge-brink-flair": {
+    "version": "1.2.0",
+    "date": "2026-12-29T12:13:47.631Z"
+  },
   "homebridge-brother-printer": {
     "version": "0.14.2",
     "date": "2026-12-29T11:49:27.733Z"
+  },
+  "homebridge-calendar-state": {
+    "version": "0.1.10",
+    "date": "2026-12-29T12:13:47.632Z"
   },
   "homebridge-christie-projector": {
     "version": "1.0.16",
