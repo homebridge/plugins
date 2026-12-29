@@ -304,6 +304,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:49:33.818Z"
   },
+  "homebridge-awair2": {
+    "version": "5.15.3",
+    "by": "bwp91",
+    "date": "2026-12-29T12:01:28.472Z"
+  },
   "homebridge-bgh-smartcontrol": {
     "version": "0.1.5",
     "by": "bwp91",
