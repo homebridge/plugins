@@ -419,18 +419,13 @@
   "@homebridge-plugins/homebridge-august": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "3.5.7",
     "checks": 5,
     "tested": "2026-12-29T18:24:31.976Z",
     "checked": "2026-12-29T18:24:31.976Z",
-    "codeProblem": {
-      "version": "3.5.6",
-      "by": "bwp91",
-      "date": "2026-12-29T16:39:58.875Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.5.7",
+    "open": []
   },
   "@homebridge-plugins/homebridge-camera-ffmpeg": {
     "applied": "2025-01-18",
@@ -614,18 +609,13 @@
   "@homebridge-plugins/homebridge-meross": {
     "applied": "2024-10-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "10.23.3",
     "checks": 5,
     "tested": "2026-12-29T18:24:52.753Z",
     "checked": "2026-12-29T18:24:52.753Z",
-    "codeProblem": {
-      "version": "10.23.2",
-      "by": "bwp91",
-      "date": "2026-12-29T16:29:56.365Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "10.23.3",
+    "open": []
   },
   "@homebridge-plugins/homebridge-noip": {
     "applied": "2024-11-01",
@@ -642,18 +632,13 @@
   "@homebridge-plugins/homebridge-openeo": {
     "applied": "2026-11-14",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.4",
     "checks": 5,
     "tested": "2026-12-29T18:24:34.256Z",
     "checked": "2026-12-29T18:24:34.256Z",
-    "codeProblem": {
-      "version": "1.0.3",
-      "by": "bwp91",
-      "date": "2026-12-29T17:03:40.509Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.4",
+    "open": []
   },
   "@homebridge-plugins/homebridge-printer": {
     "applied": "2026-11-14",
@@ -683,18 +668,13 @@
   "@homebridge-plugins/homebridge-rainbird": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "3.1.17",
     "checks": 5,
     "tested": "2026-12-29T18:24:45.033Z",
     "checked": "2026-12-29T18:24:45.033Z",
-    "codeProblem": {
-      "version": "3.1.16",
-      "by": "bwp91",
-      "date": "2026-12-29T16:51:10.574Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.1.17",
+    "open": []
   },
   "@homebridge-plugins/homebridge-resideo": {
     "applied": "2024-11-01",
@@ -750,18 +730,13 @@
   "@homebridge-plugins/homebridge-smarthq": {
     "applied": "2024-11-10",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.12.0",
     "checks": 5,
     "tested": "2026-12-29T18:24:44.933Z",
     "checked": "2026-12-29T18:24:44.933Z",
-    "codeProblem": {
-      "version": "0.11.5",
-      "by": "bwp91",
-      "date": "2026-12-29T16:30:02.386Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.12.0",
+    "open": []
   },
   "@homebridge-plugins/homebridge-tado": {
     "applied": "2025-03-23",
@@ -865,18 +840,13 @@
   "@homebridge-plugins/homebridge-wemo": {
     "applied": "2025-03-22",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "7.7.11",
     "checks": 5,
     "tested": "2026-12-29T18:25:33.135Z",
     "checked": "2026-12-29T18:25:33.135Z",
-    "codeProblem": {
-      "version": "7.7.10",
-      "by": "bwp91",
-      "date": "2026-12-29T16:30:18.169Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "7.7.11",
+    "open": []
   },
   "@jackietreeh0rn/homebridge-blink-security": {
     "applied": "2026-03-05",
