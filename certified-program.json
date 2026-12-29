@@ -7818,14 +7818,14 @@
   },
   "homebridge-mynest": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1553,
     "version": "3.0.5",
     "checks": 5,
     "tested": "2026-12-29T23:13:16.211Z",
     "checked": "2026-12-29T23:13:16.211Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.0.5",
+    "open": []
   },
   "homebridge-myplace": {
     "applied": "2024-03-30",
