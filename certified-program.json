@@ -6164,13 +6164,13 @@
   "homebridge-ir-patio-heater": {
     "applied": "2026-11-08",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.4.1",
     "checks": 5,
     "tested": "2026-12-29T18:35:51.371Z",
     "checked": "2026-12-29T18:35:51.371Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.1",
+    "open": []
   },
   "homebridge-irobot-v2": {
     "applied": "2024-09-22",
@@ -6613,9 +6613,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:48:42.810Z",
     "checked": "2026-12-29T18:48:42.810Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.0",
+    "open": []
   },
   "homebridge-legrand-radiant": {
     "applied": "2026-02-01",
@@ -6838,9 +6837,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:53:41.011Z",
     "checked": "2026-12-29T18:53:41.011Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.3",
+    "open": []
   },
   "homebridge-lifx-plugin": {
     "applied": "2021-12-27",
@@ -6914,13 +6912,13 @@
   "homebridge-linksys-velop": {
     "applied": "2026-11-08",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.13.1",
     "checks": 5,
     "tested": "2026-12-29T18:57:45.930Z",
     "checked": "2026-12-29T18:57:45.930Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.13.1",
+    "open": []
   },
   "homebridge-litter-robot-connect": {
     "applied": "2020-04-29",
@@ -7082,13 +7080,13 @@
   "homebridge-magic-home-pro": {
     "applied": "2026-08-27",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.7.0",
     "checks": 5,
     "tested": "2026-12-29T19:01:29.980Z",
     "checked": "2026-12-29T19:01:29.980Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.7.0",
+    "open": []
   },
   "homebridge-magic-occupancy": {
     "applied": "2021-04-30",
