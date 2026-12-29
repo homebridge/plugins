@@ -2867,6 +2867,23 @@
       ]
     }
   },
+  "homebridge-brilliant-local": {
+    "issue": 1431,
+    "checked": "2026-12-29T00:20:15.664Z",
+    "warnings": [],
+    "last": {
+      "version": "0.5.2",
+      "checks": 1,
+      "date": "2026-12-29T00:20:15.664Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.5.2",
+      "checks": 1,
+      "date": "2026-12-29T00:20:15.664Z"
+    }
+  },
   "homebridge-brink-flair": {
     "checked": "2026-12-28T21:35:35.074Z",
     "warnings": [],
