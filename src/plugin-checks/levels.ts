@@ -319,11 +319,16 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
   }
 }
 
+const SHIELDS = 'https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields'
+/** The shields of the Homebridge UI, for what is fine and for what is not. The text next to one always says the same. */
+export const FINE = `<img src="${SHIELDS}/certified.svg" width="18" height="18" align="top" alt="">`
+export const OPEN = `<img src="${SHIELDS}/applied.svg" width="18" height="18" align="top" alt="">`
+
 const HEADINGS: Record<LevelsResult, string> = {
-  'passed': '🟢 Checks passed',
-  'failed': '🟡 Some points need a change',
-  'needs-person': '🔍 Waiting for the Homebridge team',
-  'unfinished': '⚪ The checks did not finish',
+  'passed': 'Checks passed',
+  'failed': 'Some points need a change',
+  'needs-person': 'Waiting for the Homebridge team',
+  'unfinished': 'The checks did not finish',
 }
 
 /** The report in Markdown. `describe` can replace the message of a finding with a longer explanation. */
@@ -338,16 +343,18 @@ export function formatLevels(
       ? `Checked version: \`${version}\``
       : 'The version could not be read.'}`,
   ]
-  const add = (title: string, lines: string[]) => {
+  const add = (title: string, lines: string[], shield?: string) => {
     if (lines.length) {
-      parts.push(`**${title}**\n\n${lines.join('\n')}`)
+      parts.push(`${shield
+        ? `${shield} `
+        : ''}**${title}**\n\n${lines.join('\n')}`)
     }
   }
 
-  add('Must be fixed', report.mustFix.map(describe))
+  add('Must be fixed', report.mustFix.map(describe), OPEN)
   add(report.result === 'failed'
     ? 'A person from the team will look at this later, when the points above are fixed'
-    : 'A person from the team will look at this', report.needsPerson.map(describe))
+    : 'A person from the team will look at this', report.needsPerson.map(describe), OPEN)
   add('Could not be checked. This is not a problem with the plugin', report.result === 'failed'
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
@@ -356,7 +363,7 @@ export function formatLevels(
   add('Did not apply', report.skipped.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {
-    parts.push(`<details>\n<summary>Checks that are fine: ${fine.length}</summary>\n\n${fine.map(x => `- ${CHECKS[x].title}`).join('\n')}\n\n</details>`)
+    parts.push(`<details>\n<summary>${FINE} Checks that are fine: ${fine.length}</summary>\n\n${fine.map(x => `- ${CHECKS[x].title}`).join('\n')}\n\n</details>`)
   }
   return parts.join('\n\n')
 }

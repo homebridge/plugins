@@ -13,7 +13,7 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
   let comment = ''
   if (failure.isNetworkResilienceTest) {
     // Special handling for network resilience test failures
-    comment += '- ⚠️ Plugin crashes when there is no network and no internet:\n\n'
+    comment += '- Plugin crashes when there is no network and no internet:\n\n'
     comment += '    **Test scenario:** Homebridge starts before the network is ready, such as after a power cut. There is no router and no internet yet\n\n'
     comment += '    **Configuration used:**\n'
     comment += '    ```json\n'
@@ -37,14 +37,14 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
     // Standard configuration issue handling
     if (failure.config) {
       comment += failure.hasWrongSettings
-        ? '- ⚠️ Plugin crashes when a setting is wrong. These have mistakes on purpose, such as an address that is not one, or a port that does not exist:\n\n'
-        : '- ⚠️ Plugin crashes when started with the following configuration:\n\n'
+        ? '- Plugin crashes when a setting is wrong. These have mistakes on purpose, such as an address that is not one, or a port that does not exist:\n\n'
+        : '- Plugin crashes when started with the following configuration:\n\n'
       comment += '    ```json\n'
       const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
       comment += jsonLines.map(line => `    ${line}`).join('\n')
       comment += '\n    ```\n\n'
     } else {
-      comment += '- ⚠️ Homebridge does not start when the plugin is installed and has no settings:\n\n'
+      comment += '- Homebridge does not start when the plugin is installed and has no settings:\n\n'
     }
     comment += '    **Error:**\n    ```\n'
     // Extract just the error part after " - "

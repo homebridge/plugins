@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, OPEN, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -240,15 +240,15 @@ describe('formatLevels', () => {
       'not-archived': 'problem',
     })), '1.2.3')
 
-    expect(text).toMatch(/^### 🟡 Some points need a change\n\nChecked version: `1\.2\.3`/)
-    expect(text).toContain('**Must be fixed**\n\n- loads message\n- licence message\n- not-archived message')
+    expect(text).toMatch(/^### Some points need a change\n\nChecked version: `1\.2\.3`/)
+    expect(text).toContain(`${OPEN} **Must be fixed**\n\n- loads message\n- licence message\n- not-archived message`)
     expect(text).toContain('look at this later, when the points above are fixed**\n\n- no-secret-files message')
   })
 
   it('does not say that the plugin has a problem when a check did not work', () => {
     const text = formatLevels(sortIntoLevels(findings({ 'node-versions': 'error' })), '1.2.3')
 
-    expect(text).toContain('⚪ The checks did not finish')
+    expect(text).toContain('### The checks did not finish')
     expect(text).toContain('It supports Node 22, 24 and 26: node-versions message')
     expect(text).not.toContain('Must be fixed')
   })

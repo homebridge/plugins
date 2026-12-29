@@ -5,6 +5,7 @@ import path from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { SHIELDS } from './badges.js'
 import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start } from './check-request.js'
 import { readProgram } from './plugin-records.js'
 
@@ -164,6 +165,33 @@ describe('the comment with the result', () => {
     const text = buildComment(makeReport({ result }), '', { entry })
     expect(text).toContain('[![certified-by-homebridge]')
     expect(text).toContain('It is orange while something is still open, and turns green by itself')
+  })
+
+  it('shows the shield that the plugin has in the Homebridge UI', () => {
+    const title = (report, options) => buildComment(makeReport(report), '', options).split('\n')[1]
+    expect(title({}, { entry: CERTIFIED })).toBe(`## ${SHIELDS.certified} \`homebridge-example\``)
+    // The checks passed, but nobody has read the code yet
+    expect(title({}, { entry: NEW })).toBe(`## ${SHIELDS.awaiting} \`homebridge-example\``)
+    expect(title({}, { entry: CERTIFIED, saved: false })).toContain(SHIELDS.awaiting)
+    expect(title({ result: 'unfinished' }, {})).toContain(SHIELDS.awaiting)
+  })
+
+  it('only uses pictures that exist, and no emoji', () => {
+    const text = [
+      buildComment(makeReport(), '', { entry: NEW }),
+      ...[
+        'src/plugin-checks/levels.ts',
+        'src/plugin-checks/runtime-failure.ts',
+        'scripts/check-request.js',
+        '.github/ISSUE_TEMPLATE/5_check-request.yml',
+      ].map(x => fs.readFileSync(path.join(import.meta.dirname, '..', x), 'utf8')),
+    ].join('\n')
+    const files = [
+      ...text.matchAll(/assets\/shields\/([\w-]+\.svg)|\$\{SHIELDS\}\/([\w-]+\.svg)/g),
+    ].map(x => x[1] ?? x[2])
+    expect(files.length).toBeGreaterThan(4)
+    expect(files.filter(x => !fs.existsSync(path.join(import.meta.dirname, '../assets/shields', x)))).toEqual([])
+    expect(text).not.toMatch(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u23F3]/u)
   })
 
   it('gives no badge when there is no result', () => {

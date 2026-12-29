@@ -58,3 +58,13 @@ export function writeBadges(folder, plugins) {
     fs.writeFileSync(file, text)
   }
 }
+
+const shield = (file, alt, size = 18) => `<img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/${file}.svg" width="${size}" height="${size}" align="top" alt="${alt}">`
+/** The shields of the Homebridge UI, for our replies on GitHub. */
+export const SHIELDS = {
+  certified: shield('certified', 'Certified', 24),
+  awaiting: shield('applied', 'Awaiting certification', 24),
+  // For a line that is fine or not. The text next to it already says it
+  fine: shield('certified', ''),
+  open: shield('applied', ''),
+}

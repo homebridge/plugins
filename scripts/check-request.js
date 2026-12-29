@@ -15,7 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
-import { badgeMarkdown } from './badges.js'
+import { badgeMarkdown, SHIELDS } from './badges.js'
 import { readProgram, readReport } from './plugin-records.js'
 import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
@@ -59,7 +59,7 @@ function badges(plugin) {
 }
 
 /** For a plugin that is done with the checks, but whose code was not read yet: they are only the first half. */
-const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ✅ Step 1: the automatic checks\n- ⏳ Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
+const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ${SHIELDS.fine} Step 1: the automatic checks\n- ${SHIELDS.open} Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
 
 /** What happens now, and who has to do something. `entry` is what was saved about the plugin. */
 function nextStep(report, { entry, saved = true }) {
@@ -109,7 +109,11 @@ export function buildComment(report, text, { fork = {}, ...options }) {
     needsPerson: findings(report.needsPerson),
     ...fork,
   })).toString('base64')
-  const start = `${MARKER}${kept} -->\n## \`${report.plugin}\`\n\n`
+  // Only what was saved can say that the plugin is certified
+  const isCertified = options.saved !== false && options.entry?.open.length === 0
+  const start = `${MARKER}${kept} -->\n## ${isCertified
+    ? SHIELDS.certified
+    : SHIELDS.awaiting} \`${report.plugin}\`\n\n`
   const end = `\n\n---\n\n${nextStep(report, options)}`
   const room = MAX_COMMENT - start.length - end.length
   if (room < 0) {
@@ -399,9 +403,9 @@ export async function confirm({ github, context }, command, result) {
   const { plugin, version, reason } = result
   const body = {
     approve: result.added
-      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. The shield in the Homebridge UI and the badge always show the latest result. Are they orange one day? Then ${AGAIN} here, and you see what has to change.\n\n**What you can do now**\n\n- Ask for your own [icon](${REPO}/issues/new?template=2_icon-request.yml) in the Homebridge UI.\n- Show a [Donate heart](https://github.com/homebridge/homebridge/wiki/Donation-Links) in the Homebridge UI.\n- Ask us to [co-maintain](${REPO}/wiki/Co-maintained-with-Homebridge) the plugin with you.\n- Talk to other developers in \`#plugin-development\` on the [Homebridge Discord](https://discord.gg/A7nCjbz).\n\n${badges(plugin)}`
-      : `Version ${version} of \`${plugin}\` is now certified. The Homebridge UI shows this within a day, from v5.31.1.`,
-    hold: `\`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}\n\nIs the problem solved, or do you have a question? Write it here, and someone from the Homebridge team will look.`,
+      ? `${SHIELDS.certified} \`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. The shield in the Homebridge UI and the badge always show the latest result. Are they orange one day? Then ${AGAIN} here, and you see what has to change.\n\n**What you can do now**\n\n- Ask for your own [icon](${REPO}/issues/new?template=2_icon-request.yml) in the Homebridge UI.\n- Show a [Donate heart](https://github.com/homebridge/homebridge/wiki/Donation-Links) in the Homebridge UI.\n- Ask us to [co-maintain](${REPO}/wiki/Co-maintained-with-Homebridge) the plugin with you.\n- Talk to other developers in \`#plugin-development\` on the [Homebridge Discord](https://discord.gg/A7nCjbz).\n\n${badges(plugin)}`
+      : `${SHIELDS.certified} Version ${version} of \`${plugin}\` is now certified. The Homebridge UI shows this within a day, from v5.31.1.`,
+    hold: `${SHIELDS.awaiting} \`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}\n\nIs the problem solved, or do you have a question? Write it here, and someone from the Homebridge team will look.`,
     unhold: `\`${plugin}\` is no longer on hold. The Homebridge UI shows the result of the checks again.`,
   }[command]
   await github.rest.issues.createComment({ ...issue, body })

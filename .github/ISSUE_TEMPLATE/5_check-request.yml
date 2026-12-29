@@ -13,7 +13,7 @@ body:
         1. **Automatic checks.** They start by themselves, and the result is posted on your request after a few minutes.
         2. **A friendly look at your code.** When the checks pass, we read the code of your plugin. Then we certify it, or tell you on your request what we would like to see changed first. New to this? No problem, we are happy to help.
 
-        A plugin needs [all of these points](https://github.com/homebridge/plugins/blob/latest/CHECKS.md) to be certified. You can look at them first, but you do not have to: the result tells you what to change. Until then, your plugin has an orange shield in the Homebridge UI. You also get a badge for your README, which turns green by itself when the plugin is certified.
+        A plugin needs [all of these points](https://github.com/homebridge/plugins/blob/latest/CHECKS.md) to be certified. You can look at them first, but you do not have to: the result tells you what to change. Until then, your plugin has an orange shield <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/applied.svg" width="18" height="18" align="top" alt=""> in the Homebridge UI. You also get a badge for your README, which turns green <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> by itself when the plugin is certified.
 
         After that, each new stable version is checked automatically.
   - type: input
