@@ -195,6 +195,10 @@
     "version": "0.1.10",
     "date": "2026-12-29T12:13:47.632Z"
   },
+  "homebridge-centsys": {
+    "version": "1.3.0",
+    "date": "2026-12-29T12:26:01.069Z"
+  },
   "homebridge-christie-projector": {
     "version": "1.0.16",
     "date": "2026-12-29T11:49:27.724Z"
@@ -210,6 +214,10 @@
   "homebridge-connection-monitor": {
     "version": "2.0.8",
     "date": "2026-12-29T11:49:27.711Z"
+  },
+  "homebridge-coviva-hager": {
+    "version": "0.1.45",
+    "date": "2026-12-29T12:26:01.071Z"
   },
   "homebridge-coway-iocare": {
     "version": "1.6.0",
