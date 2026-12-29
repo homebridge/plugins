@@ -1714,7 +1714,8 @@
       "problems": [
         "no-env-files"
       ]
-    }
+    },
+    "recheck": "2026-12-29T09:01:13.000Z"
   },
   "homebridge-agile-octopus-rates": {
     "checked": "2026-12-29T02:48:56.805Z",
@@ -5418,7 +5419,8 @@
       "problems": [
         "no-env-files"
       ]
-    }
+    },
+    "recheck": "2026-12-29T09:01:13.000Z"
   },
   "homebridge-haieracbridge-platform": {
     "checked": "2026-12-29T07:45:13.969Z",
@@ -6140,7 +6142,8 @@
       "problems": [
         "no-dynamic-require"
       ]
-    }
+    },
+    "recheck": "2026-12-29T09:01:13.000Z"
   },
   "homebridge-icloud-smtp": {
     "checked": "2026-12-29T06:09:09.993Z",
@@ -8559,7 +8562,8 @@
       "problems": [
         "no-dynamic-require"
       ]
-    }
+    },
+    "recheck": "2026-12-29T09:01:13.000Z"
   },
   "homebridge-omlet": {
     "checked": "2026-12-29T05:46:36.322Z",
