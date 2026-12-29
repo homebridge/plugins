@@ -6278,9 +6278,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:37:05.871Z",
     "checked": "2026-12-29T18:37:05.871Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.2",
+    "open": []
   },
   "homebridge-kasa-hub": {
     "applied": "2023-12-03",
@@ -6969,9 +6968,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:58:00.588Z",
     "checked": "2026-12-29T18:58:00.588Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.3.8",
+    "open": []
   },
   "homebridge-loxone-control": {
     "applied": "2024-04-19",
