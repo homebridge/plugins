@@ -29,6 +29,11 @@
     "by": "bwp91",
     "date": "2026-12-28T21:22:34.784Z"
   },
+  "@george.talusan/homebridge-eufy-robovac": {
+    "version": "1.1.2",
+    "by": "bwp91",
+    "date": "2026-12-29T10:32:17.483Z"
+  },
   "@homebridge-plugins/homebridge-august": {
     "version": "3.5.4",
     "by": "bwp91",
