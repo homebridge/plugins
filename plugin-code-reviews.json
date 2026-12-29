@@ -199,6 +199,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:01:34.028Z"
   },
+  "@jay-d-tyler/homebridge-somfy-protect": {
+    "version": "2.3.4",
+    "by": "bwp91",
+    "date": "2026-12-29T11:01:48.860Z"
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "version": "1.4.5",
     "by": "bwp91",
