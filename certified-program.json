@@ -4477,10 +4477,10 @@
   "homebridge-envisalink-uno": {
     "applied": "2026-12-22",
     "issue": 1473,
-    "version": "1.0.14",
+    "version": "1.0.13",
     "checks": 5,
-    "tested": "2026-12-29T20:58:14.979Z",
-    "checked": "2026-12-29T20:58:14.979Z",
+    "tested": "2026-12-29T20:45:28.016Z",
+    "checked": "2026-12-29T20:45:28.016Z",
     "codeProblem": {
       "version": "1.0.14",
       "by": "bwp91",
@@ -6848,10 +6848,10 @@
     "applied": "2026-12-28",
     "certified": "2026-12-29",
     "issue": 1493,
-    "version": "0.3.0",
+    "version": "0.4.0",
     "checks": 5,
-    "tested": "2026-12-29T20:02:57.134Z",
-    "checked": "2026-12-29T20:02:57.134Z",
+    "tested": "2026-12-29T20:45:06.790Z",
+    "checked": "2026-12-29T20:45:06.790Z",
     "codeRead": "0.3.0",
     "open": []
   },
@@ -7558,10 +7558,10 @@
     "applied": "2026-12-29",
     "certified": "2026-12-29",
     "issue": 1532,
-    "version": "0.4.1",
+    "version": "0.4.2",
     "checks": 5,
-    "tested": "2026-12-29T17:02:12.003Z",
-    "checked": "2026-12-29T17:02:12.003Z",
+    "tested": "2026-12-29T20:45:30.245Z",
+    "checked": "2026-12-29T20:45:30.245Z",
     "codeRead": "0.4.1",
     "open": []
   },
@@ -10392,246 +10392,507 @@
   "homebridge-shelly-matter": {
     "applied": "2026-08-08",
     "verified": true,
+    "version": "0.11.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:45:35.061Z",
+    "checked": "2026-12-29T20:45:35.061Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-shelly-ng": {
     "applied": "2022-01-29",
     "verified": true,
+    "version": "1.6.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:45:56.371Z",
+    "checked": "2026-12-29T20:45:56.371Z",
     "open": [
-      "first-check"
+      "code-review",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-shelly-pulse": {
     "applied": "2026-11-28",
     "verified": true,
+    "version": "1.0.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:45:30.099Z",
+    "checked": "2026-12-29T20:45:30.099Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-shelly-zepra": {
     "applied": "2026-11-20",
     "verified": true,
+    "version": "2.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T20:45:16.377Z",
+    "checked": "2026-12-29T20:45:16.377Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-shortcuts-buttons": {
     "applied": "2024-05-04",
     "verified": true,
+    "version": "3.5.7",
+    "checks": 5,
+    "tested": "2026-12-29T20:44:51.046Z",
+    "checked": "2026-12-29T20:44:51.046Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "node-versions",
+      "readable-code",
+      "recent-version",
+      "starts-with-settings",
+      "survives-wrong-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-sht3x": {
     "applied": "2020-07-28",
     "verified": true,
+    "version": "2.1.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:42:53.278Z",
+    "checked": "2026-12-29T20:42:53.278Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "github-releases",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-siemens-rds": {
     "applied": "2026-11-15",
     "verified": true,
+    "version": "1.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T20:45:47.930Z",
+    "checked": "2026-12-29T20:45:47.930Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-signalk": {
     "applied": "2021-02-05",
     "verified": true,
+    "version": "1.7.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:47:35.089Z",
+    "checked": "2026-12-29T20:47:35.089Z",
     "open": [
-      "first-check"
+      "code-review",
+      "github-releases",
+      "homepage",
+      "name-setting",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-simpler-wled": {
     "applied": "2026-03-05",
     "verified": true,
+    "version": "3.1.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:29.001Z",
+    "checked": "2026-12-29T20:49:29.001Z",
     "open": [
-      "first-check"
+      "code-review",
+      "github-version",
+      "transport-keywords"
     ]
   },
   "homebridge-simplisafe3": {
     "applied": "2020-05-18",
     "verified": true,
+    "version": "2.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:25.711Z",
+    "checked": "2026-12-29T20:49:25.711Z",
     "open": [
-      "first-check"
+      "alias-matches-code",
+      "code-review",
+      "free-to-use",
+      "no-high-vulnerabilities",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sinricpro": {
     "applied": "2023-12-10",
     "verified": true,
+    "version": "2.0.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:48:21.845Z",
+    "checked": "2026-12-29T20:48:21.845Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-skyworth-airton": {
     "applied": "2026-11-13",
     "verified": true,
+    "version": "1.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:40.041Z",
+    "checked": "2026-12-29T20:49:40.041Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-sleepme": {
     "applied": "2025-03-23",
     "verified": true,
+    "version": "0.3.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:47.247Z",
+    "checked": "2026-12-29T20:49:47.247Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sleepme-dockpro": {
     "applied": "2025-08-30",
     "verified": true,
+    "version": "1.4.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:49.707Z",
+    "checked": "2026-12-29T20:49:49.707Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-sleeptracker-bed": {
     "applied": "2026-02-10",
     "verified": true,
+    "version": "0.3.6",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:18.168Z",
+    "checked": "2026-12-29T20:49:18.168Z",
     "open": [
-      "first-check"
+      "code-review",
+      "transport-keywords"
     ]
   },
   "homebridge-sleepys-elite": {
     "applied": "2026-08-18",
     "verified": true,
+    "version": "1.2.9",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:26.426Z",
+    "checked": "2026-12-29T20:49:26.426Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions"
     ]
   },
   "homebridge-sma-home-manager": {
     "applied": "2023-10-12",
     "verified": true,
+    "version": "1.2.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:48:15.809Z",
+    "checked": "2026-12-29T20:48:15.809Z",
     "open": [
-      "first-check"
+      "code-review",
+      "name-setting",
+      "starts-with-settings",
+      "survives-network-failure",
+      "transport-keywords"
     ]
   },
   "homebridge-smart-irrigation": {
     "applied": "2021-04-10",
     "verified": true,
+    "version": "1.7.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:49:16.808Z",
+    "checked": "2026-12-29T20:49:16.808Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-smart-occupancy": {
     "applied": "2025-08-30",
     "verified": true,
+    "version": "1.3.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:52:20.313Z",
+    "checked": "2026-12-29T20:52:20.313Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-smartgrade": {
     "applied": "2026-11-25",
     "issue": 1397,
+    "version": "0.1.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:52:27.751Z",
+    "checked": "2026-12-29T20:52:27.751Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list"
     ]
   },
   "homebridge-smarthomeng": {
     "applied": "2022-05-10",
     "verified": true,
+    "version": "2.0.7",
+    "checks": 5,
+    "tested": "2026-12-29T20:52:42.103Z",
+    "checked": "2026-12-29T20:52:42.103Z",
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "homepage",
+      "recent-version",
+      "schema-required-list",
+      "survives-wrong-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-smartika": {
     "applied": "2026-02-02",
     "verified": true,
+    "version": "1.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:53:34.586Z",
+    "checked": "2026-12-29T20:53:34.586Z",
     "open": [
-      "first-check"
+      "code-review",
+      "transport-keywords"
     ]
   },
   "homebridge-smartthings-ik": {
     "applied": "2022-10-31",
     "verified": true,
+    "version": "1.5.21",
+    "checks": 5,
+    "tested": "2026-12-29T20:50:46.299Z",
+    "checked": "2026-12-29T20:50:46.299Z",
+    "noAnswer": [
+      "alias-matches-code",
+      "clean-shutdown",
+      "frees-port",
+      "loads",
+      "no-secrets-in-log",
+      "starts-with-settings",
+      "starts-without-settings",
+      "survives-network-failure",
+      "survives-wrong-settings",
+      "writes-in-storage"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "homepage",
+      "installs",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-smartthings-oauth": {
     "applied": "2025-08-30",
     "verified": true,
+    "version": "1.0.68",
+    "checks": 5,
+    "tested": "2026-12-29T20:53:15.646Z",
+    "checked": "2026-12-29T20:53:15.646Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list",
+      "survives-wrong-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-smtp-motion": {
     "applied": "2020-08-26",
     "verified": true,
+    "version": "1.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:53:33.589Z",
+    "checked": "2026-12-29T20:53:33.589Z",
     "open": [
-      "first-check"
+      "code-review",
+      "recent-version",
+      "schema-required-list",
+      "survives-wrong-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-snowsense": {
     "applied": "2023-02-18",
     "verified": true,
+    "version": "2.0.6",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:28.353Z",
+    "checked": "2026-12-29T20:54:28.353Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sofabaton-x1s": {
     "applied": "2026-10-18",
     "verified": true,
+    "version": "0.3.5",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:08.673Z",
+    "checked": "2026-12-29T20:54:08.673Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-solaredge-modbus-tcp": {
     "applied": "2026-08-25",
     "verified": true,
+    "version": "1.1.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:15.768Z",
+    "checked": "2026-12-29T20:54:15.768Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions"
     ]
   },
   "homebridge-solaxcloud-api": {
     "applied": "2021-12-31",
     "verified": true,
+    "version": "2.5.7",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:55.250Z",
+    "checked": "2026-12-29T20:54:55.250Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "no-bundled-homebridge",
+      "schema-required-list"
     ]
   },
   "homebridge-solis-cloud-api": {
     "applied": "2026-11-17",
     "verified": true,
+    "version": "4.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:56:35.017Z",
+    "checked": "2026-12-29T20:56:35.017Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-solis5g-battery": {
     "applied": "2022-10-03",
     "verified": true,
+    "version": "1.1.10",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:04.019Z",
+    "checked": "2026-12-29T20:54:04.019Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "no-critical-vulnerabilities",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-somfy-hotwired": {
     "applied": "2020-05-21",
     "verified": true,
+    "version": "2.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:54:22.940Z",
+    "checked": "2026-12-29T20:54:22.940Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "github-version",
+      "name-setting",
+      "platform-plugin",
+      "schema-valid",
+      "transport-keywords"
     ]
   },
   "homebridge-somfy-protect": {
     "applied": "2026-12-01",
     "issue": 1415,
+    "version": "2.2.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:57:23.006Z",
+    "checked": "2026-12-29T20:57:23.006Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-somfy-protect-v2": {
     "applied": "2026-11-27",
     "issue": 1402,
+    "version": "3.3.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:57:45.027Z",
+    "checked": "2026-12-29T20:57:45.027Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-somfy-rfxcom": {
     "applied": "2026-05-16",
     "verified": true,
+    "version": "2.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T20:57:14.868Z",
+    "checked": "2026-12-29T20:57:14.868Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-somfy-rts-shutters": {
@@ -10648,437 +10909,897 @@
   "homebridge-somfy-tahoma": {
     "applied": "2026-03-30",
     "verified": true,
+    "version": "1.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:58:34.702Z",
+    "checked": "2026-12-29T20:58:34.702Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-somfy-tahoma-screen": {
     "applied": "2024-03-26",
     "verified": true,
+    "version": "1.1.2",
+    "checks": 5,
+    "tested": "2026-12-29T20:57:23.957Z",
+    "checked": "2026-12-29T20:57:23.957Z",
     "open": [
-      "first-check"
+      "code-review",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-somneo": {
     "applied": "2021-04-30",
     "verified": true,
+    "version": "1.8.5",
+    "checks": 5,
+    "tested": "2026-12-29T20:58:47.150Z",
+    "checked": "2026-12-29T20:58:47.150Z",
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "homepage",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sonos": {
     "applied": "2020-03-18",
     "verified": true,
+    "version": "0.4.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:55:58.476Z",
+    "checked": "2026-12-29T20:55:58.476Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "bugs-url",
+      "code-review",
+      "extra-keywords",
+      "github-releases",
+      "homepage",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sonos-alert": {
     "applied": "2026-02-01",
     "verified": true,
+    "version": "1.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T20:58:43.869Z",
+    "checked": "2026-12-29T20:58:43.869Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homebridge-version",
+      "transport-keywords"
     ]
   },
   "homebridge-sonos-control": {
     "applied": "2025-09-01",
     "verified": true,
+    "version": "1.5.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:59:23.324Z",
+    "checked": "2026-12-29T20:59:23.324Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sonos-control-pro": {
     "applied": "2026-08-04",
     "verified": true,
+    "version": "3.8.0",
+    "checks": 5,
+    "tested": "2026-12-29T20:59:44.066Z",
+    "checked": "2026-12-29T20:59:44.066Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-sonos-multiroom": {
     "applied": "2020-04-07",
     "verified": true,
+    "version": "0.6.1",
+    "checks": 5,
+    "tested": "2026-12-29T21:00:31.858Z",
+    "checked": "2026-12-29T21:00:31.858Z",
     "open": [
-      "first-check"
+      "bugs-url",
+      "code-review",
+      "github-releases",
+      "homepage",
+      "name-setting",
+      "transport-keywords"
     ]
   },
   "homebridge-sonos-starter-track": {
     "applied": "2021-08-13",
     "verified": true,
+    "version": "1.0.19",
+    "checks": 5,
+    "tested": "2026-12-29T20:58:57.995Z",
+    "checked": "2026-12-29T20:58:57.995Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "issues-enabled",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sony-adcp": {
     "applied": "2026-07-12",
     "verified": true,
+    "version": "1.1.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:01:54.451Z",
+    "checked": "2026-12-29T21:01:54.451Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-sony-audio": {
     "applied": "2021-02-11",
     "verified": true,
+    "version": "2.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T21:00:40.674Z",
+    "checked": "2026-12-29T21:00:40.674Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "no-high-vulnerabilities",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sony-projectors": {
     "applied": "2026-09-28",
     "issue": 1240,
+    "version": "0.1.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:01:36.779Z",
+    "checked": "2026-12-29T21:01:36.779Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-high-vulnerabilities"
     ]
   },
   "homebridge-sp108e-platform": {
     "applied": "2021-06-10",
     "verified": true,
+    "version": "1.1.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:03:26.960Z",
+    "checked": "2026-12-29T21:03:26.960Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-spanet": {
     "applied": "2023-11-18",
     "verified": true,
+    "version": "2.1.2",
+    "checks": 5,
+    "tested": "2026-12-29T21:02:43.121Z",
+    "checked": "2026-12-29T21:02:43.121Z",
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "name-setting",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-spotify-speaker": {
     "applied": "2023-04-12",
     "verified": true,
+    "version": "1.3.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:02:50.945Z",
+    "checked": "2026-12-29T21:02:50.945Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "recent-version",
+      "schema-required-list",
+      "starts-with-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-spruce-irrigation": {
     "applied": "2023-04-11",
     "verified": true,
+    "version": "1.1.1",
+    "checks": 5,
+    "tested": "2026-12-29T21:03:02.047Z",
+    "checked": "2026-12-29T21:03:02.047Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "no-secrets-in-log",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-ssh-platform": {
     "applied": "2026-05-16",
     "verified": true,
+    "version": "0.1.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:03:39.664Z",
+    "checked": "2026-12-29T21:03:39.664Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-bundled-homebridge",
+      "no-high-vulnerabilities",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-stadler-form-noah": {
     "applied": "2026-12-19",
     "verified": true,
+    "version": "0.1.9",
+    "checks": 5,
+    "tested": "2026-12-29T21:03:56.847Z",
+    "checked": "2026-12-29T21:03:56.847Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-stagekit": {
     "applied": "2020-08-26",
     "verified": true,
+    "version": "1.2.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:04:22.498Z",
+    "checked": "2026-12-29T21:04:22.498Z",
+    "noAnswer": [
+      "alias-matches-code"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "loads",
+      "recent-version",
+      "schema-required-list",
+      "starts-with-settings",
+      "survives-network-failure",
+      "transport-keywords"
     ]
   },
   "homebridge-stagg-ekg-plus": {
     "applied": "2020-10-14",
     "verified": true,
+    "version": "1.1.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:04:55.009Z",
+    "checked": "2026-12-29T21:04:55.009Z",
     "open": [
-      "first-check"
+      "code-review",
+      "github-releases",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-stagg-ekg-pro": {
     "applied": "2026-10-28",
     "verified": true,
+    "version": "1.2.7",
+    "checks": 5,
+    "tested": "2026-12-29T21:05:35.509Z",
+    "checked": "2026-12-29T21:05:35.509Z",
     "open": [
-      "first-check"
+      "code-review",
+      "github-name"
     ]
   },
   "homebridge-star-projector": {
     "applied": "2021-06-16",
     "verified": true,
+    "version": "1.0.6",
+    "checks": 5,
+    "tested": "2026-12-29T21:04:00.644Z",
+    "checked": "2026-12-29T21:04:00.644Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homebridge-version",
+      "name-setting",
+      "recent-version",
+      "schema-valid",
+      "transport-keywords"
     ]
   },
   "homebridge-sternet-smart-lan": {
     "applied": "2024-12-29",
     "verified": true,
+    "version": "1.0.14",
+    "checks": 5,
+    "tested": "2026-12-29T21:06:25.945Z",
+    "checked": "2026-12-29T21:06:25.945Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-stormaudio-isp": {
     "applied": "2026-03-30",
     "verified": true,
+    "version": "1.0.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:10.228Z",
+    "checked": "2026-12-29T21:07:10.228Z",
     "open": [
-      "first-check"
+      "code-review",
+      "transport-keywords"
     ]
   },
   "homebridge-stream-sensors": {
     "applied": "2026-07-13",
     "verified": true,
+    "version": "1.1.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:12.614Z",
+    "checked": "2026-12-29T21:07:12.614Z",
     "open": [
-      "first-check"
+      "code-review",
+      "transport-keywords"
     ]
   },
   "homebridge-sunsa": {
     "applied": "2022-06-24",
     "verified": true,
+    "version": "1.1.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:16.972Z",
+    "checked": "2026-12-29T21:07:16.972Z",
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "homepage",
+      "name-setting",
+      "node-versions",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-sunsynk": {
     "applied": "2025-07-26",
     "verified": true,
+    "version": "1.2.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:02.877Z",
+    "checked": "2026-12-29T21:07:02.877Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-superfan": {
     "applied": "2026-11-21",
     "verified": true,
+    "version": "0.1.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:08:19.974Z",
+    "checked": "2026-12-29T21:08:19.974Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-swidget-erv": {
     "applied": "2026-11-29",
     "certified": "2026-12-29",
     "issue": 1406,
+    "version": "0.1.2",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:55.216Z",
+    "checked": "2026-12-29T21:07:55.216Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-swidget-fans": {
     "applied": "2026-03-21",
     "verified": true,
+    "version": "1.0.11",
+    "checks": 5,
+    "tested": "2026-12-29T21:08:12.977Z",
+    "checked": "2026-12-29T21:08:12.977Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-switch-button": {
     "applied": "2023-04-01",
     "verified": true,
+    "version": "1.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:06:20.766Z",
+    "checked": "2026-12-29T21:06:20.766Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-switchbot-bluetooth-platform": {
     "applied": "2022-07-06",
     "verified": true,
+    "version": "1.2.6",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:47.032Z",
+    "checked": "2026-12-29T21:07:47.032Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "recent-version",
+      "schema-valid",
+      "transport-keywords"
     ]
   },
   "homebridge-switchbot-for-mac": {
     "applied": "2020-07-30",
     "verified": true,
+    "version": "0.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T21:07:12.127Z",
+    "checked": "2026-12-29T21:07:12.127Z",
+    "noAnswer": [
+      "alias-matches-code",
+      "clean-shutdown",
+      "frees-port",
+      "loads",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "no-secrets-in-log",
+      "starts-with-settings",
+      "starts-without-settings",
+      "survives-network-failure",
+      "survives-wrong-settings",
+      "writes-in-storage"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "installs",
+      "npm-dependencies",
+      "platform-plugin",
+      "recent-version",
+      "transport-keywords"
     ]
   },
   "homebridge-switchbot-sensor-ble": {
     "applied": "2023-09-21",
     "verified": true,
+    "version": "1.4.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:08:14.972Z",
+    "checked": "2026-12-29T21:08:14.972Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-switcher-platform": {
     "applied": "2021-04-10",
     "verified": true,
+    "version": "4.7.2",
+    "checks": 5,
+    "tested": "2026-12-29T21:10:52.622Z",
+    "checked": "2026-12-29T21:10:52.622Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "no-dynamic-require",
+      "no-high-vulnerabilities",
+      "node-versions",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-synology-monitor": {
     "applied": "2026-11-08",
     "verified": true,
+    "version": "1.4.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:11:00.062Z",
+    "checked": "2026-12-29T21:11:00.062Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tadiran-ac": {
     "applied": "2021-02-26",
     "verified": true,
+    "version": "1.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T21:10:47.530Z",
+    "checked": "2026-12-29T21:10:47.530Z",
     "open": [
-      "first-check"
+      "code-review",
+      "name-setting",
+      "node-versions",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tado-x": {
     "applied": "2026-12-23",
     "verified": true,
+    "version": "0.20.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:12:01.371Z",
+    "checked": "2026-12-29T21:12:01.371Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tado-x-heating-override-switch": {
     "applied": "2026-12-11",
     "verified": true,
+    "version": "0.2.8",
+    "checks": 5,
+    "tested": "2026-12-29T21:11:14.377Z",
+    "checked": "2026-12-29T21:11:14.377Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tapo-alarm-buttons": {
     "applied": "2026-12-01",
     "verified": true,
+    "version": "1.0.9",
+    "checks": 5,
+    "tested": "2026-12-29T21:12:03.609Z",
+    "checked": "2026-12-29T21:12:03.609Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-high-vulnerabilities"
     ]
   },
   "homebridge-tapo-camera": {
     "applied": "2022-02-16",
     "verified": true,
+    "version": "2.9.12",
+    "checks": 5,
+    "tested": "2026-12-29T21:10:23.422Z",
+    "checked": "2026-12-29T21:10:23.422Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "schema-valid",
+      "transport-keywords"
     ]
   },
   "homebridge-tasmota": {
     "applied": "2023-12-03",
     "verified": true,
+    "version": "0.2.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:13:11.837Z",
+    "checked": "2026-12-29T21:13:11.837Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tasmota-control": {
     "applied": "2021-12-27",
     "verified": true,
+    "version": "1.9.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:12:23.636Z",
+    "checked": "2026-12-29T21:12:23.636Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-secrets-in-log",
+      "transport-keywords"
     ]
   },
   "homebridge-tasmota-zbbridge": {
     "applied": "2022-09-22",
     "verified": true,
+    "version": "2.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:12:51.776Z",
+    "checked": "2026-12-29T21:12:51.776Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "node-versions",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tcc": {
     "applied": "2023-12-03",
     "verified": true,
+    "version": "0.3.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:14:43.953Z",
+    "checked": "2026-12-29T21:14:43.953Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-secrets-in-log"
     ]
   },
   "homebridge-tcc-fan-plus": {
     "applied": "2026-12-06",
     "certified": "2026-12-29",
     "issue": 1425,
+    "version": "3.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:14:41.900Z",
+    "checked": "2026-12-29T21:14:41.900Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-television-universal-control": {
     "applied": "2020-11-10",
     "verified": true,
+    "version": "1.2.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:13:58.391Z",
+    "checked": "2026-12-29T21:13:58.391Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "recent-version",
+      "schema-required-list",
+      "starts-with-settings",
+      "transport-keywords"
     ]
   },
   "homebridge-teltocharge": {
     "applied": "2026-12-19",
     "verified": true,
+    "version": "0.3.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:15:16.344Z",
+    "checked": "2026-12-29T21:15:16.344Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-temperature-sensor-dht": {
     "applied": "2022-07-14",
     "verified": true,
+    "version": "1.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:12:51.651Z",
+    "checked": "2026-12-29T21:12:51.651Z",
+    "noAnswer": [
+      "starts-with-settings"
+    ],
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "platform-plugin",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tempo": {
     "applied": "2024-12-30",
     "verified": true,
+    "version": "1.2.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:16:11.386Z",
+    "checked": "2026-12-29T21:16:11.386Z",
     "open": [
-      "first-check"
+      "code-review",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tempstick": {
     "applied": "2024-09-22",
     "verified": true,
+    "version": "1.0.8",
+    "checks": 5,
+    "tested": "2026-12-29T21:15:42.977Z",
+    "checked": "2026-12-29T21:15:42.977Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-secrets-in-log"
     ]
   },
   "homebridge-tempurpedic": {
     "applied": "2026-08-04",
     "verified": true,
+    "version": "5.2.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:16:43.539Z",
+    "checked": "2026-12-29T21:16:43.539Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tesmart": {
     "applied": "2025-10-20",
     "verified": true,
+    "version": "1.13.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:17:23.868Z",
+    "checked": "2026-12-29T21:17:23.868Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "recent-version",
+      "transport-keywords"
     ]
   },
   "homebridge-tessie": {
     "applied": "2025-08-30",
     "verified": true,
+    "version": "0.4.6",
+    "checks": 5,
+    "tested": "2026-12-29T21:17:10.819Z",
+    "checked": "2026-12-29T21:17:10.819Z",
     "open": [
-      "first-check"
+      "code-review",
+      "github-version",
+      "no-secrets-in-log",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tesvor-matter": {
     "applied": "2026-07-13",
     "verified": true,
+    "version": "2.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T21:17:01.288Z",
+    "checked": "2026-12-29T21:17:01.288Z",
     "open": [
-      "first-check"
+      "code-review",
+      "transport-keywords"
     ]
   },
   "homebridge-tesy-heater-mqtt": {
     "applied": "2026-02-01",
     "verified": true,
+    "version": "1.0.7",
+    "checks": 5,
+    "tested": "2026-12-29T21:18:04.239Z",
+    "checked": "2026-12-29T21:18:04.239Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "homebridge-tesy-native": {
     "applied": "2026-10-22",
     "issue": 1295,
+    "version": "1.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T21:18:59.396Z",
+    "checked": "2026-12-29T21:18:59.396Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-texecom-connect": {
     "applied": "2020-11-23",
     "verified": true,
+    "version": "0.0.12",
+    "checks": 5,
+    "tested": "2026-12-29T21:19:29.651Z",
+    "checked": "2026-12-29T21:19:29.651Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-texecom-full": {
     "applied": "2025-07-26",
     "verified": true,
+    "version": "4.4.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:19:32.029Z",
+    "checked": "2026-12-29T21:19:32.029Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-high-vulnerabilities",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-thermobit": {
     "applied": "2021-11-01",
     "verified": true,
+    "version": "3.0.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:19:39.707Z",
+    "checked": "2026-12-29T21:19:39.707Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homebridge-version",
+      "homepage",
+      "node-versions",
+      "recent-version",
+      "transport-keywords"
     ]
   },
   "homebridge-thermoworks": {
     "applied": "2026-11-22",
     "verified": true,
+    "version": "1.0.5",
+    "checks": 5,
+    "tested": "2026-12-29T21:20:00.678Z",
+    "checked": "2026-12-29T21:20:00.678Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tibber-price": {
     "applied": "2022-12-05",
     "verified": true,
+    "version": "2.1.0",
+    "checks": 5,
+    "tested": "2026-12-29T21:21:19.023Z",
+    "checked": "2026-12-29T21:21:19.023Z",
     "open": [
-      "first-check"
+      "code-review",
+      "homepage",
+      "name-setting",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "homebridge-tibberswitch": {
