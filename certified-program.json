@@ -3864,8 +3864,12 @@
   "homebridge-neosmartblinds-revived": {
     "applied": "2026-12-29",
     "issue": 1527,
+    "version": "2.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T15:01:05.714Z",
+    "checked": "2026-12-29T15:01:05.714Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-neptun-smart": {
