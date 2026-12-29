@@ -5783,6 +5783,7 @@
   "homebridge-pagerduty": {
     "applied": "2026-10-25",
     "verified": true,
+    "issue": 1300,
     "open": [
       "first-check"
     ]
