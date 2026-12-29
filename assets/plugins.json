@@ -10206,7 +10206,7 @@
   "homebridge-windy-camera": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-windy-camera.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
