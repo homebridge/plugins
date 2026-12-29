@@ -3290,8 +3290,12 @@
   "homebridge-ha-virtual-devices": {
     "applied": "2026-08-06",
     "issue": 1161,
+    "version": "2.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T16:22:51.955Z",
+    "checked": "2026-12-29T16:22:51.955Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-haieracbridge-platform": {
