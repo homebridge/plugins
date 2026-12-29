@@ -9,9 +9,11 @@ const MAX_PAUSE_SECONDS = 8 * 60
  * Asks npm all questions, a few at a time. `questions` has the address of each one. `read` gets the answer and makes the
  * result of it. A question without an answer is left out.
  *
+ * `onMissing` hears about each one that npm does not have.
+ *
  * If npm wants fewer requests (HTTP 429), all requests wait as long as it says, and the refused ones are done again.
  */
-export async function askAll(questions, read, { accept = 'application/json', wait = sleep } = {}) {
+export async function askAll(questions, read, { accept = 'application/json', wait = sleep, onMissing } = {}) {
   const answers = {}
   const queue = Object.keys(questions)
   let paused = 0
@@ -34,6 +36,9 @@ export async function askAll(questions, read, { accept = 'application/json', wai
       }
       await pause
       return
+    }
+    if (res.status === 404) {
+      onMissing?.(key)
     }
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`)
@@ -67,7 +72,7 @@ export async function askAll(questions, read, { accept = 'application/json', wai
  * `pick` gets the `package.json` of the version, and the whole package. Without `full` they have no more than what an
  * install needs.
  */
-export function askNpm(names, pick, { full = false, wait } = {}) {
+export function askNpm(names, pick, { full = false, wait, onMissing } = {}) {
   return askAll(
     Object.fromEntries(names.map(name => [
       name,
@@ -76,6 +81,7 @@ export function askNpm(names, pick, { full = false, wait } = {}) {
     pkg => pick(pkg.versions[pkg['dist-tags'].latest], pkg),
     {
       wait,
+      onMissing,
       ...(!full && { accept: 'application/vnd.npm.install-v1+json' }),
     },
   )

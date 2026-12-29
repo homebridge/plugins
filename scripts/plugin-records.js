@@ -23,10 +23,11 @@
  *   codeRead     The newest version whose code was read, with nothing serious found
  *   codeProblem  The version where reading the code found a serious problem. It stays until a newer version was read
  *   hold         Why a person stopped the plugin
+ *   gone         Since when npm does not have it any more
  *   recheck      Since when it waits for a new test, as the team changed what it asks of this plugin
  *   noAnswer     Checks without an answer, whatever the reason
  *   open         What is not fine yet. **Empty means certified, and anything in it means not certified (yet).** Next to
- *                the names of the checks, it can have `first-check`, `code-review` and `on-hold`
+ *                the names of the checks, it can have `first-check`, `code-review`, `on-hold` and `not-on-npm`
  *
  * The workflows run it like this, and it can also be run by hand:
  *
@@ -55,6 +56,8 @@
  *       Lists the plugins to check now, as a JSON array.
  *       After a new check, raise the number in `src/plugin-checks/checks-number.json`. Then this lists all plugins again,
  *       until each one has a result with that number.
+ *   node scripts/plugin-records.js gone
+ *       Looks which plugins npm does not have any more, and which ones are there again.
  *   node scripts/plugin-records.js stars
  *       Reads the stars of all plugins in the program. Needs GITHUB_TOKEN.
  *   node scripts/plugin-records.js downloads
@@ -66,6 +69,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
 import { askNpm } from './ask-npm.js'
@@ -95,6 +99,7 @@ const ANYTIME = CHECKS_JSON.anytime
 const FIRST_CHECK = 'first-check'
 const CODE_REVIEW = 'code-review'
 const ON_HOLD = 'on-hold'
+const NOT_ON_NPM = 'not-on-npm'
 /** The Homebridge UI itself is not a normal plugin, so most checks do not fit it. */
 const HOMEBRIDGE_UI = 'homebridge-config-ui-x'
 /** What users see: a few lines, each with some of the checks. */
@@ -141,6 +146,7 @@ const FIELDS = [
   'codeRead',
   'codeProblem',
   'hold',
+  'gone',
   'recheck',
   'noAnswer',
   'open',
@@ -155,6 +161,7 @@ export function settle(entry, date = new Date().toISOString()) {
     FIRST_CHECK,
     CODE_REVIEW,
     ON_HOLD,
+    NOT_ON_NPM,
   ]
   const open = [
     ...(entry.tested
@@ -167,6 +174,9 @@ export function settle(entry, date = new Date().toISOString()) {
       : [FIRST_CHECK]),
     ...(entry.hold
       ? [ON_HOLD]
+      : []),
+    ...(entry.gone
+      ? [NOT_ON_NPM]
       : []),
   ]
   const all = {
@@ -217,7 +227,8 @@ export function recordReport(entry, report, { again = false } = {}) {
       change: null,
     }
   }
-  const { recheck, open = [], ...rest } = entry
+  // The checks installed it, so npm has it
+  const { recheck, open = [], ...rest } = without(entry, 'gone')
   const isAnswer = !!recheck && report.date > recheck
   const sameVersion = entry.version === report.version
   const isOnlyLook = sameVersion && !again && !isAnswer && numberOf(report) <= numberOf(entry)
@@ -316,7 +327,13 @@ export function describeList(entry) {
     return {}
   }
   return Object.fromEntries(CHECK_LIST.map(({ id, checks }) => {
-    const open = checks.filter(x => entry.open.includes(x))
+    // Nobody can install a plugin that is gone from npm
+    const open = [
+      ...checks,
+      ...(id === 'install'
+        ? [NOT_ON_NPM]
+        : []),
+    ].filter(x => entry.open.includes(x))
     return [
       id,
       open.some(x => isForAuthor(entry, x))
@@ -367,6 +384,24 @@ const PROGRAM_FILE = 'certified-program.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
 const DOWNLOADS_FILE = 'plugin-downloads.json'
+
+/** Saves which plugins npm does not have, and which ones it has. Without an answer, an entry stays as it is. */
+export function updateGone(program, missing, found, date = new Date().toISOString()) {
+  const changed = {
+    gone: missing.filter(x => !program[x].gone),
+    back: found.filter(x => program[x].gone),
+  }
+  for (const name of changed.gone) {
+    program[name] = settle({
+      ...program[name],
+      gone: day(date),
+    }, date)
+  }
+  for (const name of changed.back) {
+    program[name] = settle(without(program[name], 'gone'), date)
+  }
+  return changed
+}
 
 /** Every plugin of the program. A co-maintained plugin comes into it by itself. */
 export function readProgram() {
@@ -700,6 +735,32 @@ const commands = {
     return {
       plugins: choosePlugins(program, latest, Number(limit) || 100),
     }
+  },
+
+  async gone() {
+    const program = readProgram()
+    const look = async (names) => {
+      const missing = []
+      const found = await askNpm(names, () => true, {
+        onMissing: x => missing.push(x),
+      })
+      return {
+        missing,
+        found: Object.keys(found),
+      }
+    }
+    const first = await look(checkable(program))
+    // A wrong answer of npm must not make a shield orange
+    if (first.missing.length) {
+      await sleep(60_000)
+    }
+    const second = await look(first.missing)
+    const changed = updateGone(program, second.missing, [
+      ...first.found,
+      ...second.found,
+    ])
+    writeProgram(program)
+    return changed
   },
 
   async stars() {

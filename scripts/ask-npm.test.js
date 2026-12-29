@@ -38,6 +38,22 @@ describe('askNpm', () => {
     expect(fetch.mock.calls[0][0]).toBe('https://registry.npmjs.org/%40scope%2Fhomebridge-x')
   })
 
+  it('says which plugins npm does not have, and not which ones got no answer', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const status = { 'homebridge-1': 404, 'homebridge-2': 503 }[url.split('/').at(-1)]
+      return status
+        ? new Response('', { status })
+        : answer(url)
+    })
+    const missing = []
+    const found = await askNpm(names, x => x.version, {
+      wait,
+      onMissing: x => missing.push(x),
+    })
+    expect(missing).toEqual(['homebridge-1'])
+    expect(Object.keys(found)).toHaveLength(28)
+  })
+
   it('waits when npm wants fewer requests, and then asks again', async () => {
     let requests = 0
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {

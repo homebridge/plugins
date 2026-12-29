@@ -6,7 +6,7 @@ import process from 'node:process'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { acceptReport, CHECKS_NUMBER, choosePlugins, describeForUi, readReport, recordReport, settle } from './plugin-records.js'
+import { acceptReport, CHECKS_NUMBER, choosePlugins, describeForUi, readReport, recordReport, settle, updateGone } from './plugin-records.js'
 
 const PLUGIN = 'homebridge-example'
 
@@ -424,6 +424,47 @@ describe('what the Homebridge UI gets', () => {
 
   it('has nothing to say about a plugin that is not in the program', () => {
     expect(describeForUi(undefined)).toEqual({})
+  })
+})
+
+describe('a plugin that is gone from npm', () => {
+  const { entry } = recordReport(READ, makeReport())
+  const program = { [PLUGIN]: entry, 'homebridge-other': entry }
+  const gone = structuredClone(program)
+  const changed = updateGone(gone, [PLUGIN], ['homebridge-other'], '2027-01-02T10:00:00.000Z')
+
+  it('is not certified any more, and shows that it cannot be installed', () => {
+    expect(entry.open).toEqual([])
+    expect(changed).toEqual({
+      gone: [PLUGIN],
+      back: [],
+    })
+    expect(gone[PLUGIN]).toMatchObject({
+      gone: '2027-01-02',
+      open: ['not-on-npm'],
+    })
+    expect(describeForUi(gone[PLUGIN])).toMatchObject({
+      open: ['not-on-npm'],
+      list: { install: 'fix' },
+    })
+    expect(gone['homebridge-other']).toEqual(entry)
+  })
+
+  it('is no news the next day, and stays like that when npm gives no answer', () => {
+    const next = structuredClone(gone)
+    expect(updateGone(next, [PLUGIN], [])).toEqual({ gone: [], back: [] })
+    expect(updateGone(next, [], [])).toEqual({ gone: [], back: [] })
+    expect(next).toEqual(gone)
+  })
+
+  it('is certified again when it is back, or when the checks could install it', () => {
+    const back = structuredClone(gone)
+    expect(updateGone(back, [], [PLUGIN])).toEqual({
+      gone: [],
+      back: [PLUGIN],
+    })
+    expect(back).toEqual(program)
+    expect(recordReport(gone[PLUGIN], makeReport({ date: '2027-01-03T10:00:00.000Z' })).entry.open).toEqual([])
   })
 })
 

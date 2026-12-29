@@ -1,6 +1,7 @@
 name: Plugin Stars and Downloads
 
 # Saves the stars and the downloads of each plugin in the program. The Homebridge UI shows them, and can sort by them.
+# It also looks if npm still has each plugin.
 on:
   schedule:
     - cron: '10 5 * * *'
@@ -36,4 +37,11 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/downloads.json
         run: |
           scripts/save-records.sh 'chore: update the downloads of the plugins' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" downloads
+          jq -e .ok "$RESULT_FILE"
+      # A plugin that is gone from npm is not certified any more, until it is there again
+      - if: '!cancelled()'
+        env:
+          RESULT_FILE: ${{ runner.temp }}/gone.json
+        run: |
+          scripts/save-records.sh 'check: plugins that are gone from npm' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" gone
           jq -e .ok "$RESULT_FILE"
