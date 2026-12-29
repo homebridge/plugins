@@ -13074,6 +13074,23 @@
       ]
     }
   },
+  "homebridge-winpc-tv": {
+    "issue": 1328,
+    "checked": "2026-12-29T07:52:32.409Z",
+    "warnings": [],
+    "last": {
+      "version": "2.1.4",
+      "checks": 4,
+      "date": "2026-12-29T07:52:32.409Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "2.1.4",
+      "checks": 4,
+      "date": "2026-12-29T07:52:32.409Z"
+    }
+  },
   "homebridge-wisewell": {
     "issue": 1496,
     "checked": "2026-12-29T04:06:50.417Z",
