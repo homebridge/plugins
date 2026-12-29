@@ -5230,6 +5230,13 @@
       "first-check"
     ]
   },
+  "homebridge-mova-ultra": {
+    "applied": "2026-12-29",
+    "issue": 1532,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-mqtt-ceiling-fan-remote": {
     "applied": "2024-04-01",
     "verified": true,
