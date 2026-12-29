@@ -2639,6 +2639,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-connection-monitor": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-connectlife-ac": {
     "name": null,
     "hidden": false,

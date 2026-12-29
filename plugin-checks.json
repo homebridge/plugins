@@ -3268,6 +3268,23 @@
       "date": "2026-12-28T23:14:58.012Z"
     }
   },
+  "homebridge-connection-monitor": {
+    "issue": 1322,
+    "checked": "2026-12-29T00:23:59.754Z",
+    "warnings": [],
+    "last": {
+      "version": "2.0.8",
+      "checks": 1,
+      "date": "2026-12-29T00:23:59.754Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "2.0.8",
+      "checks": 1,
+      "date": "2026-12-29T00:23:59.754Z"
+    }
+  },
   "homebridge-connectlife-ac": {
     "checked": "2026-12-29T00:01:36.382Z",
     "warnings": [
