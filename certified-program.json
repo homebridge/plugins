@@ -7758,14 +7758,14 @@
   },
   "homebridge-myairthings": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1550,
     "version": "1.4.0",
     "checks": 5,
     "tested": "2026-12-29T23:12:29.876Z",
     "checked": "2026-12-29T23:12:29.876Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.0",
+    "open": []
   },
   "homebridge-myalarmcom": {
     "applied": "2026-12-29",
