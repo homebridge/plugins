@@ -289,6 +289,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:49:29.545Z"
   },
+  "homebridge-argo": {
+    "version": "1.7.2",
+    "by": "bwp91",
+    "date": "2026-12-29T11:49:53.344Z"
+  },
   "homebridge-automower": {
     "version": "2.0.2",
     "by": "bwp91",
