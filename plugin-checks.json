@@ -7862,6 +7862,25 @@
       ]
     }
   },
+  "homebridge-mqttthing-ex": {
+    "issue": 1145,
+    "forkOf": "homebridge-mqttthing",
+    "forkNote": "TypeScript rewrite with one shared MQTT connection per broker, a custom settings screen and fixes for long-standing bugs",
+    "checked": "2026-12-29T09:10:48.518Z",
+    "warnings": [],
+    "last": {
+      "version": "2.1.2",
+      "checks": 4,
+      "date": "2026-12-29T09:10:48.518Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "2.1.2",
+      "checks": 4,
+      "date": "2026-12-29T09:10:48.518Z"
+    }
+  },
   "homebridge-much-smarther": {
     "checked": "2026-12-29T04:09:53.200Z",
     "warnings": [],

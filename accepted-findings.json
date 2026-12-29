@@ -25,6 +25,24 @@
       "date": "2026-12-28T13:45:00.000Z"
     }
   ],
+  "homebridge-mqttthing-ex": [
+    {
+      "check": "no-dynamic-code",
+      "where": [
+        "dist/mqtt/wiring.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-29T09:13:50.438Z"
+    },
+    {
+      "check": "no-dynamic-require",
+      "where": [
+        "dist/codec/loader.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-29T09:13:50.438Z"
+    }
+  ],
   "homebridge-tuya-plus": [
     {
       "check": "fork-alias",

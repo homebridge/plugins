@@ -6139,6 +6139,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-mqttthing-ex": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-much-smarther": {
     "name": null,
     "hidden": false,
