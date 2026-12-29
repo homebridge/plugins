@@ -5385,14 +5385,14 @@
   },
   "homebridge-pyrisco": {
     "applied": "2026-12-09",
+    "certified": "2026-12-29",
     "issue": 1435,
     "version": "0.1.4",
     "checks": 5,
     "tested": "2026-12-29T16:22:49.105Z",
     "checked": "2026-12-29T16:22:49.105Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.4",
+    "open": []
   },
   "homebridge-qbittorrent-plugin": {
     "applied": "2026-08-16",
