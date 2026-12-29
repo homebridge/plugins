@@ -10048,6 +10048,23 @@
       ]
     }
   },
+  "homebridge-sensibo-easy": {
+    "issue": 1419,
+    "checked": "2026-12-29T00:20:02.880Z",
+    "warnings": [],
+    "last": {
+      "version": "1.3.0",
+      "checks": 1,
+      "date": "2026-12-29T00:20:02.880Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.3.0",
+      "checks": 1,
+      "date": "2026-12-29T00:20:02.880Z"
+    }
+  },
   "homebridge-sensit-tank-monitor": {
     "checked": "2026-12-28T23:16:19.098Z",
     "warnings": [
