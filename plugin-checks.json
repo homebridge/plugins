@@ -12828,6 +12828,23 @@
       ]
     }
   },
+  "homebridge-wisewell": {
+    "issue": 1496,
+    "checked": "2026-12-29T00:27:30.282Z",
+    "warnings": [],
+    "last": {
+      "version": "0.6.4",
+      "checks": 1,
+      "date": "2026-12-29T00:27:30.282Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.6.4",
+      "checks": 1,
+      "date": "2026-12-29T00:27:30.282Z"
+    }
+  },
   "homebridge-wiz-lan": {
     "checked": "2026-12-28T19:37:54.686Z",
     "warnings": [],
