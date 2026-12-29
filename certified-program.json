@@ -1518,8 +1518,12 @@
   "homebridge-adsb-radar": {
     "applied": "2026-12-28",
     "issue": 1497,
+    "version": "0.10.6",
+    "checks": 5,
+    "tested": "2026-12-29T16:22:55.975Z",
+    "checked": "2026-12-29T16:22:55.975Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-adt-pulse": {
