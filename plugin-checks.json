@@ -14222,6 +14222,25 @@
     },
     "recheck": "2026-12-29T09:37:48.596Z"
   },
+  "homebridge-yamaha-avr-2": {
+    "issue": 1501,
+    "forkOf": "homebridge-yamaha-avr",
+    "forkNote": "Modernized Homebridge v2+",
+    "checked": "2026-12-29T10:09:38.116Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.2",
+      "checks": 4,
+      "date": "2026-12-29T10:09:38.116Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.2",
+      "checks": 4,
+      "date": "2026-12-29T10:09:38.116Z"
+    }
+  },
   "homebridge-yamaha-receiver": {
     "checked": "2026-12-29T05:11:18.957Z",
     "warnings": [
