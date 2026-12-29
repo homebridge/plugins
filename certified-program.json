@@ -8947,6 +8947,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-philips-airctrl": {
+    "applied": "2026-12-29",
+    "issue": 1558,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-philips-airplus-cloud": {
     "applied": "2026-10-18",
     "verified": true,
