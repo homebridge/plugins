@@ -349,6 +349,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:13:45.558Z"
   },
+  "homebridge-bosch-nefit-easy": {
+    "version": "2.4.2",
+    "by": "bwp91",
+    "date": "2026-12-29T12:13:54.977Z"
+  },
   "homebridge-carrier-infinity": {
     "version": "1.7.1",
     "by": "bwp91",
