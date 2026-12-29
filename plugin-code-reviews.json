@@ -249,6 +249,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:13:25.179Z"
   },
+  "@string-bean/homebridge-drayton-wiser": {
+    "version": "0.5.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:41.352Z"
+  },
   "@toharush/homebridge-redalert": {
     "version": "2.2.0",
     "by": "bwp91",
