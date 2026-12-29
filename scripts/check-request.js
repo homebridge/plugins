@@ -306,10 +306,10 @@ async function postResult(github, issue, report, text, options) {
       ],
     })
   }
-  if (asks || toFix) {
+  if (asks || (change && isSaved)) {
     // The request of a plugin that was certified before is closed. Open it, as something still has to be done
     await github.rest.issues.update({ ...issue, state: 'open' })
-  } else if (!change && isSaved) {
+  } else if (!change) {
     await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' })
   }
 }

@@ -585,7 +585,8 @@ describe('showing the result', () => {
       ],
     }))
     expect(x.said()).toContain('Fix the points under "Must be fixed". A certified plugin has none of these.')
-    expect(x.calls.some(([name]) => name === 'state')).toBe(false)
+    // The request can be closed, when the plugin was certified before
+    expect(x.calls).toContainEqual(['state', 'open'])
   })
 
   it('says that a person looks at a new plugin, and not that it is certified', () => {
@@ -654,13 +655,13 @@ describe('showing the result', () => {
       expect(x.calls.some(([name, state]) => name === 'state' && state === 'closed')).toBe(closed)
     })
 
-    it('leaves a request closed that was closed during the checks', async () => {
     it('keeps `pending` when a result was not saved, so the team sees it', async () => {
       const x = await show(CERTIFIED, false)
       expect(x.said()).toContain('could not be saved')
       expect(x.calls.filter(([name]) => name !== 'comment')).toEqual([])
     })
 
+    it('leaves a request closed that was closed during the checks', async () => {
       const x = await show(undefined)
       expect(x.calls).toEqual([
         ['remove', 'pending'],
