@@ -3658,8 +3658,12 @@
   "homebridge-morento-purifier": {
     "applied": "2026-12-29",
     "issue": 1526,
+    "version": "1.3.2",
+    "checks": 5,
+    "tested": "2026-12-29T15:01:17.098Z",
+    "checked": "2026-12-29T15:01:17.098Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-mova": {
