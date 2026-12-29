@@ -119,14 +119,14 @@
   },
   "@bcourbage/homebridge-ambient-weather-sensors": {
     "applied": "2026-05-31",
+    "certified": "2026-12-29",
     "issue": 1063,
     "version": "2.1.0",
     "checks": 5,
     "tested": "2026-12-29T21:35:40.420Z",
     "checked": "2026-12-29T21:35:40.420Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.1.0",
+    "open": []
   },
   "@blckdvc/homebridge-diagral-eone": {
     "applied": "2026-12-19",
