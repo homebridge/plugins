@@ -3237,9 +3237,8 @@
     "checks": 5,
     "tested": "2026-12-29T16:58:10.890Z",
     "checked": "2026-12-29T16:58:10.890Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.0.8",
+    "open": []
   },
   "homebridge-connectlife-ac": {
     "applied": "2026-01-01",
@@ -3310,9 +3309,8 @@
     "checks": 5,
     "tested": "2026-12-29T16:58:58.326Z",
     "checked": "2026-12-29T16:58:58.326Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.6.0",
+    "open": []
   },
   "homebridge-cozylife-light": {
     "applied": "2026-10-24",
