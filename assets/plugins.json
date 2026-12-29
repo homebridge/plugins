@@ -5590,7 +5590,7 @@
   "homebridge-loop-sensor": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-loop-sensor.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
