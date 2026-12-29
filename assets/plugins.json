@@ -6154,7 +6154,7 @@
   "homebridge-mqttthing-ex": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-mqttthing-ex.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
