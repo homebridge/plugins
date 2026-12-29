@@ -38,7 +38,7 @@
   "@2qt2bestr8/homebridge-smart-sensors": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-smart-sensors.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,

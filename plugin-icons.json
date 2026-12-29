@@ -2,6 +2,7 @@
   "@0x5e/homebridge-tuya-platform": "icons/homebridge-tuya-platform.png",
   "@2qt2bestr8/homebridge-awtrix-ng": "icons/homebridge-awtrix-ng.png",
   "@2qt2bestr8/homebridge-fritz-platform": "icons/homebridge-fritz-platform.png",
+  "@2qt2bestr8/homebridge-smart-sensors": "icons/homebridge-smart-sensors.png",
   "@2qt2bestr8/homebridge-tuya-auto": "icons/homebridge-tuya-auto.png",
   "@350d/homebridge-http-lock": "icons/homebridge-http-lock.png",
   "@350d/homebridge-seam": "icons/homebridge-seam.png",
