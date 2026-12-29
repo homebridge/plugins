@@ -254,6 +254,11 @@
     "by": "bwp91",
     "date": "2026-12-28T23:51:46.566Z"
   },
+  "@ubreu/homebridge-helios-kwl": {
+    "version": "0.3.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:22.379Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
