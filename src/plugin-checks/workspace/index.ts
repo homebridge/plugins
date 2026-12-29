@@ -335,11 +335,11 @@ export class CheckHomebridgePlugin {
   }
 
   /**
-   * The plugin needs something that the computer with these checks does not have, so a person has to look.
+   * The plugin needs something that the computer with these checks does not have. This does not stop the plugin.
    */
   private cannotRunHere(message: string, reason: string, explanation: string): void {
     this.failed.push(message)
-    this.note('runs-here', 'problem', `${explanation} So the plugin was not started, and a person has to look at it`, [reason])
+    this.note('runs-here', 'problem', `${explanation} So the plugin was not started. We look at this part when we read the code`, [reason])
   }
 
   /** What the report uses. The other lists are only for the log. */
@@ -1469,12 +1469,10 @@ export class CheckHomebridgePlugin {
       const moderate = vulnerabilities.moderate || 0
       const low = vulnerabilities.low || 0
 
-      // Only fail for critical vulnerabilities
       if (critical > 0) {
         this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
       }
 
-      // Users see a warning about these
       if (high > 0) {
         this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
       } else {
@@ -1503,12 +1501,10 @@ export class CheckHomebridgePlugin {
             const moderate = vulnerabilities.moderate || 0
             const low = vulnerabilities.low || 0
 
-            // Only fail for critical vulnerabilities
             if (critical > 0) {
               this.fail('no-critical-vulnerabilities', `Security: found ${critical} critical vulnerabilities in dependencies`)
             }
 
-            // Users see a warning about these
             if (high > 0) {
               this.review('no-high-vulnerabilities', `Security: found ${high} high-severity vulnerabilities in dependencies`)
             } else {

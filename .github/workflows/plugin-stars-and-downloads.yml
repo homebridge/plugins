@@ -1,6 +1,6 @@
 name: Plugin Stars and Downloads
 
-# Saves the stars and the downloads of each plugin on the list. The Homebridge UI shows them, and can sort by them.
+# Saves the stars and the downloads of each plugin in the program. The Homebridge UI shows them, and can sort by them.
 on:
   schedule:
     - cron: '10 5 * * *'

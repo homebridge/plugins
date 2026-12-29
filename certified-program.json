@@ -1,0 +1,6408 @@
+{
+  "@0x5e/homebridge-tuya-platform": {
+    "applied": "2022-10-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@2qt2bestr8/homebridge-awtrix-ng": {
+    "applied": "2026-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@2qt2bestr8/homebridge-fritz-platform": {
+    "applied": "2026-12-16",
+    "certified": "2026-12-29",
+    "issue": 1458,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@2qt2bestr8/homebridge-smart-sensors": {
+    "applied": "2026-12-29",
+    "issue": 1522,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@2qt2bestr8/homebridge-tuya-auto": {
+    "applied": "2026-12-19",
+    "certified": "2026-12-29",
+    "issue": 1468,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@350d/homebridge-http-lock": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@350d/homebridge-seam": {
+    "applied": "2025-10-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@atdr/homebridge-philipsair-platform": {
+    "applied": "2026-10-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@balansse/homebridge-vivint": {
+    "applied": "2020-09-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@bcourbage/homebridge-ambient-weather-sensors": {
+    "applied": "2026-05-31",
+    "issue": 1063,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@blckdvc/homebridge-diagral-eone": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@blckdvc/homebridge-tahoma": {
+    "applied": "2026-12-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@boozilla/homebridge-shome": {
+    "applied": "2025-10-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@busse/homebridge-pluggit": {
+    "applied": "2022-09-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@cbrunnkvist/homebridge-tuya-ir": {
+    "applied": "2026-09-03",
+    "issue": 1209,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@cecnic1989/homebridge-frigidaire-dehumidifier": {
+    "applied": "2026-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@chazepps/homebridge-hejhome": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@cteq3132/homebridge-heatzy-pilote-as-thermostat": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@danielgindi/homebridge-bcp-charger": {
+    "applied": "2022-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@dppeak/homebridge-sleepiq": {
+    "applied": "2026-03-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@dr_chai/homebridge-airthings": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@dylannlaw/homebridge-daikin-air-purifier": {
+    "applied": "2026-11-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@elshaer/homebridge-hdl-buspro-enhanced": {
+    "applied": "2025-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@flipped-energy/homebridge-flipped-energy": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@george.talusan/homebridge-eufy-robovac": {
+    "applied": "2025-10-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@hansfriedrich/homebridge-feller-wiser": {
+    "applied": "2022-10-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@hernas/homebridge-panasonic-heat-pump": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@hernas/homebridge-salus-sq610": {
+    "applied": "2023-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-air": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-aladdin-connect": {
+    "applied": "2025-02-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-august": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-camera-ffmpeg": {
+    "applied": "2025-01-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-cloudflared-tunnel": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-controlmyspa": {
+    "applied": "2026-07-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-ecoplugs": {
+    "applied": "2026-03-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-ecovacs": {
+    "applied": "2025-07-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-eufy": {
+    "applied": "2026-11-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-eufy-security": {
+    "applied": "2026-02-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-ewelink": {
+    "applied": "2024-10-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-govee": {
+    "applied": "2024-10-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-hdhomerun": {
+    "applied": "2026-11-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-homepod-radio": {
+    "applied": "2026-03-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-lutron": {
+    "applied": "2026-05-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-matter": {
+    "applied": "2025-10-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-meater": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-meross": {
+    "applied": "2024-10-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-noip": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "issue": 1491,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-openeo": {
+    "applied": "2026-11-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-printer": {
+    "applied": "2026-11-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-pura": {
+    "applied": "2026-02-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-rainbird": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-resideo": {
+    "applied": "2024-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-roomba": {
+    "applied": "2025-01-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-sharkiq": {
+    "applied": "2025-07-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-shelly-energy": {
+    "applied": "2026-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-smarthq": {
+    "applied": "2024-11-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-tado": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-tuya": {
+    "applied": "2025-09-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-tuya-web": {
+    "applied": "2026-07-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-unifi-smartpower": {
+    "applied": "2026-03-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-updater": {
+    "applied": "2026-05-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-virtual-accessories": {
+    "applied": "2024-12-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-wattbox": {
+    "applied": "2025-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@homebridge-plugins/homebridge-wemo": {
+    "applied": "2025-03-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@jackietreeh0rn/homebridge-blink-security": {
+    "applied": "2026-03-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@jackietreeh0rn/homebridge-smartrent": {
+    "applied": "2025-08-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@jay-d-tyler/homebridge-somfy-protect": {
+    "applied": "2026-02-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@jay-d-tyler/homebridge-somfy-protect-automate": {
+    "applied": "2026-02-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@jerome71/homebridge-heatzy-platform": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@linanw/homebridge-mijia-remote-camera": {
+    "applied": "2026-10-24",
+    "issue": 1296,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@mdjhnson/homebridge-yoto": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@mikezucker/homebridge-kohler-generator": {
+    "applied": "2026-03-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@ncovercash/homebridge-wled-presets": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@o-lukas/homebridge-smartthings-tv": {
+    "applied": "2023-02-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@oblongmedulla/homebridge-pawport": {
+    "applied": "2026-07-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@omarshahine/homebridge-alarm-dot-com": {
+    "applied": "2026-09-01",
+    "issue": 1201,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@omarshahine/homebridge-eight-sleep": {
+    "applied": "2026-09-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@orenasher/homebridge-denon-soundmode": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1329,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@pellebot/homebridge-fritz-platform-hb2": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@pietrolubini/homebridge-ecoflow": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@prasad-edlabadkar/homebridge-wiser": {
+    "applied": "2026-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@prasad.edlabadkar/homebridge-smarteefi": {
+    "applied": "2026-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@prs.io/homebridge-smartthings-webhook": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@pst-on-npm/homebridge-enocean": {
+    "applied": "2025-04-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@puchupala/homebridge-nature-remo-multi-toggle-light": {
+    "applied": "2021-06-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@qandnotu/homebridge-molekule": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@qandnotu/homebridge-pura": {
+    "applied": "2026-02-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@rjames86/homebridge-opensprinkler": {
+    "applied": "2026-10-11",
+    "issue": 1265,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@rsauget/homebridge-flexom": {
+    "applied": "2022-01-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@rygine/homebridge-omnilogic-local": {
+    "applied": "2026-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@sealad886/homebridge-blink-cameras-new-api": {
+    "applied": "2026-11-17",
+    "issue": 1374,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@smarterhomeapp/homebridge-vantage": {
+    "applied": "2026-02-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@snapeos/homebridge-centurion-garage-door": {
+    "applied": "2026-08-11",
+    "issue": 1167,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@string-bean/homebridge-drayton-wiser": {
+    "applied": "2020-08-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@switchbot/homebridge-switchbot": {
+    "applied": "2021-10-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@toharush/homebridge-redalert": {
+    "applied": "2026-03-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@tplnet/homebridge-heos-multiroom-audio": {
+    "applied": "2026-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@tplnet/homebridge-tahoma": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@ubreu/homebridge-helios-kwl": {
+    "applied": "2024-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@ubreu/homebridge-ibricks": {
+    "applied": "2024-03-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@vandubois/homebridge-virtual-switch": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@viguza/homebridge-ezviz": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "@xenuiswatching/homebridge-hubspace": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-3em-energy-meter": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-433-arduino": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-abode-lights": {
+    "applied": "2022-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ac-freedom": {
+    "applied": "2026-03-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-acinfinity-sauna": {
+    "applied": "2026-10-08",
+    "issue": 1261,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-actron-neo": {
+    "applied": "2023-09-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-actron-que": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-actronair-neo": {
+    "applied": "2026-12-29",
+    "issue": 1523,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-adb": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-adguardhome": {
+    "applied": "2022-10-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-adhanpod": {
+    "applied": "2026-09-02",
+    "issue": 1207,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-adsb-radar": {
+    "applied": "2026-12-28",
+    "issue": 1497,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-adt-pulse": {
+    "applied": "2020-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-advanced-timer": {
+    "applied": "2021-01-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-advantageair": {
+    "applied": "2026-12-23",
+    "issue": 1478,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aeg-robot-matter": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-agent-atv": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-agile-octopus-rates": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ahoy-dtu": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aiper": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aiper-surfer2": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-air-q": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airconditioner-mitsubishi-au-nz": {
+    "applied": "2021-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airfi": {
+    "applied": "2025-10-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airmega-iocare": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airport-express-connected": {
+    "applied": "2023-08-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airthings": {
+    "applied": "2021-11-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airtouch2plus": {
+    "applied": "2026-08-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airtouch5-platform": {
+    "applied": "2023-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-airzone-cloud": {
+    "applied": "2021-02-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ajax-sia": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alexa": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alexa-player": {
+    "applied": "2020-12-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alexa-smarthome": {
+    "applied": "2023-08-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alexa-sync": {
+    "applied": "2026-04-26",
+    "issue": 1017,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alorair-lite": {
+    "applied": "2026-11-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-alphaess": {
+    "applied": "2024-04-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-amazondash-mac": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ambiback": {
+    "applied": "2021-12-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ambient-realtime": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ambient-weather-sensors": {
+    "applied": "2023-12-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-androidtv": {
+    "applied": "2022-01-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-anthemreceiver": {
+    "applied": "2021-12-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-anthemreceiver-plus": {
+    "applied": "2026-09-12",
+    "certified": "2026-12-29",
+    "issue": 1220,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aosmith-icomm": {
+    "applied": "2026-08-26",
+    "issue": 1191,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-apc-back-ups-hs500": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-appletv-enhanced": {
+    "applied": "2023-12-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-appliance-monitor": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aqara-ir-controller": {
+    "applied": "2025-04-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aqicn": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aqua-temp-connect": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-arctic-spas": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-arduino-esp-platform": {
+    "applied": "2026-03-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-argo": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aristonaquawh": {
+    "applied": "2026-11-13",
+    "issue": 1364,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aromadd-bluetooth": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-atlas": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-atomberg-fan": {
+    "applied": "2024-05-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-automower": {
+    "applied": "2020-04-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-automower-platform": {
+    "applied": "2022-06-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aux-cloud": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-avpro-edge-matrix": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-awair-local": {
+    "applied": "2026-07-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-awair2": {
+    "applied": "2020-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-awattar": {
+    "applied": "2026-12-07",
+    "issue": 1430,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-away-mode": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-aws-iot": {
+    "applied": "2022-12-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-balboa-spa": {
+    "applied": "2020-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bambu-lab": {
+    "applied": "2026-03-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-beautyrest-local": {
+    "applied": "2026-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bed-control": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-beoplay": {
+    "applied": "2021-01-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bewave-mqtt": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bgh-smartcontrol": {
+    "applied": "2026-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bigassfans-2": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-biocat": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blaq": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blauberg-vento": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ble-thermobeacon": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blinds": {
+    "applied": "2020-04-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blinds-cmd": {
+    "applied": "2020-05-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blink-for-home-new": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-blueair-purifier": {
+    "applied": "2024-05-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bluos": {
+    "applied": "2026-08-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bocco-notification": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bold": {
+    "applied": "2021-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bold-ble": {
+    "applied": "2023-04-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bond": {
+    "applied": "2020-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bondbridge": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bosch-nefit-easy": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-boschcontrolpanel_bgseries": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bravia": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bravia-enhanced": {
+    "applied": "2026-03-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-brewer": {
+    "applied": "2021-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-brilliant-local": {
+    "applied": "2026-12-08",
+    "certified": "2026-12-29",
+    "issue": 1431,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-brink-flair": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-broadlink-hub": {
+    "applied": "2026-12-15",
+    "issue": 1450,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-broadlink-rm-valve": {
+    "applied": "2026-11-25",
+    "issue": 1396,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-brother-printer": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-browsercam": {
+    "applied": "2022-03-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-bthome": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-caddx-interlogix": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-calendar-scheduler": {
+    "applied": "2022-07-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-calendar-state": {
+    "applied": "2026-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-camera-ffmpeg": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-camera-ui": {
+    "applied": "2020-10-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-carrier-infinity": {
+    "applied": "2021-06-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-centri-mypropane": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-centsys": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cgd-garage-door": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-chargecore": {
+    "applied": "2026-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-christie-projector": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-clearlight-sauna": {
+    "applied": "2026-05-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cmdswitch3": {
+    "applied": "2026-10-22",
+    "certified": "2026-12-29",
+    "issue": 1287,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-comed-hourlypricing": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-comelit-doorbell": {
+    "applied": "2026-11-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-comelit-platform": {
+    "applied": "2020-09-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-comelit-sb-platform": {
+    "applied": "2020-08-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-comelit-vedo-platform": {
+    "applied": "2020-08-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-concert": {
+    "applied": "2026-08-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-config-ui-x": {
+    "applied": "2021-02-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-connection-monitor": {
+    "applied": "2026-11-03",
+    "certified": "2026-12-29",
+    "issue": 1322,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-connectlife-ac": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-connectlife-aircon": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cool-automation": {
+    "applied": "2023-12-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-coviva-hager": {
+    "applied": "2020-12-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-coway-iocare": {
+    "applied": "2026-10-03",
+    "certified": "2026-12-29",
+    "issue": 1250,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cozylife-light": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-crestron-home": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cron-scheduler": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cuby": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cuby-helios": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-cync-app": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daelim-smarthome": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dafang-mqtt-republish": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-alarm": {
+    "applied": "2024-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-alerts": {
+    "applied": "2020-10-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-camera-ultimate": {
+    "applied": "2026-04-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-gate-release": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-ultimate": {
+    "applied": "2026-02-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dahua-vto": {
+    "applied": "2026-07-19",
+    "issue": 1134,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-cloud": {
+    "applied": "2023-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-local": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-local-platform": {
+    "applied": "2024-03-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-one-hybrid": {
+    "applied": "2026-12-23",
+    "issue": 1476,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-oneplus": {
+    "applied": "2022-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-smart-ac": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikin-tempsensor-nocloud": {
+    "applied": "2021-01-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-daikon-plus": {
+    "applied": "2026-07-04",
+    "issue": 1110,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-davis-2": {
+    "applied": "2026-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-decaid": {
+    "applied": "2026-09-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-decent": {
+    "applied": "2026-12-28",
+    "certified": "2026-12-29",
+    "issue": 1494,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-deconz": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-deebotecovacs": {
+    "applied": "2020-09-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-delay-countdown-switch": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-delay-switch": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-delonghi-coffeelink": {
+    "applied": "2026-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-delonghi-comfort": {
+    "applied": "2025-09-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-denon-heos": {
+    "applied": "2020-04-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-denon-tv": {
+    "applied": "2020-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-device-alive": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-deye": {
+    "applied": "2022-03-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dibby-wemo": {
+    "applied": "2026-04-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-diffuser-spray": {
+    "applied": "2026-12-28",
+    "certified": "2026-12-29",
+    "issue": 1495,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-digitalstrom-plugin": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dolphin": {
+    "applied": "2023-12-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-doorbell-telegram-photo": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-doorbird": {
+    "applied": "2020-08-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dreambox": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dreame-mf10": {
+    "applied": "2026-12-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dreamscreen-rm": {
+    "applied": "2021-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dreo": {
+    "applied": "2023-04-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dummy": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dune-hd": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dynamicapi": {
+    "applied": "2021-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dyson-bp01": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dyson-pure-cool": {
+    "applied": "2020-04-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dyson-solarcycle-morph": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-dyson-vis-nav": {
+    "applied": "2026-09-17",
+    "issue": 1229,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-e-note-ion": {
+    "applied": "2026-12-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-easee": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-easy-mqtt": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ecobee-security": {
+    "applied": "2026-10-15",
+    "issue": 1273,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ecobee-status": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ecoflow-river-3-plus": {
+    "applied": "2026-11-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ecoforest-thermostat": {
+    "applied": "2023-12-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-econet-rheem": {
+    "applied": "2025-04-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ecowitt-weather-sensors": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-edomoticz": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-edp-ready-integration": {
+    "applied": "2026-11-13",
+    "issue": 1365,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eg4": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-egreat-androidtv": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-electra-smart-v2": {
+    "applied": "2026-02-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-electricitymaps": {
+    "applied": "2024-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-electrolux-live": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eliot-smart-control": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-elkm1": {
+    "applied": "2021-03-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eltako-minisafe2": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-emerald-hws": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-emporia": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-enbrighten": {
+    "applied": "2026-12-09",
+    "certified": "2026-12-29",
+    "issue": 1436,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-enphase-envoy": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-enviroindoor": {
+    "applied": "2023-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-enviroplus": {
+    "applied": "2021-06-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-envirourban": {
+    "applied": "2023-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-envisalink": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-envisalink-ademco": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-envisalink-uno": {
+    "applied": "2026-12-22",
+    "issue": 1473,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eosstb": {
+    "applied": "2021-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-esphome-haier-ac": {
+    "applied": "2025-09-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eufy-security": {
+    "applied": "2021-08-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-eveatmo": {
+    "applied": "2026-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-evohome": {
+    "applied": "2020-05-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ewelink-reach": {
+    "applied": "2026-12-08",
+    "issue": 1432,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-exivo": {
+    "applied": "2021-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-faber-range-hood": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fake-homekey": {
+    "applied": "2026-11-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fhem": {
+    "applied": "2021-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fhemgate": {
+    "applied": "2026-12-17",
+    "certified": "2026-12-29",
+    "issue": 1459,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fibaro-hc3": {
+    "applied": "2020-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fibaro-home-center": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-flair": {
+    "applied": "2021-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-flobymoen": {
+    "applied": "2021-11-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-flologic": {
+    "applied": "2026-12-27",
+    "issue": 1488,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-flume": {
+    "applied": "2021-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fordpass": {
+    "applied": "2020-08-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-foscam-controls": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fp2": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-freeathome-local-api": {
+    "applied": "2022-06-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-freebox-player-delta-hb2": {
+    "applied": "2026-09-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-freebox-player-pop": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fronius-ohmpilot": {
+    "applied": "2026-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ftp-motion": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-fujitsu-airstage": {
+    "applied": "2024-07-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-futurehome": {
+    "applied": "2024-02-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-garagedooropenercloud": {
+    "applied": "2026-04-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-generac": {
+    "applied": "2026-09-25",
+    "certified": "2026-12-29",
+    "issue": 1238,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-genie-aladdin-connect": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-geniodesk": {
+    "applied": "2026-12-11",
+    "issue": 1441,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-giv-iog-local": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-glances": {
+    "applied": "2020-11-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-godox-tl": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gogogate2": {
+    "applied": "2020-04-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-goodwe-es": {
+    "applied": "2026-11-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-google-nest-sdm": {
+    "applied": "2021-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gouly": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-govee-direct": {
+    "applied": "2026-12-01",
+    "certified": "2026-12-29",
+    "issue": 1416,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-govee-scene-extractor": {
+    "applied": "2026-09-28",
+    "certified": "2026-12-29",
+    "issue": 1242,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gpio-doorbell": {
+    "applied": "2021-11-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gpio-electric-rim-lock": {
+    "applied": "2026-03-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gpio-rgb-ledstrip": {
+    "applied": "2020-12-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gpio-rgbw-ledstrip": {
+    "applied": "2020-08-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gree-ac": {
+    "applied": "2023-10-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gree-hvac": {
+    "applied": "2026-08-25",
+    "issue": 1190,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-green-mountain-grills": {
+    "applied": "2023-04-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-grizzl-e": {
+    "applied": "2026-08-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-grohe-sense": {
+    "applied": "2020-08-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gruenbeck-softliq": {
+    "applied": "2026-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-grumptech-timetriggers": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-gsh": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ha-virtual-devices": {
+    "applied": "2026-08-06",
+    "issue": 1161,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-haieracbridge-platform": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hap-homematic": {
+    "applied": "2026-11-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-harmony": {
+    "applied": "2020-03-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-harmony-home-control": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-harvest-pod": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-harvia-sauna": {
+    "applied": "2026-08-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hatch-baby-rest": {
+    "applied": "2021-08-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hatch-control": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-28",
+    "issue": 1335,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-health-monitor": {
+    "applied": "2026-12-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-heurespleines-heurescreuses": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hikconnect": {
+    "applied": "2023-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hikvision-ultimate": {
+    "applied": "2026-02-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hilo": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hilo-challenge": {
+    "applied": "2026-08-24",
+    "certified": "2026-12-29",
+    "issue": 1181,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hive-thermostat": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-holiday-switch": {
+    "applied": "2026-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homeassistant-garagedoor": {
+    "applied": "2026-04-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homeassistant-things": {
+    "applied": "2026-04-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homeconnect": {
+    "applied": "2020-05-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homekit-control": {
+    "applied": "2022-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homepod-israel-hebrew": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homepod-mini-music-sensor": {
+    "applied": "2026-02-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homewizard-energy-socket": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homewizard-power-consumption": {
+    "applied": "2024-03-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homeworks": {
+    "applied": "2020-10-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-homiris": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-honeywell-totalconnect": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hsd": {
+    "applied": "2024-05-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-advanced-accessory-zyao": {
+    "applied": "2026-10-14",
+    "issue": 1269,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-advanced-platform": {
+    "applied": "2026-10-13",
+    "issue": 1266,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-curtain": {
+    "applied": "2020-10-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-garage-doors": {
+    "applied": "2022-06-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-json-thermometer": {
+    "applied": "2023-09-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-leak-sensor": {
+    "applied": "2023-07-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-http-sensors-switches": {
+    "applied": "2024-09-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hubitat-tonesto7": {
+    "applied": "2020-10-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hubspace-platform": {
+    "applied": "2026-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hue": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hue-daylight-sync": {
+    "applied": "2024-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hue-motion-restore": {
+    "applied": "2026-10-03",
+    "certified": "2026-12-28",
+    "issue": 1254,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hunter-hydrawise": {
+    "applied": "2024-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hydrawise": {
+    "applied": "2026-06-09",
+    "issue": 1083,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hyperion-jub": {
+    "applied": "2023-11-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hyundai-bluelink": {
+    "applied": "2021-02-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-hyundai-ht": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-iaqualink": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-iaqualink-matter": {
+    "applied": "2026-08-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-icloud-smtp": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ies-heatpump": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-infinitude-v2": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-inpost-air": {
+    "applied": "2026-10-20",
+    "issue": 1283,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-insnrg-pool": {
+    "applied": "2026-08-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intelliclima": {
+    "applied": "2023-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-inteo-somfy-blinds": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intercom": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intercom-automation-hat": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intesis-accloud": {
+    "applied": "2026-08-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intratone": {
+    "applied": "2026-11-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-intuis-energy": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-iotas-v2": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ir-patio-heater": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-irobot-v2": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-itho-daalderop-hue": {
+    "applied": "2026-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-itwinkle-tree": {
+    "applied": "2026-12-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-jablotron": {
+    "applied": "2020-05-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-jci-hitachi-platform": {
+    "applied": "2025-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-jewish-calendar": {
+    "applied": "2020-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-juicebox": {
+    "applied": "2022-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-jumi-lights": {
+    "applied": "2026-12-07",
+    "certified": "2026-12-29",
+    "issue": 1428,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kasa-hub": {
+    "applied": "2023-12-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kasa-python": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kdk-airy": {
+    "applied": "2026-09-20",
+    "issue": 1232,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kdk-plugin": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-keurig": {
+    "applied": "2026-11-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-keylights": {
+    "applied": "2020-08-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kidde-smoke-detectors": {
+    "applied": "2026-11-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kiwigrid": {
+    "applied": "2020-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-klereo-connect": {
+    "applied": "2026-02-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kobold": {
+    "applied": "2025-10-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kodi": {
+    "applied": "2020-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-konnected": {
+    "applied": "2021-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-konnected-v2": {
+    "applied": "2026-06-11",
+    "issue": 1085,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-koolnova": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-kumo": {
+    "applied": "2020-08-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-la-marzocco": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lametric": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lametric-time-messenger": {
+    "applied": "2026-07-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-landroid-v2": {
+    "applied": "2026-08-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lanternic": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-laskomex-doorbell": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ledup": {
+    "applied": "2026-12-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ledvance-native": {
+    "applied": "2026-10-22",
+    "certified": "2026-12-29",
+    "issue": 1288,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-legrand-radiant": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lennox": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lennox-icomfort-cloud": {
+    "applied": "2026-02-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-leridian-dynamics": {
+    "applied": "2025-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-letpot": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-level-sense": {
+    "applied": "2023-04-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-levoit-air-purifier": {
+    "applied": "2021-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-levoit-humidifiers": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lg-enervu": {
+    "applied": "2023-12-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lg-thinq": {
+    "applied": "2021-07-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lg-thinq-connect": {
+    "applied": "2026-11-26",
+    "certified": "2026-12-29",
+    "issue": 1398,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lg-thinq-system-boiler": {
+    "applied": "2026-11-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lg-thinqconnect-ac": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lgtv-controls": {
+    "applied": "2026-12-11",
+    "certified": "2026-12-29",
+    "issue": 1439,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lgwebos-tv": {
+    "applied": "2020-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-liebherr-smartdevice": {
+    "applied": "2026-12-28",
+    "certified": "2026-12-29",
+    "issue": 1493,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lifx-plugin": {
+    "applied": "2021-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lighthouse": {
+    "applied": "2020-08-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lightwave-trv": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-linak": {
+    "applied": "2022-01-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lindy-classic8": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-linksys-velop": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-litter-robot-connect": {
+    "applied": "2020-04-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-logic-switch": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-logo-platform": {
+    "applied": "2021-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-loop-sensor": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1325,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-loxone-control": {
+    "applied": "2024-04-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-loxone-proxy": {
+    "applied": "2023-05-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-luftdaten": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-lutron-homeworks-qs": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-luxtronik2": {
+    "applied": "2020-12-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-m2m": {
+    "applied": "2026-09-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mac-wakeonlan": {
+    "applied": "2026-11-13",
+    "issue": 1358,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-magic-home-pro": {
+    "applied": "2026-08-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-magic-occupancy": {
+    "applied": "2021-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-meaco": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-melcloud-control": {
+    "applied": "2022-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-meraki-control": {
+    "applied": "2020-08-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-meraki-mt-sensor-ng": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mercedesme": {
+    "applied": "2020-08-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mertik-fireplace": {
+    "applied": "2022-10-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mertik-wifi-fireplace": {
+    "applied": "2026-11-15",
+    "certified": "2026-12-29",
+    "issue": 1371,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-messenger": {
+    "applied": "2020-04-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mhacwifi1-lan": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mhi-wfrac": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mi-desk-lamp-miio": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mi-humidifier": {
+    "applied": "2021-02-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mi-hygrothermograph-hb2": {
+    "applied": "2026-07-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-midea-platform": {
+    "applied": "2024-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mieleathome": {
+    "applied": "2021-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mihomegateway": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-milighthub-platform": {
+    "applied": "2020-04-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-miot": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mitsubishi-heatpump": {
+    "applied": "2026-08-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mitsubishi-wfrac": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mobilelink": {
+    "applied": "2020-09-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-modern-forms-fans-v2": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-moehlenhoff-alpha2": {
+    "applied": "2026-12-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-monster-smart-lighting": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-moodo": {
+    "applied": "2020-04-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-moonraker": {
+    "applied": "2024-04-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-moonside": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mova": {
+    "applied": "2026-08-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mqtt-ceiling-fan-remote": {
+    "applied": "2024-04-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mqtt-tasmota": {
+    "applied": "2021-12-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mqttsmokesensor": {
+    "applied": "2023-09-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mqttthing-ex": {
+    "applied": "2026-07-28",
+    "certified": "2026-12-29",
+    "issue": 1145,
+    "forkOf": "homebridge-mqttthing",
+    "forkNote": "TypeScript rewrite with one shared MQTT connection per broker, a custom settings screen and fixes for long-standing bugs",
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mqttthingplus": {
+    "applied": "2026-11-28",
+    "issue": 1404,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-much-smarther": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-multiple-switch": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-multiswitcheroo": {
+    "applied": "2023-09-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-music": {
+    "applied": "2020-08-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-musiccast-multiroom": {
+    "applied": "2023-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-my-tadiran": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-my-wallbox": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-myhome-concept": {
+    "applied": "2026-12-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-myleviton": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mylink": {
+    "applied": "2021-08-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-myplace": {
+    "applied": "2024-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-myplaceiq": {
+    "applied": "2026-07-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-myq-camera": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mysmartblinds-bridge": {
+    "applied": "2020-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-mystrataheat": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nanit-pro": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nanoleaf-scene-bridge": {
+    "applied": "2026-12-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-narwal-freo": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-navilink": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nb": {
+    "applied": "2020-11-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-neakasa": {
+    "applied": "2026-03-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nee-vo-propane": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-neptun-smart": {
+    "applied": "2022-05-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ness-d16x": {
+    "applied": "2021-02-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nest": {
+    "applied": "2020-04-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nest-accfactory": {
+    "applied": "2025-07-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nest-climate-cntrl": {
+    "applied": "2026-11-09",
+    "issue": 1346,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-netatmo-home-control": {
+    "applied": "2026-07-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-netro": {
+    "applied": "2026-08-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-network-presence": {
+    "applied": "2020-11-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nextdns": {
+    "applied": "2025-09-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nexus21": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ngbs-icon-thermostat": {
+    "applied": "2023-11-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nhc-1": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-node-alarm-dot-com": {
+    "applied": "2020-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nolongerevil-nest": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nordpool-baltics": {
+    "applied": "2024-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-notify-alerts": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-notify-switch": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-notifyevents": {
+    "applied": "2022-01-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-notion-honey": {
+    "applied": "2026-11-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nuheat2": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nuki-mqtt-events": {
+    "applied": "2026-11-06",
+    "issue": 1332,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nukiio": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-nuvo": {
+    "applied": "2020-08-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-octoprint-motion": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-octopus-energy-live": {
+    "applied": "2026-08-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-omlet": {
+    "applied": "2026-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-omnik": {
+    "applied": "2024-03-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-omnilink-platform": {
+    "applied": "2020-09-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-omnilogic-pool": {
+    "applied": "2026-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ondilo-ico": {
+    "applied": "2025-09-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-open-sesame": {
+    "applied": "2021-07-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-openclaw": {
+    "applied": "2026-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-openrgb": {
+    "applied": "2021-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-opensprinkler-api": {
+    "applied": "2021-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-openwebif-tv": {
+    "applied": "2020-03-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-openwrt-control": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-oppo-udp": {
+    "applied": "2021-01-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-orbit-irrigation": {
+    "applied": "2021-11-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-otgw": {
+    "applied": "2020-08-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-otodo-vav": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-overda-uranus": {
+    "applied": "2021-06-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-owfs": {
+    "applied": "2021-06-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-p1": {
+    "applied": "2020-08-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pagerduty": {
+    "applied": "2026-10-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-palgate": {
+    "applied": "2025-04-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-panamax-43xx": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-panasonic-ac-platform": {
+    "applied": "2021-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-panasonic-miraie-ac-platform": {
+    "applied": "2023-05-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-panasonic-smart-app": {
+    "applied": "2026-07-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pax-calima": {
+    "applied": "2026-10-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pc-volume": {
+    "applied": "2020-05-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-peloton": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pentair-cloud": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pentair-intellicenter-ai": {
+    "applied": "2025-06-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pentair-screenlogic": {
+    "applied": "2023-06-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pentair-screenlogic-2": {
+    "applied": "2026-10-17",
+    "issue": 1278,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-people-ultra": {
+    "applied": "2026-07-11",
+    "issue": 1118,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-persistent-alarm": {
+    "applied": "2026-07-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-petkit-bridge": {
+    "applied": "2026-07-28",
+    "issue": 1146,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-petkit-feeder-mini": {
+    "applied": "2026-11-03",
+    "issue": 1320,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-petkit-pet-feeder": {
+    "applied": "2022-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-petkit-platform": {
+    "applied": "2023-02-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-petsafe-smart-feed": {
+    "applied": "2020-08-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philips-air": {
+    "applied": "2020-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philips-airplus-cloud": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philips-android-tv": {
+    "applied": "2021-06-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philips-dline-sicp": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philipsairplus-platform": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philipstv-hue": {
+    "applied": "2026-11-13",
+    "issue": 1363,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-philipstv-saphitvos": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pichler-pkom4": {
+    "applied": "2024-05-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pico": {
+    "applied": "2020-12-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pico-w-bridge": {
+    "applied": "2022-10-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pihole": {
+    "applied": "2020-04-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pima-force": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pitboss": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-platform-maxcube": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-platform-orbit": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-playstation": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-playstation-title-game": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-plex-intermission": {
+    "applied": "2026-12-06",
+    "certified": "2026-12-29",
+    "issue": 1421,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-plex-metadata": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-plugin-govee": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-plugin-homewhiz": {
+    "applied": "2026-03-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-plugin-klares4": {
+    "applied": "2025-09-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-polestar-c3": {
+    "applied": "2026-11-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pollen": {
+    "applied": "2026-02-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-porsche-taycan": {
+    "applied": "2023-05-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-powerpetdoor": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-powershades": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-powerview-gen1-gen2": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-prana-local": {
+    "applied": "2026-11-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-prayer-times": {
+    "applied": "2026-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-presence-switch-slack": {
+    "applied": "2021-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-printer": {
+    "applied": "2021-03-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-programmable-http-switch": {
+    "applied": "2021-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-prosegur": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-prusa-connect-camera": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-prusa-link": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pulse8-appletv-cec": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-purpleair": {
+    "applied": "2023-09-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-purpleair-sensor": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pushover-notification": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-pyrisco": {
+    "applied": "2026-12-09",
+    "issue": 1435,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-qbittorrent-plugin": {
+    "applied": "2026-08-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-qolsys": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ra2-select": {
+    "applied": "2024-03-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rachio-irrigation": {
+    "applied": "2021-08-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rademacher-homepilot": {
+    "applied": "2023-09-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-radiora2": {
+    "applied": "2022-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rainsoft-remind": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-raspberry-monitor": {
+    "applied": "2026-12-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ratgdo": {
+    "applied": "2023-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-read-your-meter-pro": {
+    "applied": "2026-08-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-red-alert-via-kumta": {
+    "applied": "2023-10-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-remeha-etwist": {
+    "applied": "2026-10-13",
+    "issue": 1267,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-remootio": {
+    "applied": "2020-09-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-renson-healthbox3": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-resideo-connect": {
+    "applied": "2026-12-07",
+    "certified": "2026-12-29",
+    "issue": 1429,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-resideo-native": {
+    "applied": "2026-10-22",
+    "certified": "2026-12-29",
+    "issue": 1294,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rgb-ledstrip": {
+    "applied": "2022-01-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ring": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ring-intercom-filter": {
+    "applied": "2026-12-13",
+    "issue": 1443,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ring-secure-video": {
+    "applied": "2026-11-14",
+    "issue": 1367,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ring-snapshot": {
+    "applied": "2026-11-13",
+    "issue": 1362,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rinnai-controlr": {
+    "applied": "2021-11-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rinnai-touch-platform": {
+    "applied": "2020-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rivian": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-robonect": {
+    "applied": "2021-06-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-roborock-matter": {
+    "applied": "2026-07-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-roborock-room-clean": {
+    "applied": "2026-10-13",
+    "certified": "2026-12-29",
+    "issue": 1268,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-roborock-vacuum": {
+    "applied": "2026-07-18",
+    "certified": "2026-12-29",
+    "issue": 1129,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rointe-unofficial": {
+    "applied": "2022-10-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-roomba-pro": {
+    "applied": "2026-09-12",
+    "issue": 1221,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rozcom-door": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1334,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rpc3control": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rpi": {
+    "applied": "2020-03-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rpi-rf-switch": {
+    "applied": "2020-08-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rpi-temperature": {
+    "applied": "2026-09-07",
+    "issue": 1213,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-rti-inovattive": {
+    "applied": "2026-10-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-samsung-local": {
+    "applied": "2026-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-samsung-tizen": {
+    "applied": "2021-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-samsung-windfree-ac": {
+    "applied": "2025-09-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-samsungtv-2014": {
+    "applied": "2020-07-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-samsungtvht": {
+    "applied": "2021-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sanremo-cube-coffeemachine": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-saphi-tv": {
+    "applied": "2021-02-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-satel-integra": {
+    "applied": "2026-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-scentair": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-scout": {
+    "applied": "2020-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-script2": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-seasons": {
+    "applied": "2026-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-securitysystem": {
+    "applied": "2020-04-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-securlan": {
+    "applied": "2026-12-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-selve": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sense-energy-monitor": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sensi": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sensibo-ac": {
+    "applied": "2020-06-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sensibo-easy": {
+    "applied": "2026-12-02",
+    "certified": "2026-12-29",
+    "issue": 1419,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sensit-tank-monitor": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sensorpush": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly": {
+    "applied": "2020-09-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly-3em": {
+    "applied": "2026-02-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly-matter": {
+    "applied": "2026-08-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly-ng": {
+    "applied": "2022-01-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly-pulse": {
+    "applied": "2026-11-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shelly-zepra": {
+    "applied": "2026-11-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-shortcuts-buttons": {
+    "applied": "2024-05-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sht3x": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-siemens-rds": {
+    "applied": "2026-11-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-signalk": {
+    "applied": "2021-02-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-simpler-wled": {
+    "applied": "2026-03-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-simplisafe3": {
+    "applied": "2020-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sinricpro": {
+    "applied": "2023-12-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-skyworth-airton": {
+    "applied": "2026-11-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sleepme": {
+    "applied": "2025-03-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sleepme-dockpro": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sleeptracker-bed": {
+    "applied": "2026-02-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sleepys-elite": {
+    "applied": "2026-08-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sma-home-manager": {
+    "applied": "2023-10-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smart-irrigation": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smart-occupancy": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smartgrade": {
+    "applied": "2026-11-25",
+    "issue": 1397,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smarthomeng": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smartika": {
+    "applied": "2026-02-02",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smartthings-ik": {
+    "applied": "2022-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smartthings-oauth": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-smtp-motion": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-snowsense": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sofabaton-x1s": {
+    "applied": "2026-10-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-solaredge-modbus-tcp": {
+    "applied": "2026-08-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-solaxcloud-api": {
+    "applied": "2021-12-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-solis-cloud-api": {
+    "applied": "2026-11-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-solis5g-battery": {
+    "applied": "2022-10-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-hotwired": {
+    "applied": "2020-05-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-protect": {
+    "applied": "2026-12-01",
+    "issue": 1415,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-protect-v2": {
+    "applied": "2026-11-27",
+    "issue": 1402,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-rfxcom": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-rts-shutters": {
+    "applied": "2026-07-06",
+    "issue": 1114,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-tahoma": {
+    "applied": "2026-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somfy-tahoma-screen": {
+    "applied": "2024-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-somneo": {
+    "applied": "2021-04-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos-alert": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos-control": {
+    "applied": "2025-09-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos-control-pro": {
+    "applied": "2026-08-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos-multiroom": {
+    "applied": "2020-04-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sonos-starter-track": {
+    "applied": "2021-08-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sony-adcp": {
+    "applied": "2026-07-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sony-audio": {
+    "applied": "2021-02-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sony-projectors": {
+    "applied": "2026-09-28",
+    "issue": 1240,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sp108e-platform": {
+    "applied": "2021-06-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-spanet": {
+    "applied": "2023-11-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-spotify-speaker": {
+    "applied": "2023-04-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-spruce-irrigation": {
+    "applied": "2023-04-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ssh-platform": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stadler-form-noah": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stagekit": {
+    "applied": "2020-08-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stagg-ekg-plus": {
+    "applied": "2020-10-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stagg-ekg-pro": {
+    "applied": "2026-10-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-star-projector": {
+    "applied": "2021-06-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sternet-smart-lan": {
+    "applied": "2024-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stormaudio-isp": {
+    "applied": "2026-03-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-stream-sensors": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sunsa": {
+    "applied": "2022-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-sunsynk": {
+    "applied": "2025-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-superfan": {
+    "applied": "2026-11-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-swidget-erv": {
+    "applied": "2026-11-29",
+    "certified": "2026-12-29",
+    "issue": 1406,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-swidget-fans": {
+    "applied": "2026-03-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-switch-button": {
+    "applied": "2023-04-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-switchbot-bluetooth-platform": {
+    "applied": "2022-07-06",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-switchbot-for-mac": {
+    "applied": "2020-07-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-switchbot-sensor-ble": {
+    "applied": "2023-09-21",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-switcher-platform": {
+    "applied": "2021-04-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-synology-monitor": {
+    "applied": "2026-11-08",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tadiran-ac": {
+    "applied": "2021-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tado-x": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tado-x-heating-override-switch": {
+    "applied": "2026-12-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tapo-alarm-buttons": {
+    "applied": "2026-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tapo-camera": {
+    "applied": "2022-02-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tasmota": {
+    "applied": "2023-12-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tasmota-control": {
+    "applied": "2021-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tasmota-zbbridge": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tcc": {
+    "applied": "2023-12-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tcc-fan-plus": {
+    "applied": "2026-12-06",
+    "certified": "2026-12-29",
+    "issue": 1425,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-television-universal-control": {
+    "applied": "2020-11-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-teltocharge": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-temperature-sensor-dht": {
+    "applied": "2022-07-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tempo": {
+    "applied": "2024-12-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tempstick": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tempurpedic": {
+    "applied": "2026-08-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tesmart": {
+    "applied": "2025-10-20",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tessie": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tesvor-matter": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tesy-heater-mqtt": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tesy-native": {
+    "applied": "2026-10-22",
+    "issue": 1295,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-texecom-connect": {
+    "applied": "2020-11-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-texecom-full": {
+    "applied": "2025-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-thermobit": {
+    "applied": "2021-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-thermoworks": {
+    "applied": "2026-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tibber-price": {
+    "applied": "2022-12-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tibberswitch": {
+    "applied": "2022-10-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tidbyt": {
+    "applied": "2022-01-11",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tivo-control": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-toniebox2": {
+    "applied": "2026-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tovala": {
+    "applied": "2024-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tp-link-access-control": {
+    "applied": "2023-07-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tplink-smarthome": {
+    "applied": "2020-10-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-trane-nexia": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-trinnov-altitude": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tryfi": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tsvesync": {
+    "applied": "2025-07-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ttlock": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya": {
+    "applied": "2021-03-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-ceiling-fan": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1331,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-community": {
+    "applied": "2026-08-07",
+    "issue": 1162,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-easy": {
+    "applied": "2026-12-01",
+    "issue": 1418,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-ir": {
+    "applied": "2022-05-15",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-ir-hub": {
+    "applied": "2026-11-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-matter": {
+    "applied": "2026-03-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-platform": {
+    "applied": "2021-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-platform-talrhvfork": {
+    "applied": "2022-01-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-plus": {
+    "applied": "2026-05-06",
+    "issue": 1028,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-smartlife": {
+    "applied": "2026-07-01",
+    "issue": 1101,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-web-v2": {
+    "applied": "2026-05-21",
+    "issue": 1057,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-tuya-without-developer-account": {
+    "applied": "2026-10-22",
+    "issue": 1290,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-twinkly-plus": {
+    "applied": "2023-03-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-uconnect": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ueboom": {
+    "applied": "2020-10-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-access": {
+    "applied": "2024-03-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-poe-control": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect": {
+    "applied": "2020-09-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect-alarm": {
+    "applied": "2026-12-13",
+    "certified": "2026-12-29",
+    "issue": 1449,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect-alarm-hub": {
+    "applied": "2026-07-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect-api": {
+    "applied": "2026-12-29",
+    "issue": 1524,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect-camera-motion": {
+    "applied": "2020-05-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-protect-webhook": {
+    "applied": "2026-01-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-unifi-smartpower": {
+    "applied": "2022-11-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-universal-tasmota-irhvac": {
+    "applied": "2026-05-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ups": {
+    "applied": "2022-09-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ups-monitor": {
+    "applied": "2026-06-01",
+    "issue": 1068,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-v2c-trydan": {
+    "applied": "2026-11-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-valor-fireplace": {
+    "applied": "2026-02-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-velux": {
+    "applied": "2025-01-25",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-velux-active": {
+    "applied": "2022-10-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-verisure": {
+    "applied": "2022-01-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-videodoorbell": {
+    "applied": "2020-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-vieramatic": {
+    "applied": "2020-09-09",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-viessmann-vicare": {
+    "applied": "2026-03-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-virtual-matter-accessories": {
+    "applied": "2026-10-02",
+    "issue": 1249,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-voiceiq-gen2": {
+    "applied": "2026-12-28",
+    "certified": "2026-12-29",
+    "issue": 1492,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-voltie-charger": {
+    "applied": "2026-08-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-volvo-xc90": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-vthermo": {
+    "applied": "2026-12-23",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-warmup4ie-v2": {
+    "applied": "2026-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-washingmachine-pow": {
+    "applied": "2020-11-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wattbox": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wattbox-ip": {
+    "applied": "2023-02-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-watts-home": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-weather-noaa": {
+    "applied": "2025-08-30",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-weather-plus": {
+    "applied": "2020-04-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-weatherflow-tempest": {
+    "applied": "2022-11-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-weatherxm": {
+    "applied": "2025-12-01",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-webos-tv": {
+    "applied": "2020-05-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-website-change-check": {
+    "applied": "2021-02-26",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-whatsapp-israel-hebrew": {
+    "applied": "2026-12-12",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-whirlpool-sixth-sense": {
+    "applied": "2026-10-22",
+    "certified": "2026-12-29",
+    "issue": 1293,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-windy-camera": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1330,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-winix-purifiers": {
+    "applied": "2023-12-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-winpc-tv": {
+    "applied": "2026-11-06",
+    "certified": "2026-12-29",
+    "issue": 1328,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wisewell": {
+    "applied": "2026-12-28",
+    "certified": "2026-12-29",
+    "issue": 1496,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wiz-lan": {
+    "applied": "2024-12-29",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wled-ws": {
+    "applied": "2024-03-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wol": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ws": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-wyze-smart-home": {
+    "applied": "2022-06-27",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-x-sense-v2": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xbloom": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xbox-tv": {
+    "applied": "2020-04-17",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xfinityhome": {
+    "applied": "2022-06-24",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-aqara-ac-cooler": {
+    "applied": "2021-12-31",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-camera-native": {
+    "applied": "2026-10-22",
+    "certified": "2026-12-29",
+    "issue": 1289,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-fan": {
+    "applied": "2020-07-28",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-mi": {
+    "applied": "2026-10-22",
+    "issue": 1291,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-mi-air-purifier": {
+    "applied": "2021-01-05",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-miot": {
+    "applied": "2026-06-08",
+    "issue": 1082,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-roborock-matter": {
+    "applied": "2026-07-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-xiaomi-roborock-vacuum": {
+    "applied": "2020-08-03",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yamaha-avr-2": {
+    "applied": "2026-12-29",
+    "certified": "2026-12-29",
+    "issue": 1501,
+    "forkOf": "homebridge-yamaha-avr",
+    "forkNote": "Modernized Homebridge v2+",
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yamaha-receiver": {
+    "applied": "2023-12-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yeelight-bedside-ble": {
+    "applied": "2026-12-19",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yeelight-lan": {
+    "applied": "2026-12-01",
+    "certified": "2026-12-29",
+    "issue": 1417,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yeelighter": {
+    "applied": "2020-12-04",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yet-another-ping": {
+    "applied": "2022-05-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yindl": {
+    "applied": "2022-10-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-yolink": {
+    "applied": "2022-09-22",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-ysa2": {
+    "applied": "2026-11-13",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-z2m": {
+    "applied": "2021-02-07",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-zidoo-androidtv": {
+    "applied": "2022-05-10",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-zigbee-nt": {
+    "applied": "2022-07-16",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-zp": {
+    "applied": "2020-03-18",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  },
+  "homebridge-zwave-usb": {
+    "applied": "2026-02-14",
+    "verified": true,
+    "open": [
+      "first-check"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "number": 4,
+  "number": 5,
   "checks": [
     "alias-matches-code",
     "bugs-url",
@@ -21,9 +21,11 @@
     "loads",
     "name-setting",
     "no-bundled-homebridge",
+    "no-critical-vulnerabilities",
     "no-dynamic-code",
     "no-dynamic-require",
     "no-env-files",
+    "no-high-vulnerabilities",
     "no-install-scripts",
     "no-script-privileges",
     "no-secret-files",
@@ -31,11 +33,13 @@
     "no-unsafe-commands",
     "node-versions",
     "not-a-beta",
+    "not-archived",
+    "not-deprecated",
     "npm-dependencies",
     "platform-plugin",
     "plugin-alias",
     "readable-code",
-    "runs-here",
+    "recent-version",
     "schema-exists",
     "schema-required-list",
     "schema-valid",
@@ -47,18 +51,23 @@
     "transport-keywords",
     "writes-in-storage"
   ],
-  "newMustFix": [
-    "bugs-url",
-    "clean-shutdown",
-    "extra-keywords",
-    "github-releases",
-    "github-version",
-    "homepage",
-    "issues-enabled",
-    "licence",
-    "name-setting",
-    "node-versions",
-    "schema-required-list",
-    "transport-keywords"
+  "person": [
+    "fork-differs",
+    "free-to-use",
+    "no-dynamic-code",
+    "no-dynamic-require",
+    "no-env-files",
+    "no-script-privileges",
+    "no-secret-files",
+    "no-unsafe-commands",
+    "readable-code",
+    "writes-in-storage"
+  ],
+  "anytime": [
+    "no-critical-vulnerabilities",
+    "no-high-vulnerabilities",
+    "not-archived",
+    "not-deprecated",
+    "recent-version"
   ]
 }

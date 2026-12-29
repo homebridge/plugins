@@ -6,7 +6,7 @@ import process from 'node:process'
 
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { acceptReport, CHECKS_NUMBER, choosePlugins, describeForUi, readReport, recordReport } from './plugin-records.js'
+import { acceptReport, CHECKS_NUMBER, choosePlugins, describeForUi, readReport, recordReport, settle } from './plugin-records.js'
 
 const PLUGIN = 'homebridge-example'
 
@@ -18,7 +18,6 @@ function makeReport(change = {}) {
     result: 'passed',
     mustFix: [],
     needsPerson: [],
-    warnings: [],
     ...change,
   }
 }
@@ -77,62 +76,126 @@ describe('reading a report', () => {
   })
 })
 
-describe('recording a report', () => {
-  it('remembers the last version that passed when a new one fails', () => {
+// A plugin whose code was read
+const READ = { applied: '2026-12-01', codeRead: '1.0.0' }
+function points(...checks) {
+  return {
+    result: 'failed',
+    mustFix: checks.map(check => ({ check })),
+  }
+}
+
+describe('what is open', () => {
+  it('waits for a first check, and then for a look at the code', () => {
+    expect(settle({}).open).toEqual(['first-check'])
     const { entry } = recordReport({}, makeReport())
-    const next = recordReport(entry, makeReport({ version: '1.3.0', ...failed }))
-    expect(next.change).toBe('failed')
-    expect(next.entry.last).toMatchObject({
-      version: '1.3.0',
-      result: 'failed',
-      problems: ['loads'],
-    })
-    expect(next.entry.passed.version).toBe('1.2.0')
+    expect(entry.open).toEqual(['code-review'])
+    expect(entry).not.toHaveProperty('certified')
   })
 
+  it('is empty when all is fine, and then the plugin is certified', () => {
+    const { entry } = recordReport(READ, makeReport())
+    expect(entry.open).toEqual([])
+    expect(entry.certified).toBe('2026-12-27')
+    // It keeps its first day
+    expect(settle({
+      ...entry,
+      hold: { reason: 'Wait' },
+    })).toMatchObject({
+      certified: '2026-12-27',
+      open: ['on-hold'],
+    })
+  })
+
+  it('has every check that is not fine, whoever has to do something', () => {
+    const { entry } = recordReport(READ, makeReport({
+      ...points('loads', 'licence'),
+      needsPerson: [
+        { check: 'no-dynamic-code' },
+      ],
+    }))
+    expect(entry.open).toEqual(['licence', 'loads', 'no-dynamic-code'])
+  })
+
+  it('stays the same for a new version, until something is found in it', () => {
+    const { entry } = recordReport(READ, makeReport())
+    expect(recordReport(entry, makeReport({ version: '1.3.0' })).entry.open).toEqual([])
+    expect(recordReport(entry, makeReport({ version: '1.3.0', ...failed })).entry.open).toEqual(['loads'])
+  })
+
+  it('keeps a problem in the code until a newer version was read', () => {
+    const { entry } = recordReport({
+      ...READ,
+      codeProblem: { version: '1.1.0' },
+    }, makeReport())
+    expect(entry.open).toEqual(['code-review'])
+  })
+})
+
+describe('recording a report', () => {
   it('tells nobody when a new version passes like the one before', () => {
     const { entry } = recordReport({}, makeReport())
     expect(recordReport(entry, makeReport({ version: '1.3.0' })).change).toBeNull()
+    expect(recordReport(entry, makeReport({ version: '1.3.0', ...failed })).change).toBe('failed')
   })
 
-  it('does not change the result of a version, but takes its new warnings', () => {
-    const { entry } = recordReport({}, makeReport())
-    const again = recordReport(entry, makeReport({
-      ...failed,
-      warnings: [
-        { check: 'not-archived' },
-      ],
-    }))
-    expect(again.change).toBeNull()
-    expect(again.entry.last.result).toBe('passed')
-    expect(again.entry.warnings).toEqual(['not-archived'])
+  it('does not change what a version got, but takes what can change without a new version', () => {
+    const { entry } = recordReport(READ, makeReport(points('licence')))
+    const later = recordReport(entry, makeReport(points('loads', 'recent-version')))
+    expect(later.entry.open).toEqual(['licence', 'recent-version'])
+    expect(later.change).toBe('failed')
+    const solved = recordReport(later.entry, makeReport(points('licence')))
+    expect(solved.entry.open).toEqual(['licence'])
+  })
+
+  it('makes a certified plugin wait when it gets old, and certifies it again after a new version', () => {
+    const { entry } = recordReport(READ, makeReport())
+    const old = recordReport(entry, makeReport(points('recent-version')))
+    expect(old).toMatchObject({
+      change: 'failed',
+      entry: {
+        open: ['recent-version'],
+      },
+    })
+    expect(recordReport(old.entry, makeReport({ version: '1.3.0' })).entry.open).toEqual([])
+  })
+
+  it('keeps the last answer when there is no new one', () => {
+    const { entry } = recordReport(READ, makeReport(points('licence', 'no-high-vulnerabilities')))
+    const later = makeReport({
+      ...points('licence'),
+      noAnswer: ['no-high-vulnerabilities'],
+    })
+    expect(recordReport(entry, later).entry.open).toEqual(['licence', 'no-high-vulnerabilities'])
   })
 
   it('changes the result of a version when someone asked for it', () => {
-    const { entry } = recordReport({}, makeReport(failed))
-    expect(recordReport(entry, makeReport(), { again: true }).entry.last.result).toBe('passed')
+    const { entry } = recordReport(READ, makeReport(failed))
+    expect(recordReport(entry, makeReport(), { again: true }).entry.open).toEqual([])
   })
 
   it('changes the result of a version at once when there are new checks', () => {
-    const { entry } = recordReport({}, makeReport())
-    const stricter = makeReport({ ...failed, checks: 2 })
-    const next = recordReport(entry, stricter)
+    const { entry } = recordReport(READ, makeReport())
+    const next = recordReport(entry, makeReport({ ...failed, checks: 2 }))
     expect(next.change).toBe('failed')
-    expect(next.entry.last).toMatchObject({ version: '1.2.0', checks: 2, result: 'failed' })
+    expect(next.entry).toMatchObject({
+      version: '1.2.0',
+      checks: 2,
+      open: ['loads'],
+    })
     // The weekly check after that
-    expect(recordReport(next.entry, makeReport({ checks: 2 })).entry.last.result).toBe('failed')
+    expect(recordReport(next.entry, makeReport({ checks: 2 })).entry.open).toEqual(['loads'])
     // A run that was already busy with the old checks
-    expect(recordReport(next.entry, makeReport()).entry.last.result).toBe('failed')
+    expect(recordReport(next.entry, makeReport()).entry.open).toEqual(['loads'])
   })
 
   it('tells nobody when new checks find only the problems that were known', () => {
     const { entry } = recordReport({}, makeReport(failed))
     expect(recordReport(entry, makeReport({ ...failed, checks: 2 })).change).toBeNull()
-    const more = [
-      ...failed.mustFix,
-      { check: 'licence' },
-    ]
-    expect(recordReport(entry, makeReport({ ...failed, mustFix: more, checks: 2 })).change).toBe('failed')
+    expect(recordReport(entry, makeReport({
+      ...points('loads', 'licence'),
+      checks: 2,
+    })).change).toBe('failed')
   })
 
   it('ignores a check that did not finish', () => {
@@ -142,28 +205,25 @@ describe('recording a report', () => {
 })
 
 describe('recording a report after the team changed what it asks', () => {
-  const before = {
-    last: {
-      version: '1.2.0',
-      checks: CHECKS_NUMBER,
-      date: '2026-12-27T10:00:00.000Z',
-      result: 'failed',
-      problems: ['no-secrets-in-log'],
-    },
+  const before = settle({
+    ...READ,
+    version: '1.2.0',
+    checks: CHECKS_NUMBER,
+    tested: '2026-12-27T10:00:00.000Z',
+    open: ['no-secrets-in-log'],
     recheck: '2026-12-28T10:00:00.000Z',
-  }
+  })
 
   it('takes the new result of the same version', () => {
-    const report = makeReport({ version: '1.2.0', checks: CHECKS_NUMBER, date: '2026-12-28T10:05:00.000Z' })
-    const { entry, change } = recordReport(before, report)
-    expect(entry.last).toMatchObject({ result: 'passed', problems: [] })
+    const { entry, change } = recordReport(before, makeReport({ checks: CHECKS_NUMBER, date: '2026-12-28T10:05:00.000Z' }))
+    expect(entry.open).toEqual([])
     expect(entry).not.toHaveProperty('recheck')
     expect(change).toBe('passed')
   })
 
   it('waits for the next check when this one was made before that', () => {
-    const report = makeReport({ version: '1.2.0', checks: CHECKS_NUMBER, date: '2026-12-28T09:55:00.000Z' })
-    expect(recordReport(before, report).entry).toMatchObject({ last: before.last, recheck: before.recheck })
+    const { entry } = recordReport(before, makeReport({ checks: CHECKS_NUMBER, date: '2026-12-28T09:55:00.000Z' }))
+    expect(entry).toMatchObject({ open: before.open, recheck: before.recheck })
   })
 })
 
@@ -229,10 +289,7 @@ describe('accepting findings', () => {
 
 describe('choosing what to check', () => {
   const now = Date.parse('2026-12-27T10:00:00Z')
-  const entry = (version, checked) => ({
-    last: { version },
-    checked,
-  })
+  const entry = (version, checked) => ({ version, checked })
 
   it('starts with new versions, then takes the ones that waited longest', () => {
     const records = {
@@ -274,11 +331,13 @@ describe('choosing what to check', () => {
     const today = '2026-12-27T09:00:00Z'
     const records = {
       'done': {
-        last: { version: '1.0.0', checks: 2 },
+        version: '1.0.0',
+        checks: 2,
         checked: today,
       },
       'done-long-ago': {
-        last: { version: '1.0.0', checks: 2 },
+        version: '1.0.0',
+        checks: 2,
         checked: '2026-12-01T10:00:00Z',
       },
       'before-the-numbers': entry('1.0.0', today),
@@ -296,170 +355,75 @@ describe('choosing what to check', () => {
 })
 
 describe('what the Homebridge UI gets', () => {
-  const date = '2026-12-27T10:00:00.000Z'
-  const passed = { version: '1.2.0', date }
+  const show = (entry, report) => describeForUi(recordReport(entry, makeReport(report)).entry)
 
-  it('says only the result when the newest version passed', () => {
-    expect(describeForUi({
-      last: { ...passed, result: 'passed', problems: [] },
-      passed,
-      warnings: [],
-    })).toEqual({
-      check: { version: '1.2.0', date: '2026-12-27', ok: true },
-      list: { review: 'unknown' },
-    })
+  it('has nothing open for a certified plugin', () => {
+    expect(show(READ)).toEqual({ open: [], version: '1.2.0', checked: '2026-12-27' })
   })
 
-  it('has a word for each warning that an author can fix, and the plugin is still certified', () => {
-    const { newMustFix } = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8'))
-    for (const check of newMustFix) {
-      const { entry } = recordReport({}, makeReport({
-        warnings: [
-          { check },
-        ],
-      }))
-      expect(describeForUi(entry), check).toMatchObject({
-        check: { ok: true },
-        warn: [
-          expect.any(String),
-        ],
-      })
-    }
-  })
-
-  it('shows the version that passed before next to a problem', () => {
-    const last = {
-      version: '1.3.0',
-      date,
-      result: 'failed',
-      problems: ['loads'],
-    }
-    expect(describeForUi({
-      last,
-      passed,
-      warnings: [
-        'not-archived',
-        'recent-version',
-        'no-critical-vulnerabilities',
-        'no-high-vulnerabilities',
+  it('says what is open, and who has to do something in each line of the list', () => {
+    expect(show({}, {
+      ...points('homebridge-version', 'node-versions'),
+      needsPerson: [
+        { check: 'no-dynamic-code' },
       ],
-    })).toEqual({
-      check: {
-        version: '1.3.0',
-        date: '2026-12-27',
-        ok: false,
-        why: ['loads'],
-      },
-      passed: { version: '1.2.0', date: '2026-12-27' },
-      // Homebridge could not load it, so nobody knows if it crashes
-      list: {
-        start: 'failed',
-        crash: 'unknown',
-        safe: 'unknown',
-        open: 'unknown',
-        current: 'warning',
-        review: 'unknown',
-      },
-      warn: ['archived', 'old', 'security'],
-    })
-  })
-
-  it('does not show an older version that only passed the checks from before', () => {
-    const last = {
-      version: '1.3.0',
-      checks: 2,
-      date,
-      result: 'failed',
-      problems: ['loads'],
-    }
-    expect(describeForUi({ last, passed })).not.toHaveProperty('passed')
-    expect(describeForUi({
-      last,
-      passed: { ...passed, checks: 2 },
-    })).toHaveProperty('passed')
-  })
-
-  it('does not call it a problem when a person has to look', () => {
-    const last = {
-      ...passed,
-      result: 'needs-person',
-      problems: ['no-secret-files'],
-    }
-    expect(describeForUi({ last }).check).not.toHaveProperty('ok')
-  })
-
-  it('never shows a pass for a plugin on hold', () => {
-    const shown = describeForUi({
-      last: {
-        ...passed,
-        version: '1.3.0',
-        result: 'passed',
-        problems: [],
-      },
-      passed,
-    }, { reason: 'Deletes accessories' })
-    expect(shown).toMatchObject({
-      check: { ok: false },
-      hold: 'Deletes accessories',
-      warn: ['held'],
-    })
-    expect(shown).not.toHaveProperty('passed')
-  })
-
-  it('is not certified when the code of that version has a problem, until the next version', () => {
-    const entry = version => ({
-      last: {
-        version,
-        date,
-        result: 'passed',
-        problems: [],
-      },
-      passed: { version, date },
-    })
-    expect(describeForUi(entry('1.2.0'), undefined, { version: '1.2.0' })).toEqual({
-      check: {
-        version: '1.2.0',
-        date: '2026-12-27',
-        ok: false,
-        why: ['code-review'],
-      },
-      list: { review: 'failed' },
-    })
-    expect(describeForUi(entry('1.3.0'), undefined, { version: '1.2.0' }).check.ok).toBe(true)
-  })
-
-  it('gives a line the colour of its worst check', () => {
-    const report = changes => recordReport({}, makeReport({ noAnswer: [], ...changes })).entry
-    const list = (changes, fine) => describeForUi(report(changes), undefined, undefined, fine).list
-    const of = (...checks) => checks.map(check => ({ check }))
-    const fine = { version: '1.2.0' }
-
-    expect(list({}, fine)).toEqual({})
-    expect(list({
-      warnings: of('node-versions'),
-    }, fine)).toEqual({ versions: 'warning' })
-    expect(list({
-      result: 'failed',
-      mustFix: of('homebridge-version'),
-      warnings: of('node-versions', 'homepage'),
-      needsPerson: of('no-dynamic-code'),
-    }, fine)).toEqual({ versions: 'failed', details: 'warning', safe: 'unknown' })
-    expect(list({
-      result: 'needs-person',
-      needsPerson: of('runs-here'),
       noAnswer: ['survives-network-failure'],
-    }, fine)).toEqual({ start: 'unknown', crash: 'unknown' })
+    })).toEqual({
+      open: [
+        'code-review',
+        'homebridge-version',
+        'no-dynamic-code',
+        'node-versions',
+      ],
+      wait: ['code-review', 'no-dynamic-code'],
+      version: '1.2.0',
+      checked: '2026-12-27',
+      list: {
+        versions: 'fix',
+        crash: 'wait',
+        safe: 'wait',
+        review: 'wait',
+      },
+    })
   })
 
-  it('only has a tick for the friendly review of the version that was checked', () => {
-    const { entry } = recordReport({}, makeReport())
-    expect(describeForUi(entry, undefined, undefined, { version: '1.2.0' }).list).toEqual({})
-    expect(describeForUi(entry, undefined, undefined, { version: '1.1.0' }).list).toEqual({ review: 'unknown' })
+  it('asks the author to do something about a problem in the code of this version', () => {
+    const problem = version => ({
+      codeProblem: { version },
+    })
+    expect(show(problem('1.2.0')).list).toEqual({ review: 'fix' })
+    expect(show(problem('1.2.0'))).not.toHaveProperty('wait')
+    expect(show(problem('1.1.0')).list).toEqual({ review: 'wait' })
+    expect(show(problem('1.1.0')).wait).toEqual(['code-review'])
   })
 
-  it('has nothing to say about a plugin that was never checked', () => {
-    expect(describeForUi(undefined, undefined)).toEqual({})
-    expect(describeForUi({}, undefined)).toEqual({})
+  it('does not count what our computer could not test, when the plugin is certified', () => {
+    expect(show(READ, {
+      noAnswer: ['loads'],
+    })).not.toHaveProperty('list')
+  })
+
+  it('has no version before the first check', () => {
+    expect(describeForUi(settle({ applied: '2026-12-28', issue: 12 }))).toEqual({
+      open: ['first-check'],
+      wait: ['first-check'],
+    })
+  })
+
+  it('shows why a plugin is on hold', () => {
+    const { entry } = recordReport(READ, makeReport())
+    expect(describeForUi(settle({
+      ...entry,
+      hold: { reason: 'Deletes accessories', by: 'someone' },
+    })))
+      .toMatchObject({
+        open: ['on-hold'],
+        hold: 'Deletes accessories',
+      })
+  })
+
+  it('has nothing to say about a plugin that is not in the program', () => {
+    expect(describeForUi(undefined)).toEqual({})
   })
 })
 
@@ -489,16 +453,41 @@ describe('the command', () => {
 
   beforeEach(() => {
     folder = fs.mkdtempSync(path.join(os.tmpdir(), 'plugin-records-'))
-    save('verified-plugins.json', ['homebridge-verified'])
+    save('certified-program.json', {
+      'homebridge-verified': { applied: '2022-10-22', verified: true },
+    })
     save('plugin-authors.json', { '@homebridge-plugins/homebridge-scoped': 'someone' })
   })
 
   it('leaves out the Homebridge UI, as that is not a normal plugin', () => {
-    save('verified-plugins.json', ['homebridge-verified', 'homebridge-config-ui-x'])
+    const ui = {
+      applied: '2020-01-01',
+      verified: true,
+      open: ['first-check'],
+    }
+    save('certified-program.json', { 'homebridge-config-ui-x': ui })
     save('reports/report.json', makeReport({ plugin: 'homebridge-config-ui-x' }))
-    run(['record', 'reports'])
+    expect(run(['record', 'reports']).changes).toEqual([])
+    expect(load('certified-program.json')['homebridge-config-ui-x']).toEqual(ui)
+  })
 
-    expect(Object.keys(load('plugin-checks.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
+  it('takes a plugin into the program when it has a request, and not without one', () => {
+    save('reports/levels.json', makeReport(failed))
+    run(['record', 'reports'])
+    expect(load('certified-program.json')).not.toHaveProperty(PLUGIN)
+    run(['record', 'reports'], { ISSUE_NUMBER: '12' })
+    expect(load('certified-program.json')[PLUGIN]).toMatchObject({
+      applied: '2026-12-27',
+      issue: 12,
+      open: ['code-review', 'loads'],
+    })
+
+    save('reports/levels.json', makeReport({ plugin: 'homebridge-slow', result: 'unfinished' }))
+    run(['record', 'reports'], { ISSUE_NUMBER: '13' })
+    expect(load('certified-program.json')['homebridge-slow']).toMatchObject({
+      issue: 13,
+      open: ['first-check'],
+    })
   })
 
   it('saves the only report, which GitHub puts in no folder of its own', () => {
@@ -513,11 +502,12 @@ describe('the command', () => {
     expect(record('homebridge-verified')).toMatchObject([
       { plugin: 'homebridge-verified', file: 'levels.json' },
     ])
-    expect(load('plugin-checks.json')['homebridge-verified'].last.version).toBe('1.2.0')
+    expect(load('certified-program.json')['homebridge-verified'].version).toBe('1.2.0')
   })
 
-  it('puts an approved plugin on the list, with what the person accepted', () => {
+  it('certifies an approved plugin, with what the person accepted', () => {
     save('report.json', makeReport({
+      checks: CHECKS_NUMBER,
       result: 'needs-person',
       needsPerson: [
         {
@@ -528,6 +518,12 @@ describe('the command', () => {
       forkOf: 'homebridge-original',
       forkNote: 'Adds fans',
     }))
+    save('certified-program.json', {
+      [PLUGIN]: {
+        applied: '2026-12-20',
+        codeProblem: { version: '1.1.0' },
+      },
+    })
     run(['hold', PLUGIN, 'someone', 'Wait'])
     expect(run([
       'approve',
@@ -541,13 +537,20 @@ describe('the command', () => {
       added: true,
       held: true,
     })
-    expect(load('plugin-checks.json')[PLUGIN]).toMatchObject({
+    const entry = load('certified-program.json')[PLUGIN]
+    expect(entry).toMatchObject({
+      applied: '2026-12-20',
       issue: 12,
       forkOf: 'homebridge-original',
       forkNote: 'Adds fans',
-      last: { result: 'passed', problems: [] },
-      passed: { version: '1.2.0' },
+      version: '1.2.0',
+      // The team only approves a plugin after reading its code
+      codeRead: '1.2.0',
+      certified: expect.any(String),
+      open: [],
     })
+    expect(entry).not.toHaveProperty('hold')
+    expect(entry).not.toHaveProperty('codeProblem')
     expect(load('accepted-findings.json')[PLUGIN]).toMatchObject([
       {
         check: 'no-secret-files',
@@ -555,82 +558,82 @@ describe('the command', () => {
         by: 'someone',
       },
     ])
-    expect(load('plugin-holds.json')).toEqual({})
-    // The team only approves a plugin after reading its code
-    expect(load('plugin-friendly-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0' })
   })
 
-  it('does not approve a plugin with a problem', () => {
-    save('report.json', makeReport(failed))
+  it('takes a plugin out of the program when its request is closed, but not one that was certified, verified or stopped', () => {
+    const entry = { applied: '2026-12-20', issue: 12 }
+    save('certified-program.json', {
+      'homebridge-gone': entry,
+      'homebridge-another-request': { ...entry, issue: 13 },
+      'homebridge-certified': { ...entry, certified: '2026-12-21' },
+      'homebridge-verified': { ...entry, verified: true },
+      'homebridge-stopped': {
+        ...entry,
+        hold: { reason: 'Wait' },
+      },
+      '@homebridge-plugins/homebridge-scoped': entry,
+    })
+    expect(run(['leave', '12'])).toMatchObject({
+      ok: true,
+      plugins: ['homebridge-gone'],
+    })
+    expect(Object.keys(load('certified-program.json'))).toHaveLength(5)
+    expect(run(['leave', '']).plugins).toEqual([])
+  })
+
+  it('does not approve a result of older checks', () => {
+    save('report.json', makeReport({ checks: CHECKS_NUMBER - 1 }))
+    expect(run(['approve', 'report.json', 'someone'])).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('`/check`'),
+    })
+    expect(load('certified-program.json')).not.toHaveProperty(PLUGIN)
+  })
+
+  it.each(['loads', 'licence', 'not-archived'])('does not approve a plugin with a problem: %s', (check) => {
+    save('report.json', makeReport(points(check)))
     expect(run(['approve', 'report.json', 'someone'])).toMatchObject({
       ok: false,
       error: expect.stringContaining('fixed first'),
     })
-    expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
-  })
-
-  it('only puts a new plugin on the list when the warnings that its author can fix are solved', () => {
-    save('plugin-checks.json', { 'homebridge-listed': {} })
-    const approve = (plugin, check) => {
-      save('report.json', makeReport({
-        plugin,
-        warnings: [
-          { check },
-        ],
-      }))
-      return run(['approve', 'report.json', 'someone'])
-    }
-
-    expect(approve(PLUGIN, 'licence')).toMatchObject({
-      ok: false,
-      error: expect.stringContaining('This plugin is new'),
-    })
-    expect(load('plugin-checks.json')).not.toHaveProperty(PLUGIN)
-    expect(approve(PLUGIN, 'not-archived')).toMatchObject({ ok: true })
-    expect(approve('homebridge-listed', 'licence')).toMatchObject({ ok: true })
+    expect(load('certified-program.json')).not.toHaveProperty(PLUGIN)
   })
 
   it('keeps a problem from a code review until it is taken back, only for the version that was read', () => {
-    save('plugin-checks.json', {
-      [PLUGIN]: {
-        last: { version: '1.2.0' },
-      },
+    const problem = version => run([
+      'review-problem',
+      PLUGIN,
+      version,
+      'someone',
+    ])
+    save('certified-program.json', {
+      [PLUGIN]: recordReport({ codeRead: '1.2.0' }, makeReport()).entry,
     })
-    expect(run([
-      'review-problem',
-      PLUGIN,
-      '1.1.0',
-      'someone',
-    ])).toMatchObject({ ok: false })
-    expect(run([
-      'review-problem',
-      PLUGIN,
-      '1.2.0',
-      'someone',
-    ])).toMatchObject({ ok: true })
-    expect(load('plugin-code-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0', by: 'someone' })
-    expect(run(['review-fine', PLUGIN])).toMatchObject({ ok: true })
-    expect(load('plugin-code-reviews.json')).toEqual({})
+    expect(problem('1.1.0')).toMatchObject({ ok: false })
+    expect(problem('1.2.0')).toMatchObject({ ok: true })
+    const entry = load('certified-program.json')[PLUGIN]
+    expect(entry).toMatchObject({
+      codeProblem: { version: '1.2.0', by: 'someone' },
+      open: ['code-review'],
+    })
+    // It cannot be both
+    expect(entry).not.toHaveProperty('codeRead')
+    expect(run(['review-fine', PLUGIN, '1.2.0'])).toMatchObject({ ok: true })
+    expect(load('certified-program.json')[PLUGIN]).toMatchObject({ codeRead: '1.2.0', open: [] })
+    expect(load('certified-program.json')[PLUGIN]).not.toHaveProperty('codeProblem')
   })
 
   it('saves which versions were read and are fine, but never takes back a problem in that way', () => {
-    save('plugin-checks.json', {
-      'homebridge-a': {
-        last: { version: '1.0.0' },
-      },
+    const entry = version => recordReport({}, makeReport({ version })).entry
+    save('certified-program.json', {
+      'homebridge-a': entry('1.0.0'),
       'homebridge-b': {
-        last: { version: '2.0.0' },
+        ...entry('2.0.0'),
+        codeProblem: { version: '2.0.0' },
       },
-      '@b/homebridge-c': {
-        last: { version: '1.0.0' },
-      },
+      '@b/homebridge-c': entry('1.0.0'),
+      'homebridge-waits': settle({}),
     })
-    run([
-      'review-problem',
-      'homebridge-b',
-      '2.0.0',
-      'someone',
-    ])
     expect(run([
       'reviews-fine',
       JSON.stringify([
@@ -638,28 +641,18 @@ describe('the command', () => {
         'homebridge-b@2.0.0',
         '@b/homebridge-c@0.9.0',
         'homebridge-not-listed@1.0.0',
+        'homebridge-waits@undefined',
       ]),
-    ])).toMatchObject({ ok: true, saved: 1, skipped: 3 })
-    expect(load('plugin-friendly-reviews.json')).toMatchObject({
-      'homebridge-a': { version: '1.0.0' },
-    })
-    expect(Object.keys(load('plugin-code-reviews.json'))).toEqual(['homebridge-b'])
-
-    run([
-      'review-problem',
-      'homebridge-a',
-      '1.0.0',
-      'someone',
-    ])
-    expect(load('plugin-friendly-reviews.json')).toEqual({})
+    ])).toMatchObject({ ok: true, saved: 1, skipped: 4 })
+    const program = load('certified-program.json')
+    expect(Object.keys(program).filter(x => program[x].codeRead)).toEqual(['homebridge-a'])
+    expect(program['homebridge-b'].codeProblem.version).toBe('2.0.0')
     expect(run(['reviews-fine', 'x'])).toMatchObject({ ok: false })
   })
 
   it('gives a pass for one rule, and takes it back', () => {
-    save('plugin-checks.json', {
-      [PLUGIN]: {
-        last: { version: '1.2.0' },
-      },
+    save('certified-program.json', {
+      [PLUGIN]: { version: '1.2.0' },
     })
     const seen = {
       check: 'no-secret-files',
@@ -689,7 +682,7 @@ describe('the command', () => {
         date: expect.any(String),
       },
     ])
-    expect(load('plugin-checks.json')[PLUGIN].recheck).toEqual(expect.any(String))
+    expect(load('certified-program.json')[PLUGIN].recheck).toEqual(expect.any(String))
 
     expect(run(['end-pass', PLUGIN, 'no-secrets-in-log'])).toMatchObject({ ok: true })
     expect(load('accepted-findings.json')).toEqual({
@@ -717,7 +710,7 @@ describe('the command', () => {
     expect(fs.existsSync(path.join(folder, 'accepted-findings.json'))).toBe(false)
   })
 
-  it('also gives a pass to a plugin that is not on the list yet', () => {
+  it('also gives a pass to a plugin that is not in the program yet', () => {
     expect(run([
       'give-pass',
       'homebridge-unknown',
@@ -725,14 +718,26 @@ describe('the command', () => {
       'someone',
       'Why',
     ])).toMatchObject({ ok: true, listed: false })
-    expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
+    expect(load('certified-program.json')).not.toHaveProperty('homebridge-unknown')
   })
 
-  it('needs a reason for a hold', () => {
-    expect(run(['hold', PLUGIN, 'someone', '  '])).toMatchObject({ ok: false })
+  it('needs a reason for a hold, and a plugin of the program', () => {
+    expect(run([
+      'hold',
+      'homebridge-verified',
+      'someone',
+      '  ',
+    ])).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('reason'),
+    })
+    expect(run(['hold', PLUGIN, 'someone', 'Wait'])).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('not in the program'),
+    })
   })
 
-  it('records verified and scoped plugins, and skips broken reports and unknown plugins', () => {
+  it('records the plugins of the program and co-maintained ones, and skips broken reports and unknown plugins', () => {
     save('reports/a/levels.json', makeReport({ plugin: 'homebridge-verified', ...failed }))
     save('reports/b/levels.json', { plugin: 'nonsense' })
     save('reports/c/levels.json', makeReport({ plugin: 'homebridge-unknown' }))
@@ -741,7 +746,7 @@ describe('the command', () => {
       ['homebridge-verified', 'failed'],
       ['@homebridge-plugins/homebridge-scoped', 'passed'],
     ])
-    expect(Object.keys(load('plugin-checks.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
+    expect(Object.keys(load('certified-program.json'))).toEqual(['@homebridge-plugins/homebridge-scoped', 'homebridge-verified'])
   })
 
   it('does not let one plugin give a result to another', () => {

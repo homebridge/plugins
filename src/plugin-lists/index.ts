@@ -43,7 +43,7 @@ class PluginLists {
 
   public async run() {
     try {
-      await this.getVerifiedPluginsList()
+      await this.getProgram()
       await this.checkNpmDeprecated()
       await this.checkGitHubArchived()
       await this.logResults()
@@ -55,12 +55,12 @@ class PluginLists {
   }
 
   /**
-   * Get the verified plugins list
+   * Get the plugins of the "Certified by Homebridge" program
    */
-  private async getVerifiedPluginsList(): Promise<void> {
-    const response = await axios.get<string[]>('https://raw.githubusercontent.com/homebridge/plugins/latest/verified-plugins.json')
-    this.pluginList = response.data
-    console.log(`Processing ${this.pluginList.length} verified plugins...`)
+  private async getProgram(): Promise<void> {
+    const response = await axios.get<Record<string, unknown>>('https://raw.githubusercontent.com/homebridge/plugins/latest/certified-program.json')
+    this.pluginList = Object.keys(response.data)
+    console.log(`Processing ${this.pluginList.length} plugins...`)
     console.log(' ')
   }
 

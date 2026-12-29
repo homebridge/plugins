@@ -2,10 +2,12 @@ name: Plugin Decision
 
 # The team decides about a "Get Certified" request with a label:
 #
-#   certified-approved  Puts the plugin on the list and closes the request. It accepts the points that the latest
-#                       check left to a person, so the same points in the same files do not stop the next version.
-#   plugin-on-hold      Stops the plugin, whatever the checks say. Users see the reason: what the same person wrote after
+#   certified-approved  Certifies the plugin and closes the request. It accepts the points that the latest check
+#                       left to a person, so the same points in the same files do not stop the next version.
+#   plugin-on-hold      The plugin is not certified, whatever the checks say. Users see the reason: what the same person wrote after
 #                       "Reason:" in a comment, or else a general sentence. Removing the label ends it.
+#
+# When a request is closed and the plugin was never certified, the plugin leaves the program.
 #
 # A plugin without a request can be stopped with the "Run workflow" button.
 #
@@ -20,6 +22,7 @@ on:
     types:
       - labeled
       - unlabeled
+      - closed
   workflow_dispatch:
     inputs:
       command:
@@ -71,9 +74,11 @@ on:
           - licence
           - name-setting
           - no-bundled-homebridge
+          - no-critical-vulnerabilities
           - no-dynamic-code
           - no-dynamic-require
           - no-env-files
+          - no-high-vulnerabilities
           - no-install-scripts
           - no-script-privileges
           - no-secret-files
@@ -81,9 +86,11 @@ on:
           - no-unsafe-commands
           - node-versions
           - not-a-beta
+          - not-archived
+          - not-deprecated
           - npm-dependencies
           - readable-code
-          - runs-here
+          - recent-version
           - schema-required-list
           - schema-valid
           - starts-with-settings
@@ -175,6 +182,26 @@ jobs:
           jq . "$RESULT_FILE" >> "$GITHUB_STEP_SUMMARY"
           exit $status
         shell: bash --noprofile --norc {0}
+
+  # An approval also closes the request, but GitHub starts no workflow for that
+  leave:
+    if: github.event.action == 'closed' && contains(github.event.issue.labels.*.name, 'request-certified')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          scripts/save-records.sh "leave: request $ISSUE_NUMBER" "From homebridge/plugins#$ISSUE_NUMBER" leave "$ISSUE_NUMBER"
 
   confirm:
     needs:

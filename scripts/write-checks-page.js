@@ -14,31 +14,25 @@ import { CHECKS } from '../src/plugin-checks/levels.ts'
 
 const ROOT = path.join(import.meta.dirname, '..')
 const WIKI = 'https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge'
-const shield = (file, alt) => `<img src="assets/shields/${file}.svg" width="18" height="18" align="top" alt="${alt}">`
-const SHIELDS = {
-  must: shield('problem-found', 'red'),
-  warning: shield('warning', 'orange'),
-  person: shield('not-checked', 'grey'),
-}
+const SHIELD = '<img src="assets/shields/certified.svg" width="18" height="18" align="top" alt="">'
 
 function describeCheck(id) {
-  const { level, title, more, newMustFix } = CHECKS[id]
-  const text = `- ${SHIELDS[level]} **${title}**${newMustFix ? ' ✱' : ''}<br>\`${id}\``
-  return more
-    ? `${text}: ${more}`
-    : text
+  const { level, title, more } = CHECKS[id]
+  const text = [
+    more,
+    ...(level === 'person'
+      ? ['_If the script finds this, we look at it first._']
+      : []),
+  ].filter(Boolean).join(' ')
+  return `- ${SHIELD} **${title}**<br>\`${id}\`${text && `: ${text}`}`
 }
 
 export function makeChecksPage() {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/plugin-checks/check-list.json'), 'utf8'))
-  const order = Object.keys(SHIELDS)
   const parts = list.map(({ id, title, checks }, i) => {
-    const lines = checks
-      .filter(x => CHECKS[x])
-      .toSorted((a, b) => order.indexOf(CHECKS[a].level) - order.indexOf(CHECKS[b].level))
-      .map(describeCheck)
+    const lines = checks.filter(x => CHECKS[x]).map(describeCheck)
     return `<a id="${id}"></a>\n\n## ${i + 1}. ${title}\n\n${lines.join('\n')
-      || `- ${SHIELDS.must} **We found no serious problem in its code**<br>We read the code of each new version. See [a friendly look at your code](${WIKI}#a-friendly-look-at-your-code).`}`
+      || `- ${SHIELD} **We found no serious problem in its code**<br>See [a friendly look at your code](${WIKI}#a-friendly-look-at-your-code).`}`
   })
   return `<!-- Made by scripts/write-checks-page.js. Do not change it by hand. -->
 
@@ -46,15 +40,15 @@ export function makeChecksPage() {
 
 This is the technical list, for developers. [Certified by Homebridge](${WIKI}) explains how it works.
 
-The shield shows what happens when a plugin does not pass a check:
-
-- ${SHIELDS.must} **Red:** the plugin is not certified until this is fixed.
-- ${SHIELDS.warning} **Orange:** the plugin can be certified, but users see a warning. With a ✱, a **new** plugin has to fix it first.
-- ${SHIELDS.person} **Grey:** this is not always wrong, so someone from the Homebridge team looks at it once.
+A plugin needs all of these to be certified.
 
 The name under each check, such as \`installs\`, is the one that our files and workflows use.
 
 ${parts.join('\n\n')}
+
+## Plugins that our computer cannot start
+
+Some plugins need Bluetooth or macOS, for example. The computer that does these checks does not have that, so it cannot start them. This is not a problem with the plugin, and it can still be certified. We look at this part when we read the code. In our files, this is \`runs-here\`.
 `
 }
 

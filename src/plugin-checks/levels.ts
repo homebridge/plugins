@@ -1,21 +1,21 @@
 import type { CheckId, Finding, Outcome } from './workspace/findings.js'
 
 /**
- * How much a problem matters:
- * - `must`: the plugin does not pass
- * - `person`: someone on the team has to look at it first
- * - `warning`: users see it next to the result, but the plugin can still pass
+ * Who has to do something when a check finds a problem. A plugin is only certified when every check is fine:
+ * - `must`: the author has to fix it
+ * - `person`: this is not always wrong, so someone on the team looks at it first
+ * - `note`: a limit of our test, and not a problem with the plugin. It never stops a plugin
  */
-export type Level = 'must' | 'person' | 'warning'
+export type Level = 'must' | 'person' | 'note'
 
 interface Check {
   level: Level
   title: string
   // An example or a tip, for `CHECKS.md`
   more?: string
-  // A warning that a new plugin has to fix before it gets on the list
-  newMustFix?: true
-  // A check that does not apply to every plugin, for `must` and `newMustFix`. When any other one was skipped, the checks did not finish
+  // The answer can change without a new version of the plugin, so it is asked again every week
+  anytime?: true
+  // A check that does not apply to every plugin, for `must`. When any other one was skipped, the checks did not finish
   maySkip?: true
   // Without it, other checks have no answer either. So a plugin cannot get a pass for it
   noPass?: true
@@ -25,8 +25,6 @@ interface Check {
  * Did you add a `must` or `person` check, or make one stricter? Then raise the number in `checks-number.json` by one, and
  * change its list. Only then are the plugins that were already checked tested again, and the new result counts at once.
  * Try the new check on all plugins first.
- *
- * A check with `newMustFix` is in that list too, as it needs an answer and a plugin can get a pass for it.
  */
 export const CHECKS: Record<CheckId, Check> = {
   'installs': {
@@ -96,75 +94,77 @@ export const CHECKS: Record<CheckId, Check> = {
   'readable-code': { level: 'person', title: 'All of its code can be read', more: 'It has no ready-made program, and its code is not scrambled.' },
   'free-to-use': { level: 'person', title: 'All of its functions are free', more: 'It has no licence key, trial or paid version. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use).' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights', more: 'Such as with `sudo`.' },
-  'runs-here': { level: 'person', title: 'It can run on the computer that does these checks', more: 'Some plugins need Bluetooth or macOS, for example.' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
-  // The plugin still works without these
-  'licence': { level: 'warning', title: 'It has a licence', newMustFix: true },
+  // Small things, which are just as needed
+  'licence': { level: 'must', title: 'It has a licence' },
   'node-versions': {
-    level: 'warning',
+    level: 'must',
     title: 'It supports Node 22, 24 and 26',
     more: 'All [supported LTS versions](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js), in `engines.node`.',
-    newMustFix: true,
   },
   'schema-required-list': {
-    level: 'warning',
+    level: 'must',
     title: '`required` is a list in the settings screen',
     more: 'On the parent object, and not `"required": true` on a single field.',
-    newMustFix: true,
   },
-  'issues-enabled': { level: 'warning', title: 'Users can report issues on GitHub', newMustFix: true },
+  'issues-enabled': { level: 'must', title: 'Users can report issues on GitHub' },
   'homepage': {
-    level: 'warning',
+    level: 'must',
     title: 'It has a `homepage`',
     more: 'In `package.json`. It starts with `https://`.',
-    newMustFix: true,
   },
   'bugs-url': {
-    level: 'warning',
+    level: 'must',
     title: 'It has a `bugs.url`',
     more: 'In `package.json`. It starts with `https://`.',
-    newMustFix: true,
   },
   'extra-keywords': {
-    level: 'warning',
+    level: 'must',
     title: 'It has more keywords, so users can find it',
     more: 'Next to `homebridge-plugin`, such as the brand.',
-    newMustFix: true,
   },
   'transport-keywords': {
-    level: 'warning',
+    level: 'must',
     title: 'It has the `supports-hap` or `supports-matter` keyword',
     more: 'See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).',
-    newMustFix: true,
   },
-  'name-setting': { level: 'warning', title: 'It has a `name` setting', newMustFix: true },
-  'github-releases': { level: 'warning', title: 'It has releases on GitHub', newMustFix: true },
+  'name-setting': { level: 'must', title: 'It has a `name` setting' },
+  'github-releases': { level: 'must', title: 'It has releases on GitHub' },
   'github-version': {
-    level: 'warning',
+    level: 'must',
     title: 'GitHub has the version that is on npm, or a newer one',
     more: 'A newer one is fine, such as a beta that you are preparing.',
-    newMustFix: true,
   },
   'clean-shutdown': {
-    level: 'warning',
+    level: 'must',
     title: 'It stops in time when Homebridge stops',
     more: 'Within 12 seconds.',
     maySkip: true,
-    newMustFix: true,
   },
 
-  // These can start or stop without a new version of the plugin
-  'not-deprecated': { level: 'warning', title: 'It is not deprecated on npm' },
-  'recent-version': { level: 'warning', title: 'It had a new version in the last year', more: 'A beta also counts.' },
-  'not-archived': { level: 'warning', title: 'Its GitHub repository is not archived' },
-  'no-critical-vulnerabilities': { level: 'warning', title: 'Its dependencies have no critical security problems' },
-  'no-high-vulnerabilities': { level: 'warning', title: 'Its dependencies have no serious security problems' },
+  'not-deprecated': { level: 'must', anytime: true, title: 'It is not deprecated on npm' },
+  'recent-version': {
+    level: 'must',
+    anytime: true,
+    title: 'It had a new version in the last year',
+    more: 'A beta also counts.',
+  },
+  'not-archived': { level: 'must', anytime: true, title: 'Its GitHub repository is not archived' },
+  'no-critical-vulnerabilities': { level: 'must', anytime: true, title: 'Its dependencies have no critical security problems' },
+  'no-high-vulnerabilities': { level: 'must', anytime: true, title: 'Its dependencies have no serious security problems' },
+
+  'runs-here': {
+    level: 'note',
+    title: 'It can run on the computer that does these checks',
+    more: 'Some plugins need Bluetooth or macOS, for example.',
+    noPass: true,
+  },
 }
 
 /**
- * - `passed`: every `must` check is fine, and nothing waits for a person. There can be warnings
+ * - `passed`: every check is fine, and nothing waits for a person
  * - `failed`: a `must` check found a problem
  * - `needs-person`: nothing is known to be wrong, but someone has to look
  * - `unfinished`: a check that needs an answer did not work. The author has nothing to fix
@@ -175,7 +175,8 @@ export interface LevelsReport {
   result: LevelsResult
   mustFix: Finding[]
   needsPerson: Finding[]
-  warnings: Finding[]
+  // What our computer could not test. This never stops a plugin
+  notes: Finding[]
   skipped: Finding[]
   unfinished: Array<{ check: CheckId, message: string }>
   // Without an answer, whatever the reason. The list that users see must not show these as fine
@@ -230,16 +231,10 @@ export interface Accepted {
   reason?: string
 }
 
-/** If it only tells something. Then it needs no answer, and there is nothing to pass. */
-export function isOnlyWarning(check: CheckId): boolean {
-  return CHECKS[check].level === 'warning' && !CHECKS[check].newMustFix
-}
-
 /** The passes that this version needs. */
 export function findPasses(findings: Finding[], accepted: Accepted[]): Accepted[] {
   return accepted.filter(({ check, reason }) => reason
     && Object.hasOwn(CHECKS, check)
-    && !isOnlyWarning(check as CheckId)
     && !CHECKS[check as CheckId].noPass
     && findings.some(x => x.check === check && x.outcome === 'problem'))
 }
@@ -258,10 +253,7 @@ export function acceptFindings(findings: Finding[], accepted: Accepted[]): Findi
     return (passes.has(check) && outcome === 'problem') || (decision && where.every(x => decision.where?.includes(x)))
       ? {
           check,
-          // It still cannot run, so the checks that need that have no answer
-          outcome: check === 'runs-here'
-            ? 'skipped'
-            : 'pass',
+          outcome: 'pass',
           message: `${CHECKS[check].title}: a person accepted this`,
         }
       : finding
@@ -275,14 +267,14 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
 
   const mustFix = problems('must')
   const needsPerson = problems('person')
-  const cannotRun = findings.some(x => x.check === 'runs-here' && (x.outcome === 'problem' || x.outcome === 'skipped'))
+  const cannotRun = of('runs-here', 'problem').length > 0
 
   // A check that said nothing also has no answer, such as when the run stopped early. It must never look like a pass
   const unfinished = checks.flatMap(([check, { level, maySkip }]) => {
-    if (isOnlyWarning(check) || of(check, 'problem').length) {
+    if (level === 'note' || of(check, 'problem').length) {
       return []
     }
-    // A person looks at it instead, or already did
+    // A person looks at it instead, when they read the code
     if (cannotRun && RUN_CHECKS.has(check)) {
       return []
     }
@@ -313,14 +305,14 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
           : 'passed',
     mustFix,
     needsPerson,
-    warnings: problems('warning'),
+    notes: problems('note'),
     skipped: checks.flatMap(([id]) => of(id, 'skipped')).filter(x => !unfinished.some(y => y.check === x.check)),
     unfinished,
     noAnswer: checks
       .filter(([id, { level, maySkip }]) => {
         const mayNotApply = maySkip || level !== 'must'
         const applies = !(mayNotApply && of(id, 'skipped').length) || (cannotRun && RUN_CHECKS.has(id))
-        return applies && !of(id, 'problem').length && !isFine(id)
+        return level !== 'note' && applies && !of(id, 'problem').length && !isFine(id)
       })
       .map(([id]) => id),
     passed: checks.map(([id]) => id).filter(isFine),
@@ -329,7 +321,7 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
 
 const HEADINGS: Record<LevelsResult, string> = {
   'passed': '🟢 Checks passed',
-  'failed': '🔴 Problem found',
+  'failed': '🟡 Some points need a change',
   'needs-person': '🔍 Waiting for the Homebridge team',
   'unfinished': '⚪ The checks did not finish',
 }
@@ -342,9 +334,7 @@ export function formatLevels(
   passes: Accepted[] = [],
 ): string {
   const parts = [
-    `### ${report.result === 'passed' && report.warnings.length
-      ? '🟠 Checks passed, with a warning'
-      : HEADINGS[report.result]}\n\n${version
+    `### ${HEADINGS[report.result]}\n\n${version
       ? `Checked version: \`${version}\``
       : 'The version could not be read.'}`,
   ]
@@ -361,11 +351,8 @@ export function formatLevels(
   add('Could not be checked. This is not a problem with the plugin', report.result === 'failed'
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
+  add('Could not be tested on our computer. This is not a problem with the plugin', report.notes.map(describe))
   add('Not asked of this plugin. The Homebridge team decided this', passes.map(x => `- ${CHECKS[x.check as CheckId].title}: ${x.reason}`))
-  // Where the author can do something about it
-  const canFix = (x: Finding) => !!CHECKS[x.check].newMustFix
-  add('Should be fixed. Users see a warning until then', report.warnings.filter(canFix).map(describe))
-  add('Warnings that users will see', report.warnings.filter(x => !canFix(x)).map(describe))
   add('Did not apply', report.skipped.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {

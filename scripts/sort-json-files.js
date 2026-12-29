@@ -2,7 +2,7 @@ import fs from 'node:fs'
 
 import { writeBadges } from './badges.js'
 import { describeDownloads } from './plugin-downloads.js'
-import { describeForUi } from './plugin-records.js'
+import { describeForUi, readProgram, writeProgram } from './plugin-records.js'
 
 /**
  * Sort a JSON file containing an array of strings, write it back, and return the sorted array.
@@ -36,7 +36,12 @@ function sortObjectFile(file) {
   return sorted
 }
 
-const verified = sortArrayFile('verified-plugins.json')
+// The plugins of the "Certified by Homebridge" program, and what is still open for each
+const program = readProgram()
+writeProgram(program)
+// Only made from the program, for older Homebridge UI versions and for other projects that read this file
+const verified = Object.keys(program).filter(x => program[x].verified)
+fs.writeFileSync('verified-plugins.json', `${JSON.stringify(verified, null, 2)}\n`)
 const verifiedPlus = sortArrayFile('verified-plus-plugins.json')
 const hidden = sortArrayFile('hidden-plugins.json')
 const unmaintained = sortArrayFile('unmaintained-plugins.json')
@@ -45,20 +50,9 @@ const authorsSorted = sortObjectFile('plugin-authors.json')
 const namesSorted = sortObjectFile('plugin-names.json')
 const changelogsSorted = sortObjectFile('plugin-changelogs.json')
 
-const checks = sortObjectFile('plugin-checks.json')
-const holds = sortObjectFile('plugin-holds.json')
-const codeReviews = sortObjectFile('plugin-code-reviews.json')
-const friendlyReviews = sortObjectFile('plugin-friendly-reviews.json')
 sortObjectFile('accepted-findings.json')
 const stars = sortObjectFile('plugin-stars.json')
 const downloads = sortObjectFile('plugin-downloads.json')
-
-// The day that a person reviewed each plugin. A plugin that was just verified gets the date of today
-const reviewed = JSON.parse(fs.readFileSync('plugin-reviewed.json', 'utf8'))
-for (const plugin of verified) {
-  reviewed[plugin] ??= new Date().toISOString().slice(0, 10)
-}
-fs.writeFileSync('plugin-reviewed.json', `${JSON.stringify(sortObjectKeys(reviewed), null, 2)}\n`)
 
 const hasScope = JSON.parse(fs.readFileSync('has-scope-plugins.json', 'utf8'))
 const hasScopeSorted = hasScope.sort((a, b) => a.from.localeCompare(b.from))
@@ -99,8 +93,7 @@ const fullJson = [
   ...changelogsSortedKeys,
   // A plugin with an icon may be on no other list
   ...iconsSortedKeys,
-  ...Object.keys(checks),
-  ...Object.keys(holds),
+  ...Object.keys(program),
 ]
   .sort()
   .reduce((obj, key) => {
@@ -182,8 +175,8 @@ const filteredJsonV2 = Object.keys(fullJson).reduce((obj, key) => {
   return obj
 }, {})
 
-// The file for Homebridge UI versions that show the result of the checks. It says nothing about which plugins are
-// verified: a review by a person is only a date here
+// The file for Homebridge UI versions that show the "Certified by Homebridge" program. A plugin with `open` is in the
+// program, and is certified when that is empty
 const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
   const { u: unmaintained, ...props } = filteredJsonV2[key]
   delete props.v
@@ -192,8 +185,9 @@ const filteredJsonV3 = Object.keys(fullJson).reduce((obj, key) => {
     ...props,
     ...((fullJson[key].scoped || key === 'homebridge-config-ui-x') && { care: 'team' }),
     ...(unmaintained && { care: 'needs-maintainer' }),
-    ...(verified.includes(key) && { reviewed: reviewed[key] }),
-    ...describeForUi(checks[key], holds[key], codeReviews[key], friendlyReviews[key]),
+    ...(program[key]?.verified && { reviewed: program[key].applied }),
+    // The checks do not fit the Homebridge UI itself
+    ...(key !== 'homebridge-config-ui-x' && describeForUi(program[key])),
     ...(Object.hasOwn(stars, key) && { stars: stars[key] }),
     ...describeDownloads(downloads[key]),
   }
@@ -213,6 +207,8 @@ console.log(`- Hidden Total: ${fullArray.filter(plugin => plugin.hidden).length}
 console.log(`- Unmaintained Total: ${fullArray.filter(plugin => plugin.unmaintained).length}`)
 console.log(`- Scoped Total: ${fullArray.filter(plugin => plugin.scoped).length}`)
 console.log(`- Has New Scope Total: ${fullArray.filter(plugin => plugin.newScope).length}`)
+console.log(`- In The Program Total: ${Object.keys(program).length}`)
+console.log(`- Certified Total: ${Object.values(program).filter(plugin => !plugin.open.length).length}`)
 console.log(`- Verified With Icon: ${fullArray.filter(plugin => plugin.verified && plugin.icon).length}`)
 console.log(`- Verified Without Icon: ${fullArray.filter(plugin => plugin.verified && !plugin.icon).length}`)
 console.log(`- Verified Total: ${fullArray.filter(plugin => plugin.verified).length}`)

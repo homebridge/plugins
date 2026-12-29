@@ -12,26 +12,13 @@ const LINK = 'https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge
 const DATA = 'https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges'
 // The colours of the shields in `assets/shields`, which are those of the Homebridge UI
 const GREEN = '#4caf50'
-const ORANGE = '#ff9800'
-const RED = '#d32f2f'
-const GREY = '#999'
+const YELLOW = '#fbc02d'
 
 /** What a badge says. `plugin` is what the Homebridge UI gets, so the badge and the shield there always agree. */
-export function describeBadge({ check, hold, warn }) {
-  const isWarning = !!warn?.length
-  const [message, color] = hold
-    ? ['on hold', RED]
-    : {
-        true: isWarning
-          ? ['certified, warning', ORANGE]
-          : ['certified', GREEN],
-        false: ['not certified', RED],
-      }[check?.ok] ?? [
-        'not certified yet',
-        isWarning
-          ? ORANGE
-          : GREY,
-      ]
+export function describeBadge({ open }) {
+  const [message, color] = open?.length === 0
+    ? ['certified plugin', GREEN]
+    : ['awaiting certification', YELLOW]
   return {
     schemaVersion: 1,
     label: 'homebridge',
@@ -50,10 +37,10 @@ export function badgeMarkdown(plugin) {
   ].map(options => `[![certified-by-homebridge](https://img.shields.io/endpoint?url=${DATA}/${plugin}.json&${options})](${LINK})`)
 }
 
-/** Writes the file of each plugin on the list, and removes the files of plugins that are gone. */
+/** Writes the file of each plugin in the program, and removes the files of plugins that are gone. */
 export function writeBadges(folder, plugins) {
   const files = new Map(Object.entries(plugins)
-    .filter(([name, x]) => (x.check || x.hold || x.reviewed || x.care === 'team') && name !== 'homebridge-config-ui-x' && PLUGIN_NAME.test(name))
+    .filter(([name, x]) => x.open && name !== 'homebridge-config-ui-x' && PLUGIN_NAME.test(name))
     .map(([name, x]) => [
       path.join(folder, `${name}.json`),
       `${JSON.stringify(describeBadge(x))}\n`,

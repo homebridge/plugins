@@ -9,92 +9,30 @@ import { badgeMarkdown, describeBadge, writeBadges } from './badges.js'
 describe('the text of a badge', () => {
   it.each([
     [
+      'certified plugin',
       'certified',
+      { open: [] },
+    ],
+    [
+      'awaiting certification',
+      'applied',
       {
-        check: { ok: true },
+        open: ['licence'],
       },
     ],
     [
-      'certified, warning',
+      'awaiting certification',
+      'applied',
       {
-        check: { ok: true },
-        warn: ['archived'],
-      },
-    ],
-    [
-      'not certified',
-      {
-        check: { ok: false },
-      },
-    ],
-    [
-      'on hold',
-      {
-        check: { ok: false },
+        open: ['on-hold'],
         hold: 'It breaks Homebridge.',
       },
     ],
-    [
-      'on hold',
-      { hold: 'It breaks Homebridge.' },
-    ],
-    // Waits for a person, or was never checked
-    [
-      'not certified yet',
-      { check: {} },
-    ],
-    [
-      'not certified yet',
-      { reviewed: '2022-10-22' },
-    ],
-  ])('says "%s" for %j', (message, plugin) => {
-    expect(describeBadge(plugin).message).toBe(message)
-  })
-
-  it.each([
-    [
-      'certified',
-      {
-        check: { ok: true },
-      },
-    ],
-    [
-      'warning',
-      {
-        check: { ok: true },
-        warn: ['security'],
-      },
-    ],
-    [
-      'warning',
-      {
-        check: {},
-        warn: ['security'],
-      },
-    ],
-    // A problem is worse than a warning
-    [
-      'problem-found',
-      {
-        check: { ok: false },
-        warn: ['old'],
-      },
-    ],
-    [
-      'problem-found',
-      {
-        check: { ok: true },
-        hold: 'It breaks Homebridge.',
-        warn: ['held'],
-      },
-    ],
-    [
-      'not-checked',
-      {},
-    ],
-  ])('has the colour of the shield "%s" for %j', (shield, plugin) => {
+  ])('says "%s", in the colour of the shield "%s", for %j', (message, shield, plugin) => {
     const svg = fs.readFileSync(path.join(import.meta.dirname, `../assets/shields/${shield}.svg`), 'utf8')
-    expect(svg).toContain(`fill="${describeBadge(plugin).color}"`)
+    const badge = describeBadge(plugin)
+    expect(badge.message).toBe(message)
+    expect(svg).toContain(`fill="${badge.color}"`)
   })
 })
 
@@ -119,32 +57,28 @@ describe('the files of the badges', () => {
     .map(x => path.relative(folder, path.join(x.parentPath, x.name)))
     .toSorted()
 
-  it('writes one for each plugin on the list, and removes old ones', () => {
+  it('writes one for each plugin in the program, and removes old ones', () => {
     fs.mkdirSync(path.join(folder, '@old'))
     fs.writeFileSync(path.join(folder, '@old/homebridge-gone.json'), '{}')
     writeBadges(folder, {
-      '@author/homebridge-example': {
-        check: { ok: true },
+      '@author/homebridge-example': { open: [] },
+      'homebridge-applied': {
+        open: ['first-check'],
       },
-      'homebridge-reviewed': { reviewed: '2022-10-22' },
-      '@homebridge-plugins/homebridge-new': { care: 'team' },
-      // Not on the list: this one only has an icon
+      // Not in the program: this one only has an icon
       'homebridge-icon': { i: 'homebridge-icon' },
       'homebridge-config-ui-x': { care: 'team' },
-      '../homebridge-outside': {
-        check: { ok: true },
-      },
+      '../homebridge-outside': { open: [] },
     })
     expect(files()).toEqual([
       '@author/homebridge-example.json',
-      '@homebridge-plugins/homebridge-new.json',
-      'homebridge-reviewed.json',
+      'homebridge-applied.json',
     ])
     expect(JSON.parse(fs.readFileSync(path.join(folder, '@author/homebridge-example.json'), 'utf8')))
       .toEqual({
         schemaVersion: 1,
         label: 'homebridge',
-        message: 'certified',
+        message: 'certified plugin',
         color: '#4caf50',
       })
   })

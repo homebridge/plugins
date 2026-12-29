@@ -8,9 +8,9 @@ name: Icon Request Check
 # checked. The Icon Approved workflow (icon-approved.yml) only applies an icon when
 # the latest check passed and the image is still the one that was checked.
 #
-# A request for a plugin that never passed the checks and is not verified is reported as needing changes, but the
+# A request for a plugin that was never certified, and not verified before that, is reported as needing changes, but the
 # marker still records the request and image as valid. Icon Approved does not look at
-# verification, so a maintainer can still approve one as a one-off.
+# that, so a maintainer can still approve one as a one-off.
 on:
   issues:
     types:
@@ -128,12 +128,11 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/icon-result.json
         run: |
           node scripts/apply-icon-request.js prepare
-          # Note whether the plugin passed the checks, or is verified; only this check cares
+          # Note whether the plugin was certified, or verified before that; only this check cares
           PLUGIN=$(jq -r '.plugin // empty' "$RESULT_FILE")
           if [[ -n "$PLUGIN" ]]; then
-            jq --arg plugin "$PLUGIN" --slurpfile verified verified-plugins.json --slurpfile plus verified-plus-plugins.json \
-              --slurpfile checks plugin-checks.json \
-              '. + {verified: ((($verified[0] + $plus[0]) | index($plugin) != null) or ($checks[0][$plugin].passed != null))}' "$RESULT_FILE" > "$RESULT_FILE.tmp"
+            jq --arg plugin "$PLUGIN" --slurpfile program certified-program.json \
+              '. + {verified: ($program[0][$plugin] | .certified != null or .verified == true)}' "$RESULT_FILE" > "$RESULT_FILE.tmp"
             mv "$RESULT_FILE.tmp" "$RESULT_FILE"
           fi
           echo "result=$(jq -c . "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
@@ -171,7 +170,7 @@ jobs:
               result = { ok: false, error: 'The check did not finish. This is not a problem with your icon.' };
             }
 
-            // Ready for review only if the request is valid, and the plugin passed the checks or is verified
+            // Ready for review only if the request is valid, and the plugin was certified, or verified before that
             const notVerified = result.ok && result.verified === false;
             const ready = result.ok && !notVerified;
 

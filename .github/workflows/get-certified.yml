@@ -79,7 +79,7 @@ jobs:
           name: report-0
           path: src/plugin-checks/results/
 
-  # Only for a plugin that is on the list already. A new one waits for the label `certified-approved`
+  # From now on the plugin is in the program. A new one waits for the label `certified-approved` before it is certified
   save:
     needs:
       - start

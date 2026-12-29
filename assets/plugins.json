@@ -35,6 +35,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "@2qt2bestr8/homebridge-smart-sensors": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@2qt2bestr8/homebridge-tuya-auto": {
     "name": null,
     "hidden": false,
@@ -95,6 +107,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@bcourbage/homebridge-ambient-weather-sensors": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@blckdvc/homebridge-diagral-eone": {
     "name": null,
     "hidden": false,
@@ -141,6 +165,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "@cbrunnkvist/homebridge-tuya-ir": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "@cecnic1989/homebridge-frigidaire-dehumidifier": {
@@ -843,6 +879,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@linanw/homebridge-mijia-remote-camera": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@mdjhnson/homebridge-yoto": {
     "name": null,
     "hidden": false,
@@ -917,6 +965,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "@omarshahine/homebridge-alarm-dot-com": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "@omarshahine/homebridge-eight-sleep": {
@@ -1071,6 +1131,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@rjames86/homebridge-opensprinkler": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@rsauget/homebridge-flexom": {
     "name": null,
     "hidden": false,
@@ -1095,6 +1167,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@sealad886/homebridge-blink-cameras-new-api": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@smarterhomeapp/homebridge-vantage": {
     "name": null,
     "hidden": false,
@@ -1105,6 +1189,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "@snapeos/homebridge-centurion-garage-door": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "@string-bean/homebridge-drayton-wiser": {
@@ -1291,6 +1387,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-acinfinity-sauna": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-actron-neo": {
     "name": null,
     "hidden": false,
@@ -1313,6 +1421,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-actronair-neo": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-adb": {
@@ -1339,6 +1459,30 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-adhanpod": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-adsb-radar": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-adt-pulse": {
     "name": null,
     "hidden": false,
@@ -1361,6 +1505,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-advantageair": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-aeg-robot-matter": {
@@ -1607,6 +1763,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-alexa-sync": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-alorair-lite": {
     "name": null,
     "hidden": false,
@@ -1704,6 +1872,18 @@
     "verifiedPlus": false
   },
   "homebridge-anthemreceiver-plus": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-aosmith-icomm": {
     "name": null,
     "hidden": false,
     "icon": null,
@@ -1821,6 +2001,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-aristonaquawh": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-arlo": {
@@ -2353,6 +2545,30 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-broadlink-hub": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-broadlink-rm-valve": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-brother-printer": {
@@ -2903,6 +3119,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-dahua-vto": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-daikin-cloud": {
     "name": null,
     "hidden": false,
@@ -2939,6 +3167,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-daikin-one-hybrid": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-daikin-oneplus": {
     "name": null,
     "hidden": false,
@@ -2973,6 +3213,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-daikon-plus": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-davis": {
@@ -3351,6 +3603,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-dyson-vis-nav": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-e-note-ion": {
     "name": null,
     "hidden": false,
@@ -3385,6 +3649,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-ecobee-security": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-ecobee-status": {
@@ -3457,6 +3733,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-edp-ready-integration": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-eg4": {
@@ -3663,6 +3951,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-envisalink-uno": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-eosstb": {
     "name": null,
     "hidden": false,
@@ -3737,6 +4037,18 @@
       "to": "@homebridge-plugins/homebridge-ewelink",
       "switch": "12.3.3"
     },
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-ewelink-reach": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
     "scoped": false,
     "author": null,
     "changelog": null,
@@ -3849,6 +4161,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-flologic": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-flume": {
@@ -4021,6 +4345,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-geniodesk": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-giv-iog-local": {
@@ -4207,6 +4543,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-gree-hvac": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-green-mountain-grills": {
     "name": null,
     "hidden": false,
@@ -4277,6 +4625,18 @@
     "author": "NorthernMan54",
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-ha-virtual-devices": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-haieracbridge-platform": {
@@ -4615,6 +4975,30 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-http-advanced-accessory-zyao": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-http-advanced-platform": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-http-curtain": {
     "name": null,
     "hidden": false,
@@ -4747,6 +5131,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-hydrawise": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-hyperion-jub": {
     "name": null,
     "hidden": false,
@@ -4841,6 +5237,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-inpost-air": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-insnrg-pool": {
@@ -5083,6 +5491,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-kdk-airy": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-kdk-plugin": {
     "name": null,
     "hidden": false,
@@ -5189,6 +5609,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-konnected-v2": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-koolnova": {
@@ -5723,6 +6155,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-mac-wakeonlan": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-magic-home-pro": {
     "name": null,
     "hidden": false,
@@ -6163,6 +6607,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-mqttthingplus": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-much-smarther": {
     "name": null,
     "hidden": false,
@@ -6475,6 +6931,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-nest-climate-cntrl": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-netatmo-home-control": {
     "name": null,
     "hidden": false,
@@ -6669,6 +7137,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-nuki-mqtt-events": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-nukiio": {
@@ -7079,6 +7559,30 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-pentair-screenlogic-2": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-people-ultra": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-persistent-alarm": {
     "name": null,
     "hidden": false,
@@ -7089,6 +7593,30 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-petkit-bridge": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-petkit-feeder-mini": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-petkit-pet-feeder": {
@@ -7185,6 +7713,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-philipstv-hue": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-philipstv-saphitvos": {
@@ -7611,6 +8151,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-pyrisco": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-qbittorrent-plugin": {
     "name": null,
     "hidden": false,
@@ -7759,6 +8311,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-remeha-etwist": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-remootio": {
     "name": null,
     "hidden": false,
@@ -7845,6 +8409,42 @@
     "author": null,
     "changelog": "packages/homebridge-ring/",
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-ring-intercom-filter": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-ring-secure-video": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-ring-snapshot": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-rinnai-controlr": {
@@ -7955,6 +8555,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-roomba-pro": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-roomba2": {
     "name": null,
     "hidden": false,
@@ -8017,6 +8629,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-rpi-temperature": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-rti-inovattive": {
@@ -8563,6 +9187,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-smartgrade": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-smarthomeng": {
     "name": null,
     "hidden": false,
@@ -8707,6 +9343,30 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-somfy-protect": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-somfy-protect-v2": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-somfy-rfxcom": {
     "name": null,
     "hidden": false,
@@ -8717,6 +9377,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-somfy-rts-shutters": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-somfy-tahoma": {
@@ -8849,6 +9521,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-sony-projectors": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-sp108e-platform": {
@@ -9395,6 +10079,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-tesy-native": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-texecom-connect": {
     "name": null,
     "hidden": false,
@@ -9647,6 +10343,30 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-tuya-community": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-tuya-easy": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-tuya-ir": {
     "name": null,
     "hidden": false,
@@ -9705,6 +10425,54 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-tuya-plus": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-tuya-smartlife": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-tuya-web-v2": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-tuya-without-developer-account": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-twinkly-plus": {
@@ -9815,6 +10583,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-unifi-protect-api": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-unifi-protect-camera-motion": {
     "name": null,
     "hidden": false,
@@ -9877,6 +10657,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-ups-monitor": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-v2c-trydan": {
@@ -9985,6 +10777,18 @@
       "to": "@homebridge-plugins/homebridge-virtual-accessories",
       "switch": "3.17.10"
     },
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
+  "homebridge-virtual-matter-accessories": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
     "scoped": false,
     "author": null,
     "changelog": null,
@@ -10407,6 +11211,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-xiaomi-mi": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-xiaomi-mi-air-purifier": {
     "name": null,
     "hidden": false,
@@ -10417,6 +11233,18 @@
     "author": null,
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "homebridge-xiaomi-miot": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "homebridge-xiaomi-roborock-matter": {

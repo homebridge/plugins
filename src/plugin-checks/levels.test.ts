@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, isOnlyWarning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -36,17 +36,21 @@ describe('the list of checks', () => {
   })
 
   it('has a new number when a check was added', () => {
-    const { checks, newMustFix } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
-    const now = ids.filter(id => !isOnlyWarning(id)).toSorted()
+    const { checks, person, anytime } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
+    const now = ids.filter(id => CHECKS[id].level !== 'note').toSorted()
     // Does this fail? Change the list, and raise the number by one. Else older results stay as they are
     expect(checks).toEqual(now)
     // The scripts cannot read the list above
-    expect(newMustFix).toEqual(ids.filter(id => CHECKS[id].newMustFix).toSorted())
+    expect(person).toEqual(ids.filter(id => CHECKS[id].level === 'person').toSorted())
+    expect(anytime).toEqual(ids.filter(id => CHECKS[id].anytime).toSorted())
   })
 
   it('has each check in one line of the list that users see', () => {
     const list = JSON.parse(readFileSync(join(import.meta.dirname, 'check-list.json'), 'utf8')) as Array<{ checks: string[] }>
-    expect(list.flatMap(x => x.checks).toSorted()).toEqual([...ids, 'code-review'].toSorted())
+    expect(list.flatMap(x => x.checks).toSorted()).toEqual([
+      ...ids.filter(id => CHECKS[id].level !== 'note'),
+      'code-review',
+    ].toSorted())
   })
 })
 
@@ -101,7 +105,12 @@ describe('acceptFindings', () => {
     { check, reason: 'It is not a secret.' },
   ]
 
-  it.each(['no-secrets-in-log', 'no-secret-files', 'licence'] as const)('lets a plugin with a pass for %s through, and says why', (check) => {
+  it.each([
+    'no-secrets-in-log',
+    'no-secret-files',
+    'licence',
+    'recent-version',
+  ] as const)('lets a plugin with a pass for %s through, and says why', (check) => {
     const all = [
       ...findings({ [check]: null }),
       problem(['any.js'], check),
@@ -127,7 +136,7 @@ describe('acceptFindings', () => {
     expect(formatLevels(sortIntoLevels(findings()), '1.0.0')).not.toContain('Not asked')
   })
 
-  it.each(['installs', 'not-archived'] as const)('has no pass for %s', (check) => {
+  it.each(['installs', 'loads'] as const)('has no pass for %s', (check) => {
     expect(acceptFindings([
       problem(undefined, check),
     ], pass(check))[0]?.outcome).toBe('problem')
@@ -136,7 +145,7 @@ describe('acceptFindings', () => {
   it('has every rule that can have a pass in the menu of the workflow', () => {
     const workflow = readFileSync(join(import.meta.dirname, '../../.github/workflows/plugin-decision.yml'), 'utf8')
     const menu = workflow.split('- none\n')[1]?.split(/\n\s*\n/)[0]?.split('\n').map(x => x.replace(/^\s*- /, ''))
-    expect(menu).toEqual(ids.filter(id => !isOnlyWarning(id) && !CHECKS[id].noPass).toSorted())
+    expect(menu).toEqual(ids.filter(id => !CHECKS[id].noPass).toSorted())
   })
 })
 
@@ -162,14 +171,6 @@ describe('sortIntoLevels', () => {
     expect(report.needsPerson.map(x => x.check)).toEqual([id])
   })
 
-  it.each(ids.filter(id => CHECKS[id].level === 'warning'))('still passes with a problem with %s', (id) => {
-    const report = sortIntoLevels(findings({ [id]: 'problem' }))
-
-    expect(report.result).toBe('passed')
-    expect(report.warnings.map(x => x.check)).toEqual([id])
-    expect(report.passed).not.toContain(id)
-  })
-
   it.each(['error', null, 'skipped'] as const)('has no answer when a check that must pass did not work (%s)', (outcome) => {
     const report = sortIntoLevels(findings({ installs: outcome }))
 
@@ -181,8 +182,8 @@ describe('sortIntoLevels', () => {
     expect(sortIntoLevels(findings({ 'no-secret-files': 'error' })).result).toBe('unfinished')
   })
 
-  it('does not blame the plugin when a check for a warning did not work', () => {
-    expect(sortIntoLevels(findings({ 'no-high-vulnerabilities': 'error' })).result).toBe('passed')
+  it('has no answer when npm could not say if there are security problems', () => {
+    expect(sortIntoLevels(findings({ 'no-high-vulnerabilities': 'error' })).result).toBe('unfinished')
   })
 
   it('passes when a check does not apply to the plugin, and says so', () => {
@@ -192,7 +193,7 @@ describe('sortIntoLevels', () => {
     expect(report.skipped.map(x => x.check)).toEqual(['survives-network-failure'])
   })
 
-  it('waits for a person when the plugin cannot run here, and not for the checks that need that', () => {
+  it('does not stop a plugin that cannot run here, and says so', () => {
     const read = findings().filter(x => fromRunning([x]).length === 0)
     const cannotRun = [
       ...read,
@@ -203,15 +204,11 @@ describe('sortIntoLevels', () => {
     ]
     const report = sortIntoLevels(cannotRun)
 
-    expect(report.result).toBe('needs-person')
+    expect(report.result).toBe('passed')
     expect(report.unfinished).toEqual([])
     expect(report.passed).not.toContain('loads')
-    // Next versions do not need a person, as long as the reason is the same
-    const accept = (where: string[]) => sortIntoLevels(acceptFindings(cannotRun, [
-      { check: 'runs-here', where },
-    ])).result
-    expect(accept(['bluetooth'])).toBe('passed')
-    expect(accept(['os: darwin'])).toBe('needs-person')
+    expect(report.noAnswer).toContain('loads')
+    expect(formatLevels(report, '1.2.3')).toContain('**Could not be tested on our computer. This is not a problem with the plugin**\n\n- runs-here message')
     // Other problems still count
     expect(sortIntoLevels([
       ...cannotRun,
@@ -235,7 +232,7 @@ describe('sortIntoLevels', () => {
 })
 
 describe('formatLevels', () => {
-  it('says what stops the plugin and what does not', () => {
+  it('says what the author has to fix, and what a person looks at', () => {
     const text = formatLevels(sortIntoLevels(findings({
       'loads': 'problem',
       'licence': 'problem',
@@ -243,15 +240,9 @@ describe('formatLevels', () => {
       'not-archived': 'problem',
     })), '1.2.3')
 
-    expect(text).toMatch(/^### 🔴 Problem found\n\nChecked version: `1\.2\.3`/)
-    expect(text).toContain('**Must be fixed**\n\n- loads message')
-    expect(text).toContain('**Should be fixed. Users see a warning until then**\n\n- licence message')
+    expect(text).toMatch(/^### 🟡 Some points need a change\n\nChecked version: `1\.2\.3`/)
+    expect(text).toContain('**Must be fixed**\n\n- loads message\n- licence message\n- not-archived message')
     expect(text).toContain('look at this later, when the points above are fixed**\n\n- no-secret-files message')
-    expect(text).toContain('**Warnings that users will see**\n\n- not-archived message')
-  })
-
-  it.each(['licence', 'not-archived'])('does not look green with a warning about %s', (id) => {
-    expect(formatLevels(sortIntoLevels(findings({ [id]: 'problem' })), '1.2.3')).toMatch(/^### 🟠 Checks passed, with a warning\n/)
   })
 
   it('does not say that the plugin has a problem when a check did not work', () => {

@@ -3,11 +3,18 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start } from './check-request.js'
 
 const BODY = '### Plugin Name\n\nhomebridge-example\n\n### Based On Another Plugin (Optional)\n\nhomebridge-original\n\n### What Is Different (Optional)\n\nAdds fans'
+// What was saved about the plugin
+const NEW = {
+  version: '1.2.0',
+  open: ['code-review'],
+}
+const CERTIFIED = { version: '1.2.0', codeRead: '1.2.0', open: [] }
+
 function bot(body) {
   return {
     user: { login: 'github-actions[bot]' },
@@ -23,7 +30,6 @@ function makeReport(change = {}) {
     result: 'passed',
     mustFix: [],
     needsPerson: [],
-    warnings: [],
     ...change,
   }
 }
@@ -101,7 +107,7 @@ describe('the comment with the result', () => {
       ],
     })
     const comment = buildComment(saved, 'text', {
-      listed: false,
+      entry: NEW,
       fork: { forkOf: 'homebridge-original' },
     })
     expect(findReport([
@@ -119,8 +125,8 @@ describe('the comment with the result', () => {
   })
 
   it('does not take a result that a plugin wrote in its own output', () => {
-    const fake = buildComment(makeReport(), '', { listed: false })
-    const real = buildComment(makeReport({ result: 'failed' }), fake, { listed: false })
+    const fake = buildComment(makeReport(), '', { entry: NEW })
+    const real = buildComment(makeReport({ result: 'failed' }), fake, { entry: NEW })
     expect(findReport([
       bot(real),
     ]).result).toBe('failed')
@@ -136,22 +142,22 @@ describe('the comment with the result', () => {
   })
 
   it('keeps the number of the checks', () => {
-    const comment = buildComment(makeReport({ checks: 2 }), '', { listed: false })
+    const comment = buildComment(makeReport({ checks: 2 }), '', { entry: NEW })
     expect(findReport([
       bot(comment),
     ]).checks).toBe(2)
   })
 
   it('uses the latest result', () => {
-    const comments = ['passed', 'failed'].map(result => bot(buildComment(makeReport({ result }), '', { listed: false })))
+    const comments = ['passed', 'failed'].map(result => bot(buildComment(makeReport({ result }), '', { entry: NEW })))
     expect(findReport(comments).result).toBe('failed')
   })
 
-  it('shows the badge when a plugin on the list passed, and not before that', () => {
+  it('shows the badge when a plugin is certified, and not before that', () => {
     const badge = '[![certified-by-homebridge]'
-    expect(buildComment(makeReport(), '', { listed: true })).toContain(badge)
-    expect(buildComment(makeReport(), '', { listed: false })).not.toContain(badge)
-    expect(buildComment(makeReport({ result: 'failed' }), '', { listed: true })).not.toContain(badge)
+    expect(buildComment(makeReport(), '', { entry: CERTIFIED })).toContain(badge)
+    expect(buildComment(makeReport(), '', { entry: NEW })).not.toContain(badge)
+    expect(buildComment(makeReport({ result: 'failed' }), '', { entry: CERTIFIED })).not.toContain(badge)
   })
 
   it('refuses a result with something strange in it', () => {
@@ -162,7 +168,7 @@ describe('the comment with the result', () => {
   })
 
   it('fits in a comment, and always says what to do next', () => {
-    const comment = buildComment(makeReport({ result: 'failed' }), 'x'.repeat(100_000), { listed: false })
+    const comment = buildComment(makeReport({ result: 'failed' }), 'x'.repeat(100_000), { entry: NEW })
     expect(comment.length).toBeLessThan(65_536)
     expect(comment).toMatch(/comment `\/check`/)
   })
@@ -465,43 +471,19 @@ describe('showing the result', () => {
     expect(calls.find(x => x[0] === 'add')?.[1][0]).toBe(label)
   })
 
-  const small = {
-    warnings: [
-      { check: 'licence' },
-      { check: 'not-archived' },
-    ],
-  }
-
-  it.each(['passed', 'needs-person'])('lets a new plugin fix a warning first: %s', async (result) => {
-    const x = await run(makeReport({ result, ...small }))
-    expect(x.calls).toContainEqual([
-      'add',
-      ['awaiting-changes'],
-    ])
-    expect(x.said()).toContain('Fix the points under "Should be fixed". A new plugin')
+  it('asks for every point, also a small one', async () => {
+    const x = await run(makeReport({
+      result: 'failed',
+      mustFix: [
+        { check: 'licence' },
+      ],
+    }))
+    expect(x.said()).toContain('Fix the points under "Must be fixed". A certified plugin has none of these.')
     expect(x.calls.some(([name]) => name === 'state')).toBe(false)
   })
 
-  it('only asks a new plugin for what its author can fix', async () => {
-    const x = await run(makeReport({
-      warnings: [
-        { check: 'not-archived' },
-      ],
-    }))
-    expect(x.calls).toContainEqual([
-      'add',
-      ['awaiting-friendly-look'],
-    ])
-  })
-
-  it('certifies a plugin on the list with a warning, and says so', () => {
-    const text = buildComment(makeReport(small), '', { listed: true })
-    expect(text).toContain('This version is certified')
-    expect(text).toContain('shows it with a warning')
-  })
-
   it('says that a person looks at a new plugin, and not that it is certified', () => {
-    const text = buildComment(makeReport(), '', { listed: false })
+    const text = buildComment(makeReport(), '', { entry: NEW })
     expect(text).toContain('not certified yet')
     expect(text).toContain('step 1 of 2')
     expect(text).toContain('Step 2: [a friendly look at your code]')
@@ -514,88 +496,81 @@ describe('showing the result', () => {
         { check: 'no-dynamic-code' },
       ],
     })
-    expect(buildComment(person, '', { listed: false })).toContain('Step 2: [a friendly look at your code]')
-    expect(buildComment(person, '', { listed: true })).not.toContain('friendly look')
+    expect(buildComment(person, '', { entry: NEW })).toContain('Step 2: [a friendly look at your code]')
+    expect(buildComment(person, '', { entry: CERTIFIED })).not.toContain('friendly look')
     const failed = makeReport({
       result: 'failed',
       mustFix: [
         { check: 'licence' },
       ],
     })
-    expect(buildComment(failed, '', { listed: false })).toContain('step 2 is [a friendly look at your code](https://github.com/homebridge/plugins/wiki/')
-    expect(buildComment(failed, '', { listed: true })).not.toContain('friendly look')
+    expect(buildComment(failed, '', { entry: NEW })).toContain('step 2 is [a friendly look at your code](https://github.com/homebridge/plugins/wiki/')
+    expect(buildComment(failed, '', { entry: CERTIFIED })).not.toContain('friendly look')
   })
 
   it('does not say that a version is certified when the plugin is on hold, or when it was not saved', () => {
-    const held = buildComment(makeReport(), '', { listed: true, hold: 'It deletes accessories' })
+    const held = buildComment(makeReport(), '', {
+      entry: {
+        ...CERTIFIED,
+        hold: { reason: 'It deletes accessories' },
+        open: ['on-hold'],
+      },
+    })
     expect(held).toContain('still on hold:\n\n> It deletes accessories')
     expect(held).not.toContain('is certified')
-    const lost = buildComment(makeReport(), '', { listed: true, saved: false })
+    const lost = buildComment(makeReport(), '', { entry: CERTIFIED, saved: false })
     expect(lost).toContain('could not be saved')
     expect(lost).not.toContain('is certified')
   })
 
-  it.each([
-    [true, true],
-    [false, false],
-  ])('closes the request of a plugin on the list that passed, when it was saved: %s', async (saved, closed) => {
-    const plugin = '@homebridge-plugins/homebridge-noip'
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-listed-'))
-    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport({ plugin })))
-    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
-    const x = setUp()
-    await report(x, folder, plugin, saved)
-    expect(x.calls.some(([name, state]) => name === 'state' && state === 'closed')).toBe(closed)
-  })
-
-  it('asks the team to look when a plugin on hold passed', async () => {
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-hold-'))
+  describe('with what was saved', () => {
     const before = process.cwd()
-    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport()))
-    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
-    for (const [file, data] of Object.entries({
-      'plugin-checks.json': { 'homebridge-example': {} },
-      'plugin-holds.json': {
-        'homebridge-example': { reason: 'It deletes accessories' },
-      },
-    })) {
-      fs.writeFileSync(path.join(folder, file), JSON.stringify(data))
-    }
-    process.chdir(folder)
-    try {
+    let folder
+    beforeEach(() => {
+      folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-saved-'))
+      process.chdir(folder)
+    })
+    afterEach(() => process.chdir(before))
+    const show = async (entry, saved = true) => {
+      fs.writeFileSync('levels.json', JSON.stringify(makeReport()))
+      fs.writeFileSync('report.md', 'text')
+      fs.writeFileSync('certified-program.json', JSON.stringify({ 'homebridge-example': entry }))
       const x = setUp()
-      await report(x, folder, 'homebridge-example', true)
+      await report(x, folder, 'homebridge-example', saved)
+      return x
+    }
+
+    it.each([
+      [true, true],
+      [false, false],
+    ])('closes the request of a certified plugin, when it was saved: %s', async (saved, closed) => {
+      const x = await show(CERTIFIED, saved)
+      expect(x.calls.some(([name, state]) => name === 'state' && state === 'closed')).toBe(closed)
+    })
+
+    it('asks the team to look when a plugin on hold passed', async () => {
+      const x = await show({
+        ...CERTIFIED,
+        hold: { reason: 'It deletes accessories' },
+        open: ['on-hold'],
+      })
       expect(x.said()).toContain('still on hold')
       expect(x.calls).toContainEqual([
         'add',
         ['awaiting-friendly-look'],
       ])
-    } finally {
-      process.chdir(before)
-    }
-  })
+    })
 
-  it('does not say certified when the code of this version has a problem', async () => {
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-review-'))
-    const before = process.cwd()
-    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport()))
-    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
-    fs.writeFileSync(path.join(folder, 'plugin-checks.json'), '{"homebridge-example":{}}')
-    process.chdir(folder)
-    try {
-      const said = async (version) => {
-        fs.writeFileSync('plugin-code-reviews.json', JSON.stringify({
-          'homebridge-example': { version },
-        }))
-        const x = setUp()
-        await report(x, folder, 'homebridge-example', true)
-        return x.said()
-      }
-      expect(await said(makeReport().version)).toContain('**not certified**')
-      expect(await said('0.0.1')).toContain('This version is certified')
-    } finally {
-      process.chdir(before)
-    }
+    it('does not say certified when the code has a problem, until a newer version was read', async () => {
+      const problem = version => ({
+        ...NEW,
+        codeProblem: { version },
+      })
+      expect((await show(problem('1.2.0'))).said()).toContain('**not certified**')
+      const next = (await show(problem('1.1.0'))).said()
+      expect(next).toContain('Step 2: [a friendly look at your code]')
+      expect(next).not.toContain('is certified')
+    })
   })
 
   it('says so when there is no result, or one of another plugin', async () => {
@@ -606,7 +581,7 @@ describe('showing the result', () => {
 
 describe('the labels of the team', () => {
   const comments = [
-    bot(buildComment(makeReport(), '', { listed: false })),
+    bot(buildComment(makeReport(), '', { entry: NEW })),
   ]
   const ready = {
     label: 'certified-approved',

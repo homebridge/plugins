@@ -1,25 +1,43 @@
 /**
- * What the team knows about each plugin that asked for the checks. These files:
+ * What the team knows about each plugin of the "Certified by Homebridge" program. These files:
  *
- *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
- *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
- *   plugin-code-reviews.json  Versions with a serious problem that was found by reading their code. Such a version is
- *                           not certified, whatever the checks say. A new version starts again without it.
- *   plugin-friendly-reviews.json  The newest version of each plugin whose code was read, with nothing serious found.
+ *   certified-program.json  Every plugin of the program, one entry each. Only written by scripts. A plugin that is not in
+ *                           it did not ask to be certified.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
  *                           An entry with a `reason` is a pass: the team does not ask this rule of the plugin.
  *   plugin-stars.json       The stars of the GitHub repo of each plugin. Only written by this script.
  *   plugin-downloads.json   The downloads of each plugin, from npm and of its bundles. Only written by this script.
  *
+ * An entry of `certified-program.json`:
+ *
+ *   applied      The day that the plugin came into the program
+ *   verified     `true` when it was in the "Verified by Homebridge" program from before
+ *   certified    The first day that it was certified. Not there when it never was
+ *   issue        Its request
+ *   forkOf       The plugin that it is based on, and `forkNote` says what is different
+ *   version      The newest version that was checked
+ *   checks       The number of the checks that this version was tested with
+ *   tested       When that version got its result. Not there before the first one
+ *   checked      When it was last looked at. The answer of some checks can change without a new version
+ *   codeRead     The newest version whose code was read, with nothing serious found
+ *   codeProblem  The version where reading the code found a serious problem. It stays until a newer version was read
+ *   hold         Why a person stopped the plugin
+ *   recheck      Since when it waits for a new test, as the team changed what it asks of this plugin
+ *   noAnswer     Checks without an answer, whatever the reason
+ *   open         What is not fine yet. **Empty means certified, and anything in it means not certified (yet).** Next to
+ *                the names of the checks, it can have `first-check`, `code-review` and `on-hold`
+ *
  * The workflows run it like this, and it can also be run by hand:
  *
  *   node scripts/plugin-records.js record <folder>
- *       Saves all reports (`levels.json` of the checks) in the folder. Plugins that are not on the list are left out.
+ *       Saves all reports (`levels.json` of the checks) in the folder. Plugins that are not in the program are left out.
  *       With EXPECTED, a JSON array of names, the report of its first plugin has to be in the folder `report-0`, and so
- *       on. So a plugin cannot give a result to another one.
+ *       on. So a plugin cannot give a result to another one. With ISSUE_NUMBER, a new plugin comes into the program.
  *   node scripts/plugin-records.js approve <report> <who> [issue]
- *       Puts the plugin on the list, accepts what the report says a person has to look at, and ends a hold.
+ *       Says that a person read the code, accepts what the report says a person has to look at, and ends a hold.
+ *   node scripts/plugin-records.js leave <issue>
+ *       Takes the plugin of a request that was closed out of the program, when it was never certified.
  *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
  *   node scripts/plugin-records.js unhold <plugin>
  *   node scripts/plugin-records.js review-problem <plugin> <version> <who>
@@ -36,9 +54,9 @@
  *       After a new check, raise the number in `src/plugin-checks/checks-number.json`. Then this lists all plugins again,
  *       until each one has a result with that number.
  *   node scripts/plugin-records.js stars
- *       Reads the stars of all plugins on the list. Needs GITHUB_TOKEN.
+ *       Reads the stars of all plugins in the program. Needs GITHUB_TOKEN.
  *   node scripts/plugin-records.js downloads
- *       Adds the new downloads of all plugins on the list. Uses GITHUB_TOKEN when set.
+ *       Adds the new downloads of all plugins in the program. Uses GITHUB_TOKEN when set.
  *
  * It writes its result as JSON to stdout, and to RESULT_FILE when set.
  */
@@ -67,11 +85,19 @@ const CHECKS_JSON = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '.
 export const CHECKS_NUMBER = CHECKS_JSON.number
 /** Every rule that needs an answer. A plugin can get a pass for most of them. */
 const RULES = CHECKS_JSON.checks
-/** Warnings that a plugin has to solve before it gets on the list. */
-const NEW_MUST_FIX = CHECKS_JSON.newMustFix
+/** When one of these finds something, someone on the team looks at it first. The author has to fix all others. */
+const FOR_TEAM = CHECKS_JSON.person
+/** The answer of these can change without a new version. */
+const ANYTIME = CHECKS_JSON.anytime
+/** What can be open, next to the checks. */
+const FIRST_CHECK = 'first-check'
+const CODE_REVIEW = 'code-review'
+const ON_HOLD = 'on-hold'
+/** The Homebridge UI itself is not a normal plugin, so most checks do not fit it. */
+const HOMEBRIDGE_UI = 'homebridge-config-ui-x'
 /** What users see: a few lines, each with some of the checks. */
 const CHECK_LIST = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/check-list.json'), 'utf8'))
-/** The first results have no number yet. */
+/** A plugin that was never checked has no number. */
 const numberOf = result => result?.checks ?? 1
 
 /** The report was made next to the code of the plugin, so only take what has the right shape. */
@@ -85,16 +111,13 @@ export function readReport(value) {
     // A number that is too high would mean that the plugin is never tested again
     || !(value.checks === undefined || (Number.isInteger(value.checks) && value.checks >= 1 && value.checks <= CHECKS_NUMBER))
     || !(VERSION.test(value.version) || (value.version === '' && value.result !== 'passed'))
-    || ![value.mustFix, value.needsPerson, value.warnings].every(isFindings)) {
+    || ![value.mustFix, value.needsPerson].every(isFindings)) {
     throw new RequestError('The result of the checks could not be read.')
   }
   return value
 }
 
-/** What a plugin that is not on the list yet has to fix, although it passed. */
-export function findNewMustFix(report) {
-  return report.warnings.filter(x => NEW_MUST_FIX.includes(x.check))
-}
+const day = date => date.slice(0, 10)
 
 function unique(list) {
   return [
@@ -102,65 +125,136 @@ function unique(list) {
   ].toSorted()
 }
 
+const FIELDS = [
+  'applied',
+  'verified',
+  'certified',
+  'issue',
+  'forkOf',
+  'forkNote',
+  'version',
+  'checks',
+  'tested',
+  'checked',
+  'codeRead',
+  'codeProblem',
+  'hold',
+  'recheck',
+  'noAnswer',
+  'open',
+]
+
+/** An entry without some of its fields. */
+const without = (entry, ...fields) => Object.fromEntries(Object.entries(entry).filter(([x]) => !fields.includes(x)))
+
+/** Fills in what follows from the rest of an entry. Every change of an entry ends with this, so `open` is always right. */
+export function settle(entry, date = new Date().toISOString()) {
+  const facts = [
+    FIRST_CHECK,
+    CODE_REVIEW,
+    ON_HOLD,
+  ]
+  const open = [
+    ...(entry.tested
+      ? [
+          ...(entry.open ?? []).filter(x => !facts.includes(x)),
+          ...(!entry.codeRead || entry.codeProblem
+            ? [CODE_REVIEW]
+            : []),
+        ]
+      : [FIRST_CHECK]),
+    ...(entry.hold
+      ? [ON_HOLD]
+      : []),
+  ]
+  const all = {
+    ...entry,
+    ...(!open.length && !entry.certified && {
+      certified: day(date),
+    }),
+    open: unique(open),
+  }
+  // Always in the same order, as people read this file too
+  return Object.fromEntries(FIELDS.filter(x => all[x] !== undefined).map(x => [x, all[x]]))
+}
+
+/** If the author has to do something about an open point. If not, the plugin waits for us. */
+function isForAuthor(entry, point) {
+  return point === CODE_REVIEW
+    ? entry.codeProblem?.version === entry.version
+    : ![...FOR_TEAM, FIRST_CHECK, ON_HOLD].includes(point)
+}
+
+/** `passed`, `failed` when the author has to do something, or `needs-person` when only the team does. */
+function resultOf(entry) {
+  const checks = entry.open?.filter(x => RULES.includes(x)) ?? []
+  return !entry.tested
+    ? undefined
+    : checks.some(x => isForAuthor(entry, x))
+      ? 'failed'
+      : checks.length
+        ? 'needs-person'
+        : 'passed'
+}
+
 /**
  * Saves a report in the entry of a plugin.
  *
- * A version keeps the result it got first, as nothing in it can change. Only the warnings can. It gets a new result when
- * our checks have changed since then. `again` is for when someone asked for a new check of the same version. An entry
- * with `recheck` also gets one, as the team changed what it asks of the plugin at that time. A check from before that
- * can still be on its way.
+ * A version keeps the result it got first, as nothing in it can change. Only the answers of the `ANYTIME` checks can. It
+ * gets a new result when our checks have changed since then. `again` is for when someone asked for a new check of the
+ * same version. An entry with `recheck` also gets one, as the team changed what it asks of the plugin at that time. A
+ * check from before that can still be on its way.
  *
  * `change` is the new result when the author or the team has to know about it.
  */
 export function recordReport(entry, report, { again = false } = {}) {
   // It says nothing about the plugin. It stays due, so the next run tries again
   if (report.result === 'unfinished') {
-    return { entry, change: null }
+    return {
+      entry: settle(entry, report.date),
+      change: null,
+    }
   }
-  const { recheck, ...rest } = entry
+  const { recheck, open = [], ...rest } = entry
   const isAnswer = !!recheck && report.date > recheck
-  const seen = {
+  const sameVersion = entry.version === report.version
+  const isOnlyLook = sameVersion && !again && !isAnswer && numberOf(report) <= numberOf(entry)
+  const noAnswer = unique(report.noAnswer ?? [])
+  const found = unique([
+    ...report.mustFix,
+    ...report.needsPerson,
+  ].map(x => x.check))
+
+  const after = settle({
     ...rest,
     ...(recheck && !isAnswer && { recheck }),
     checked: report.date,
-    warnings: unique(report.warnings.map(x => x.check)),
-    noAnswer: unique([
-      ...report.noAnswer ?? [],
-      ...report.needsPerson.map(x => x.check),
-    ]),
-  }
-  const sameVersion = entry.last?.version === report.version
-  if (sameVersion && !again && !isAnswer && numberOf(report) <= numberOf(entry.last)) {
-    return { entry: seen, change: null }
-  }
+    ...(!isOnlyLook && {
+      version: report.version,
+      checks: numberOf(report),
+      tested: report.date,
+      noAnswer: noAnswer.length
+        ? noAnswer
+        : undefined,
+    }),
+    open: isOnlyLook
+      ? [
+          // Without a new answer, the last one stays
+          ...open.filter(x => !ANYTIME.includes(x) || noAnswer.includes(x)),
+          ...found.filter(x => ANYTIME.includes(x)),
+        ]
+      : found,
+  }, report.date)
 
-  const problems = unique((report.result === 'failed'
-    ? report.mustFix
-    : report.needsPerson).map(x => x.check))
-  const last = {
-    version: report.version,
-    checks: numberOf(report),
-    date: report.date,
-    result: report.result,
-    problems,
-  }
+  const result = resultOf(after)
+  const points = x => String(x.open?.filter(y => RULES.includes(y)))
   return {
-    entry: {
-      ...seen,
-      last,
-      ...(report.result === 'passed' && {
-        passed: {
-          version: report.version,
-          checks: numberOf(report),
-          date: report.date,
-        },
-      }),
-    },
+    entry: after,
     // The same version with the same problems is no news, also when there are new checks
-    change: report.result === entry.last?.result
-      && (report.result === 'passed' || (sameVersion && !again && String(problems) === String(entry.last.problems)))
+    change: result === resultOf(entry)
+      && (result === 'passed' || (sameVersion && !again && points(after) === points(entry)))
       ? null
-      : report.result,
+      : result,
   }
 }
 
@@ -197,12 +291,12 @@ export function acceptReport(accepted, report, who, date) {
 export function choosePlugins(records, latest, limit, now = Date.now(), number = CHECKS_NUMBER) {
   const names = Object.keys(records)
   const isAsked = name => latest[name] && records[name].recheck
-  const isNew = name => latest[name] && !isAsked(name) && latest[name] !== records[name].last?.version
+  const isNew = name => latest[name] && !isAsked(name) && latest[name] !== records[name].version
   const checked = name => Date.parse(records[name].checked) || 0
   const others = names
     .filter(name => latest[name] && !isAsked(name) && !isNew(name))
     .toSorted((a, b) => checked(a) - checked(b))
-  const isOutdated = name => numberOf(records[name].last) < number
+  const isOutdated = name => numberOf(records[name]) < number
   return [
     ...names.filter(isAsked),
     ...names.filter(isNew),
@@ -211,135 +305,48 @@ export function choosePlugins(records, latest, limit, now = Date.now(), number =
   ].slice(0, limit)
 }
 
-/** A failed result from before `noAnswer` was saved. Each plugin gets a new check within a week */
-function guessNoAnswer({ result, problems }) {
-  if (result !== 'failed') {
-    return []
+/**
+ * The lines of the list that are not fine, for the newest version that was checked. `fix` is for the author, and `wait`
+ * is for the team, or for a check without an answer.
+ */
+export function describeList(entry) {
+  if (!entry.tested || !entry.open.length) {
+    return {}
   }
-  const didNotRun = problems.includes('installs') || problems.includes('loads')
-  return CHECK_LIST
-    .filter(({ id }) => [
-      'safe',
-      'open',
-      ...(didNotRun
-        ? ['start', 'crash']
-        : []),
-    ].includes(id))
-    .flatMap(x => x.checks)
+  return Object.fromEntries(CHECK_LIST.map(({ id, checks }) => {
+    const open = checks.filter(x => entry.open.includes(x))
+    return [
+      id,
+      open.some(x => isForAuthor(entry, x))
+        ? 'fix'
+        : open.length || checks.some(x => entry.noAnswer?.includes(x))
+          ? 'wait'
+          : undefined,
+    ]
+  }).filter(([, state]) => state))
 }
 
 /**
- * The lines of the list that are not fine, for the newest version that was checked. A line has the colour of its worst
- * check: `failed`, then `warning`, then `unknown`, which is for a check without an answer.
+ * What the Homebridge UI needs to know about a plugin of the program. A plugin that is certified has an empty `open`.
+ * `wait` has the open points that are not for the author.
  */
-export function describeList(entry, review, fine) {
-  const { version, result, problems } = entry.last
-  const noAnswer = [
-    ...entry.noAnswer ?? guessNoAnswer(entry.last),
-    ...(result === 'needs-person'
-      ? problems
-      : []),
-  ]
-  const failed = result === 'failed'
-    ? problems
-    : []
-  const isFine = fine?.version === version
-  const isProblem = hasReviewProblem(entry, review)
-  const states = CHECK_LIST.map(({ id, checks }) => {
-    if (id === 'review') {
-      return [
-        id,
-        isProblem
-          ? 'failed'
-          : isFine
-            ? undefined
-            : 'unknown',
-      ]
-    }
-    const has = list => checks.some(x => list?.includes(x))
-    return [
-      id,
-      has(failed)
-        ? 'failed'
-        : has(entry.warnings)
-          ? 'warning'
-          : has(noAnswer)
-            ? 'unknown'
-            : undefined,
-    ]
-  })
-  return Object.fromEntries(states.filter(([, state]) => state))
-}
-
-/** A review is about one version, so it says nothing about the next one. */
-function hasReviewProblem(entry, review) {
-  return !!review && review.version === entry?.last?.version
-}
-
-/** What the Homebridge UI needs to know about the checks of a plugin. */
-export function describeForUi(entry, hold, review, fine) {
-  // A short word for each result, as every Homebridge UI downloads this file
-  const warn = [
-    ...(hold
-      ? ['held']
-      : []),
-    ...(entry?.warnings ?? []).map(x => ({
-      'not-deprecated': 'deprecated',
-      'not-archived': 'archived',
-      'recent-version': 'old',
-      'no-critical-vulnerabilities': 'security',
-      'no-high-vulnerabilities': 'security',
-      'node-versions': 'node',
-      'licence': 'licence',
-      'issues-enabled': 'issues',
-      'transport-keywords': 'transport',
-      'github-version': 'github',
-      'clean-shutdown': 'slow-stop',
-      'name-setting': 'settings',
-      'schema-required-list': 'settings',
-      'homepage': 'details',
-      'bugs-url': 'details',
-      'extra-keywords': 'details',
-      'github-releases': 'details',
-    })[x]).filter(Boolean),
-  ]
-  const day = date => date.slice(0, 10)
-  const last = hasReviewProblem(entry, review)
-    ? {
-        ...entry.last,
-        result: 'failed',
-        problems: unique([
-          ...entry.last.problems,
-          'code-review',
-        ]),
-      }
-    : entry?.last
+export function describeForUi(entry) {
+  if (!entry) {
+    return {}
+  }
+  const list = describeList(entry)
+  const wait = entry.open.filter(x => !isForAuthor(entry, x))
   return {
-    ...(last && {
-      check: {
-        version: last.version,
-        date: day(last.date),
-        // Waiting for a person is not a problem with the plugin, so then there is no answer yet
-        ...((hold || last.result !== 'needs-person') && { ok: !hold && last.result === 'passed' }),
-        ...(last.problems.length && { why: last.problems }),
-      },
-      list: describeList(entry, review, fine),
+    open: entry.open,
+    ...(wait.length && { wait }),
+    ...(entry.version && { version: entry.version }),
+    ...(entry.checked && {
+      checked: day(entry.checked),
     }),
-    ...(hold && { hold: hold.reason }),
-    // Nobody knows if an older version would also pass the newest checks
-    ...(entry?.passed && !hold && entry.passed.version !== last?.version && numberOf(entry.passed) >= numberOf(last) && {
-      passed: {
-        version: entry.passed.version,
-        date: day(entry.passed.date),
-      },
-    }),
-    ...(entry?.forkOf && { forkOf: entry.forkOf }),
-    ...(entry?.forkNote && { forkNote: entry.forkNote }),
-    ...(warn.length && {
-      warn: [
-        ...new Set(warn),
-      ],
-    }),
+    ...(Object.keys(list).length && { list }),
+    ...(entry.hold && { hold: entry.hold.reason }),
+    ...(entry.forkOf && { forkOf: entry.forkOf }),
+    ...(entry.forkNote && { forkNote: entry.forkNote }),
   }
 }
 
@@ -354,41 +361,36 @@ function write(file, data) {
     : 1)), null, 2)}\n`)
 }
 
-const CHECKS_FILE = 'plugin-checks.json'
-const HOLDS_FILE = 'plugin-holds.json'
-const REVIEWS_FILE = 'plugin-code-reviews.json'
-const FINE_FILE = 'plugin-friendly-reviews.json'
+const PROGRAM_FILE = 'certified-program.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
 const DOWNLOADS_FILE = 'plugin-downloads.json'
 
-/** Why the plugin is on hold, if it is. Users see this. */
-export function readHold(plugin) {
-  const holds = read(HOLDS_FILE)
-  return Object.hasOwn(holds, plugin)
-    ? holds[plugin].reason
-    : undefined
-}
-
-/** If a serious problem was found by reading the code of this version. */
-export function readReviewProblem(plugin, version) {
-  const reviews = read(REVIEWS_FILE)
-  return Object.hasOwn(reviews, plugin) && reviews[plugin].version === version
-}
-
-/** All plugins on the list. Verified and scoped plugins are on it too, also before their first check. */
-export function readRecords() {
-  const records = read(CHECKS_FILE)
-  const scoped = Object.keys(read('plugin-authors.json')).filter(x => x.startsWith('@homebridge-plugins/'))
-  for (const name of [
-    ...Object.values(read('verified-plugins.json')),
-    ...scoped,
-  ]) {
-    records[name] ??= {}
+/** Every plugin of the program. A co-maintained plugin comes into it by itself. */
+export function readProgram() {
+  const program = read(PROGRAM_FILE)
+  for (const name of Object.keys(read('plugin-authors.json')).filter(x => x.startsWith('@homebridge-plugins/'))) {
+    program[name] ??= settle({
+      applied: day(new Date().toISOString()),
+    })
   }
-  // The Homebridge UI itself is not a normal plugin, so most checks do not fit it
-  delete records['homebridge-config-ui-x']
-  return records
+  return program
+}
+
+export function writeProgram(program) {
+  write(PROGRAM_FILE, program)
+}
+
+/** The names of the plugins that can be checked. */
+const checkable = program => Object.keys(program).filter(x => x !== HOMEBRIDGE_UI)
+
+/** The entry of a plugin, for a change by a person. */
+function findEntry(program, plugin) {
+  checkName(plugin)
+  if (!Object.hasOwn(program, plugin) || plugin === HOMEBRIDGE_UI) {
+    throw new RequestError(`\`${plugin}\` is not in the program.`)
+  }
+  return program[plugin]
 }
 
 function checkName(plugin) {
@@ -411,7 +413,7 @@ function checkRule(rule) {
   }
 }
 
-/** Saves the passes of a plugin, and asks for a new check. A plugin that is not on the list yet needs `/check`. */
+/** Saves the passes of a plugin, and asks for a new check. A plugin that is not in the program yet needs `/check`. */
 function savePasses(plugin, change) {
   const accepted = read(ACCEPTED_FILE)
   const after = change(Object.hasOwn(accepted, plugin)
@@ -424,11 +426,11 @@ function savePasses(plugin, change) {
   }
   write(ACCEPTED_FILE, accepted)
 
-  const records = readRecords()
-  const listed = Object.hasOwn(records, plugin)
+  const program = readProgram()
+  const listed = Object.hasOwn(program, plugin)
   if (listed) {
-    records[plugin].recheck = new Date().toISOString()
-    write(CHECKS_FILE, records)
+    program[plugin].recheck = new Date().toISOString()
+    writeProgram(program)
   }
   return { plugin, listed }
 }
@@ -443,8 +445,9 @@ function issueOf(issue) {
 
 const commands = {
   async record(folder) {
-    const records = readRecords()
+    const program = readProgram()
     const expected = process.env.EXPECTED && JSON.parse(process.env.EXPECTED)
+    const request = issueOf(process.env.ISSUE_NUMBER)
     const changes = []
     const files = fs.readdirSync(folder, { recursive: true }).filter(x => x.endsWith('.json')).toSorted()
     for (const file of files) {
@@ -463,22 +466,28 @@ const commands = {
         console.error(`${file}: ${e.message}`)
         continue
       }
-      if (!Object.hasOwn(records, report.plugin)) {
+      const { plugin, version } = report
+      if (plugin === HOMEBRIDGE_UI || !(Object.hasOwn(program, plugin) || request.issue)) {
         continue
       }
-      const { entry, change } = recordReport(records[report.plugin], report, { again: process.env.AGAIN === 'true' })
-      records[report.plugin] = entry
+      const before = {
+        applied: day(report.date),
+        ...request,
+        ...program[plugin],
+      }
+      const { entry, change } = recordReport(before, report, { again: process.env.AGAIN === 'true' })
+      program[plugin] = entry
       if (change) {
         changes.push({
-          plugin: report.plugin,
-          version: report.version,
+          plugin,
+          version,
           result: change,
           issue: entry.issue,
           file,
         })
       }
     }
-    write(CHECKS_FILE, records)
+    writeProgram(program)
     return { changes }
   },
 
@@ -486,15 +495,13 @@ const commands = {
     const report = readReport(JSON.parse(fs.readFileSync(file, 'utf8')))
     const { plugin, version } = report
     if (report.result === 'failed') {
-      throw new RequestError('The latest check found a problem that has to be fixed first.')
+      throw new RequestError('The latest check found a problem that has to be fixed first. The team can also give the plugin a pass for a rule.')
+    }
+    if (numberOf(report) < CHECKS_NUMBER) {
+      throw new RequestError('The checks have changed since the latest result. Comment `/check` to run them again.')
     }
     if (report.result === 'unfinished') {
       throw new RequestError('The latest check did not finish. Comment `/check` to run it again.')
-    }
-    const records = readRecords()
-    const added = !Object.hasOwn(records, plugin)
-    if (added && findNewMustFix(report).length) {
-      throw new RequestError('This plugin is new, so the points under "Should be fixed" have to be fixed first. The team can also give it a pass for a rule.')
     }
     const now = new Date().toISOString()
     if (report.needsPerson.length) {
@@ -504,90 +511,102 @@ const commands = {
     }
 
     const { forkOf, forkNote } = report
-    records[plugin] = recordReport({
-      ...records[plugin],
+    const program = readProgram()
+    const before = program[plugin] ?? {
+      applied: day(now),
+    }
+    program[plugin] = recordReport({
+      ...without(before, 'hold', 'codeProblem'),
       ...issueOf(issue),
       ...(forkOf && { forkOf }),
       ...(forkNote && { forkNote }),
+      codeRead: version,
     }, { ...report, result: 'passed', needsPerson: [] }, { again: true }).entry
-    write(CHECKS_FILE, records)
-
-    const holds = read(HOLDS_FILE)
-    const held = Object.hasOwn(holds, plugin)
-    if (held) {
-      delete holds[plugin]
-      write(HOLDS_FILE, holds)
+    writeProgram(program)
+    return {
+      plugin,
+      version,
+      added: !before.certified,
+      held: !!before.hold,
     }
-    await commands['review-fine'](plugin, version)
-    return { plugin, version, added, held }
+  },
+
+  async leave(number) {
+    const { issue } = issueOf(number)
+    const program = readProgram()
+    // A co-maintained plugin is always in the program. A hold stays, so that a new request cannot end it
+    const plugins = Object.keys(program).filter((x) => {
+      const { verified, certified, hold } = program[x]
+      return issue && program[x].issue === issue && !verified && !certified && !hold && !x.startsWith('@homebridge-plugins/')
+    })
+    for (const plugin of plugins) {
+      delete program[plugin]
+    }
+    writeProgram(program)
+    return { plugins }
   },
 
   async hold(plugin, who, reason, issue) {
-    checkName(plugin)
+    const program = readProgram()
+    const entry = findEntry(program, plugin)
     const text = readReason(reason)
     if (!text) {
       throw new RequestError('A hold needs a reason. Write it in a comment first, then add the label again.')
     }
-    const holds = read(HOLDS_FILE)
-    holds[plugin] = {
-      reason: text,
-      by: who,
-      date: new Date().toISOString(),
-      ...issueOf(issue),
-    }
-    write(HOLDS_FILE, holds)
-    return { plugin, reason: holds[plugin].reason }
+    program[plugin] = settle({
+      ...entry,
+      hold: {
+        reason: text,
+        by: who,
+        date: new Date().toISOString(),
+        ...issueOf(issue),
+      },
+    })
+    writeProgram(program)
+    return { plugin, reason: text }
   },
 
   async unhold(plugin) {
-    checkName(plugin)
-    const holds = read(HOLDS_FILE)
-    const held = Object.hasOwn(holds, plugin)
-    delete holds[plugin]
-    write(HOLDS_FILE, holds)
-    return { plugin, held }
+    const program = readProgram()
+    const entry = findEntry(program, plugin)
+    program[plugin] = settle(without(entry, 'hold'))
+    writeProgram(program)
+    return { plugin, held: !!entry.hold }
   },
 
   'review-problem': async function (plugin, version, who) {
-    checkName(plugin)
+    const program = readProgram()
+    const entry = findEntry(program, plugin)
     // The review can take longer than the next check
-    if (readRecords()[plugin]?.last?.version !== version) {
+    if (!version || entry.version !== version) {
       throw new RequestError(`Version ${version} is not the latest version that was checked.`)
     }
-    const reviews = read(REVIEWS_FILE)
-    reviews[plugin] = {
-      version,
-      by: who,
-      date: new Date().toISOString(),
-    }
-    write(REVIEWS_FILE, reviews)
-    // It cannot be both
-    const fine = read(FINE_FILE)
-    if (fine[plugin]?.version === version) {
-      delete fine[plugin]
-      write(FINE_FILE, fine)
-    }
+    program[plugin] = settle({
+      // It cannot be both
+      ...(entry.codeRead === version
+        ? without(entry, 'codeRead')
+        : entry),
+      codeProblem: {
+        version,
+        by: who,
+        date: new Date().toISOString(),
+      },
+    })
+    writeProgram(program)
     return { plugin, version }
   },
 
   'review-fine': async function (plugin, version) {
-    checkName(plugin)
-    if (version) {
-      if (!VERSION.test(version)) {
-        throw new RequestError('The version is not valid.')
-      }
-      const fine = read(FINE_FILE)
-      fine[plugin] = {
-        version,
-        date: new Date().toISOString(),
-      }
-      write(FINE_FILE, fine)
+    const program = readProgram()
+    const entry = findEntry(program, plugin)
+    if (version && !VERSION.test(version)) {
+      throw new RequestError('The version is not valid.')
     }
-    const reviews = read(REVIEWS_FILE)
-    if (Object.hasOwn(reviews, plugin)) {
-      delete reviews[plugin]
-      write(REVIEWS_FILE, reviews)
-    }
+    program[plugin] = settle({
+      ...without(entry, 'codeProblem'),
+      ...(version && { codeRead: version }),
+    })
+    writeProgram(program)
     return { plugin }
   },
 
@@ -601,12 +620,11 @@ const commands = {
     } catch {
       throw new RequestError('The list has to be a JSON array, such as `["homebridge-example@1.2.0"]`.')
     }
-    const records = readRecords()
-    const problems = read(REVIEWS_FILE)
+    const program = readProgram()
     // The review can take longer than the next check. And a problem is only taken back one by one, by a person
     const saved = plugins.filter(([plugin, version]) => PLUGIN_NAME.test(plugin)
-      && Object.hasOwn(records, plugin) && records[plugin].last?.version === version
-      && problems[plugin]?.version !== version)
+      && Object.hasOwn(program, plugin) && VERSION.test(version) && program[plugin].version === version
+      && program[plugin].codeProblem?.version !== version)
     for (const [plugin, version] of saved) {
       await commands['review-fine'](plugin, version)
     }
@@ -649,16 +667,16 @@ const commands = {
   },
 
   async due(limit) {
-    const records = readRecords()
+    const program = readProgram()
     // npm has a small file with only the versions
-    const latest = await askNpm(Object.keys(records), x => x.version)
+    const latest = await askNpm(checkable(program), x => x.version)
     return {
-      plugins: choosePlugins(records, latest, Number(limit) || 100),
+      plugins: choosePlugins(program, latest, Number(limit) || 100),
     }
   },
 
   async stars() {
-    const plugins = Object.keys(readRecords())
+    const plugins = checkable(readProgram())
     const folders = read('plugin-changelogs.json')
     const repos = await askNpm(plugins, x => getRepo(x.repository, folders[x.name]), { full: true })
     const found = Object.fromEntries(Object.entries(repos).filter(([, repo]) => repo))
@@ -680,7 +698,7 @@ const commands = {
 
   async downloads() {
     const today = new Date().toISOString().slice(0, 10)
-    const plugins = Object.keys(readRecords())
+    const plugins = checkable(readProgram())
     const before = read(DOWNLOADS_FILE)
     const npmBefore = Object.fromEntries(Object.entries(before).map(([name, { npm }]) => [name, npm]))
     const newScoped = plugins.filter(name => name.startsWith('@') && !npmBefore[name])

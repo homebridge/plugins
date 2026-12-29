@@ -3,28 +3,29 @@ import { describe, expect, it } from 'vitest'
 import { choosePlugins } from './plugin-list.js'
 
 describe('choosePlugins', () => {
-  const checks = {
-    'homebridge-a': {
-      passed: { version: '1.0.0' },
-    },
-    'homebridge-new': {
-      passed: { version: '1.0.0' },
-    },
-    'homebridge-never-passed': {},
+  const program = {
+    'homebridge-certified': { certified: '2026-12-28' },
+    'homebridge-verified': { verified: true },
+    // Only asked for it
+    'homebridge-new': {},
   }
 
-  it('takes verified plugins and plugins that passed, once each', () => {
-    expect(choosePlugins(['homebridge-a', 'homebridge-b'], checks, {}, ['homebridge', 'homebridge-b'], []))
-      .toEqual([
-        'homebridge-a',
-        'homebridge-b',
-        'homebridge-new',
-        'homebridge',
-      ])
+  it('takes plugins that were certified or verified, and the others once each', () => {
+    expect(choosePlugins(program, ['homebridge', 'homebridge-verified'], [])).toEqual([
+      'homebridge-certified',
+      'homebridge-verified',
+      'homebridge',
+    ])
   })
 
   it('leaves out plugins on hold and excluded ones', () => {
-    expect(choosePlugins(['homebridge-a', 'homebridge-b'], checks, { 'homebridge-a': {} }, [], ['homebridge-b']))
-      .toEqual(['homebridge-new'])
+    const held = {
+      ...program,
+      'homebridge-certified': {
+        certified: '2026-12-28',
+        hold: { reason: 'Wait' },
+      },
+    }
+    expect(choosePlugins(held, ['homebridge'], ['homebridge-verified'])).toEqual(['homebridge'])
   })
 })

@@ -12,7 +12,7 @@
   {
     "id": "start",
     "title": "Homebridge starts and stops normally with it",
-    "checks": ["loads", "platform-plugin", "starts-without-settings", "starts-with-settings", "frees-port", "runs-here", "clean-shutdown"]
+    "checks": ["loads", "platform-plugin", "starts-without-settings", "starts-with-settings", "frees-port", "clean-shutdown"]
   },
   {
     "id": "crash",

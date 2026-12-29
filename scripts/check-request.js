@@ -3,7 +3,7 @@
  *
  * All that a person has to do is add a label:
  *
- *   certified-approved  Puts the plugin on the list, with the result of the latest check
+ *   certified-approved  Certifies the plugin, with the result of the latest check
  *   plugin-on-hold      Stops the plugin. Removing the label ends that
  *   request-certified   Moves an old verification request to these checks. `/check` on that request does the same
  *
@@ -16,7 +16,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { badgeMarkdown } from './badges.js'
-import { findNewMustFix, readHold, readRecords, readReport, readReviewProblem } from './plugin-records.js'
+import { readProgram, readReport } from './plugin-records.js'
 import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const MARKER = '<!-- plugin-check '
@@ -58,52 +58,38 @@ function badges(plugin) {
   return `<details>\n<summary>Show it in your README with a badge</summary>\n\nA badge always shows the result of the newest version, so you only add it once. There are three styles:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}\n\n</details>`
 }
 
-/** If the author has to change something first. For a plugin on the list, a warning is only a warning. */
-function mustChange(report, listed) {
-  return report.result === 'failed' || (!listed && report.result !== 'unfinished' && findNewMustFix(report).length > 0)
-}
-
-/** For a new plugin that is done with the checks: they are only the first half. */
+/** For a plugin that is done with the checks, but whose code was not read yet: they are only the first half. */
 const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ✅ Step 1: the automatic checks\n- ⏳ Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
 
-/** What happens now, and who has to do something. */
-function nextStep(report, { listed, hold, reviewProblem, saved = true }) {
-  const { plugin, result, warnings } = report
-  if (mustChange(report, listed)) {
-    const isNew = !listed && findNewMustFix(report).length > 0
-    const points = [
-      result === 'failed' && '"Must be fixed"',
-      isNew && '"Should be fixed"',
-    ].filter(Boolean).join(' and ')
-    return `**What to do now**\n\n1. Fix the points under ${points}.${isNew
-      ? ' A new plugin has to do this before we can certify it.'
-      : ''}\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
+/** What happens now, and who has to do something. `entry` is what was saved about the plugin. */
+function nextStep(report, { entry, saved = true }) {
+  const { plugin, result, version } = report
+  const isRead = !!entry?.codeRead && !entry.codeProblem
+  if (result === 'failed') {
+    return `**What to do now**\n\n1. Fix the points under "Must be fixed". A certified plugin has none of these.\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${isRead
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
       : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.`
   }
   if (result === 'unfinished') {
     return `To try again, ${AGAIN}. Does it happen again? Then tell us here.`
   }
+  if (!saved) {
+    return `This version passed the checks, but the result could not be saved. This is not a problem with the plugin. To try again, ${AGAIN}.`
+  }
+  if (entry?.hold) {
+    return `This version passed the checks, but the plugin is still on hold:\n\n> ${entry.hold.reason}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
+  }
+  if (entry?.codeProblem?.version === version) {
+    return 'This version passed the automatic checks, but it is **not certified**. We also read the code of plugins, and found a serious problem in this version.\n\nWrite here if you want to know what it is. When it is solved, publish a new version to npm. We then read that version.'
+  }
   if (result === 'needs-person') {
-    return listed
+    return isRead
       ? 'Someone from the Homebridge team will look at the points above, and then answer here. You do not need to do anything.'
       : `${STEPS}\n\nIn step 2, we also look at the points above. You do not need to do anything now.`
   }
-  if (!listed) {
-    return `${STEPS}\n\nYou do not need to do anything now.`
-  }
-  if (hold) {
-    return `This version passed the checks, but the plugin is still on hold:\n\n> ${hold}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
-  }
-  if (reviewProblem) {
-    return 'This version passed the automatic checks, but it is **not certified**. We also read the code of plugins, and found a serious problem in this version.\n\nWrite here if you want to know what it is. When it is solved, publish a new version to npm. The shield and the badge then change by themselves after some hours.'
-  }
-  return saved
-    ? `This version is certified, so this request is done. ${warnings.length
-      ? 'The Homebridge UI shows it with a warning, because of the points above. Did you fix them? If it did not need a new version, '
-      + `${AGAIN}.`
-      : 'You do not need to do anything.'}\n\n${badges(plugin)}`
-    : `This version passed the checks, but the result could not be saved. This is not a problem with the plugin. To try again, ${AGAIN}.`
+  return isRead
+    ? `This version is certified, so this request is done. You do not need to do anything.\n\n${badges(plugin)}`
+    : `${STEPS}\n\nYou do not need to do anything now.`
 }
 
 /** The comment with the result. The text can hold output of the plugin, so what is kept always goes before it. */
@@ -121,7 +107,6 @@ export function buildComment(report, text, { fork = {}, ...options }) {
     result: report.result,
     mustFix: findings(report.mustFix),
     needsPerson: findings(report.needsPerson),
-    warnings: findings(report.warnings),
     ...fork,
   })).toString('base64')
   const start = `${MARKER}${kept} -->\n## \`${report.plugin}\`\n\n`
@@ -277,8 +262,10 @@ async function postResult(github, issue, report, text, options) {
     ...issue,
     body: buildComment(report, text, options),
   })
-  const change = mustChange(report, options.listed)
-  const asks = !change && (report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold || options.reviewProblem)))
+  const change = report.result === 'failed'
+  const isSaved = options.saved !== false
+  // Only what was saved can say that the plugin is certified
+  const asks = !change && isSaved && !(options.entry?.open.length === 0)
   if (report.result === 'unfinished') {
     // `pending` stays, so the team can see that there is no result
     return
@@ -298,14 +285,14 @@ async function postResult(github, issue, report, text, options) {
     })
   }
   if (asks) {
-    // A plugin on the list has a closed request. Open it, so the team sees that it needs them
+    // The request of a plugin that was certified before is closed. Open it, so the team sees that it needs them
     await github.rest.issues.update({ ...issue, state: 'open' })
-  } else if (!change && options.saved !== false) {
+  } else if (!change && isSaved) {
     await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' })
   }
 }
 
-/** Shows the result of the checks on the request. `folder` holds what the checks wrote, `saved` is false when that is not on the list. */
+/** Shows the result of the checks on the request. `folder` holds what the checks wrote, `saved` is false when that is not in the program. */
 export async function report({ github, context }, folder, plugin, saved) {
   const issue = issueOf(context)
   let result
@@ -320,9 +307,7 @@ export async function report({ github, context }, folder, plugin, saved) {
     return
   }
   await postResult(github, issue, result, fs.readFileSync(path.join(folder, 'report.md'), 'utf8'), {
-    listed: Object.hasOwn(readRecords(), plugin),
-    hold: readHold(plugin),
-    reviewProblem: readReviewProblem(plugin, result.version),
+    entry: readProgram()[plugin],
     saved,
     fork: readFork(context.payload.issue.body),
   })
@@ -338,8 +323,7 @@ export async function reportChanges({ github, context, core }, folder, changes) 
       const saved = readReport(JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')))
       const text = fs.readFileSync(path.join(folder, path.dirname(file), 'report.md'), 'utf8')
       await postResult(github, { ...context.repo, issue_number: issue }, saved, text, {
-        listed: true,
-        hold: readHold(plugin),
+        entry: readProgram()[plugin],
       })
     } catch (e) {
       // One closed or locked request must not stop the others
@@ -408,7 +392,7 @@ export async function confirm({ github, context }, command, result) {
   const { plugin, version, reason } = result
   const body = {
     approve: result.added
-      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. The shield in the Homebridge UI and the badge always show the latest result. Do they show a problem? Then ${AGAIN} here, and you get the details.\n\n**What you can do now**\n\n- Ask for your own [icon](${REPO}/issues/new?template=2_icon-request.yml) in the Homebridge UI.\n- Show a [Donate heart](https://github.com/homebridge/homebridge/wiki/Donation-Links) in the Homebridge UI.\n- Ask us to [co-maintain](${REPO}/wiki/Co-maintained-with-Homebridge) the plugin with you.\n- Talk to other developers in \`#plugin-development\` on the [Homebridge Discord](https://discord.gg/A7nCjbz).\n\n${badges(plugin)}`
+      ? `\`${plugin}\` is now **Certified by Homebridge**, thank you! The Homebridge UI shows this within a day, from v5.31.1.\n\nEach new stable version is checked automatically. The shield in the Homebridge UI and the badge always show the latest result. Are they yellow one day? Then ${AGAIN} here, and you see what has to change.\n\n**What you can do now**\n\n- Ask for your own [icon](${REPO}/issues/new?template=2_icon-request.yml) in the Homebridge UI.\n- Show a [Donate heart](https://github.com/homebridge/homebridge/wiki/Donation-Links) in the Homebridge UI.\n- Ask us to [co-maintain](${REPO}/wiki/Co-maintained-with-Homebridge) the plugin with you.\n- Talk to other developers in \`#plugin-development\` on the [Homebridge Discord](https://discord.gg/A7nCjbz).\n\n${badges(plugin)}`
       : `Version ${version} of \`${plugin}\` is now certified. The Homebridge UI shows this within a day, from v5.31.1.`,
     hold: `\`${plugin}\` is on hold. Homebridge users see this reason:\n\n> ${reason}\n\nIs the problem solved, or do you have a question? Write it here, and someone from the Homebridge team will look.`,
     unhold: `\`${plugin}\` is no longer on hold. The Homebridge UI shows the result of the checks again.`,

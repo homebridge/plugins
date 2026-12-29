@@ -24,14 +24,13 @@ More info on these topics can be found below.
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin is **Certified by Homebridge** when it passed two steps: automatic checks, and [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
+A plugin is **Certified by Homebridge** when it meets [all our requirements](CHECKS.md). There are two steps: automatic checks, and [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
 
-|                                                                       Shield                                                                       | Result                      | Meaning                                                                                                    |
-| :------------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-|   <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="24" height="24" align="top" alt="">   | **Certified by Homebridge** | The newest version meets our requirements. We recommend these plugins over plugins that are not certified. |
-|    <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/warning.svg" width="24" height="24" align="top" alt="">    | **Warning**                 | Certified, but for example without a licence, or the plugin is deprecated.                                 |
-| <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/problem-found.svg" width="24" height="24" align="top" alt=""> | **Problem found**           | The newest version has a problem, or the Homebridge team has put the plugin on hold.                       |
-|  <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/not-checked.svg" width="24" height="24" align="top" alt="">  | **Not checked**             | This does not mean that something is wrong.                                                                |
+|                                                                      Shield                                                                      | Result                      | Meaning                                                                                                          |
+| :----------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+|  <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="24" height="24" align="top" alt="">  | **Certified by Homebridge** | The plugin meets all our requirements. We recommend these plugins over plugins that are not certified.           |
+|   <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/applied.svg" width="24" height="24" align="top" alt="">   | **Awaiting certification**  | The plugin is in the program. It waits for our checks, for a look at its code, or for a change by its developer. |
+| <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/not-applied.svg" width="24" height="24" align="top" alt=""> | **Not checked**             | Nobody asked us to certify this plugin. This does not mean that something is wrong.                              |
 
 The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, shows [the 10 things that we look at](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#the-checks), and has the rules for forks. The [technical list](CHECKS.md) has every single check.
 
@@ -44,7 +43,7 @@ Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template
 
 Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
-After that, each new stable version is checked automatically.
+After that, each new stable version is checked automatically. A certified plugin stays green, until we find something that has to change. This can also happen without a new version, for example when a plugin had no release for a year.
 
 Certified plugins:
 
@@ -60,7 +59,7 @@ If you no longer wish to maintain your plugin, please tell us. We can help to fi
 
 ### Verified By Homebridge
 
-**Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. [Verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) stay on the list and are checked like all others.
+**Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. All [verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) are in the new program. They start from the beginning, like all others: they are yellow until they passed both steps. Their developers do not have to ask for this.
 
 The old program had limits, which the new one solves:
 
@@ -140,7 +139,7 @@ While `npm` works for the most part, later versions have become increasingly res
 
 When using `npm` to install a plugin, it has to individually fetch the metadata, and download, verify and extract the tarball for every dependency a plugin has. This can result in hundreds of HTTP requests every time a plugin is installed or updated. An error during any of these operations will often result in the plugin failing to install or update.
 
-This project pre-bundles the plugins that passed the checks or were verified, making them available to download, with all their dependencies, in a single tarball. Additionally, a SHA256 sum of the tarball is available so the integrity of the bundle can be verified after being downloaded to the user's system.
+This project pre-bundles the plugins that were certified, or verified before that, making them available to download, with all their dependencies, in a single tarball. Additionally, a SHA256 sum of the tarball is available so the integrity of the bundle can be verified after being downloaded to the user's system.
 
 A plugin installed via a bundle from this repo can be downloaded and installed in seconds, compared to the minutes it might take for some plugins on the same hardware.
 
@@ -170,7 +169,7 @@ Bundles are only used on certain systems:
 When a user requests a plugin to be installed or updated via the Homebridge UI the following workflow is executed:
 
 1. Check if running on a compatible system
-2. Check that the plugin passed the checks or was verified
+2. Check that the plugin was certified, or verified before that
 3. Check if a download bundle is available for the requested version
 4. Download the `.sha256` checksum for the bundle
 5. Download the `.tar.gz` tarball
@@ -198,7 +197,7 @@ If you are accessing the file programmatically, you will need to add a `nonce` q
 
 #### How do I get my plugin included?
 
-Plugins with a version that passed the [checks](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) are automatically included, and so are plugins that were verified. A plugin on hold is not.
+Plugins that were [certified](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) once are automatically included, and so are plugins that were verified before that. A plugin on hold is not.
 
 #### What happens if a user attempts to install the latest version of my plugin before the bundle is created?
 

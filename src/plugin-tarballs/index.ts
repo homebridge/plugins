@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import type { ProgramEntry } from './plugin-list.js'
+
 import { Buffer } from 'node:buffer'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -239,16 +241,8 @@ class PluginTarballs {
    * Get the list of plugins to bundle
    */
   private async getPluginList(): Promise<void> {
-    const get = async <T>(file: string): Promise<T> => {
-      const { data } = await axios.get<T>(`https://raw.githubusercontent.com/homebridge/plugins/latest/${file}`)
-      return data
-    }
-    const [verified, checks, holds] = await Promise.all([
-      get<string[]>('verified-plugins.json'),
-      get<Record<string, { passed?: unknown }>>('plugin-checks.json'),
-      get<Record<string, unknown>>('plugin-holds.json'),
-    ])
-    this.pluginList = choosePlugins(verified, checks, holds, this.additionalPlugins, this.pluginFilter)
+    const { data } = await axios.get<Record<string, ProgramEntry>>('https://raw.githubusercontent.com/homebridge/plugins/latest/certified-program.json')
+    this.pluginList = choosePlugins(data, this.additionalPlugins, this.pluginFilter)
 
     console.log(`Processing ${this.pluginList.length} plugins...`)
   }
