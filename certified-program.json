@@ -4738,19 +4738,14 @@
   },
   "homebridge-flologic": {
     "applied": "2026-12-27",
+    "certified": "2026-12-29",
     "issue": 1488,
     "version": "0.2.8",
     "checks": 5,
     "tested": "2026-12-29T19:12:40.100Z",
     "checked": "2026-12-29T19:12:40.100Z",
-    "codeProblem": {
-      "version": "0.2.7",
-      "by": "bwp91",
-      "date": "2026-12-29T18:36:08.225Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.8",
+    "open": []
   },
   "homebridge-flume": {
     "applied": "2021-11-23",
