@@ -319,6 +319,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:39:49.603Z"
   },
+  "homebridge-airtouch5-platform": {
+    "version": "2.0.2",
+    "by": "bwp91",
+    "date": "2026-12-29T11:40:17.864Z"
+  },
   "homebridge-ajax-sia": {
     "version": "1.6.2",
     "by": "bwp91",
