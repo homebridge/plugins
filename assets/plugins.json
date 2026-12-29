@@ -6814,7 +6814,7 @@
   "homebridge-mynest": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-mynest.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
