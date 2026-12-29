@@ -5127,6 +5127,23 @@
       "date": "2026-12-29T00:20:46.016Z"
     }
   },
+  "homebridge-govee-scene-extractor": {
+    "issue": 1242,
+    "checked": "2026-12-29T00:35:23.063Z",
+    "warnings": [],
+    "last": {
+      "version": "0.5.13",
+      "checks": 1,
+      "date": "2026-12-29T00:35:23.063Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.5.13",
+      "checks": 1,
+      "date": "2026-12-29T00:35:23.063Z"
+    }
+  },
   "homebridge-gpio-doorbell": {
     "checked": "2026-12-28T22:34:47.629Z",
     "warnings": [

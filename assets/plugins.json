@@ -4075,6 +4075,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-govee-scene-extractor": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-gpio-doorbell": {
     "name": null,
     "hidden": false,
