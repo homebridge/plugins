@@ -615,8 +615,12 @@
   "@rjames86/homebridge-opensprinkler": {
     "applied": "2026-10-11",
     "issue": 1265,
+    "version": "0.1.4",
+    "checks": 5,
+    "tested": "2026-12-29T14:49:16.431Z",
+    "checked": "2026-12-29T14:49:16.431Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@rsauget/homebridge-flexom": {
