@@ -7763,6 +7763,13 @@
       "first-check"
     ]
   },
+  "homebridge-myalarmcom": {
+    "applied": "2026-12-29",
+    "issue": 1551,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-myhome-concept": {
     "applied": "2026-12-11",
     "verified": true,
