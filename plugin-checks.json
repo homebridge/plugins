@@ -10092,6 +10092,23 @@
       ]
     }
   },
+  "homebridge-roborock-room-clean": {
+    "issue": 1268,
+    "checked": "2026-12-29T08:25:53.556Z",
+    "warnings": [],
+    "last": {
+      "version": "1.22.1",
+      "checks": 4,
+      "date": "2026-12-29T08:25:53.556Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.22.1",
+      "checks": 4,
+      "date": "2026-12-29T08:25:53.556Z"
+    }
+  },
   "homebridge-roborock-vacuum": {
     "issue": 1129,
     "checked": "2026-12-29T04:54:03.626Z",
