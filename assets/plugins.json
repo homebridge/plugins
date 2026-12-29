@@ -2610,7 +2610,7 @@
   "homebridge-busy-light": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-busy-light.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
