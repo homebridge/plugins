@@ -38,7 +38,7 @@
   "@2qt2bestr8/homebridge-tuya-auto": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tuya-auto.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
