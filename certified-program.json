@@ -534,34 +534,24 @@
   "@homebridge-plugins/homebridge-ewelink": {
     "applied": "2024-10-20",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "12.20.8",
     "checks": 5,
     "tested": "2026-12-29T18:26:30.233Z",
     "checked": "2026-12-29T18:26:30.233Z",
-    "codeProblem": {
-      "version": "12.20.7",
-      "by": "bwp91",
-      "date": "2026-12-29T16:30:05.036Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "12.20.8",
+    "open": []
   },
   "@homebridge-plugins/homebridge-govee": {
     "applied": "2024-10-20",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "11.43.7",
     "checks": 5,
     "tested": "2026-12-29T18:24:18.455Z",
     "checked": "2026-12-29T18:24:18.455Z",
-    "codeProblem": {
-      "version": "11.43.6",
-      "by": "bwp91",
-      "date": "2026-12-29T16:29:50.827Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "11.43.7",
+    "open": []
   },
   "@homebridge-plugins/homebridge-hdhomerun": {
     "applied": "2026-11-14",
@@ -1596,7 +1586,7 @@
     "checks": 5,
     "tested": "2026-12-29T18:26:38.528Z",
     "checked": "2026-12-29T18:26:38.528Z",
-    "codeRead": "0.10.6",
+    "codeRead": "0.10.7",
     "open": []
   },
   "homebridge-adt-pulse": {
@@ -4965,9 +4955,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:48:00.997Z",
     "checked": "2026-12-29T17:48:00.997Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-genie-aladdin-connect": {
     "applied": "2022-02-16",
@@ -5111,9 +5100,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:52:19.947Z",
     "checked": "2026-12-29T17:52:19.947Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.7",
+    "open": []
   },
   "homebridge-govee-scene-extractor": {
     "applied": "2026-09-28",
@@ -5123,9 +5111,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:51:50.661Z",
     "checked": "2026-12-29T17:51:50.661Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.5.13",
+    "open": []
   },
   "homebridge-gpio-doorbell": {
     "applied": "2021-11-15",
@@ -5417,9 +5404,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:02:21.195Z",
     "checked": "2026-12-29T18:02:21.195Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.2",
+    "open": []
   },
   "homebridge-health-monitor": {
     "applied": "2026-12-05",
@@ -5909,9 +5895,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:13:50.271Z",
     "checked": "2026-12-29T18:13:50.271Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.8.3",
+    "open": []
   },
   "homebridge-hunter-hydrawise": {
     "applied": "2024-05-16",
