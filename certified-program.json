@@ -1464,8 +1464,12 @@
   "homebridge-broadlink-hub": {
     "applied": "2026-12-15",
     "issue": 1450,
+    "version": "0.4.2",
+    "checks": 5,
+    "tested": "2026-12-29T15:57:14.153Z",
+    "checked": "2026-12-29T15:57:14.153Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-broadlink-rm-valve": {
