@@ -7331,6 +7331,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-opower": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-oppo-udp": {
     "name": null,
     "hidden": false,

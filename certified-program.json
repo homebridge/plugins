@@ -4102,6 +4102,17 @@
       "first-check"
     ]
   },
+  "homebridge-opower": {
+    "applied": "2026-12-29",
+    "issue": 1525,
+    "version": "0.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T14:33:39.613Z",
+    "checked": "2026-12-29T14:33:39.613Z",
+    "open": [
+      "code-review"
+    ]
+  },
   "homebridge-oppo-udp": {
     "applied": "2021-01-14",
     "verified": true,
