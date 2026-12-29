@@ -429,6 +429,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:38:51.348Z"
   },
+  "homebridge-dahua-camera-ultimate": {
+    "version": "1.0.7",
+    "by": "bwp91",
+    "date": "2026-12-29T12:39:03.821Z"
+  },
   "homebridge-daikin-local-platform": {
     "version": "2.3.2",
     "by": "bwp91",
