@@ -7808,6 +7808,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-mynest": {
+    "applied": "2026-12-29",
+    "issue": 1553,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-myplace": {
     "applied": "2024-03-30",
     "verified": true,
