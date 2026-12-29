@@ -7898,7 +7898,7 @@
   "homebridge-roborock-room-clean": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-roborock-room-clean.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
