@@ -424,6 +424,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:38:43.558Z"
   },
+  "homebridge-daikin-local-platform": {
+    "version": "2.3.2",
+    "by": "bwp91",
+    "date": "2026-12-29T12:38:46.573Z"
+  },
   "homebridge-davis-2": {
     "version": "1.1.1",
     "by": "bwp91",
