@@ -390,13 +390,13 @@
   "@homebridge-plugins/homebridge-air": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.3.5",
     "checks": 5,
     "tested": "2026-12-29T15:32:45.489Z",
     "checked": "2026-12-29T15:32:45.489Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.3.5",
+    "open": []
   },
   "@homebridge-plugins/homebridge-aladdin-connect": {
     "applied": "2025-02-25",
