@@ -241,7 +241,8 @@ describe('disk write monitor', () => {
   function reportedWrites(snippet: string): string[] {
     process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
     const checker: any = new CheckHomebridgePlugin()
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'disk-monitor-')))
+    // Not in the temp folder: on Linux that is `/tmp`, and a plugin may write there
+    const root = realpathSync(mkdtempSync(join(process.cwd(), 'node_modules/disk-monitor-')))
     try {
       const storage = join(root, 'storage')
       const outside = join(root, 'outside')
