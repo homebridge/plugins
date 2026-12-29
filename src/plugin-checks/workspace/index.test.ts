@@ -906,6 +906,23 @@ describe('the findings for the three levels', () => {
     expect(checker.findings.some((x: any) => x.check === 'no-dynamic-require' && x.outcome !== 'pass')).toBe(flagged)
   })
 
+  it.each([
+    ['an example', '{"schema":{"properties":{"key":{"type":"string","placeholder":"/home/pi/.ssh/id_rsa"}}}}', false],
+    ['a description', '{"schema":{"properties":{"key":{"description":"Such as ~/.ssh/id_rsa"}}}}', false],
+    ['a list of examples', '{"schema":{"properties":{"key":{"examples":["~/.ssh/id_rsa"]}}}}', false],
+    ['a value that the plugin uses', '{"schema":{"properties":{"key":{"default":"~/.ssh/id_rsa"}}}}', true],
+    ['a value below a setting with the name of a text', '{"schema":{"properties":{"title":{"default":"~/.ssh/id_rsa"}}}}', true],
+    ['a file that is not valid', '{"placeholder":"~/.ssh/id_rsa"', true],
+  ])('looks for key files in the settings screen, but not in its texts: %s', async (_name, schema, flagged) => {
+    const { checker, clean } = checkerFor({ 'config.schema.json': schema })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+    expect(checker.findings.some((x: any) => x.check === 'no-secret-files' && x.outcome !== 'pass')).toBe(flagged)
+  })
+
   it('says that a website did not answer, instead of blaming the plugin', async () => {
     const { checker, outcomes, clean } = checkerFor()
     clean()

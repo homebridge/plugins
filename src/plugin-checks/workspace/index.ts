@@ -211,6 +211,27 @@ export function supports(list: string[], name: string): boolean {
   return !list.includes(`!${name}`) && (list.includes(name) || list.every(x => x.startsWith('!')))
 }
 
+// What users only read in the settings screen. A `default` is not one, as the plugin uses that value
+const TEXT_KEYS = new Set([
+  'title',
+  'description',
+  'placeholder',
+  'examples',
+  'help',
+  'helpvalue',
+])
+
+/** The settings screen without its texts, as an example such as `/home/pi/.ssh/id_rsa` opens no file. */
+function withoutTexts(schema: string): string {
+  try {
+    return JSON.stringify(JSON.parse(schema), (key, value) => TEXT_KEYS.has(key) && (typeof value === 'string' || Array.isArray(value))
+      ? undefined
+      : value)
+  } catch {
+    return schema
+  }
+}
+
 export class CheckHomebridgePlugin {
   private static readonly CONSTANTS = {
     // What a setting gets when its name does not say what it needs
@@ -1658,8 +1679,11 @@ export class CheckHomebridgePlugin {
           }
 
           // Check for suspicious file access
+          const used = relativePath === 'config.schema.json'
+            ? withoutTexts(content)
+            : content
           for (const { check, pattern, message, severity } of suspiciousFilePatterns) {
-            if (pattern.test(content)) {
+            if (pattern.test(used)) {
               findings.push({
                 check,
                 file: relativePath,
