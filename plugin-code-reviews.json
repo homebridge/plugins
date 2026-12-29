@@ -40,9 +40,9 @@
     "date": "2026-12-28T19:56:41.455Z"
   },
   "@homebridge-plugins/homebridge-govee": {
-    "version": "11.43.2",
+    "version": "11.43.3",
     "by": "bwp91",
-    "date": "2026-12-28T20:39:56.376Z"
+    "date": "2026-12-29T09:27:00.546Z"
   },
   "@homebridge-plugins/homebridge-hdhomerun": {
     "version": "1.0.4",
