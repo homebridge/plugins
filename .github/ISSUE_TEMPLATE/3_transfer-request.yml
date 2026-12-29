@@ -6,27 +6,24 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: '## Basic Details'
-  - type: markdown
-    attributes:
       value: |
         - You must be the developer of the plugin.
-        - You must be willing to move the GitHub repository and the NPM package to the Homebridge Plugins organization.
+        - You must be willing to move the GitHub repository and the npm package to the Homebridge Plugins organization.
         - You keep the maintainer role on the GitHub repository, and can publish new versions through GitHub Actions.
-        - A co-maintained plugin gets the name `@homebridge-plugins/homebridge-xyz` on NPM.
+        - A co-maintained plugin gets the name `@homebridge-plugins/homebridge-xyz` on npm.
         - Someone from the Homebridge team reads your request, and answers on it. This can take a few days. You do not need to do anything until then.
         - More information: [Co-maintained with Homebridge](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge).
   - type: input
     id: plugin-name
     attributes:
       label: Plugin Name
-      description: The name of your plugin as it appears on NPM. For example `homebridge-xyz` or `@scope/homebridge-xyz`.
+      description: The name of your plugin as it appears on npm. For example `homebridge-xyz` or `@scope/homebridge-xyz`.
       placeholder: homebridge-xyz
     validations:
       required: true
   - type: input
     attributes:
-      label: NPM Username
+      label: npm Username
       placeholder: npm-user
     validations:
       required: true
@@ -74,5 +71,5 @@ body:
       value: '## More Information'
   - type: textarea
     attributes:
-      label: More Information
+      label: More Information (Optional)
       description: Please provide any additional information that you want to include.

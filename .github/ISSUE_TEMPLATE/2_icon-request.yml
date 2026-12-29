@@ -6,9 +6,6 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: '## Basic Details'
-  - type: markdown
-    attributes:
       value: |
         - The plugin must be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Plugins that were verified before can also have an icon.
         - Icons can only be requested by the developer of a plugin.
@@ -16,7 +13,7 @@ body:
     id: plugin-name
     attributes:
       label: Plugin Name
-      description: The name of your plugin as it appears on NPM. For example `homebridge-xyz` or `@scope/homebridge-xyz`.
+      description: The name of your plugin as it appears on npm. For example `homebridge-xyz` or `@scope/homebridge-xyz`.
       placeholder: homebridge-xyz
     validations:
       required: true
