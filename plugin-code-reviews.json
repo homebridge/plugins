@@ -144,6 +144,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:55:36.910Z"
   },
+  "@homebridge-plugins/homebridge-roomba": {
+    "version": "3.0.4",
+    "by": "bwp91",
+    "date": "2026-12-29T11:01:08.900Z"
+  },
   "@homebridge-plugins/homebridge-sharkiq": {
     "version": "1.6.10",
     "by": "bwp91",
