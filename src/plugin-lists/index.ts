@@ -221,7 +221,7 @@ class PluginLists {
     console.log(`* GitHub Archived plugins: ${this.pluginsArchived.length}.`)
     console.log(`* GitHub Missing plugins: ${this.pluginsGitHubMissing.length}.`)
     console.log(`* NPM Unpublished plugins: ${this.pluginsNpmUnpublished.length}.`)
-    console.log(`* Total verified plugins: ${this.pluginList.length}.`)
+    console.log(`* Total plugins in the program: ${this.pluginList.length}.`)
   }
 }
 
