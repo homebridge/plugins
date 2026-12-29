@@ -2,73 +2,132 @@
   "@0x5e/homebridge-tuya-platform": {
     "applied": "2022-10-22",
     "verified": true,
+    "version": "1.7.0-beta.58",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:18.974Z",
+    "checked": "2026-12-29T15:21:18.974Z",
     "open": [
-      "first-check"
+      "code-review",
+      "fork-alias",
+      "issues-enabled",
+      "no-dynamic-code",
+      "no-high-vulnerabilities",
+      "not-a-beta",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "@2qt2bestr8/homebridge-awtrix-ng": {
     "applied": "2026-12-27",
     "verified": true,
+    "version": "1.1.1",
+    "checks": 5,
+    "tested": "2026-12-29T15:20:59.097Z",
+    "checked": "2026-12-29T15:20:59.097Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@2qt2bestr8/homebridge-fritz-platform": {
     "applied": "2026-12-16",
     "certified": "2026-12-29",
     "issue": 1458,
+    "version": "7.0.3",
+    "checks": 5,
+    "tested": "2026-12-29T15:20:59.576Z",
+    "checked": "2026-12-29T15:20:59.576Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@2qt2bestr8/homebridge-smart-sensors": {
     "applied": "2026-12-29",
     "issue": 1522,
+    "version": "1.0.0",
+    "checks": 5,
+    "tested": "2026-12-29T15:20:54.849Z",
+    "checked": "2026-12-29T15:20:54.849Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@2qt2bestr8/homebridge-tuya-auto": {
     "applied": "2026-12-19",
     "certified": "2026-12-29",
     "issue": 1468,
+    "version": "1.6.0",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:30.553Z",
+    "checked": "2026-12-29T15:21:30.553Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@350d/homebridge-http-lock": {
     "applied": "2025-08-30",
     "verified": true,
+    "version": "3.0.4",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:33.404Z",
+    "checked": "2026-12-29T15:21:33.404Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "recent-version",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "@350d/homebridge-seam": {
     "applied": "2025-10-02",
     "verified": true,
+    "version": "2.13.1",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:20.335Z",
+    "checked": "2026-12-29T15:21:20.335Z",
     "open": [
-      "first-check"
+      "code-review",
+      "node-versions",
+      "transport-keywords"
     ]
   },
   "@atdr/homebridge-philipsair-platform": {
     "applied": "2026-10-25",
     "verified": true,
+    "version": "2.4.1",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:33.120Z",
+    "checked": "2026-12-29T15:21:33.120Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@balansse/homebridge-vivint": {
     "applied": "2020-09-09",
     "verified": true,
+    "version": "1.12.2",
+    "checks": 5,
+    "tested": "2026-12-29T15:22:09.243Z",
+    "checked": "2026-12-29T15:22:09.243Z",
     "open": [
-      "first-check"
+      "code-review",
+      "extra-keywords",
+      "no-critical-vulnerabilities",
+      "no-high-vulnerabilities",
+      "no-secrets-in-log",
+      "schema-required-list",
+      "transport-keywords"
     ]
   },
   "@bcourbage/homebridge-ambient-weather-sensors": {
     "applied": "2026-05-31",
     "issue": 1063,
+    "version": "2.0.1",
+    "checks": 5,
+    "tested": "2026-12-29T15:21:20.781Z",
+    "checked": "2026-12-29T15:21:20.781Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "@blckdvc/homebridge-diagral-eone": {
