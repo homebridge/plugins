@@ -9313,13 +9313,13 @@
   "homebridge-powerview-gen1-gen2": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "5.5.0",
     "checks": 5,
     "tested": "2026-12-29T20:11:18.577Z",
     "checked": "2026-12-29T20:11:18.577Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "5.5.0",
+    "open": []
   },
   "homebridge-prana-local": {
     "applied": "2026-11-13",
@@ -9730,9 +9730,8 @@
     "checks": 5,
     "tested": "2026-12-29T20:23:15.443Z",
     "checked": "2026-12-29T20:23:15.443Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.9.4",
+    "open": []
   },
   "homebridge-resideo-native": {
     "applied": "2026-10-22",
@@ -9742,9 +9741,8 @@
     "checks": 5,
     "tested": "2026-12-29T20:22:50.337Z",
     "checked": "2026-12-29T20:22:50.337Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.3",
+    "open": []
   },
   "homebridge-rgb-ledstrip": {
     "applied": "2022-01-11",
@@ -9965,9 +9963,8 @@
     "checks": 5,
     "tested": "2026-12-29T20:28:47.348Z",
     "checked": "2026-12-29T20:28:47.348Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.2.8",
+    "open": []
   },
   "homebridge-rpc3control": {
     "applied": "2026-10-18",
@@ -10053,13 +10050,13 @@
   "homebridge-samsung-local": {
     "applied": "2026-11-22",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.0.31",
     "checks": 5,
     "tested": "2026-12-29T20:31:12.455Z",
     "checked": "2026-12-29T20:31:12.455Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.0.31",
+    "open": []
   },
   "homebridge-samsung-tizen": {
     "applied": "2021-02-26",
@@ -10192,13 +10189,13 @@
   "homebridge-script2": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.11",
     "checks": 5,
     "tested": "2026-12-29T20:33:50.411Z",
     "checked": "2026-12-29T20:33:50.411Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.11",
+    "open": []
   },
   "homebridge-seasons": {
     "applied": "2026-02-18",
@@ -10244,13 +10241,13 @@
   "homebridge-selve": {
     "applied": "2026-12-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "4.1.0",
     "checks": 5,
     "tested": "2026-12-29T20:36:04.010Z",
     "checked": "2026-12-29T20:36:04.010Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.1.0",
+    "open": []
   },
   "homebridge-sense-energy-monitor": {
     "applied": "2025-08-30",
