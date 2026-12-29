@@ -8191,7 +8191,7 @@
     "checks": 5,
     "tested": "2026-12-29T22:09:27.548Z",
     "checked": "2026-12-29T22:09:27.548Z",
-    "codeRead": "1.3.4",
+    "codeRead": "1.3.5",
     "open": []
   },
   "homebridge-notifyevents": {
@@ -8485,7 +8485,7 @@
     "checks": 5,
     "tested": "2026-12-29T22:08:56.147Z",
     "checked": "2026-12-29T22:08:56.147Z",
-    "codeRead": "0.2.1",
+    "codeRead": "0.2.2",
     "open": []
   },
   "homebridge-oppo-udp": {
@@ -12039,9 +12039,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:32:46.791Z",
     "checked": "2026-12-29T21:32:46.791Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.10",
+    "open": []
   },
   "homebridge-tuya-community": {
     "applied": "2026-08-07",
@@ -12588,9 +12587,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:46:41.851Z",
     "checked": "2026-12-29T21:46:41.851Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.6",
+    "open": []
   },
   "homebridge-voltie-charger": {
     "applied": "2026-08-10",
@@ -12809,9 +12807,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:51:11.322Z",
     "checked": "2026-12-29T21:51:11.322Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.4",
+    "open": []
   },
   "homebridge-windy-camera": {
     "applied": "2026-11-06",
@@ -12854,9 +12851,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:53:29.271Z",
     "checked": "2026-12-29T21:53:29.271Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.1.6",
+    "open": []
   },
   "homebridge-wisewell": {
     "applied": "2026-12-28",
@@ -13033,9 +13029,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:58:03.496Z",
     "checked": "2026-12-29T21:58:03.496Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.2",
+    "open": []
   },
   "homebridge-xiaomi-fan": {
     "applied": "2020-07-28",
@@ -13183,9 +13178,8 @@
     "checks": 5,
     "tested": "2026-12-29T22:00:57.790Z",
     "checked": "2026-12-29T22:00:57.790Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.6",
+    "open": []
   },
   "homebridge-yeelighter": {
     "applied": "2020-12-04",
