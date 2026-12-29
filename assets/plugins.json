@@ -9578,7 +9578,7 @@
   "homebridge-tuya-ceiling-fan": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tuya-ceiling-fan.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
