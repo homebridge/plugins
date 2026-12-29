@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  # The bots only change data, and that does not start this
+  push:
+    branches:
+      - latest
+    paths:
+      - .github/**
+      - scripts/**
+      - src/**
+      - eslint.config.js
+      - package.json
+  pull_request:
+    branches:
+      - latest
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - run: npm install
+      - run: npm run lint
+      - run: npx tsc -p src/plugin-checks --noEmit && npx tsc -p src/plugin-lists --noEmit && npx tsc -p src/plugin-tarballs --noEmit
+      - run: npx vitest run
