@@ -26,7 +26,7 @@
   "@2qt2bestr8/homebridge-fritz-platform": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-fritz-platform.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
