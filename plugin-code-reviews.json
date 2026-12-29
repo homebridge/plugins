@@ -439,6 +439,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:39:03.821Z"
   },
+  "homebridge-dahua-ultimate": {
+    "version": "2.1.3",
+    "by": "bwp91",
+    "date": "2026-12-29T12:39:27.010Z"
+  },
   "homebridge-daikin-local-platform": {
     "version": "2.3.2",
     "by": "bwp91",
