@@ -10478,13 +10478,13 @@
   "homebridge-siemens-rds": {
     "applied": "2026-11-15",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.4",
     "checks": 5,
     "tested": "2026-12-29T20:45:47.930Z",
     "checked": "2026-12-29T20:45:47.930Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.4",
+    "open": []
   },
   "homebridge-signalk": {
     "applied": "2021-02-05",
@@ -10552,13 +10552,13 @@
   "homebridge-skyworth-airton": {
     "applied": "2026-11-13",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.1",
     "checks": 5,
     "tested": "2026-12-29T20:49:40.041Z",
     "checked": "2026-12-29T20:49:40.041Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.1",
+    "open": []
   },
   "homebridge-sleepme": {
     "applied": "2025-03-23",
@@ -11056,13 +11056,13 @@
   "homebridge-sony-adcp": {
     "applied": "2026-07-12",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T21:01:54.451Z",
     "checked": "2026-12-29T21:01:54.451Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-sony-audio": {
     "applied": "2021-02-11",
@@ -11173,13 +11173,13 @@
   "homebridge-stadler-form-noah": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.9",
     "checks": 5,
     "tested": "2026-12-29T21:03:56.847Z",
     "checked": "2026-12-29T21:03:56.847Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.9",
+    "open": []
   },
   "homebridge-stagekit": {
     "applied": "2020-08-26",
@@ -11317,13 +11317,13 @@
   "homebridge-superfan": {
     "applied": "2026-11-21",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.4",
     "checks": 5,
     "tested": "2026-12-29T21:08:19.974Z",
     "checked": "2026-12-29T21:08:19.974Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.4",
+    "open": []
   },
   "homebridge-swidget-erv": {
     "applied": "2026-11-29",
@@ -11797,13 +11797,13 @@
   "homebridge-thermoworks": {
     "applied": "2026-11-22",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.5",
     "checks": 5,
     "tested": "2026-12-29T21:20:00.678Z",
     "checked": "2026-12-29T21:20:00.678Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.5",
+    "open": []
   },
   "homebridge-tibber-price": {
     "applied": "2022-12-05",
