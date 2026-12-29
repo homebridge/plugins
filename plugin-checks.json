@@ -12317,6 +12317,23 @@
       ]
     }
   },
+  "homebridge-unifi-protect-alarm": {
+    "issue": 1449,
+    "checked": "2026-12-29T00:26:32.132Z",
+    "warnings": [],
+    "last": {
+      "version": "0.6.8",
+      "checks": 1,
+      "date": "2026-12-29T00:26:32.132Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.6.8",
+      "checks": 1,
+      "date": "2026-12-29T00:26:32.132Z"
+    }
+  },
   "homebridge-unifi-protect-alarm-hub": {
     "checked": "2026-12-28T19:35:17.468Z",
     "warnings": [],
