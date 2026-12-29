@@ -40,7 +40,9 @@ The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certifi
 Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. There are two steps:
 
 1. **Automatic checks.** They start by themselves, and you have the result after a few minutes.
-2. **A friendly look at your code.** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first.
+2. **A friendly look at your code.** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first. This can take a few days.
+
+Is this your first plugin? You are very welcome, and nobody expects it to be perfect. If something is not clear, ask on your request or on the [Homebridge Discord](https://discord.gg/A7nCjbz).
 
 After that, each new stable version is checked automatically.
 
@@ -52,7 +54,7 @@ Certified plugins:
 - can have their own [icon](https://github.com/homebridge/plugins/issues/new?template=2_icon-request.yml)
 - can show a [**Certified by Homebridge** badge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#badges) in their README
 
-You keep full control of your GitHub repository and npm package. If you need help, ask on the [Homebridge Discord](https://discord.gg/A7nCjbz).
+You keep full control of your GitHub repository and npm package.
 
 If you no longer wish to maintain your plugin, please tell us. We can help to find a new owner, or take over the repository until there is a new maintainer.
 
@@ -85,7 +87,7 @@ Good to know:
 
 - You stay the maintainer. The Homebridge team also has access to the repository.
 - The GitHub repository and the npm package move to the organization, and stay there.
-- The checks are the same as for all other plugins. A plugin does not have to be co-maintained to be certified.
+- The two steps to get certified are the same as for all other plugins. A plugin does not have to be co-maintained to be certified.
 
 Open a [co-maintain request](https://github.com/homebridge/plugins/issues/new?template=3_transfer-request.yml) to ask for this. The [wiki page](https://github.com/homebridge/plugins/wiki/Co-maintained-with-Homebridge) has more information, and a list of these plugins.
 
@@ -99,7 +101,7 @@ See the [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmain
 
 ## Declaring Supported Transports
 
-A plugin must declare which transports it publishes accessories over to be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Use one or both of these `package.json` keywords alongside the `homebridge-plugin` keyword:
+A plugin should declare which transports it publishes accessories over. A new plugin has to do this before it can be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Use one or both of these `package.json` keywords alongside the `homebridge-plugin` keyword:
 
 - `supports-hap` — the plugin publishes accessories over HAP (HomeKit)
 - `supports-matter` — the plugin registers Matter accessories itself
