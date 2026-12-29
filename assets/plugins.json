@@ -10275,6 +10275,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-xiaomi-camera-native": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-xiaomi-fan": {
     "name": null,
     "hidden": false,

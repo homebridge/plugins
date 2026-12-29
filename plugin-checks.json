@@ -13143,6 +13143,23 @@
       ]
     }
   },
+  "homebridge-xiaomi-camera-native": {
+    "issue": 1289,
+    "checked": "2026-12-29T01:25:05.422Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.2",
+      "checks": 3,
+      "date": "2026-12-29T01:25:05.422Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.2",
+      "checks": 3,
+      "date": "2026-12-29T01:25:05.422Z"
+    }
+  },
   "homebridge-xiaomi-fan": {
     "checked": "2026-12-28T22:38:27.298Z",
     "warnings": [
