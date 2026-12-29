@@ -1498,13 +1498,12 @@
   "homebridge-actronair-neo": {
     "applied": "2026-12-29",
     "issue": 1523,
-    "version": "1.4.0",
+    "version": "1.4.1",
     "checks": 5,
-    "tested": "2026-12-29T16:06:44.280Z",
-    "checked": "2026-12-29T16:06:44.280Z",
+    "tested": "2026-12-29T23:00:00.437Z",
+    "checked": "2026-12-29T23:00:00.437Z",
     "open": [
-      "code-review",
-      "schema-required-list"
+      "code-review"
     ]
   },
   "homebridge-adb": {
