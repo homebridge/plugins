@@ -5428,6 +5428,7 @@
   "homebridge-navilink": {
     "applied": "2026-10-18",
     "verified": true,
+    "issue": 1231,
     "open": [
       "first-check"
     ]
