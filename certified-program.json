@@ -6994,19 +6994,14 @@
   "homebridge-navilink": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "issue": 1231,
     "version": "1.3.2",
     "checks": 5,
     "tested": "2026-12-29T18:20:32.878Z",
     "checked": "2026-12-29T18:20:32.878Z",
-    "codeProblem": {
-      "version": "1.3.1",
-      "by": "bwp91",
-      "date": "2026-12-29T17:41:40.467Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.3.2",
+    "open": []
   },
   "homebridge-nb": {
     "applied": "2020-11-10",
