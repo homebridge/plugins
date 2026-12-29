@@ -19,6 +19,11 @@
     "by": "bwp91",
     "date": "2026-12-28T22:55:24.774Z"
   },
+  "@cteq3132/homebridge-heatzy-pilote-as-thermostat": {
+    "version": "2.0.1",
+    "by": "bwp91",
+    "date": "2026-12-29T10:32:21.300Z"
+  },
   "@danielgindi/homebridge-bcp-charger": {
     "version": "1.0.7",
     "by": "bwp91",
