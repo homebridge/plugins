@@ -12623,6 +12623,23 @@
       ]
     }
   },
+  "homebridge-voiceiq-gen2": {
+    "issue": 1492,
+    "checked": "2026-12-29T00:27:31.265Z",
+    "warnings": [],
+    "last": {
+      "version": "1.4.6",
+      "checks": 1,
+      "date": "2026-12-29T00:27:31.265Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.4.6",
+      "checks": 1,
+      "date": "2026-12-29T00:27:31.265Z"
+    }
+  },
   "homebridge-voltie-charger": {
     "checked": "2026-12-28T19:37:20.302Z",
     "warnings": [],

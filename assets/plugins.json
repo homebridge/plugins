@@ -9883,6 +9883,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-voiceiq-gen2": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-voltie-charger": {
     "name": null,
     "hidden": false,
