@@ -6099,14 +6099,14 @@
   "homebridge-myleviton": {
     "applied": "2026-02-01",
     "verified": true,
+    "certified": "2026-12-29",
     "issue": 917,
     "version": "4.5.2",
     "checks": 5,
     "tested": "2026-12-29T17:29:25.622Z",
     "checked": "2026-12-29T17:29:25.622Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.5.2",
+    "open": []
   },
   "homebridge-mylink": {
     "applied": "2021-08-11",
