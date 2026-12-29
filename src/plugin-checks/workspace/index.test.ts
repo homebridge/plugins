@@ -1203,6 +1203,35 @@ describe('without internet', () => {
     })
     expect(checker.generateFullValidConfig()).toMatchObject({ debug: false, logging: 'standard' })
   })
+
+  it('does not see the place of a key file as a secret, but does see a key', () => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const valueWith = (more: object) => checker.getFullValueForProperty({ type: 'string', ...more }, 'privateKey')
+
+    for (const place of [
+      '/var/lib/homebridge/.ssh/id_ed25519',
+      '~/.ssh/id_rsa',
+      './key.pem',
+      'C:\\keys\\key.pem',
+    ]) {
+      expect(valueWith({ placeholder: place })).toBe('test-api-key-12345')
+      expect(valueWith({
+        examples: [place],
+      })).toBe(place)
+    }
+    for (const more of [
+      {},
+      { placeholder: 'Your key' },
+      { placeholder: '-----BEGIN PRIVATE KEY-----' },
+      {
+        examples: ['abc/def'],
+      },
+      { description: 'Not in the log. See https://example.com/key.' },
+    ]) {
+      expect(valueWith(more)).toBe('FakeSecretprivateKey')
+    }
+  })
 })
 
 describe('keeping the plugin away from the checks', () => {

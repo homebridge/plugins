@@ -60,6 +60,8 @@ const RE_SOURCE_FILE = /\.(?:[cm]?[jt]s|json)$/
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
 const RE_EXIT_CODE = /Code: (\d+)/
 const RE_SECRET_NAME = /pass(?:word|wd|code|phrase)?$|token$|secret$|(?:api|access|private)_?key$/i
+// The place of a file, such as `/var/lib/homebridge/key.pem`
+const RE_FILE_PLACE = /^(?:~|\.{1,2}|[a-z]:)?[\\/].*[\\/.]\w/i
 const RE_DEBUG_NAME = /debug|verbose/i
 // The values that `getBaseValueForPropertyName` and `valueForFormat` make up for a text, and other addresses
 const RE_ADDRESS = /^(?:test-value|example\.com|[a-z]+:\/\/.*|\d+(?:\.\d+){3})$/i
@@ -2323,7 +2325,7 @@ export class CheckHomebridgePlugin {
 
     switch (propSchema.type) {
       case 'string':
-        return this.resolveStringValue(propSchema, this.getBaseValueForPropertyName(propName))
+        return this.resolveStringValue(propSchema, this.getBaseValueForPropertyName(propName, propSchema))
       case 'number':
       case 'integer':
         return propSchema.minimum || 1
@@ -2378,7 +2380,7 @@ export class CheckHomebridgePlugin {
     }
 
     // An empty password is not used, so it can never be in the log
-    const isSecret = propSchema.type === 'string' && RE_SECRET_NAME.test(propName)
+    const isSecret = this.holdsSecret(propName, propSchema)
 
     // Use explicit defaults first
     if (propSchema.default !== undefined && !(isSecret && propSchema.default === '')) {
@@ -2406,7 +2408,7 @@ export class CheckHomebridgePlugin {
       case 'string': {
         // Respects enum/format/pattern/length so the generated config passes
         // the plugin's own validation instead of hitting its reject path.
-        return this.resolveStringValue(propSchema, this.getBaseValueForPropertyName(propName))
+        return this.resolveStringValue(propSchema, this.getBaseValueForPropertyName(propName, propSchema))
       }
 
       case 'number':
@@ -2629,8 +2631,20 @@ export class CheckHomebridgePlugin {
     return value
   }
 
-  private getBaseValueForPropertyName(propName: string): string {
-    if (RE_SECRET_NAME.test(propName)) {
+  /** A setting such as `privateKey` can also be the place of the file with the key, which is fine to have in the log */
+  private holdsSecret(propName: string, propSchema: any): boolean {
+    return propSchema.type === 'string'
+      && RE_SECRET_NAME.test(propName)
+      && ![
+        propSchema.placeholder,
+        propSchema.default,
+        ...[propSchema.examples ?? []].flat(),
+      ]
+        .some(x => typeof x === 'string' && RE_FILE_PLACE.test(x))
+  }
+
+  private getBaseValueForPropertyName(propName: string, propSchema: any = { type: 'string' }): string {
+    if (this.holdsSecret(propName, propSchema)) {
       return `${CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET}${propName.replace(/[\W_]/g, '')}`
     }
     // Generate realistic values based on common property names
