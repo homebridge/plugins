@@ -29,6 +29,11 @@
     "by": "bwp91",
     "date": "2026-12-29T10:32:12.803Z"
   },
+  "@dppeak/homebridge-sleepiq": {
+    "version": "6.0.16",
+    "by": "bwp91",
+    "date": "2026-12-29T10:32:32.647Z"
+  },
   "@dr_chai/homebridge-airthings": {
     "version": "1.0.4",
     "by": "bwp91",
