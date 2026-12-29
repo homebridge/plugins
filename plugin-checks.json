@@ -4948,6 +4948,23 @@
     },
     "recheck": "2026-12-29T09:37:48.596Z"
   },
+  "homebridge-fhemgate": {
+    "issue": 1459,
+    "checked": "2026-12-29T09:28:04.869Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.2",
+      "checks": 4,
+      "date": "2026-12-29T09:28:04.869Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.2",
+      "checks": 4,
+      "date": "2026-12-29T09:28:04.869Z"
+    }
+  },
   "homebridge-fibaro-hc3": {
     "checked": "2026-12-29T04:19:08.803Z",
     "warnings": [

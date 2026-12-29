@@ -12,6 +12,24 @@
       "date": "2026-12-28T13:45:00.000Z"
     }
   ],
+  "homebridge-fhemgate": [
+    {
+      "check": "no-dynamic-code",
+      "where": [
+        "dist/mapping/userFunctions.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-29T10:00:29.915Z"
+    },
+    {
+      "check": "no-dynamic-require",
+      "where": [
+        "dist/config.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-29T10:00:29.915Z"
+    }
+  ],
   "homebridge-gsh": [
     {
       "check": "free-to-use",

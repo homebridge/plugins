@@ -3791,6 +3791,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-fhemgate": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-fibaro-hc3": {
     "name": null,
     "hidden": false,
