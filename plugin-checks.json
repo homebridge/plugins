@@ -3951,6 +3951,23 @@
       ]
     }
   },
+  "homebridge-diffuser-spray": {
+    "issue": 1495,
+    "checked": "2026-12-29T01:25:30.763Z",
+    "warnings": [],
+    "last": {
+      "version": "0.2.4",
+      "checks": 3,
+      "date": "2026-12-29T01:25:30.763Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.2.4",
+      "checks": 3,
+      "date": "2026-12-29T01:25:30.763Z"
+    }
+  },
   "homebridge-digitalstrom-plugin": {
     "checked": "2026-12-28T22:14:45.999Z",
     "warnings": [],

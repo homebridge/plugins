@@ -3159,6 +3159,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-diffuser-spray": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-digitalstrom-plugin": {
     "name": null,
     "hidden": false,
