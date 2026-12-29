@@ -6539,14 +6539,14 @@
   "homebridge-pagerduty": {
     "applied": "2026-10-25",
     "verified": true,
+    "certified": "2026-12-29",
     "issue": 1300,
     "version": "2.3.1",
     "checks": 5,
     "tested": "2026-12-29T17:28:48.896Z",
     "checked": "2026-12-29T17:28:48.896Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.3.1",
+    "open": []
   },
   "homebridge-palgate": {
     "applied": "2025-04-21",
