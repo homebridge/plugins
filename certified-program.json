@@ -4632,19 +4632,16 @@
   },
   "homebridge-neosmartblinds-revived": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1527,
+    "forkOf": "homebridge-smartshades",
+    "forkNote": "Adds battery level, charging status, real position and finding shades through the NEO account",
     "version": "2.2.2",
     "checks": 5,
     "tested": "2026-12-29T16:17:25.799Z",
     "checked": "2026-12-29T16:17:25.799Z",
-    "codeProblem": {
-      "version": "2.2.1",
-      "by": "bwp91",
-      "date": "2026-12-29T16:10:59.829Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.2.2",
+    "open": []
   },
   "homebridge-neptun-smart": {
     "applied": "2022-05-11",
