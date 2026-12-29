@@ -63,7 +63,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: npm install && npm install --prefix src/plugin-checks/workspace && npm run plugin-checks:build
+      # Tried again after a short network problem, as without this the plugin gets no result
+      - run: |
+          for try in 1 2 3; do
+            if npm install && npm install --prefix src/plugin-checks/workspace; then
+              break
+            elif [ "$try" = 3 ]; then
+              exit 1
+            fi
+            sleep 20
+          done
+          npm run plugin-checks:build
       - uses: ./src/plugin-checks
         with:
           plugin: ${{ fromJSON(needs.due.outputs.plugins)[matrix.index] }}
