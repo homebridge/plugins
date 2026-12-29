@@ -17,8 +17,12 @@ git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 for attempt in 1 2 3 4 5; do
   git fetch --quiet origin latest && git reset --quiet --hard origin/latest || exit 1
 
+  node scripts/plugin-records.js "$@"
+  status=$?
   # A refusal is a result too. The workflow tells it to the person
-  node scripts/plugin-records.js "$@" || exit 0
+  [ "$status" = 3 ] && exit 0
+  # After an unexpected error, nobody may think that it was saved
+  [ "$status" = 0 ] || exit 1
   node scripts/sort-json-files.js > /dev/null || exit 1
 
   git add -- '*.json' assets

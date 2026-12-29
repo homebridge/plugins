@@ -756,6 +756,9 @@ const commands = {
   },
 }
 
+/** save-records.sh knows this number too */
+const REFUSED = 3
+
 async function main() {
   const [name, ...args] = process.argv.slice(2)
   let result
@@ -777,7 +780,10 @@ async function main() {
         ? e.message
         : 'There was an unexpected error; see the workflow log.',
     }
-    process.exitCode = 1
+    // A refusal is an answer for the person. After anything else, nothing is known
+    process.exitCode = e instanceof RequestError
+      ? REFUSED
+      : 1
   }
   console.log(JSON.stringify(result, null, 2))
   if (process.env.RESULT_FILE) {
