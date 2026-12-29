@@ -8984,6 +8984,23 @@
       ]
     }
   },
+  "homebridge-plex-intermission": {
+    "issue": 1421,
+    "checked": "2026-12-29T00:18:49.641Z",
+    "warnings": [],
+    "last": {
+      "version": "1.1.6",
+      "checks": 1,
+      "date": "2026-12-29T00:18:49.641Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.1.6",
+      "checks": 1,
+      "date": "2026-12-29T00:18:49.641Z"
+    }
+  },
   "homebridge-plex-metadata": {
     "checked": "2026-12-28T22:57:43.378Z",
     "warnings": [
