@@ -1234,13 +1234,13 @@
   "@rygine/homebridge-omnilogic-local": {
     "applied": "2026-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T15:57:22.665Z",
     "checked": "2026-12-29T15:57:22.665Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "@sealad886/homebridge-blink-cameras-new-api": {
     "applied": "2026-11-17",
