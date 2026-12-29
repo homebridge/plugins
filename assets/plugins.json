@@ -4606,7 +4606,7 @@
   "homebridge-gruenbeck-softliq": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-gruenbeck-softliq.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
