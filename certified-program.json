@@ -7847,6 +7847,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-myresideo": {
+    "applied": "2026-12-29",
+    "issue": 1552,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-mysmartblinds-bridge": {
     "applied": "2020-03-30",
     "verified": true,
