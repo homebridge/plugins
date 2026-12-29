@@ -6574,7 +6574,7 @@
   "homebridge-mova-ultra": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-mova-ultra.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
