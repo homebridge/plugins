@@ -36,14 +36,8 @@
     "checks": 5,
     "tested": "2026-12-29T17:15:36.525Z",
     "checked": "2026-12-29T17:15:36.525Z",
-    "codeProblem": {
-      "version": "7.0.3",
-      "by": "bwp91",
-      "date": "2026-12-29T16:11:10.977Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "7.0.4",
+    "open": []
   },
   "@2qt2bestr8/homebridge-smart-sensors": {
     "applied": "2026-12-29",
