@@ -34,11 +34,15 @@ const __dirname = import.meta.dirname
 const require = createRequire(import.meta.url)
 
 const RE_ENCODED_AT = /%40/g
+// A whole line of it, so that a `//` inside a text such as a web address stays. A line with `${` can be code in a text
+const RE_COMMENT_LINE = /^[ \t]*\/\/(?!.*\$\{).*$/gm
+// Node never runs TypeScript from `node_modules`
+const RE_TS_TEST = /\.(?:spec|test)\.[cm]?tsx?$/
 const RE_EVAL = /\beval\s*\(/
 // With or without `new`, as both make a function out of a text
 const RE_FUNCTION_CTOR = /(?<![\w$.#])Function\s*\(/
-// Not `this.require()`: a plugin may give its own function that name
-const RE_DYNAMIC_REQUIRE = /(?:\bmodule\.|(?<![\w$.]))require\s*\((?!\s*['")])[^)]+\)/
+// Not `this.require()` or `require(id) {`: a plugin may give its own function that name
+const RE_DYNAMIC_REQUIRE = /(?:\bmodule\.|(?<![\w$.]))require\s*\((?!\s*['")])[^)]+\)(?!\s*\{)/
 const RE_EXEC_UNSAFE = /child_process\.(?:exec|execSync)\s*\([^'"]/
 const RE_SSH_DIR = /\.ssh[/\\]/
 const RE_AWS_DIR = /\.aws[/\\]/
@@ -46,8 +50,8 @@ const RE_SSH_KEY = /\bid_(?:rsa|dsa|ecdsa|ed25519)\b/
 // Only places where a computer keeps its keys. The words "private key" alone say nothing: many plugins make a key of
 // their own to talk to a device, or name it in a list of things to keep out of the log
 const RE_SYSTEM_KEYS = /\/etc\/(?:ssh|ssl\/private)\b|\.gnupg[/\\]/
-// An `.env` file, not the `env` property of an object such as `process.env` or `import.meta.env`
-const RE_DOT_ENV = /(?<![\w$)\]?])\.env(?![\w$])/
+// An `.env` file, not the `env` property of an object such as `process.env` or `import.meta.env`, and not `...env`
+const RE_DOT_ENV = /(?<![\w$)\]?]|\.\.)\.env(?![\w$])/
 const RE_ETC_PASSWD = /\/etc\/(?:passwd|shadow)\b/
 const RE_GITHUB_REPOSITORY = /^(?:github:|(?:.*[/@])?(?:www\.)?github\.com[/:])?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/#].*)?$/
 const RE_LICENCE_FILE = /^(?:licen[cs]e|copying)\b/i
@@ -1658,11 +1662,11 @@ export class CheckHomebridgePlugin {
 
       for (const file of files) {
         try {
-          const content = await fs.readFile(file, 'utf8')
+          const content = (await fs.readFile(file, 'utf8')).replace(RE_COMMENT_LINE, '')
           const relativePath = file.replace(`${pluginPath}/`, '')
 
-          // Skip minified files and dependencies
-          if (relativePath.includes('node_modules/') || relativePath.includes('.min.')) {
+          // Skip minified files, dependencies, and tests that cannot run
+          if (relativePath.includes('node_modules/') || relativePath.includes('.min.') || RE_TS_TEST.test(relativePath)) {
             continue
           }
 

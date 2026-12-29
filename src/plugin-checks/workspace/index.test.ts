@@ -110,6 +110,7 @@ describe('testCodeSafety', () => {
     'const mode = import.meta.env.MODE',
     'spawn(cmd, { env: options?.env })',
     'const debug = getProcess().env.DEBUG',
+    'spawn(cmd, { env: { ...env, DEBUG: 1 } })',
   ])('does not report an env property as an environment file: %s', async (source) => {
     expect(await flagsFor(source)).not.toContain('accesses environment files')
   })
@@ -888,6 +889,16 @@ describe('the findings for the three levels', () => {
     expect(checker.findings.find((x: any) => x.check === 'no-dynamic-code')?.where).toEqual(['a.cjs', 'b.mjs'])
   })
 
+  it('leaves out TypeScript tests, as Node cannot run those from here', async () => {
+    const { checker, clean } = checkerFor({ 'a.test.ts': 'eval("1")', 'b.test.js': 'eval("1")', 'c.ts': 'eval("1")' })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+    expect(checker.findings.find((x: any) => x.check === 'no-dynamic-code')?.where).toEqual(['b.test.js', 'c.ts'])
+  })
+
   it.each([
     ['a name from a setting', 'require(config.codec)', true],
     ['a name that is put together', 'const x = load(module.require(folder + name))', true],
@@ -896,6 +907,10 @@ describe('the findings for the three levels', () => {
     ['a name from a setting with spaces', 'require( config.codec )', true],
     ['a function of the plugin with the same name', 'onGet(() => state(this.require()))', false],
     ['a longer name', 'app.addRequire(name); mustrequire(name)', false],
+    ['a method of the plugin with that name', 'class A {\n  require(id) {\n    return 1\n  }\n}', false],
+    ['a line of comment', '  // Works before require(ESM) was there\nstart()', false],
+    ['code in a text that looks like a comment', 'const a = `\n// $' + '{require(name)}`', true],
+    ['code after a comment', '// Load it\nrequire(name)', true],
   ])('looks at which code is loaded: %s', async (_name, code, flagged) => {
     const { checker, clean } = checkerFor({ 'a.js': code })
     try {
