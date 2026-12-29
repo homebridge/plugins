@@ -24,5 +24,13 @@
       "by": "bwp91",
       "date": "2026-12-28T13:45:00.000Z"
     }
+  ],
+  "homebridge-tuya-plus": [
+    {
+      "check": "fork-alias",
+      "reason": "This plugin continues homebridge-tuya. Homebridge uses the platform name to hand over the saved accessories, so users who switch keep their setup. Only one of the two can be used at a time.",
+      "by": "bwp91",
+      "date": "2026-12-29T06:25:48.323Z"
+    }
   ]
 }
