@@ -284,6 +284,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:26:35.564Z"
   },
+  "homebridge-actron-neo": {
+    "version": "0.1.26",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:43.580Z"
+  },
   "homebridge-actron-que": {
     "version": "1.5.0",
     "by": "bwp91",
