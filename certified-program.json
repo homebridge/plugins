@@ -3194,7 +3194,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:37.522Z",
     "checked": "2026-12-29T21:27:37.522Z",
-    "codeRead": "2.2.1",
+    "codeRead": "2.2.2",
     "open": []
   },
   "homebridge-config-ui-x": {
@@ -6847,7 +6847,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:21.761Z",
     "checked": "2026-12-29T21:27:21.761Z",
-    "codeRead": "0.4.0",
+    "codeRead": "0.4.2",
     "open": []
   },
   "homebridge-lifx-plugin": {
@@ -7557,7 +7557,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:46.660Z",
     "checked": "2026-12-29T21:27:46.660Z",
-    "codeRead": "0.4.2",
+    "codeRead": "0.4.3",
     "open": []
   },
   "homebridge-mqtt-ceiling-fan-remote": {
@@ -7773,7 +7773,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:50.866Z",
     "checked": "2026-12-29T21:27:50.866Z",
-    "codeRead": "4.5.4",
+    "codeRead": "4.5.5",
     "open": []
   },
   "homebridge-mylink": {
@@ -8602,7 +8602,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:19.700Z",
     "checked": "2026-12-29T21:27:19.700Z",
-    "codeRead": "2.3.2",
+    "codeRead": "2.3.3",
     "open": []
   },
   "homebridge-palgate": {
@@ -8720,7 +8720,7 @@
     "checks": 5,
     "tested": "2026-12-29T21:27:18.597Z",
     "checked": "2026-12-29T21:27:18.597Z",
-    "codeRead": "1.0.4",
+    "codeRead": "1.0.5",
     "open": []
   },
   "homebridge-pentair-cloud": {
@@ -12312,9 +12312,8 @@
     "checks": 5,
     "tested": "2026-12-29T21:39:32.221Z",
     "checked": "2026-12-29T21:39:32.221Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.7.0",
+    "open": []
   },
   "homebridge-unifi-protect-alarm-hub": {
     "applied": "2026-07-22",
