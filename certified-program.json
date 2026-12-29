@@ -5229,13 +5229,13 @@
   "homebridge-gruenbeck-softliq": {
     "applied": "2026-12-27",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.3.0",
     "checks": 5,
     "tested": "2026-12-29T17:57:44.324Z",
     "checked": "2026-12-29T17:57:44.324Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.0",
+    "open": []
   },
   "homebridge-grumptech-timetriggers": {
     "applied": "2025-08-30",
@@ -6207,13 +6207,13 @@
   "homebridge-itwinkle-tree": {
     "applied": "2026-12-11",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.3",
     "checks": 5,
     "tested": "2026-12-29T18:35:17.518Z",
     "checked": "2026-12-29T18:35:17.518Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.3",
+    "open": []
   },
   "homebridge-jablotron": {
     "applied": "2020-05-21",
@@ -6607,13 +6607,13 @@
   "homebridge-ledup": {
     "applied": "2026-12-12",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.1",
     "checks": 5,
     "tested": "2026-12-29T18:48:12.838Z",
     "checked": "2026-12-29T18:48:12.838Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.1",
+    "open": []
   },
   "homebridge-ledvance-native": {
     "applied": "2026-10-22",
@@ -6887,13 +6887,13 @@
   "homebridge-lightwave-trv": {
     "applied": "2026-12-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.2.4",
     "checks": 5,
     "tested": "2026-12-29T18:55:58.947Z",
     "checked": "2026-12-29T18:55:58.947Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.2.4",
+    "open": []
   },
   "homebridge-linak": {
     "applied": "2022-01-21",
@@ -6916,13 +6916,13 @@
   "homebridge-lindy-classic8": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.9",
     "checks": 5,
     "tested": "2026-12-29T18:57:23.310Z",
     "checked": "2026-12-29T18:57:23.310Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.9",
+    "open": []
   },
   "homebridge-linksys-velop": {
     "applied": "2026-11-08",
@@ -7283,13 +7283,13 @@
   "homebridge-mi-desk-lamp-miio": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T19:05:58.132Z",
     "checked": "2026-12-29T19:05:58.132Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-mi-humidifier": {
     "applied": "2021-02-05",
