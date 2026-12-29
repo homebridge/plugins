@@ -34,6 +34,23 @@
       "date": "2026-12-28T23:29:51.442Z"
     }
   },
+  "@2qt2bestr8/homebridge-tuya-auto": {
+    "issue": 1468,
+    "checked": "2026-12-29T00:19:58.933Z",
+    "warnings": [],
+    "last": {
+      "version": "1.5.0",
+      "checks": 1,
+      "date": "2026-12-29T00:19:58.933Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.5.0",
+      "checks": 1,
+      "date": "2026-12-29T00:19:58.933Z"
+    }
+  },
   "@350d/homebridge-http-lock": {
     "checked": "2026-12-28T23:30:52.541Z",
     "warnings": [
