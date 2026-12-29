@@ -424,6 +424,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:38:43.558Z"
   },
+  "homebridge-dahua-alerts": {
+    "version": "1.3.0",
+    "by": "bwp91",
+    "date": "2026-12-29T12:38:51.348Z"
+  },
   "homebridge-daikin-local-platform": {
     "version": "2.3.2",
     "by": "bwp91",
