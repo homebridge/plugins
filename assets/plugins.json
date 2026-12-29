@@ -7571,6 +7571,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-resideo-connect": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-rgb-ledstrip": {
     "name": null,
     "hidden": false,

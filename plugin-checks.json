@@ -9620,6 +9620,23 @@
       ]
     }
   },
+  "homebridge-resideo-connect": {
+    "issue": 1429,
+    "checked": "2026-12-29T00:23:05.457Z",
+    "warnings": [],
+    "last": {
+      "version": "0.9.4",
+      "checks": 1,
+      "date": "2026-12-29T00:23:05.457Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.9.4",
+      "checks": 1,
+      "date": "2026-12-29T00:23:05.457Z"
+    }
+  },
   "homebridge-rgb-ledstrip": {
     "checked": "2026-12-28T20:14:52.214Z",
     "warnings": [
