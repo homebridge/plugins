@@ -9530,13 +9530,13 @@
   "homebridge-qbittorrent-plugin": {
     "applied": "2026-08-16",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.0.1",
     "checks": 5,
     "tested": "2026-12-29T20:15:51.761Z",
     "checked": "2026-12-29T20:15:51.761Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.0.1",
+    "open": []
   },
   "homebridge-qolsys": {
     "applied": "2023-02-18",
@@ -9633,13 +9633,13 @@
   "homebridge-raspberry-monitor": {
     "applied": "2026-12-24",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.1",
     "checks": 5,
     "tested": "2026-12-29T20:19:14.763Z",
     "checked": "2026-12-29T20:19:14.763Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.1",
+    "open": []
   },
   "homebridge-ratgdo": {
     "applied": "2023-11-23",
@@ -9658,13 +9658,13 @@
   "homebridge-read-your-meter-pro": {
     "applied": "2026-08-22",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.5",
     "checks": 5,
     "tested": "2026-12-29T20:19:59.795Z",
     "checked": "2026-12-29T20:19:59.795Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.5",
+    "open": []
   },
   "homebridge-red-alert-via-kumta": {
     "applied": "2023-10-16",
@@ -9974,13 +9974,13 @@
   "homebridge-rpc3control": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.6",
     "checks": 5,
     "tested": "2026-12-29T20:28:14.783Z",
     "checked": "2026-12-29T20:28:14.783Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.6",
+    "open": []
   },
   "homebridge-rpi": {
     "applied": "2020-03-29",
