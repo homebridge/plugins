@@ -5245,14 +5245,14 @@
   },
   "homebridge-mova-ultra": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1532,
     "version": "0.4.1",
     "checks": 5,
     "tested": "2026-12-29T17:02:12.003Z",
     "checked": "2026-12-29T17:02:12.003Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.4.1",
+    "open": []
   },
   "homebridge-mqtt-ceiling-fan-remote": {
     "applied": "2024-04-01",
