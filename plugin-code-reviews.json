@@ -279,6 +279,11 @@
     "by": "bwp91",
     "date": "2026-12-29T00:04:41.899Z"
   },
+  "homebridge-octopus-energy-live": {
+    "version": "0.6.5",
+    "by": "bwp91",
+    "date": "2026-12-29T09:50:29.152Z"
+  },
   "homebridge-panamax-43xx": {
     "version": "1.0.17",
     "by": "bwp91",
