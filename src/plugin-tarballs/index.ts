@@ -12,6 +12,7 @@ import { Octokit } from '@octokit/core'
 import axios from 'axios'
 import fs from 'fs-extra'
 
+import { getInstallEnv } from './install-env.js'
 import { choosePlugins } from './plugin-list.js'
 import { getLetterRelease, LETTER_RELEASES } from './releases.js'
 import { hasRoomForNewPlugin, RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
@@ -569,17 +570,7 @@ class PluginTarballs {
           // Install plugin
           await execFileAsync('npm', ['install', `${plugin.name}@${plugin.version}`, '--omit=dev'], {
             cwd: targetDir,
-            env: {
-              ...process.env,
-              npm_config_audit: 'false',
-              npm_config_fund: 'false',
-              npm_config_update_notifier: 'false',
-              npm_config_auto_install_peers: 'true',
-              npm_config_global_style: 'true',
-              npm_config_ignore_scripts: 'true',
-              npm_config_package_lock: 'false',
-              npm_config_loglevel: 'error',
-            },
+            env: getInstallEnv(process.env),
           })
 
           // Remove temp package.json and node_modules/.package-lock.json
