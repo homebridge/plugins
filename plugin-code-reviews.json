@@ -274,6 +274,11 @@
     "by": "bwp91",
     "date": "2026-12-28T20:51:30.383Z"
   },
+  "homebridge-philipsairplus-platform": {
+    "version": "2.2.0",
+    "by": "bwp91",
+    "date": "2026-12-29T00:04:39.338Z"
+  },
   "homebridge-polestar-c3": {
     "version": "0.2.7",
     "by": "bwp91",
