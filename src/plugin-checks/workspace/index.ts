@@ -35,9 +35,10 @@ const require = createRequire(import.meta.url)
 
 const RE_ENCODED_AT = /%40/g
 const RE_EVAL = /\beval\s*\(/
-const RE_FUNCTION_CTOR = /new\s+Function\s*\(/
+// With or without `new`, as both make a function out of a text
+const RE_FUNCTION_CTOR = /(?<![\w$.#])Function\s*\(/
 // Not `this.require()`: a plugin may give its own function that name
-const RE_DYNAMIC_REQUIRE = /(?:\bmodule\.|(?<![\w$.]))require\s*\([^'")][^)]*\)/
+const RE_DYNAMIC_REQUIRE = /(?:\bmodule\.|(?<![\w$.]))require\s*\((?!\s*['")])[^)]+\)/
 const RE_EXEC_UNSAFE = /child_process\.(?:exec|execSync)\s*\([^'"]/
 const RE_SSH_DIR = /\.ssh[/\\]/
 const RE_AWS_DIR = /\.aws[/\\]/
@@ -54,7 +55,7 @@ const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
 // What a Bluetooth library says when the computer has no Bluetooth at all
 const RE_NO_BLUETOOTH = /\bEAFNOSUPPORT\b/
 const RE_CODE_FILE = /\.[cm]?js$/
-const RE_SOURCE_FILE = /\.(?:js|ts|json)$/
+const RE_SOURCE_FILE = /\.(?:[cm]?[jt]s|json)$/
 // A name on npm. Anything else, such as a link to a git repository, could make npm run code
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
 const RE_EXIT_CODE = /Code: (\d+)/

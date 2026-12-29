@@ -863,9 +863,37 @@ describe('the findings for the three levels', () => {
   })
 
   it.each([
+    ['with new', 'const f = new Function("a", "return a")', true],
+    ['without new', 'const f = Function("a", "return a")', true],
+    ['a longer name', 'isFunction(x); _.isFunction (x)', false],
+    ['a function of an object', 'types.Function(x)', false],
+    ['a word in a text', 'if (typeof x === "function") call(x)', false],
+  ])('text that runs as code: %s', async (_name, code, found) => {
+    const { checker, clean } = checkerFor({ 'index.js': code })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+    expect(checker.findings.some((x: any) => x.check === 'no-dynamic-code' && x.outcome !== 'pass')).toBe(found)
+  })
+
+  it('also reads files that end in cjs and mjs', async () => {
+    const { checker, clean } = checkerFor({ 'a.cjs': 'eval("1")', 'b.mjs': 'eval("1")', 'c.txt': 'eval("1")' })
+    try {
+      await checker.testCodeSafety()
+    } finally {
+      clean()
+    }
+    expect(checker.findings.find((x: any) => x.check === 'no-dynamic-code')?.where).toEqual(['a.cjs', 'b.mjs'])
+  })
+
+  it.each([
     ['a name from a setting', 'require(config.codec)', true],
     ['a name that is put together', 'const x = load(module.require(folder + name))', true],
     ['a fixed name', 'require("./lib/a.js")', false],
+    ['a fixed name with spaces', 'require( "os" ); require(\n  \'path\'\n)', false],
+    ['a name from a setting with spaces', 'require( config.codec )', true],
     ['a function of the plugin with the same name', 'onGet(() => state(this.require()))', false],
     ['a longer name', 'app.addRequire(name); mustrequire(name)', false],
   ])('looks at which code is loaded: %s', async (_name, code, flagged) => {
