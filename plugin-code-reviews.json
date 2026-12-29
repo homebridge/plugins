@@ -204,6 +204,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:01:48.860Z"
   },
+  "@oblongmedulla/homebridge-pawport": {
+    "version": "1.6.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:13:15.587Z"
+  },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "version": "1.4.5",
     "by": "bwp91",
