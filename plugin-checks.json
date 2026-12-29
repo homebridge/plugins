@@ -3749,6 +3749,23 @@
       ]
     }
   },
+  "homebridge-decent": {
+    "issue": 1494,
+    "checked": "2026-12-29T00:26:42.759Z",
+    "warnings": [],
+    "last": {
+      "version": "0.1.8",
+      "checks": 1,
+      "date": "2026-12-29T00:26:42.759Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.1.8",
+      "checks": 1,
+      "date": "2026-12-29T00:26:42.759Z"
+    }
+  },
   "homebridge-deconz": {
     "checked": "2026-12-28T19:40:39.832Z",
     "warnings": [],
