@@ -5470,7 +5470,7 @@
   "homebridge-lgtv-controls": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-lgtv-controls.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
