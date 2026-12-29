@@ -512,6 +512,12 @@ const commands = {
     if (report.result === 'unfinished') {
       throw new RequestError('The latest check did not finish. Comment `/check` to run it again.')
     }
+    const program = readProgram()
+    // The automatic job does not write on the request, so the latest result there can be of an older version
+    const { version: newest, checked } = program[plugin] ?? {}
+    if (newest && newest !== version && checked > report.date) {
+      throw new RequestError(`Version ${newest} was checked after this result of ${version}. Comment \`/check\` to see the newest result here first.`)
+    }
     const now = new Date().toISOString()
     if (report.needsPerson.length) {
       const accepted = read(ACCEPTED_FILE)
@@ -520,7 +526,6 @@ const commands = {
     }
 
     const { forkOf, forkNote } = report
-    const program = readProgram()
     const before = program[plugin] ?? {
       applied: day(now),
     }
@@ -549,14 +554,14 @@ const commands = {
     // The developer can correct the name in the request, and then the plugin of before did not apply
     takeOut(program, issue, plugin)
     const isNew = !Object.hasOwn(program, plugin)
+    // A plugin that was never certified leaves the program with its request. If it is still there, that request is open,
+    // so closing a second one must not take the plugin out
+    const isSecond = takeOut({ ...program }, program[plugin]?.issue).includes(plugin)
     program[plugin] = settle({
       applied: day(new Date().toISOString()),
       ...program[plugin],
       ...(!isSecond && { issue }),
     })
-    // A plugin that was never certified leaves the program with its request. If it is still there, that request is open,
-    // so closing a second one must not take the plugin out
-    const isSecond = takeOut({ ...program }, program[plugin]?.issue).includes(plugin)
     writeProgram(program)
     return { plugin, added: isNew }
   },

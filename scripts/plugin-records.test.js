@@ -630,6 +630,25 @@ describe('the command', () => {
     expect(run(['leave', '']).plugins).toEqual([])
   })
 
+  it('does not approve an older version when a newer one was checked after it', () => {
+    const newer = recordReport(READ, makeReport({
+      ...points('licence'),
+      version: '1.3.0',
+      date: '2027-01-02T10:00:00.000Z',
+    })).entry
+    const approve = (date) => {
+      save('certified-program.json', { [PLUGIN]: newer })
+      save('report.json', makeReport({ checks: CHECKS_NUMBER, date }))
+      return run(['approve', 'report.json', 'someone'])
+    }
+    expect(approve('2027-01-01T10:00:00.000Z')).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('Version 1.3.0 was checked after'),
+    })
+    expect(load('certified-program.json')[PLUGIN]).toEqual(newer)
+    expect(approve('2027-01-03T10:00:00.000Z').ok).toBe(true)
+  })
+
   it('does not approve a result of older checks', () => {
     save('report.json', makeReport({ checks: CHECKS_NUMBER - 1 }))
     expect(run(['approve', 'report.json', 'someone'])).toMatchObject({
