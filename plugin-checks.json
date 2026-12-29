@@ -976,19 +976,19 @@
     }
   },
   "@homebridge-plugins/homebridge-wemo": {
-    "checked": "2026-12-29T06:00:19.022Z",
+    "checked": "2026-12-29T09:21:57.001Z",
     "warnings": [],
     "last": {
-      "version": "7.7.8",
+      "version": "7.7.9",
       "checks": 4,
-      "date": "2026-12-29T06:00:19.022Z",
+      "date": "2026-12-29T09:21:57.001Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "7.7.8",
+      "version": "7.7.9",
       "checks": 4,
-      "date": "2026-12-29T06:00:19.022Z"
+      "date": "2026-12-29T09:21:57.001Z"
     }
   },
   "@jackietreeh0rn/homebridge-blink-security": {
@@ -1142,19 +1142,19 @@
   },
   "@orenasher/homebridge-denon-soundmode": {
     "issue": 1329,
-    "checked": "2026-12-29T07:43:54.934Z",
+    "checked": "2026-12-29T09:22:28.645Z",
     "warnings": [],
     "last": {
-      "version": "1.9.5",
+      "version": "1.9.6",
       "checks": 4,
-      "date": "2026-12-29T07:43:54.934Z",
+      "date": "2026-12-29T09:22:28.645Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "1.9.5",
+      "version": "1.9.6",
       "checks": 4,
-      "date": "2026-12-29T07:43:54.934Z"
+      "date": "2026-12-29T09:22:28.645Z"
     }
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
