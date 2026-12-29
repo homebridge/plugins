@@ -231,6 +231,10 @@
     "version": "1.1.1",
     "date": "2026-12-29T11:49:27.733Z"
   },
+  "homebridge-decaid": {
+    "version": "1.0.2",
+    "date": "2026-12-29T12:38:33.691Z"
+  },
   "homebridge-decent": {
     "version": "0.1.9",
     "date": "2026-12-29T11:49:27.742Z"
