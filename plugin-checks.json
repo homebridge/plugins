@@ -3336,6 +3336,23 @@
       ]
     }
   },
+  "homebridge-coway-iocare": {
+    "issue": 1250,
+    "checked": "2026-12-29T00:23:54.006Z",
+    "warnings": [],
+    "last": {
+      "version": "1.6.0",
+      "checks": 1,
+      "date": "2026-12-29T00:23:54.006Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.6.0",
+      "checks": 1,
+      "date": "2026-12-29T00:23:54.006Z"
+    }
+  },
   "homebridge-cozylife-light": {
     "checked": "2026-12-28T21:04:03.626Z",
     "warnings": [],
