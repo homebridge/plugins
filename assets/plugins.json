@@ -3986,7 +3986,7 @@
   "homebridge-generac": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-generac.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
