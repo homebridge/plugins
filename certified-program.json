@@ -5357,6 +5357,7 @@
   "homebridge-myleviton": {
     "applied": "2026-02-01",
     "verified": true,
+    "issue": 917,
     "open": [
       "first-check"
     ]
