@@ -729,24 +729,24 @@
   "@homebridge-plugins/homebridge-sharkiq": {
     "applied": "2025-07-17",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.6.12",
     "checks": 5,
     "tested": "2026-12-29T16:11:36.166Z",
     "checked": "2026-12-29T16:11:36.166Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.6.12",
+    "open": []
   },
   "@homebridge-plugins/homebridge-shelly-energy": {
     "applied": "2026-11-22",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.2",
     "checks": 5,
     "tested": "2026-12-29T15:44:36.771Z",
     "checked": "2026-12-29T15:44:36.771Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.2",
+    "open": []
   },
   "@homebridge-plugins/homebridge-smarthq": {
     "applied": "2024-11-10",
@@ -2058,9 +2058,8 @@
     "checks": 5,
     "tested": "2026-12-29T16:24:42.703Z",
     "checked": "2026-12-29T16:24:42.703Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.2.3",
+    "open": []
   },
   "homebridge-aosmith-icomm": {
     "applied": "2026-08-26",
@@ -2831,9 +2830,8 @@
     "checks": 5,
     "tested": "2026-12-29T16:44:41.351Z",
     "checked": "2026-12-29T16:44:41.351Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.5.2",
+    "open": []
   },
   "homebridge-brink-flair": {
     "applied": "2026-10-24",
