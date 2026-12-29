@@ -5366,8 +5366,12 @@
     "applied": "2026-02-01",
     "verified": true,
     "issue": 917,
+    "version": "4.5.2",
+    "checks": 5,
+    "tested": "2026-12-29T17:29:25.622Z",
+    "checked": "2026-12-29T17:29:25.622Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-mylink": {
