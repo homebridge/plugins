@@ -655,6 +655,12 @@ describe('showing the result', () => {
     })
 
     it('leaves a request closed that was closed during the checks', async () => {
+    it('keeps `pending` when a result was not saved, so the team sees it', async () => {
+      const x = await show(CERTIFIED, false)
+      expect(x.said()).toContain('could not be saved')
+      expect(x.calls.filter(([name]) => name !== 'comment')).toEqual([])
+    })
+
       const x = await show(undefined)
       expect(x.calls).toEqual([
         ['remove', 'pending'],

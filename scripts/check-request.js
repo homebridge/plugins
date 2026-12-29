@@ -288,8 +288,8 @@ async function postResult(github, issue, report, text, options) {
   const change = failed || toFix
   // Only what was saved can say that the plugin is certified
   const asks = !change && isSaved && !(options.entry?.open.length === 0)
-  if (report.result === 'unfinished') {
-    // `pending` stays, so the team can see that there is no result
+  if (report.result === 'unfinished' || (!failed && !isSaved)) {
+    // `pending` stays, so the team can see that there is no result, or that it was not saved
     return
   }
   await removeLabel(github, issue, LABELS.pending)
