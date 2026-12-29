@@ -5477,6 +5477,13 @@
       "first-check"
     ]
   },
+  "homebridge-kwikset-halo-revived": {
+    "applied": "2026-12-29",
+    "issue": 1535,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-la-marzocco": {
     "applied": "2026-01-01",
     "verified": true,

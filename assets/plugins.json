@@ -5647,6 +5647,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-kwikset-halo-revived": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-la-marzocco": {
     "name": null,
     "hidden": false,
