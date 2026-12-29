@@ -274,6 +274,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:26:29.271Z"
   },
+  "@viguza/homebridge-ezviz": {
+    "version": "2.4.2",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:35.564Z"
+  },
   "homebridge-aiper-surfer2": {
     "version": "1.0.2",
     "by": "bwp91",
