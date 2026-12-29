@@ -3794,7 +3794,7 @@
   "homebridge-fhemgate": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-fhemgate.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
