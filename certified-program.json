@@ -6522,7 +6522,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:03:29.069Z",
     "checked": "2026-12-29T20:03:29.069Z",
-    "codeRead": "1.1.0",
+    "codeRead": "1.1.1",
     "open": []
   },
   "homebridge-la-marzocco": {
@@ -6857,7 +6857,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:02:57.134Z",
     "checked": "2026-12-29T20:02:57.134Z",
-    "codeRead": "0.2.3",
+    "codeRead": "0.3.0",
     "open": []
   },
   "homebridge-lifx-plugin": {
@@ -7783,7 +7783,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:03:39.536Z",
     "checked": "2026-12-29T20:03:39.536Z",
-    "codeRead": "4.5.3",
+    "codeRead": "4.5.4",
     "open": []
   },
   "homebridge-mylink": {
@@ -8617,7 +8617,7 @@
     "checks": 5,
     "tested": "2026-12-29T20:02:55.068Z",
     "checked": "2026-12-29T20:02:55.068Z",
-    "codeRead": "2.3.1",
+    "codeRead": "2.3.2",
     "open": []
   },
   "homebridge-palgate": {
@@ -9906,9 +9906,8 @@
     "checks": 5,
     "tested": "2026-12-29T20:27:28.487Z",
     "checked": "2026-12-29T20:27:28.487Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.22.2",
+    "open": []
   },
   "homebridge-roborock-vacuum": {
     "applied": "2026-07-18",
