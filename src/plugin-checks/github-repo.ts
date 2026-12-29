@@ -127,6 +127,7 @@ export async function checkGitHubRepo(
 
   // When the repo has an older version than npm, the published code is not there. A newer one is only being prepared
   let gitHubName: unknown
+  let isMissing = false
   if (!target.npmVersion) {
     pass('github-version', 'GitHub Repo: version sync check skipped (package not yet published to NPM)')
   } else {
@@ -135,7 +136,9 @@ export async function checkGitHubRepo(
       const res = await fetcher(`${repoUrl}/contents/${path}`, { headers })
       if (res.status === 404) {
         await res.text()
-        fail('github-version', 'GitHub Repo: package.json file not found')
+        // Worse than an old version, as nobody can see if the code of the plugin is there. So `github-name` reports it
+        isMissing = true
+        findings.push({ check: 'github-version', outcome: 'skipped', message: 'GitHub Repo: there is no package.json file to read the version from' })
       } else if (res.status !== 200) {
         await res.text()
         fail('github-version', `GitHub Repo: could not retrieve package.json content as ${describeGitHubApiError(res.status)}`, 'error')
@@ -165,7 +168,9 @@ export async function checkGitHubRepo(
   }
 
   // Without this, a plugin could point to the repository of any other plugin
-  if (gitHubName === undefined) {
+  if (isMissing) {
+    fail('github-name', `GitHub Repo: \`${target.directory}package.json\` was not found. When the plugin is in a folder of the repository, set \`repository.directory\` in \`package.json\` to that folder`)
+  } else if (gitHubName === undefined) {
     findings.push({ check: 'github-name', outcome: 'skipped', message: 'GitHub Repo: the name of the plugin could not be read from the package.json file' })
   } else if (gitHubName === target.name) {
     findings.push({ check: 'github-name', outcome: 'pass', message: 'GitHub Repo: name in package.json matches the plugin' })

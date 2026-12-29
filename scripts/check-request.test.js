@@ -450,6 +450,41 @@ describe('showing the result', () => {
     expect(calls.find(x => x[0] === 'add')?.[1][0]).toBe(label)
   })
 
+  const small = {
+    warnings: [
+      { check: 'licence' },
+      { check: 'not-archived' },
+    ],
+  }
+
+  it.each(['passed', 'needs-person'])('lets a new plugin fix a warning first: %s', async (result) => {
+    const x = await run(makeReport({ result, ...small }))
+    expect(x.calls).toContainEqual([
+      'add',
+      ['awaiting-changes'],
+    ])
+    expect(x.said()).toContain('Fix the points under "Should be fixed". A new plugin')
+    expect(x.calls.some(([name]) => name === 'state')).toBe(false)
+  })
+
+  it('only asks a new plugin for what its author can fix', async () => {
+    const x = await run(makeReport({
+      warnings: [
+        { check: 'not-archived' },
+      ],
+    }))
+    expect(x.calls).toContainEqual([
+      'add',
+      ['awaiting-final-review'],
+    ])
+  })
+
+  it('certifies a plugin on the list with a warning, and says so', () => {
+    const text = buildComment(makeReport(small), '', { listed: true })
+    expect(text).toContain('This version is certified')
+    expect(text).toContain('shows it with a warning')
+  })
+
   it('says that a person looks at a new plugin, and not that it is certified', () => {
     const text = buildComment(makeReport(), '', { listed: false })
     expect(text).toContain('not certified yet')

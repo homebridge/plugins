@@ -16,7 +16,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { badgeMarkdown } from './badges.js'
-import { readHold, readRecords, readReport, readReviewProblem } from './plugin-records.js'
+import { findNewMustFix, readHold, readRecords, readReport, readReviewProblem } from './plugin-records.js'
 import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const MARKER = '<!-- plugin-check '
@@ -58,10 +58,23 @@ function badges(plugin) {
   return `<details>\n<summary>Show it in your README with a badge</summary>\n\nA badge always shows the result of the newest version, so you only add it once. There are three styles:\n\n${badgeMarkdown(plugin).map(x => `${x}\n\n\`\`\`\n${x}\n\`\`\``).join('\n\n')}\n\n</details>`
 }
 
+/** If the author has to change something first. For a plugin on the list, a warning is only a warning. */
+function mustChange(report, listed) {
+  return report.result === 'failed' || (!listed && report.result !== 'unfinished' && findNewMustFix(report).length > 0)
+}
+
 /** What happens now, and who has to do something. */
-function nextStep({ plugin, result }, { listed, hold, reviewProblem, saved = true }) {
-  if (result === 'failed') {
-    return `**What to do now**\n\n1. Fix the points under "Must be fixed".\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
+function nextStep(report, { listed, hold, reviewProblem, saved = true }) {
+  const { plugin, result, warnings } = report
+  if (mustChange(report, listed)) {
+    const isNew = !listed && findNewMustFix(report).length > 0
+    const points = [
+      result === 'failed' && '"Must be fixed"',
+      isNew && '"Should be fixed"',
+    ].filter(Boolean).join(' and ')
+    return `**What to do now**\n\n1. Fix the points under ${points}.${isNew
+      ? ' A new plugin has to do this before we can certify it.'
+      : ''}\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${listed
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
       : ''}\n\nDo you have a question, or is a result wrong? Write it here.`
   }
@@ -81,7 +94,10 @@ function nextStep({ plugin, result }, { listed, hold, reviewProblem, saved = tru
     return 'This version passed the automatic checks, but it is **not certified**. We also read the code of plugins, and found a serious problem in this version.\n\nWrite here if you want to know what it is. When it is solved, publish a new version to npm. The shield and the badge then change by themselves after some hours.'
   }
   return saved
-    ? `This version is certified, so this request is done. You do not need to do anything.\n\n${badges(plugin)}`
+    ? `This version is certified, so this request is done. ${warnings.length
+      ? 'The Homebridge UI shows it with a warning, because of the points above. Did you fix them? If it did not need a new version, '
+      + `${AGAIN}.`
+      : 'You do not need to do anything.'}\n\n${badges(plugin)}`
     : `This version passed the checks, but the result could not be saved. This is not a problem with the plugin. To try again, ${AGAIN}.`
 }
 
@@ -256,16 +272,17 @@ async function postResult(github, issue, report, text, options) {
     ...issue,
     body: buildComment(report, text, options),
   })
-  const asks = report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold || options.reviewProblem))
+  const change = mustChange(report, options.listed)
+  const asks = !change && (report.result === 'needs-person' || (report.result === 'passed' && (!options.listed || !!options.hold || options.reviewProblem)))
   if (report.result === 'unfinished') {
     // `pending` stays, so the team can see that there is no result
     return
   }
   await removeLabel(github, issue, LABELS.pending)
-  await removeLabel(github, issue, asks || report.result === 'passed'
-    ? LABELS.changes
-    : LABELS.review)
-  if (asks || report.result === 'failed') {
+  await removeLabel(github, issue, change
+    ? LABELS.review
+    : LABELS.changes)
+  if (asks || change) {
     await github.rest.issues.addLabels({
       ...issue,
       labels: [
@@ -278,7 +295,7 @@ async function postResult(github, issue, report, text, options) {
   if (asks) {
     // A plugin on the list has a closed request. Open it, so the team sees that it needs them
     await github.rest.issues.update({ ...issue, state: 'open' })
-  } else if (report.result === 'passed' && options.saved !== false) {
+  } else if (!change && options.saved !== false) {
     await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' })
   }
 }

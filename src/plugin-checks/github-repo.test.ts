@@ -143,8 +143,13 @@ describe('checking the github repository from the action', () => {
       'problem',
     ],
     [
-      reply(404),
+      reply(500),
       'skipped',
+    ],
+    // Nobody can see if the code is there, so it is not only an old version
+    [
+      reply(404),
+      'problem',
     ],
   ])('looks if the repository is the one of this plugin (%#)', async (file, outcome) => {
     const { fetcher } = fakeGitHub({ [`${base}/contents/package.json`]: file })

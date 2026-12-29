@@ -46,5 +46,19 @@
     "survives-wrong-settings",
     "transport-keywords",
     "writes-in-storage"
+  ],
+  "newMustFix": [
+    "bugs-url",
+    "clean-shutdown",
+    "extra-keywords",
+    "github-releases",
+    "github-version",
+    "homepage",
+    "issues-enabled",
+    "licence",
+    "name-setting",
+    "node-versions",
+    "schema-required-list",
+    "transport-keywords"
   ]
 }

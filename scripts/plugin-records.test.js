@@ -309,6 +309,23 @@ describe('what the Homebridge UI gets', () => {
     })
   })
 
+  it('has a word for each warning that an author can fix, and the plugin is still certified', () => {
+    const { newMustFix } = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8'))
+    for (const check of newMustFix) {
+      const { entry } = recordReport({}, makeReport({
+        warnings: [
+          { check },
+        ],
+      }))
+      expect(describeForUi(entry), check).toMatchObject({
+        check: { ok: true },
+        warn: [
+          expect.any(String),
+        ],
+      })
+    }
+  })
+
   it('shows the version that passed before next to a problem', () => {
     const last = {
       version: '1.3.0',
@@ -508,6 +525,27 @@ describe('the command', () => {
       error: expect.stringContaining('fixed first'),
     })
     expect(fs.existsSync(path.join(folder, 'plugin-checks.json'))).toBe(false)
+  })
+
+  it('only puts a new plugin on the list when the warnings that its author can fix are solved', () => {
+    save('plugin-checks.json', { 'homebridge-listed': {} })
+    const approve = (plugin, check) => {
+      save('report.json', makeReport({
+        plugin,
+        warnings: [
+          { check },
+        ],
+      }))
+      return run(['approve', 'report.json', 'someone'])
+    }
+
+    expect(approve(PLUGIN, 'licence')).toMatchObject({
+      ok: false,
+      error: expect.stringContaining('This plugin is new'),
+    })
+    expect(load('plugin-checks.json')).not.toHaveProperty(PLUGIN)
+    expect(approve(PLUGIN, 'not-archived')).toMatchObject({ ok: true })
+    expect(approve('homebridge-listed', 'licence')).toMatchObject({ ok: true })
   })
 
   it('keeps a problem from a code review until it is taken back, only for the version that was read', () => {

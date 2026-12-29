@@ -61,8 +61,10 @@ const MAX_REASON = 500
 const CHECKS_JSON = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/checks-number.json'), 'utf8'))
 /** Goes up when there is a new check, or a stricter one. Each result keeps the number that it was made with. */
 export const CHECKS_NUMBER = CHECKS_JSON.number
-/** Every rule that can make a shield red, or that needs a person. */
+/** Every rule that needs an answer. A plugin can get a pass for most of them. */
 const RULES = CHECKS_JSON.checks
+/** Warnings that a plugin has to solve before it gets on the list. */
+const NEW_MUST_FIX = CHECKS_JSON.newMustFix
 /** The first results have no number yet. */
 const numberOf = result => result?.checks ?? 1
 
@@ -81,6 +83,11 @@ export function readReport(value) {
     throw new RequestError('The result of the checks could not be read.')
   }
   return value
+}
+
+/** What a plugin that is not on the list yet has to fix, although it passed. */
+export function findNewMustFix(report) {
+  return report.warnings.filter(x => NEW_MUST_FIX.includes(x.check))
 }
 
 function unique(list) {
@@ -212,6 +219,18 @@ export function describeForUi(entry, hold, review) {
       'recent-version': 'old',
       'no-critical-vulnerabilities': 'security',
       'no-high-vulnerabilities': 'security',
+      'node-versions': 'node',
+      'licence': 'licence',
+      'issues-enabled': 'issues',
+      'transport-keywords': 'transport',
+      'github-version': 'github',
+      'clean-shutdown': 'slow-stop',
+      'name-setting': 'settings',
+      'schema-required-list': 'settings',
+      'homepage': 'details',
+      'bugs-url': 'details',
+      'extra-keywords': 'details',
+      'github-releases': 'details',
     })[x]).filter(Boolean),
   ]
   const day = date => date.slice(0, 10)
@@ -400,6 +419,11 @@ const commands = {
     if (report.result === 'unfinished') {
       throw new RequestError('The latest check did not finish. Comment `/check` to run it again.')
     }
+    const records = readRecords()
+    const added = !Object.hasOwn(records, plugin)
+    if (added && findNewMustFix(report).length) {
+      throw new RequestError('This plugin is new, so the points under "Should be fixed" have to be fixed first. The team can also give it a pass for a rule.')
+    }
     const now = new Date().toISOString()
     if (report.needsPerson.length) {
       const accepted = read(ACCEPTED_FILE)
@@ -407,8 +431,6 @@ const commands = {
       write(ACCEPTED_FILE, accepted)
     }
 
-    const records = readRecords()
-    const added = !Object.hasOwn(records, plugin)
     const { forkOf, forkNote } = report
     records[plugin] = recordReport({
       ...records[plugin],

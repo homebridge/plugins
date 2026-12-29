@@ -4,15 +4,16 @@ import type { CheckId, Finding, Outcome } from './workspace/findings.js'
  * How much a problem matters:
  * - `must`: the plugin does not pass
  * - `person`: someone on the team has to look at it first
- * - `warning`: users see it next to the result. It can start or stop without a new version of the plugin, so it is not
- *   part of the result of a version
+ * - `warning`: users see it next to the result, but the plugin can still pass
  */
 export type Level = 'must' | 'person' | 'warning'
 
 interface Check {
   level: Level
   title: string
-  // A `must` check that does not apply to every plugin. When any other one was skipped, the checks did not finish
+  // A warning that a new plugin has to fix before it gets on the list
+  newMustFix?: true
+  // A check that does not apply to every plugin, for `must` and `newMustFix`. When any other one was skipped, the checks did not finish
   maySkip?: true
   // Without it, other checks have no answer either. So a plugin cannot get a pass for it
   noPass?: true
@@ -22,19 +23,18 @@ interface Check {
  * Did you add a `must` or `person` check, or make one stricter? Then raise the number in `checks-number.json` by one, and
  * change its list. Only then are the plugins that were already checked tested again, and the new result counts at once.
  * Try the new check on all plugins first.
+ *
+ * A check with `newMustFix` is in that list too, as it needs an answer and a plugin can get a pass for it.
  */
 export const CHECKS: Record<CheckId, Check> = {
   'installs': { level: 'must', title: 'It installs', noPass: true },
-  'licence': { level: 'must', title: 'It has a licence' },
   'keyword': { level: 'must', title: 'It has the `homebridge-plugin` keyword, which Homebridge needs to load it' },
   'no-install-scripts': { level: 'must', title: 'It runs no script when it is installed' },
-  'node-versions': { level: 'must', title: 'It supports Node 22, 24 and 26' },
   'homebridge-version': { level: 'must', title: 'It supports the current Homebridge version' },
   'loads': { level: 'must', title: 'Homebridge can load its code', noPass: true },
   'no-bundled-homebridge': { level: 'must', title: 'It does not bring its own copy of Homebridge' },
   'schema-exists': { level: 'must', title: 'It has a settings screen', noPass: true },
   'schema-valid': { level: 'must', title: 'The settings screen is valid' },
-  'schema-required-list': { level: 'must', title: '`required` is a list in the settings screen' },
   'plugin-alias': { level: 'must', title: 'The settings screen has a `pluginAlias`', noPass: true },
   'alias-matches-code': { level: 'must', title: 'The `pluginAlias` matches the code', maySkip: true },
   'platform-plugin': { level: 'must', title: 'It is a platform plugin', noPass: true },
@@ -45,19 +45,10 @@ export const CHECKS: Record<CheckId, Check> = {
   'no-secrets-in-log': { level: 'must', title: 'It does not write passwords or keys to the log', maySkip: true },
   'frees-port': { level: 'must', title: 'It does not keep a port in use after a restart', maySkip: true },
   'source-public': { level: 'must', title: 'Its source code is public on GitHub', noPass: true },
-  'issues-enabled': { level: 'must', title: 'Users can report issues on GitHub' },
-  'homepage': { level: 'must', title: 'It has a `homepage`' },
-  'bugs-url': { level: 'must', title: 'It has a `bugs.url`' },
-  'extra-keywords': { level: 'must', title: 'It has more keywords, so users can find it' },
-  'transport-keywords': { level: 'must', title: 'It has the `supports-hap` or `supports-matter` keyword' },
-  'name-setting': { level: 'must', title: 'It has a `name` setting' },
-  'github-releases': { level: 'must', title: 'It has releases on GitHub' },
-  'github-version': { level: 'must', title: 'GitHub has the version that is on npm, or a newer one' },
   // Skipped when the file could not be read. Then `github-version` says why
   'github-name': { level: 'must', title: 'GitHub has the code of this plugin, and not of another one', maySkip: true },
   'not-a-beta': { level: 'must', title: 'Its normal version on npm is not a beta' },
   'npm-dependencies': { level: 'must', title: 'The packages it uses come from npm' },
-  'clean-shutdown': { level: 'must', title: 'It stops in time when Homebridge stops', maySkip: true },
   'fork-alias': { level: 'must', title: 'A fork has another `pluginAlias` than the original', maySkip: true },
 
   'no-secret-files': { level: 'person', title: 'It does not read private keys, SSH files or other secrets' },
@@ -72,6 +63,26 @@ export const CHECKS: Record<CheckId, Check> = {
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
+  // The plugin still works without these
+  'licence': { level: 'warning', title: 'It has a licence', newMustFix: true },
+  'node-versions': { level: 'warning', title: 'It supports Node 22, 24 and 26', newMustFix: true },
+  'schema-required-list': { level: 'warning', title: '`required` is a list in the settings screen', newMustFix: true },
+  'issues-enabled': { level: 'warning', title: 'Users can report issues on GitHub', newMustFix: true },
+  'homepage': { level: 'warning', title: 'It has a `homepage`', newMustFix: true },
+  'bugs-url': { level: 'warning', title: 'It has a `bugs.url`', newMustFix: true },
+  'extra-keywords': { level: 'warning', title: 'It has more keywords, so users can find it', newMustFix: true },
+  'transport-keywords': { level: 'warning', title: 'It has the `supports-hap` or `supports-matter` keyword', newMustFix: true },
+  'name-setting': { level: 'warning', title: 'It has a `name` setting', newMustFix: true },
+  'github-releases': { level: 'warning', title: 'It has releases on GitHub', newMustFix: true },
+  'github-version': { level: 'warning', title: 'GitHub has the version that is on npm, or a newer one', newMustFix: true },
+  'clean-shutdown': {
+    level: 'warning',
+    title: 'It stops in time when Homebridge stops',
+    maySkip: true,
+    newMustFix: true,
+  },
+
+  // These can start or stop without a new version of the plugin
   'not-deprecated': { level: 'warning', title: 'It is not deprecated on npm' },
   'recent-version': { level: 'warning', title: 'It had a new version in the last year' },
   'not-archived': { level: 'warning', title: 'Its GitHub repository is not archived' },
@@ -80,10 +91,10 @@ export const CHECKS: Record<CheckId, Check> = {
 }
 
 /**
- * - `passed`: every `must` check is fine, and nothing waits for a person
+ * - `passed`: every `must` check is fine, and nothing waits for a person. There can be warnings
  * - `failed`: a `must` check found a problem
  * - `needs-person`: nothing is known to be wrong, but someone has to look
- * - `unfinished`: a `must` check did not work, so there is no answer. The author has nothing to fix
+ * - `unfinished`: a check that needs an answer did not work. The author has nothing to fix
  */
 export type LevelsResult = 'passed' | 'failed' | 'needs-person' | 'unfinished'
 
@@ -144,11 +155,16 @@ export interface Accepted {
   reason?: string
 }
 
+/** If it only tells something. Then it needs no answer, and there is nothing to pass. */
+export function isOnlyWarning(check: CheckId): boolean {
+  return CHECKS[check].level === 'warning' && !CHECKS[check].newMustFix
+}
+
 /** The passes that this version needs. */
 export function findPasses(findings: Finding[], accepted: Accepted[]): Accepted[] {
   return accepted.filter(({ check, reason }) => reason
     && Object.hasOwn(CHECKS, check)
-    && CHECKS[check as CheckId].level !== 'warning'
+    && !isOnlyWarning(check as CheckId)
     && !CHECKS[check as CheckId].noPass
     && findings.some(x => x.check === check && x.outcome === 'problem'))
 }
@@ -188,7 +204,7 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
 
   // A check that said nothing also has no answer, such as when the run stopped early. It must never look like a pass
   const unfinished = checks.flatMap(([check, { level, maySkip }]) => {
-    if ((level !== 'must' && level !== 'person') || of(check, 'problem').length) {
+    if (isOnlyWarning(check) || of(check, 'problem').length) {
       return []
     }
     // A person looks at it instead, or already did
@@ -244,7 +260,9 @@ export function formatLevels(
   passes: Accepted[] = [],
 ): string {
   const parts = [
-    `### ${HEADINGS[report.result]}\n\n${version
+    `### ${report.result === 'passed' && report.warnings.length
+      ? '🟠 Checks passed, with a warning'
+      : HEADINGS[report.result]}\n\n${version
       ? `Checked version: \`${version}\``
       : 'The version could not be read.'}`,
   ]
@@ -262,7 +280,10 @@ export function formatLevels(
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   add('Not asked of this plugin. The Homebridge team decided this', passes.map(x => `- ${CHECKS[x.check as CheckId].title}: ${x.reason}`))
-  add('Warnings that users will see', report.warnings.map(describe))
+  // Where the author can do something about it
+  const canFix = (x: Finding) => !!CHECKS[x.check].newMustFix
+  add('Should be fixed. Users see a warning until then', report.warnings.filter(canFix).map(describe))
+  add('Warnings that users will see', report.warnings.filter(x => !canFix(x)).map(describe))
   add('Did not apply', report.skipped.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {

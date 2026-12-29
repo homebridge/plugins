@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, isOnlyWarning, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -36,10 +36,12 @@ describe('the list of checks', () => {
   })
 
   it('has a new number when a check was added', () => {
-    const { checks } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
-    const now = ids.filter(id => CHECKS[id].level !== 'warning').toSorted()
+    const { checks, newMustFix } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
+    const now = ids.filter(id => !isOnlyWarning(id)).toSorted()
     // Does this fail? Change the list, and raise the number by one. Else older results stay as they are
     expect(checks).toEqual(now)
+    // The scripts cannot read the list above
+    expect(newMustFix).toEqual(ids.filter(id => CHECKS[id].newMustFix).toSorted())
   })
 })
 
@@ -81,7 +83,7 @@ describe('acceptFindings', () => {
     { check, reason: 'It is not a secret.' },
   ]
 
-  it.each(['no-secrets-in-log', 'no-secret-files'] as const)('lets a plugin with a pass for %s through, and says why', (check) => {
+  it.each(['no-secrets-in-log', 'no-secret-files', 'licence'] as const)('lets a plugin with a pass for %s through, and says why', (check) => {
     const all = [
       ...findings({ [check]: null }),
       problem(['any.js'], check),
@@ -98,8 +100,8 @@ describe('acceptFindings', () => {
   })
 
   it('still fails on any other rule', () => {
-    const all = findings({ 'no-secrets-in-log': 'problem', 'licence': 'problem' })
-    expect(sortIntoLevels(acceptFindings(all, pass('no-secrets-in-log'))).mustFix.map(x => x.check)).toEqual(['licence'])
+    const all = findings({ 'no-secrets-in-log': 'problem', 'npm-dependencies': 'problem' })
+    expect(sortIntoLevels(acceptFindings(all, pass('no-secrets-in-log'))).mustFix.map(x => x.check)).toEqual(['npm-dependencies'])
   })
 
   it('does not talk about a pass that this version does not need', () => {
@@ -116,7 +118,7 @@ describe('acceptFindings', () => {
   it('has every rule that can have a pass in the menu of the workflow', () => {
     const workflow = readFileSync(join(import.meta.dirname, '../../.github/workflows/plugin-decision.yml'), 'utf8')
     const menu = workflow.split('- none\n')[1]?.split(/\n\s*\n/)[0]?.split('\n').map(x => x.replace(/^\s*- /, ''))
-    expect(menu).toEqual(ids.filter(id => CHECKS[id].level !== 'warning' && !CHECKS[id].noPass).toSorted())
+    expect(menu).toEqual(ids.filter(id => !isOnlyWarning(id) && !CHECKS[id].noPass).toSorted())
   })
 })
 
@@ -206,26 +208,32 @@ describe('sortIntoLevels', () => {
   it('lets a known problem win over a check that did not work, and over a pass of the same check', () => {
     const report = sortIntoLevels([
       ...findings({ installs: 'error' }),
-      finding('node-versions', 'problem'),
+      finding('homebridge-version', 'problem'),
     ])
 
     expect(report.result).toBe('failed')
-    expect(report.passed).not.toContain('node-versions')
+    expect(report.passed).not.toContain('homebridge-version')
   })
 })
 
 describe('formatLevels', () => {
   it('says what stops the plugin and what does not', () => {
     const text = formatLevels(sortIntoLevels(findings({
+      'loads': 'problem',
       'licence': 'problem',
       'no-secret-files': 'problem',
       'not-archived': 'problem',
     })), '1.2.3')
 
     expect(text).toMatch(/^### 🔴 Problem found\n\nChecked version: `1\.2\.3`/)
-    expect(text).toContain('**Must be fixed**\n\n- licence message')
+    expect(text).toContain('**Must be fixed**\n\n- loads message')
+    expect(text).toContain('**Should be fixed. Users see a warning until then**\n\n- licence message')
     expect(text).toContain('look at this later, when the points above are fixed**\n\n- no-secret-files message')
     expect(text).toContain('**Warnings that users will see**\n\n- not-archived message')
+  })
+
+  it.each(['licence', 'not-archived'])('does not look green with a warning about %s', (id) => {
+    expect(formatLevels(sortIntoLevels(findings({ [id]: 'problem' })), '1.2.3')).toMatch(/^### 🟠 Checks passed, with a warning\n/)
   })
 
   it('does not say that the plugin has a problem when a check did not work', () => {
