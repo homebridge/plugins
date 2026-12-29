@@ -6547,6 +6547,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-morento-purifier": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-mova": {
     "name": null,
     "hidden": false,

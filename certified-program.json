@@ -3655,6 +3655,13 @@
       "first-check"
     ]
   },
+  "homebridge-morento-purifier": {
+    "applied": "2026-12-29",
+    "issue": 1526,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-mova": {
     "applied": "2026-08-23",
     "verified": true,
