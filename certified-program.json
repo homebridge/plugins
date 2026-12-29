@@ -5789,8 +5789,12 @@
     "applied": "2026-10-25",
     "verified": true,
     "issue": 1300,
+    "version": "2.3.1",
+    "checks": 5,
+    "tested": "2026-12-29T17:28:48.896Z",
+    "checked": "2026-12-29T17:28:48.896Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-palgate": {
