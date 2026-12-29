@@ -264,6 +264,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:26:22.379Z"
   },
+  "@ubreu/homebridge-ibricks": {
+    "version": "0.2.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:32.013Z"
+  },
   "@vandubois/homebridge-virtual-switch": {
     "version": "1.2.10",
     "by": "bwp91",
