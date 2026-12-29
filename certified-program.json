@@ -3314,13 +3314,13 @@
   "homebridge-cozylife-light": {
     "applied": "2026-10-24",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.2.1",
     "checks": 5,
     "tested": "2026-12-29T16:59:34.817Z",
     "checked": "2026-12-29T16:59:34.817Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.1",
+    "open": []
   },
   "homebridge-crestron-home": {
     "applied": "2026-07-13",
@@ -3761,13 +3761,13 @@
   "homebridge-delonghi-coffeelink": {
     "applied": "2026-12-27",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.6.1",
     "checks": 5,
     "tested": "2026-12-29T17:11:48.429Z",
     "checked": "2026-12-29T17:11:48.429Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.6.1",
+    "open": []
   },
   "homebridge-delonghi-comfort": {
     "applied": "2025-09-11",
@@ -3948,13 +3948,13 @@
   "homebridge-dreame-mf10": {
     "applied": "2026-12-11",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.1",
     "checks": 5,
     "tested": "2026-12-29T17:15:31.353Z",
     "checked": "2026-12-29T17:15:31.353Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.1",
+    "open": []
   },
   "homebridge-dreamscreen-rm": {
     "applied": "2021-12-27",
