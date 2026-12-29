@@ -249,6 +249,11 @@
     "by": "bwp91",
     "date": "2026-12-29T11:13:25.179Z"
   },
+  "@toharush/homebridge-redalert": {
+    "version": "2.2.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:26:25.306Z"
+  },
   "@tplnet/homebridge-tahoma": {
     "version": "3.2.4",
     "by": "bwp91",
