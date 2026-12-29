@@ -5505,14 +5505,16 @@
   },
   "homebridge-kwikset-halo-revived": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1535,
+    "forkOf": "homebridge-kwikset-halo",
+    "forkNote": "Adds real-time lock updates and fixes crashes, sign-in problems and wrong lock states",
     "version": "1.1.0",
     "checks": 5,
     "tested": "2026-12-29T17:48:48.940Z",
     "checked": "2026-12-29T17:48:48.940Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.0",
+    "open": []
   },
   "homebridge-la-marzocco": {
     "applied": "2026-01-01",
