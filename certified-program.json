@@ -323,13 +323,13 @@
   "@flipped-energy/homebridge-flipped-energy": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.1.4",
     "checks": 5,
     "tested": "2026-12-29T15:32:21.152Z",
     "checked": "2026-12-29T15:32:21.152Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.4",
+    "open": []
   },
   "@george.talusan/homebridge-eufy-robovac": {
     "applied": "2025-10-20",
@@ -1662,13 +1662,13 @@
   "homebridge-agent-atv": {
     "applied": "2026-11-08",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.2.3",
     "checks": 5,
     "tested": "2026-12-29T16:11:56.084Z",
     "checked": "2026-12-29T16:11:56.084Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.3",
+    "open": []
   },
   "homebridge-agile-octopus-rates": {
     "applied": "2024-09-22",
@@ -1934,13 +1934,13 @@
   "homebridge-alorair-lite": {
     "applied": "2026-11-11",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.12",
     "checks": 5,
     "tested": "2026-12-29T16:21:05.460Z",
     "checked": "2026-12-29T16:21:05.460Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.12",
+    "open": []
   },
   "homebridge-alphaess": {
     "applied": "2024-04-07",
@@ -2251,13 +2251,13 @@
   "homebridge-aromadd-bluetooth": {
     "applied": "2026-12-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.0.4",
     "checks": 5,
     "tested": "2026-12-29T16:29:04.971Z",
     "checked": "2026-12-29T16:29:04.971Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.0.4",
+    "open": []
   },
   "homebridge-atlas": {
     "applied": "2026-10-18",
@@ -2451,13 +2451,13 @@
   "homebridge-beautyrest-local": {
     "applied": "2026-11-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.7.0",
     "checks": 5,
     "tested": "2026-12-29T16:34:56.509Z",
     "checked": "2026-12-29T16:34:56.509Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.7.0",
+    "open": []
   },
   "homebridge-bed-control": {
     "applied": "2022-09-22",
