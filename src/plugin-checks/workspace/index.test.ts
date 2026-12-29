@@ -7,7 +7,7 @@ import process from 'node:process'
 
 import fs from 'fs-extra'
 import { request } from 'undici'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CheckHomebridgePlugin, supports } from './index.ts'
 
@@ -1316,6 +1316,7 @@ describe('keeping the plugin away from the checks', () => {
       }
       return '2.0.0\n'
     })
+    checker.waitForFile = vi.fn()
     try {
       await checker.download()
       await checker.testPackageJson()
@@ -1326,6 +1327,53 @@ describe('keeping the plugin away from the checks', () => {
     expect(checker.npm).toHaveBeenLastCalledWith(['pack', 'homebridge-example@2.0.0'])
     expect(checker.findings.map((x: any) => x.check)).toContain('licence')
     expect(checker.packageVersion).toBe('2.0.0')
+  })
+
+  describe('when npm lists a version before its file is there', () => {
+    const url = 'https://registry.npmjs.org/homebridge-example/-/homebridge-example-2.0.0.tgz'
+
+    function waiting(...statuses: number[]) {
+      const checker = newChecker()
+      checker.packageVersion = '2.0.0'
+      checker.npm = vi.fn(() => `${url}\n`)
+      vi.useFakeTimers()
+      vi.spyOn(console, 'log').mockImplementation(() => {})
+      const fetched = vi.fn(async () => ({
+        status: statuses.length > 1
+          ? statuses.shift()
+          : statuses[0],
+      }))
+      vi.stubGlobal('fetch', fetched)
+      return { checker, fetched }
+    }
+
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    })
+
+    it('waits for the file', async () => {
+      const { checker, fetched } = waiting(404, 404, 200)
+      const done = checker.waitForFile()
+      await vi.advanceTimersByTimeAsync(60 * 1000)
+      await done
+
+      expect(fetched).toHaveBeenCalledTimes(3)
+      expect(fetched).toHaveBeenCalledWith(url, { method: 'HEAD' })
+      expect(checker.findings).toEqual([])
+    })
+
+    it('does not blame the plugin when the file does not come', async () => {
+      const { checker } = waiting(404)
+      const done = expect(checker.waitForFile()).rejects.toThrow('Failed to install')
+      await vi.advanceTimersByTimeAsync(11 * 60 * 1000)
+      await done
+
+      expect(checker.findings).toMatchObject([
+        { check: 'installs', outcome: 'error' },
+      ])
+    })
   })
 
   it.each([

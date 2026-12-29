@@ -710,6 +710,7 @@ export class CheckHomebridgePlugin {
     // The version comes from npm and not from the plugin's `package.json`. If those differ, the other step would run
     // another version than the one that was read
     this.packageVersion = this.npm(['view', this.packageName, 'dist-tags.latest']).trim()
+    await this.waitForFile()
     this.npm(['pack', `${this.packageName}@${this.packageVersion}`])
 
     const files = (await fs.readdir(this.testPath)).filter(file => file.endsWith('.tgz'))
@@ -721,6 +722,21 @@ export class CheckHomebridgePlugin {
       '--strip-components=1',
       '--no-same-owner',
     ])
+  }
+
+  /** npm lists a new version some minutes before its file can be downloaded. That is not a problem of the plugin. */
+  private async waitForFile(): Promise<void> {
+    const url = this.npm(['view', `${this.packageName}@${this.packageVersion}`, 'dist.tarball']).trim()
+    for (let i = 0; i < 20; i += 1) {
+      const status = await fetch(url, { method: 'HEAD' }).then(res => res.status, () => 0)
+      if (status !== 404) {
+        return
+      }
+      console.log(`npm does not have the file of ${this.packageVersion} yet, waiting...`)
+      await new Promise(resolve => setTimeout(resolve, 30 * 1000))
+    }
+    this.couldNotCheck('installs', `Installation: npm does not have the file of version ${this.packageVersion} yet`)
+    throw new Error('Failed to install')
   }
 
   private async install(): Promise<void> {
