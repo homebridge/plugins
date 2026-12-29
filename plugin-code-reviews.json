@@ -384,6 +384,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:26:04.785Z"
   },
+  "homebridge-comelit-vedo-platform": {
+    "version": "1.2.1",
+    "by": "bwp91",
+    "date": "2026-12-29T12:26:06.935Z"
+  },
   "homebridge-davis-2": {
     "version": "1.1.1",
     "by": "bwp91",
