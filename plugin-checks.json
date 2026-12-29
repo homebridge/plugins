@@ -2100,6 +2100,23 @@
       ]
     }
   },
+  "homebridge-anthemreceiver-plus": {
+    "issue": 1220,
+    "checked": "2026-12-29T00:26:09.064Z",
+    "warnings": [],
+    "last": {
+      "version": "1.2.3",
+      "checks": 1,
+      "date": "2026-12-29T00:26:09.064Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.2.3",
+      "checks": 1,
+      "date": "2026-12-29T00:26:09.064Z"
+    }
+  },
   "homebridge-apc-back-ups-hs500": {
     "checked": "2026-12-28T20:56:30.272Z",
     "warnings": [
