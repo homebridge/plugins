@@ -9002,10 +9002,10 @@
   "homebridge-tuya-easy": {
     "applied": "2026-12-01",
     "issue": 1418,
-    "version": "1.5.13",
+    "version": "1.5.14",
     "checks": 5,
-    "tested": "2026-12-29T17:24:07.135Z",
-    "checked": "2026-12-29T17:24:07.135Z",
+    "tested": "2026-12-29T18:49:43.030Z",
+    "checked": "2026-12-29T18:49:43.030Z",
     "codeProblem": {
       "version": "1.5.13",
       "by": "bwp91",
