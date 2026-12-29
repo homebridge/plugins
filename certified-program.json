@@ -120,10 +120,10 @@
   "@bcourbage/homebridge-ambient-weather-sensors": {
     "applied": "2026-05-31",
     "issue": 1063,
-    "version": "2.0.1",
+    "version": "2.1.0",
     "checks": 5,
-    "tested": "2026-12-29T15:21:20.781Z",
-    "checked": "2026-12-29T15:21:20.781Z",
+    "tested": "2026-12-29T21:35:40.420Z",
+    "checked": "2026-12-29T21:35:40.420Z",
     "open": [
       "code-review"
     ]
