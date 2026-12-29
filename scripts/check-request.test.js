@@ -135,6 +135,13 @@ describe('the comment with the result', () => {
     ])).toBeNull()
   })
 
+  it('keeps the number of the checks', () => {
+    const comment = buildComment(makeReport({ checks: 2 }), '', { listed: false })
+    expect(findReport([
+      bot(comment),
+    ]).checks).toBe(2)
+  })
+
   it('uses the latest result', () => {
     const comments = ['passed', 'failed'].map(result => bot(buildComment(makeReport({ result }), '', { listed: false })))
     expect(findReport(comments).result).toBe('failed')

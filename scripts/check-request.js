@@ -94,6 +94,8 @@ export function buildComment(report, text, { fork = {}, ...options }) {
   const kept = Buffer.from(JSON.stringify({
     plugin: report.plugin,
     version: report.version,
+    // Else a plugin that is certified from this comment is tested again
+    checks: report.checks,
     date: report.date,
     result: report.result,
     mustFix: findings(report.mustFix),
