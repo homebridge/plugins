@@ -3861,6 +3861,13 @@
       "first-check"
     ]
   },
+  "homebridge-neosmartblinds-revived": {
+    "applied": "2026-12-29",
+    "issue": 1527,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-neptun-smart": {
     "applied": "2022-05-11",
     "verified": true,
