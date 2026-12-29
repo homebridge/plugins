@@ -64,6 +64,11 @@
     "by": "bwp91",
     "date": "2026-12-29T10:43:02.489Z"
   },
+  "@homebridge-plugins/homebridge-aladdin-connect": {
+    "version": "5.0.3",
+    "by": "bwp91",
+    "date": "2026-12-29T10:43:17.293Z"
+  },
   "@homebridge-plugins/homebridge-august": {
     "version": "3.5.4",
     "by": "bwp91",
