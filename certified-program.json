@@ -13170,13 +13170,13 @@
   "homebridge-yeelight-bedside-ble": {
     "applied": "2026-12-19",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.2.0",
     "checks": 5,
     "tested": "2026-12-29T22:00:14.128Z",
     "checked": "2026-12-29T22:00:14.128Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.0",
+    "open": []
   },
   "homebridge-yeelight-lan": {
     "applied": "2026-12-01",
