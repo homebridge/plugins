@@ -9986,7 +9986,7 @@
   "homebridge-tcc-fan-plus": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tcc-fan-plus.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
