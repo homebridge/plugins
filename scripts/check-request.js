@@ -61,6 +61,11 @@ function badges(plugin) {
 /** For a plugin that is done with the checks, but whose code was not read yet: they are only the first half. */
 const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ${SHIELDS.fine} Step 1: the automatic checks\n- ${SHIELDS.open} Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
 
+/** If reading the code of this version found a problem, so the developer has to do something. On hold, the team does. */
+function hasCodeProblem(entry, version) {
+  return !entry?.hold && !!version && entry?.codeProblem?.version === version
+}
+
 /** What happens now, and who has to do something. `entry` is what was saved about the plugin. */
 function nextStep(report, { entry, saved = true }) {
   const { plugin, result, version } = report
@@ -79,8 +84,8 @@ function nextStep(report, { entry, saved = true }) {
   if (entry?.hold) {
     return `This version passed the checks, but the plugin is still on hold:\n\n> ${entry.hold.reason}\n\nSomeone from the Homebridge team will look if the hold can end. You do not need to do anything.`
   }
-  if (entry?.codeProblem?.version === version) {
-    return 'This version passed the automatic checks, but it is **not certified**. We also read the code of plugins, and found a serious problem in this version.\n\nWrite here if you want to know what it is. When it is solved, publish a new version to npm. We then read that version.'
+  if (hasCodeProblem(entry, version)) {
+    return `This version passed the automatic checks, but it is **not certified yet**. When we read its code, we found something that has to change first.\n\nIs it not explained on this page yet? Then ask here, and we tell you.\n\nWhen it is solved, publish a new version to npm, and ${AGAIN}.`
   }
   if (result === 'needs-person') {
     return isRead
@@ -273,8 +278,10 @@ async function postResult(github, issue, report, text, options) {
     ...issue,
     body: buildComment(report, text, options),
   })
-  const change = report.result === 'failed'
   const isSaved = options.saved !== false
+  const failed = report.result === 'failed'
+  const toFix = !failed && isSaved && hasCodeProblem(options.entry, report.version)
+  const change = failed || toFix
   // Only what was saved can say that the plugin is certified
   const asks = !change && isSaved && !(options.entry?.open.length === 0)
   if (report.result === 'unfinished') {
@@ -295,8 +302,8 @@ async function postResult(github, issue, report, text, options) {
       ],
     })
   }
-  if (asks) {
-    // The request of a plugin that was certified before is closed. Open it, so the team sees that it needs them
+  if (asks || toFix) {
+    // The request of a plugin that was certified before is closed. Open it, as something still has to be done
     await github.rest.issues.update({ ...issue, state: 'open' })
   } else if (!change && isSaved) {
     await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' })

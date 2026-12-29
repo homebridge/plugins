@@ -656,10 +656,37 @@ describe('showing the result', () => {
         ...NEW,
         codeProblem: { version },
       })
-      expect((await show(problem('1.2.0'))).said()).toContain('**not certified**')
+      expect((await show(problem('1.2.0'))).said()).toContain('**not certified yet**')
       const next = (await show(problem('1.1.0'))).said()
       expect(next).toContain('Step 2: [a friendly look at your code]')
       expect(next).not.toContain('is certified')
+    })
+
+    it('asks the developer to act when the code of this version has a problem, and keeps the request open', async () => {
+      const entry = {
+        ...NEW,
+        codeProblem: { version: '1.2.0' },
+      }
+      const x = await show(entry)
+      expect(x.said()).toContain('publish a new version to npm, and comment `/check` on a line by itself')
+      expect(x.calls.filter(([name]) => name !== 'comment')).toEqual([
+        ['remove', 'pending'],
+        ['remove', 'awaiting-friendly-look'],
+        [
+          'add',
+          ['awaiting-changes'],
+        ],
+        ['state', 'open'],
+      ])
+      // When it is also on hold, the team has to look first
+      const held = await show({
+        ...entry,
+        hold: { reason: 'It deletes accessories' },
+      })
+      expect(held.calls).toContainEqual([
+        'add',
+        ['awaiting-friendly-look'],
+      ])
     })
   })
 
