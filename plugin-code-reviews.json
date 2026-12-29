@@ -329,6 +329,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:01:33.772Z"
   },
+  "homebridge-blauberg-vento": {
+    "version": "1.1.0",
+    "by": "bwp91",
+    "date": "2026-12-29T12:01:46.285Z"
+  },
   "homebridge-blinds-cmd": {
     "version": "3.1.0",
     "by": "bwp91",
