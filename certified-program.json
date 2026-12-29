@@ -20,13 +20,13 @@
   "@2qt2bestr8/homebridge-awtrix-ng": {
     "applied": "2026-12-27",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.1",
     "checks": 5,
     "tested": "2026-12-29T15:20:59.097Z",
     "checked": "2026-12-29T15:20:59.097Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.1",
+    "open": []
   },
   "@2qt2bestr8/homebridge-fritz-platform": {
     "applied": "2026-12-16",
@@ -59,9 +59,8 @@
     "checks": 5,
     "tested": "2026-12-29T15:21:30.553Z",
     "checked": "2026-12-29T15:21:30.553Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.6.0",
+    "open": []
   },
   "@350d/homebridge-http-lock": {
     "applied": "2025-08-30",
@@ -94,13 +93,13 @@
   "@atdr/homebridge-philipsair-platform": {
     "applied": "2026-10-25",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.4.1",
     "checks": 5,
     "tested": "2026-12-29T15:21:33.120Z",
     "checked": "2026-12-29T15:21:33.120Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.4.1",
+    "open": []
   },
   "@balansse/homebridge-vivint": {
     "applied": "2020-09-09",
