@@ -264,6 +264,11 @@
     "by": "bwp91",
     "date": "2026-12-28T19:29:20.585Z"
   },
+  "homebridge-notify-switch": {
+    "version": "1.3.3",
+    "by": "bwp91",
+    "date": "2026-12-29T00:04:41.899Z"
+  },
   "homebridge-panamax-43xx": {
     "version": "1.0.17",
     "by": "bwp91",
