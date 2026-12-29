@@ -309,6 +309,11 @@
     "by": "bwp91",
     "date": "2026-12-28T18:48:15.401Z"
   },
+  "homebridge-air-q": {
+    "version": "1.2.0",
+    "by": "bwp91",
+    "date": "2026-12-29T11:40:04.940Z"
+  },
   "homebridge-airconditioner-mitsubishi-au-nz": {
     "version": "1.2.6",
     "by": "bwp91",
