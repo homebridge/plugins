@@ -33,9 +33,11 @@
  *   node scripts/plugin-records.js record <folder>
  *       Saves all reports (`levels.json` of the checks) in the folder. Plugins that are not in the program are left out.
  *       With EXPECTED, a JSON array of names, the report of its first plugin has to be in the folder `report-0`, and so
- *       on. So a plugin cannot give a result to another one. With ISSUE_NUMBER, a new plugin comes into the program.
+ *       on. So a plugin cannot give a result to another one.
  *   node scripts/plugin-records.js approve <report> <who> [issue]
  *       Says that a person read the code, accepts what the report says a person has to look at, and ends a hold.
+ *   node scripts/plugin-records.js apply <plugin> <issue>
+ *       Takes a plugin into the program as soon as its developer asked for it. It then waits for its first checks.
  *   node scripts/plugin-records.js leave <issue>
  *       Takes the plugin of a request that was closed out of the program, when it was never certified.
  *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
@@ -435,6 +437,19 @@ function savePasses(plugin, change) {
   return { plugin, listed }
 }
 
+/** Takes the plugins of a request out of the program, except `keep`, and says which ones. */
+function takeOut(program, issue, keep) {
+  // A co-maintained plugin is always in the program. A hold stays, so that a new request cannot end it
+  const plugins = Object.keys(program).filter((x) => {
+    const { verified, certified, hold } = program[x]
+    return issue && program[x].issue === issue && x !== keep && !verified && !certified && !hold && !x.startsWith('@homebridge-plugins/')
+  })
+  for (const plugin of plugins) {
+    delete program[plugin]
+  }
+  return plugins
+}
+
 function issueOf(issue) {
   return /^[1-9]\d*$/.test(issue ?? '')
     ? {
@@ -447,7 +462,6 @@ const commands = {
   async record(folder) {
     const program = readProgram()
     const expected = process.env.EXPECTED && JSON.parse(process.env.EXPECTED)
-    const request = issueOf(process.env.ISSUE_NUMBER)
     const changes = []
     const files = fs.readdirSync(folder, { recursive: true }).filter(x => x.endsWith('.json')).toSorted()
     for (const file of files) {
@@ -467,15 +481,10 @@ const commands = {
         continue
       }
       const { plugin, version } = report
-      if (plugin === HOMEBRIDGE_UI || !(Object.hasOwn(program, plugin) || request.issue)) {
+      if (plugin === HOMEBRIDGE_UI || !Object.hasOwn(program, plugin)) {
         continue
       }
-      const before = {
-        applied: day(report.date),
-        ...request,
-        ...program[plugin],
-      }
-      const { entry, change } = recordReport(before, report, { again: process.env.AGAIN === 'true' })
+      const { entry, change } = recordReport(program[plugin], report, { again: process.env.AGAIN === 'true' })
       program[plugin] = entry
       if (change) {
         changes.push({
@@ -531,17 +540,27 @@ const commands = {
     }
   },
 
-  async leave(number) {
+  async apply(plugin, number) {
     const { issue } = issueOf(number)
-    const program = readProgram()
-    // A co-maintained plugin is always in the program. A hold stays, so that a new request cannot end it
-    const plugins = Object.keys(program).filter((x) => {
-      const { verified, certified, hold } = program[x]
-      return issue && program[x].issue === issue && !verified && !certified && !hold && !x.startsWith('@homebridge-plugins/')
-    })
-    for (const plugin of plugins) {
-      delete program[plugin]
+    if (!issue || !PLUGIN_NAME.test(plugin) || plugin === HOMEBRIDGE_UI) {
+      throw new RequestError('This needs the npm name of a plugin, and the number of its request.')
     }
+    const program = readProgram()
+    // The developer can correct the name in the request, and then the plugin of before did not apply
+    takeOut(program, issue, plugin)
+    const isNew = !Object.hasOwn(program, plugin)
+    program[plugin] = settle({
+      applied: day(new Date().toISOString()),
+      ...program[plugin],
+      issue,
+    })
+    writeProgram(program)
+    return { plugin, added: isNew }
+  },
+
+  async leave(number) {
+    const program = readProgram()
+    const plugins = takeOut(program, issueOf(number).issue)
     writeProgram(program)
     return { plugins }
   },

@@ -6,6 +6,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start } from './check-request.js'
+import { readProgram } from './plugin-records.js'
 
 const BODY = '### Plugin Name\n\nhomebridge-example\n\n### Based On Another Plugin (Optional)\n\nhomebridge-original\n\n### What Is Different (Optional)\n\nAdds fans'
 // What was saved about the plugin
@@ -34,7 +35,7 @@ function makeReport(change = {}) {
   }
 }
 
-function setUp({ labels = ['request-certified'], label, action = 'opened', comment, comments = [], permission = 'read', body = BODY } = {}) {
+function setUp({ state = 'open', labels = ['request-certified'], label, action = 'opened', comment, comments = [], permission = 'read', body = BODY } = {}) {
   const calls = []
   const record = name => vi.fn(async (options) => {
     calls.push([name, options.body ?? options.name ?? options.labels ?? options.state ?? options.content])
@@ -75,6 +76,7 @@ function setUp({ labels = ['request-certified'], label, action = 'opened', comme
       sender: { login: 'someone' },
       issue: {
         body,
+        state,
         user: { login: 'author' },
         labels: labels.map(name => ({ name })),
       },
@@ -231,6 +233,51 @@ describe('starting the checks', () => {
         ['pending'],
       ],
     ])
+  })
+
+  describe('on a closed request', () => {
+    const check = login => ({
+      id: 1,
+      user: { type: 'User', login },
+      body: '/check',
+    })
+    beforeEach(() => npm('author'))
+
+    it.each([
+      ['its developer', 'author', 'read'],
+      ['the team', 'someone', 'write'],
+    ])('opens it again for %s, as the plugin left the program', async (_, login, permission) => {
+      const x = setUp({
+        state: 'closed',
+        comment: check(login),
+        permission,
+      })
+      await start(x)
+      expect(x.outputs.run).toBe('true')
+      expect(x.calls[0]).toEqual(['state', 'open'])
+    })
+
+    it('does nothing for anyone else', async () => {
+      const x = setUp({
+        state: 'closed',
+        comment: check('stranger'),
+      })
+      await start(x)
+      expect(x.outputs.run).toBe('false')
+      expect(x.calls).toEqual([])
+    })
+
+    it('leaves it closed when the plugin is still in the program', async () => {
+      const program = Object.keys(readProgram())
+      const x = setUp({
+        state: 'closed',
+        comment: check('stranger'),
+        body: `### Plugin Name\n\n${program[0]}`,
+      })
+      await start(x)
+      expect(x.outputs.run).toBe('true')
+      expect(x.calls.filter(([name]) => name === 'state')).toEqual([])
+    })
   })
 
   it('moves an old verification request, which has the same field for the name', async () => {

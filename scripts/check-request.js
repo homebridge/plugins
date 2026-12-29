@@ -223,6 +223,13 @@ export async function start({ github, context, core }) {
     process.env.AUTHOR_IS_MAINTAINER = String(await canWrite(github, context.repo, issue.user.login)
       || (!!comment && await canWrite(github, context.repo, comment.user.login)))
     await checkRequester(plugin)
+    // The plugin left the program when this request was closed. With `/check`, it applies again
+    if (comment && issue.state === 'closed' && !Object.hasOwn(readProgram(), plugin)) {
+      if (comment.user.login !== issue.user.login && !await canWrite(github, context.repo, comment.user.login)) {
+        return
+      }
+      await github.rest.issues.update({ ...target, state: 'open' })
+    }
     if (comment) {
       await github.rest.reactions.createForIssueComment({ ...context.repo, comment_id: comment.id, content: 'eyes' })
     }

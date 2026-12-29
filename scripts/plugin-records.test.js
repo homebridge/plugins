@@ -471,23 +471,63 @@ describe('the command', () => {
     expect(load('certified-program.json')['homebridge-config-ui-x']).toEqual(ui)
   })
 
-  it('takes a plugin into the program when it has a request, and not without one', () => {
+  it('takes a plugin into the program as soon as it applied, and not because of a result', () => {
     save('reports/levels.json', makeReport(failed))
     run(['record', 'reports'])
     expect(load('certified-program.json')).not.toHaveProperty(PLUGIN)
-    run(['record', 'reports'], { ISSUE_NUMBER: '12' })
+
+    expect(run(['apply', PLUGIN, '12'])).toMatchObject({ ok: true, plugin: PLUGIN, added: true })
+    const applied = load('certified-program.json')[PLUGIN]
+    expect(applied).toEqual({
+      applied: expect.stringMatching(/^\d{4}-\d\d-\d\d$/),
+      issue: 12,
+      open: ['first-check'],
+    })
+
+    run(['record', 'reports'])
     expect(load('certified-program.json')[PLUGIN]).toMatchObject({
-      applied: '2026-12-27',
+      applied: applied.applied,
       issue: 12,
       open: ['code-review', 'loads'],
     })
+  })
 
-    save('reports/levels.json', makeReport({ plugin: 'homebridge-slow', result: 'unfinished' }))
-    run(['record', 'reports'], { ISSUE_NUMBER: '13' })
-    expect(load('certified-program.json')['homebridge-slow']).toMatchObject({
-      issue: 13,
-      open: ['first-check'],
+  it('keeps what is known about a plugin that applies again', () => {
+    const certified = settle({
+      applied: '2020-01-01',
+      verified: true,
+      tested: '2026-12-20',
+      version: '1.2.0',
+      codeRead: '1.2.0',
+      issue: 5,
+      open: [],
     })
+    save('certified-program.json', { [PLUGIN]: certified })
+    expect(run(['apply', PLUGIN, '12']).added).toBe(false)
+    expect(load('certified-program.json')[PLUGIN]).toEqual({ ...certified, issue: 12 })
+  })
+
+  it('takes out the wrong plugin when the name in the request was corrected', () => {
+    save('certified-program.json', {})
+    run(['apply', 'homebridge-exampel', '12'])
+    run(['apply', 'homebridge-other', '13'])
+    run(['apply', PLUGIN, '12'])
+    const program = load('certified-program.json')
+    expect(program).toMatchObject({
+      [PLUGIN]: { issue: 12 },
+      'homebridge-other': { issue: 13 },
+    })
+    expect(program).not.toHaveProperty('homebridge-exampel')
+  })
+
+  it.each([
+    ['../../etc', '12'],
+    ['homebridge-config-ui-x', '12'],
+    [PLUGIN, ''],
+  ])('refuses the application of %s with request "%s"', (plugin, issue) => {
+    const before = load('certified-program.json')
+    expect(run(['apply', plugin, issue]).ok).toBe(false)
+    expect(load('certified-program.json')).toEqual(before)
   })
 
   it('saves the only report, which GitHub puts in no folder of its own', () => {

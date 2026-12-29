@@ -1,6 +1,7 @@
 name: Get Certified
 
-# Runs the checks for a "Get Certified" request: when it is opened, and for each comment with `/check`.
+# Runs the checks for a "Get Certified" request: when it is opened or opened again, and for each comment with `/check`.
+# The plugin comes into the program (`certified-program.json`) at once, and then waits for its first checks.
 #
 # An old verification request moves to these checks when someone from the team adds the label `request-certified` to it, or
 # when someone comments `/check` on it.
@@ -11,6 +12,7 @@ on:
   issues:
     types:
       - opened
+      - reopened
       - labeled
   issue_comment:
     types:
@@ -23,7 +25,7 @@ jobs:
     # A new request gets its labels from the form, and that is an event too. So a label only counts on an old request
     if: >-
       (contains(github.event.issue.labels.*.name, 'request-certified') || contains(github.event.issue.labels.*.name, 'request-verification'))
-      && ((github.event_name == 'issues' && github.event.action == 'opened')
+      && ((github.event_name == 'issues' && contains(fromJSON('["opened", "reopened"]'), github.event.action))
       || (github.event.action == 'labeled' && github.event.label.name == 'request-certified' && contains(github.event.issue.labels.*.name, 'request-verification'))
       || (github.event_name == 'issue_comment' && contains(github.event.comment.body, '/check')))
     runs-on: ubuntu-latest
@@ -47,6 +49,27 @@ jobs:
           script: |
             const { start } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await start({ github, context, core })
+
+  apply:
+    needs: start
+    if: needs.start.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - env:
+          PLUGIN: ${{ needs.start.outputs.plugin }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: |
+          scripts/save-records.sh "apply: $PLUGIN" "From homebridge/plugins#$ISSUE_NUMBER" apply "$PLUGIN" "$ISSUE_NUMBER"
 
   check:
     needs: start
@@ -79,10 +102,11 @@ jobs:
           name: report-0
           path: src/plugin-checks/results/
 
-  # From now on the plugin is in the program. A new one waits for the label `certified-approved` before it is certified
+  # A new plugin waits for the label `certified-approved` before it is certified
   save:
     needs:
       - start
+      - apply
       - check
     runs-on: ubuntu-latest
     timeout-minutes: 10
