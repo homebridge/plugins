@@ -507,6 +507,15 @@ describe('the command', () => {
     expect(load('certified-program.json')[PLUGIN]).toEqual({ ...certified, issue: 12 })
   })
 
+  it('keeps a plugin with two open requests in the program when the second one is closed', () => {
+    save('certified-program.json', {})
+    run(['apply', PLUGIN, '12'])
+    expect(run(['apply', PLUGIN, '13'])).toMatchObject({ ok: true, added: false })
+    expect(run(['leave', '13']).plugins).toEqual([])
+    expect(load('certified-program.json')[PLUGIN].issue).toBe(12)
+    expect(run(['leave', '12']).plugins).toEqual([PLUGIN])
+  })
+
   it('takes out the wrong plugin when the name in the request was corrected', () => {
     save('certified-program.json', {})
     run(['apply', 'homebridge-exampel', '12'])

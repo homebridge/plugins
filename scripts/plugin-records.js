@@ -552,8 +552,11 @@ const commands = {
     program[plugin] = settle({
       applied: day(new Date().toISOString()),
       ...program[plugin],
-      issue,
+      ...(!isSecond && { issue }),
     })
+    // A plugin that was never certified leaves the program with its request. If it is still there, that request is open,
+    // so closing a second one must not take the plugin out
+    const isSecond = takeOut({ ...program }, program[plugin]?.issue).includes(plugin)
     writeProgram(program)
     return { plugin, added: isNew }
   },
