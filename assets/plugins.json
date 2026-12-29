@@ -5215,6 +5215,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-ledvance-native": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-legrand-radiant": {
     "name": null,
     "hidden": false,

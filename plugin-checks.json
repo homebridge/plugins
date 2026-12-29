@@ -6632,6 +6632,23 @@
       "date": "2026-12-28T23:49:02.953Z"
     }
   },
+  "homebridge-ledvance-native": {
+    "issue": 1288,
+    "checked": "2026-12-29T00:25:21.492Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.0",
+      "checks": 1,
+      "date": "2026-12-29T00:25:21.492Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.0",
+      "checks": 1,
+      "date": "2026-12-29T00:25:21.492Z"
+    }
+  },
   "homebridge-legrand-radiant": {
     "checked": "2026-12-28T19:24:31.578Z",
     "warnings": [],
