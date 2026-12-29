@@ -2938,14 +2938,14 @@
   },
   "homebridge-busy-light": {
     "applied": "2026-12-29",
+    "certified": "2026-12-29",
     "issue": 1540,
     "version": "1.0.2",
     "checks": 5,
     "tested": "2026-12-29T18:21:38.239Z",
-    "checked": "2026-12-29T18:25:58.147Z",
-    "open": [
-      "code-review"
-    ]
+    "checked": "2026-12-29T18:21:38.239Z",
+    "codeRead": "1.0.2",
+    "open": []
   },
   "homebridge-caddx-interlogix": {
     "applied": "2022-09-22",
