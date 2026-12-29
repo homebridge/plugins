@@ -2607,6 +2607,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-busy-light": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-caddx-interlogix": {
     "name": null,
     "hidden": false,

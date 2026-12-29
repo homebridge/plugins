@@ -2946,6 +2946,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-busy-light": {
+    "applied": "2026-12-29",
+    "issue": 1540,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-caddx-interlogix": {
     "applied": "2022-09-22",
     "verified": true,
