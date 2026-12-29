@@ -62,6 +62,8 @@ jobs:
         env:
           DISPATCH_ISSUE: ${{ inputs.issue }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const repo = { owner: context.repo.owner, repo: context.repo.repo };
@@ -174,6 +176,8 @@ jobs:
           ISSUE_NUMBER: ${{ needs.load.outputs.number }}
           RESULT: ${{ needs.check.outputs.result }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const MARKER = 'icon-request-check';

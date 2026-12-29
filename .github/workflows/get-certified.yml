@@ -46,6 +46,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           script: |
             const { start } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await start({ github, context, core })
@@ -159,6 +161,8 @@ jobs:
           PLUGIN: ${{ needs.start.outputs.plugin }}
           SAVED: ${{ needs.save.result == 'success' }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           script: |
             const { report } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await report({ github, context }, `${process.env.RUNNER_TEMP}/report`, process.env.PLUGIN, process.env.SAVED === 'true')

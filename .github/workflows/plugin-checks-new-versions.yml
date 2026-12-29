@@ -137,6 +137,8 @@ jobs:
         env:
           CHANGES: ${{ needs.save.outputs.changes }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           script: |
             const { reportChanges } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await reportChanges({ github, context, core }, `${process.env.RUNNER_TEMP}/reports`, JSON.parse(process.env.CHANGES))

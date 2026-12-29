@@ -20,6 +20,8 @@ jobs:
         id: check-label
         uses: actions/github-script@v9
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const issue = context.issue;
@@ -43,6 +45,8 @@ jobs:
         if: steps.check-label.outputs.result == 'true'
         uses: actions/github-script@v9
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const issue = context.issue;

@@ -126,6 +126,8 @@ jobs:
       - id: authorize
         uses: actions/github-script@v9
         with:
+          # GitHub does not always answer in time
+          retries: 3
           script: |
             const { authorize } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await authorize({ github, context, core })
@@ -223,6 +225,8 @@ jobs:
           COMMAND: ${{ needs.authorize.outputs.command }}
           RESULT: ${{ needs.save.outputs.result }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           script: |
             const { confirm } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`)
             await confirm({ github, context }, process.env.COMMAND, JSON.parse(process.env.RESULT || 'null'))

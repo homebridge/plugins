@@ -44,6 +44,8 @@ jobs:
         id: check
         uses: actions/github-script@v9
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const repo = { owner: context.repo.owner, repo: context.repo.repo };
@@ -253,6 +255,8 @@ jobs:
           PREPARE_RESULT: ${{ needs.prepare.outputs.result }}
           APPLY_RESULT: ${{ needs.apply.outputs.result }}
         with:
+          # GitHub does not always answer in time
+          retries: 3
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const issue = { owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number };
