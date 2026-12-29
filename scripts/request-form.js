@@ -55,13 +55,13 @@ function getRepo(repository) {
     : {}
 }
 
-// Asks GitHub something that the rules below need
-function askGitHub(address) {
+// Asks GitHub something that the rules below need. For the members of an organization, a redirect means "not visible"
+function askGitHub(address, redirect = 'manual') {
   return fetch(`https://api.github.com/${address}`, {
     headers: process.env.GITHUB_TOKEN
       ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
       : {},
-    redirect: 'manual',
+    redirect,
     signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
   })
 }
@@ -100,8 +100,9 @@ export async function checkRequester(plugin) {
     if (member.status === 204) {
       return `a member of ${owner}`
     }
-    // Many people hide that they are a member. GitHub gives the most commits first
-    const people = await askGitHub(`repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/contributors?per_page=10`)
+    // Many people hide that they are a member. GitHub gives the most commits first. After a move to another owner, it
+    // sends us from the old address to the new one
+    const people = await askGitHub(`repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/contributors?per_page=10`, 'follow')
     const main = people.status === 200 && (await people.json()).find(x => x.type === 'User')
     if (main && main.login.toLowerCase() === author) {
       return 'the main developer of the plugin\'s repository'

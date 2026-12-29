@@ -374,6 +374,21 @@ describe('starting the checks', () => {
     expect(x.outputs.run).toBe(run)
   })
 
+  it('finds the developer when the repository moved to another owner', async () => {
+    vi.stubGlobal('fetch', async (url, { redirect } = {}) => new URL(url).hostname === 'registry.npmjs.org'
+      ? Response.json({
+          repository: { url: 'git+https://github.com/Old-Name/homebridge-example.git' },
+        })
+      : url.includes('/contributors') && redirect === 'follow'
+        ? Response.json([
+            { login: 'Author', type: 'User' },
+          ])
+        : new Response(null, { status: 301 }))
+    const x = setUp()
+    await start(x)
+    expect(x.outputs.run).toBe('true')
+  })
+
   it('does not say that a new request has moved', async () => {
     npm('author')
     const x = setUp()
