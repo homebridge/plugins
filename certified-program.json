@@ -8950,8 +8950,12 @@
   "homebridge-philips-airctrl": {
     "applied": "2026-12-29",
     "issue": 1558,
+    "version": "1.0.2",
+    "checks": 5,
+    "tested": "2026-12-29T23:38:49.990Z",
+    "checked": "2026-12-29T23:38:49.990Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-philips-airplus-cloud": {
