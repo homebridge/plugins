@@ -5650,7 +5650,7 @@
   "homebridge-kwikset-halo-revived": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-kwikset-halo-revived.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
