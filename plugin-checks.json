@@ -12282,6 +12282,23 @@
       ]
     }
   },
+  "homebridge-tuya-ceiling-fan": {
+    "issue": 1331,
+    "checked": "2026-12-29T06:51:05.458Z",
+    "warnings": [],
+    "last": {
+      "version": "0.2.9",
+      "checks": 4,
+      "date": "2026-12-29T06:51:05.458Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "0.2.9",
+      "checks": 4,
+      "date": "2026-12-29T06:51:05.458Z"
+    }
+  },
   "homebridge-tuya-ir": {
     "checked": "2026-12-29T01:43:19.766Z",
     "warnings": [
