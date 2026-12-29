@@ -15,6 +15,7 @@
     "url": "https://github.com/homebridge/plugins/issues"
   },
   "scripts": {
+    "checks-page": "node scripts/write-checks-page.js",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "plugin-checks:build": "tsc -p src/plugin-checks",

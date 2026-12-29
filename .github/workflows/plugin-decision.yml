@@ -10,7 +10,8 @@ name: Plugin Decision
 # A plugin without a request can be stopped with the "Run workflow" button.
 #
 # The same button is for the code reviews of new versions. `review-problem` means that a serious problem was found in the
-# code of one version, so that version is not certified. `review-fine` takes that back.
+# code of one version, so that version is not certified. `review-fine` takes that back. `reviews-fine` says for many
+# plugins at once that their code was read and is fine.
 #
 # It can also give a plugin a pass for one rule of the checks: `give-pass`, the rule, and a reason that everyone can read.
 # All other rules stay. `end-pass` takes it back. The plugin is checked again in the next run.
@@ -30,14 +31,15 @@ on:
           - unhold
           - review-problem
           - review-fine
+          - reviews-fine
           - give-pass
           - end-pass
       plugin:
-        description: Plugin name
+        description: Plugin name. For reviews-fine a list, such as ["homebridge-example@1.2.0"]
         required: true
         type: string
       version:
-        description: The version that was read, for review-problem
+        description: The version that was read, for review-problem and review-fine
         required: false
         type: string
       reason:
@@ -155,14 +157,19 @@ jobs:
               printf '%s' "$REPORT" > "$RUNNER_TEMP/report.json"
               arguments=("$RUNNER_TEMP/report.json" "$WHO" "$ISSUE_NUMBER") ;;
             hold) arguments=("$PLUGIN" "$WHO" "$REASON" "$ISSUE_NUMBER") ;;
-            unhold | review-fine) arguments=("$PLUGIN") ;;
+            unhold | reviews-fine) arguments=("$PLUGIN") ;;
+            review-fine) arguments=("$PLUGIN" "$VERSION") ;;
             review-problem) arguments=("$PLUGIN" "$VERSION" "$WHO") ;;
             give-pass) arguments=("$PLUGIN" "$RULE" "$WHO" "$REASON") ;;
             end-pass) arguments=("$PLUGIN" "$RULE") ;;
             *) exit 1 ;;
           esac
           body="By $WHO${ISSUE_NUMBER:+, from homebridge/plugins#$ISSUE_NUMBER}"
-          scripts/save-records.sh "$COMMAND: $PLUGIN" "$body" "$COMMAND" "${arguments[@]}"
+          subject=$PLUGIN
+          if [ "$COMMAND" = reviews-fine ]; then
+            subject=$(jq -r 'length | "\(.) plugins"' <<< "$PLUGIN") || exit 1
+          fi
+          scripts/save-records.sh "$COMMAND: $subject" "$body" "$COMMAND" "${arguments[@]}"
           status=$?
           echo "result=$(jq -c . "$RESULT_FILE")" >> "$GITHUB_OUTPUT"
           jq . "$RESULT_FILE" >> "$GITHUB_STEP_SUMMARY"

@@ -1,10 +1,11 @@
 /**
- * What the team knows about each plugin that asked for the checks. Six files:
+ * What the team knows about each plugin that asked for the checks. These files:
  *
  *   plugin-checks.json      The latest result of each plugin on the list. Only written by this script.
  *   plugin-holds.json       Plugins that a person stopped, and why. A hold wins from every result.
  *   plugin-code-reviews.json  Versions with a serious problem that was found by reading their code. Such a version is
  *                           not certified, whatever the checks say. A new version starts again without it.
+ *   plugin-friendly-reviews.json  The newest version of each plugin whose code was read, with nothing serious found.
  *   accepted-findings.json  Findings that a person looked at and accepted. The same finding in the same files does
  *                           not stop the next version. The checks read this (`acceptFindings` in `levels.ts`).
  *                           An entry with a `reason` is a pass: the team does not ask this rule of the plugin.
@@ -22,8 +23,11 @@
  *   node scripts/plugin-records.js hold <plugin> <who> <reason> [issue]
  *   node scripts/plugin-records.js unhold <plugin>
  *   node scripts/plugin-records.js review-problem <plugin> <version> <who>
- *   node scripts/plugin-records.js review-fine <plugin>
- *       Says that reading the code of a version found a serious problem, or takes that back.
+ *   node scripts/plugin-records.js review-fine <plugin> [version]
+ *       Says that reading the code of a version found a serious problem, or takes that back. With a version, that version
+ *       was read and is fine.
+ *   node scripts/plugin-records.js reviews-fine <list>
+ *       The same for many plugins at once: a JSON array such as ["homebridge-example@1.2.0"].
  *   node scripts/plugin-records.js give-pass <plugin> <rule> <who> <reason>
  *   node scripts/plugin-records.js end-pass <plugin> <rule>
  *       Lets a plugin pass one rule of the checks, or takes that back. The plugin is then checked again first.
@@ -65,6 +69,8 @@ export const CHECKS_NUMBER = CHECKS_JSON.number
 const RULES = CHECKS_JSON.checks
 /** Warnings that a plugin has to solve before it gets on the list. */
 const NEW_MUST_FIX = CHECKS_JSON.newMustFix
+/** What users see: a few lines, each with some of the checks. */
+const CHECK_LIST = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../src/plugin-checks/check-list.json'), 'utf8'))
 /** The first results have no number yet. */
 const numberOf = result => result?.checks ?? 1
 
@@ -118,6 +124,10 @@ export function recordReport(entry, report, { again = false } = {}) {
     ...(recheck && !isAnswer && { recheck }),
     checked: report.date,
     warnings: unique(report.warnings.map(x => x.check)),
+    noAnswer: unique([
+      ...report.noAnswer ?? [],
+      ...report.needsPerson.map(x => x.check),
+    ]),
   }
   const sameVersion = entry.last?.version === report.version
   if (sameVersion && !again && !isAnswer && numberOf(report) <= numberOf(entry.last)) {
@@ -201,13 +211,73 @@ export function choosePlugins(records, latest, limit, now = Date.now(), number =
   ].slice(0, limit)
 }
 
+/** A failed result from before `noAnswer` was saved. Each plugin gets a new check within a week */
+function guessNoAnswer({ result, problems }) {
+  if (result !== 'failed') {
+    return []
+  }
+  const didNotRun = problems.includes('installs') || problems.includes('loads')
+  return CHECK_LIST
+    .filter(({ id }) => [
+      'safe',
+      'open',
+      ...(didNotRun
+        ? ['start', 'crash']
+        : []),
+    ].includes(id))
+    .flatMap(x => x.checks)
+}
+
+/**
+ * The lines of the list that are not fine, for the newest version that was checked. A line has the colour of its worst
+ * check: `failed`, then `warning`, then `unknown`, which is for a check without an answer.
+ */
+export function describeList(entry, review, fine) {
+  const { version, result, problems } = entry.last
+  const noAnswer = [
+    ...entry.noAnswer ?? guessNoAnswer(entry.last),
+    ...(result === 'needs-person'
+      ? problems
+      : []),
+  ]
+  const failed = result === 'failed'
+    ? problems
+    : []
+  const isFine = fine?.version === version
+  const isProblem = hasReviewProblem(entry, review)
+  const states = CHECK_LIST.map(({ id, checks }) => {
+    if (id === 'review') {
+      return [
+        id,
+        isProblem
+          ? 'failed'
+          : isFine
+            ? undefined
+            : 'unknown',
+      ]
+    }
+    const has = list => checks.some(x => list?.includes(x))
+    return [
+      id,
+      has(failed)
+        ? 'failed'
+        : has(entry.warnings)
+          ? 'warning'
+          : has(noAnswer)
+            ? 'unknown'
+            : undefined,
+    ]
+  })
+  return Object.fromEntries(states.filter(([, state]) => state))
+}
+
 /** A review is about one version, so it says nothing about the next one. */
 function hasReviewProblem(entry, review) {
   return !!review && review.version === entry?.last?.version
 }
 
 /** What the Homebridge UI needs to know about the checks of a plugin. */
-export function describeForUi(entry, hold, review) {
+export function describeForUi(entry, hold, review, fine) {
   // A short word for each result, as every Homebridge UI downloads this file
   const warn = [
     ...(hold
@@ -253,6 +323,7 @@ export function describeForUi(entry, hold, review) {
         ...((hold || last.result !== 'needs-person') && { ok: !hold && last.result === 'passed' }),
         ...(last.problems.length && { why: last.problems }),
       },
+      list: describeList(entry, review, fine),
     }),
     ...(hold && { hold: hold.reason }),
     // Nobody knows if an older version would also pass the newest checks
@@ -286,6 +357,7 @@ function write(file, data) {
 const CHECKS_FILE = 'plugin-checks.json'
 const HOLDS_FILE = 'plugin-holds.json'
 const REVIEWS_FILE = 'plugin-code-reviews.json'
+const FINE_FILE = 'plugin-friendly-reviews.json'
 const ACCEPTED_FILE = 'accepted-findings.json'
 const STARS_FILE = 'plugin-stars.json'
 const DOWNLOADS_FILE = 'plugin-downloads.json'
@@ -446,7 +518,7 @@ const commands = {
       delete holds[plugin]
       write(HOLDS_FILE, holds)
     }
-    await commands['review-fine'](plugin)
+    await commands['review-fine'](plugin, version)
     return { plugin, version, added, held }
   },
 
@@ -489,17 +561,56 @@ const commands = {
       date: new Date().toISOString(),
     }
     write(REVIEWS_FILE, reviews)
+    // It cannot be both
+    const fine = read(FINE_FILE)
+    if (fine[plugin]?.version === version) {
+      delete fine[plugin]
+      write(FINE_FILE, fine)
+    }
     return { plugin, version }
   },
 
-  'review-fine': async function (plugin) {
+  'review-fine': async function (plugin, version) {
     checkName(plugin)
+    if (version) {
+      if (!VERSION.test(version)) {
+        throw new RequestError('The version is not valid.')
+      }
+      const fine = read(FINE_FILE)
+      fine[plugin] = {
+        version,
+        date: new Date().toISOString(),
+      }
+      write(FINE_FILE, fine)
+    }
     const reviews = read(REVIEWS_FILE)
     if (Object.hasOwn(reviews, plugin)) {
       delete reviews[plugin]
       write(REVIEWS_FILE, reviews)
     }
     return { plugin }
+  },
+
+  'reviews-fine': async function (list) {
+    let plugins
+    try {
+      plugins = JSON.parse(list).map(x => [
+        x.slice(0, x.lastIndexOf('@')),
+        x.slice(x.lastIndexOf('@') + 1),
+      ])
+    } catch {
+      throw new RequestError('The list has to be a JSON array, such as `["homebridge-example@1.2.0"]`.')
+    }
+    const records = readRecords()
+    const problems = read(REVIEWS_FILE)
+    // The review can take longer than the next check. And a problem is only taken back one by one, by a person
+    const saved = plugins.filter(([plugin, version]) => PLUGIN_NAME.test(plugin)
+      && Object.hasOwn(records, plugin) && records[plugin].last?.version === version
+      && problems[plugin]?.version !== version)
+    for (const [plugin, version] of saved) {
+      await commands['review-fine'](plugin, version)
+    }
+    return { saved: saved.length, skipped: plugins.length - saved.length }
   },
 
   'give-pass': async function (plugin, rule, who, reason) {

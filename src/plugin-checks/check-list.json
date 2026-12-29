@@ -1,0 +1,52 @@
+[
+  {
+    "id": "install",
+    "title": "It installs without problems",
+    "checks": ["installs", "keyword", "no-install-scripts", "no-bundled-homebridge", "npm-dependencies", "not-a-beta"]
+  },
+  {
+    "id": "versions",
+    "title": "It supports the current versions of Homebridge and Node.js",
+    "checks": ["homebridge-version", "node-versions"]
+  },
+  {
+    "id": "start",
+    "title": "Homebridge starts and stops normally with it",
+    "checks": ["loads", "platform-plugin", "starts-without-settings", "starts-with-settings", "frees-port", "runs-here", "clean-shutdown"]
+  },
+  {
+    "id": "crash",
+    "title": "It does not crash when something goes wrong",
+    "checks": ["survives-network-failure", "survives-wrong-settings"]
+  },
+  {
+    "id": "settings",
+    "title": "Its settings are correctly defined",
+    "checks": ["schema-exists", "schema-valid", "schema-required-list", "plugin-alias", "alias-matches-code", "fork-alias", "name-setting"]
+  },
+  {
+    "id": "safe",
+    "title": "It is careful with passwords and your system",
+    "checks": ["no-secrets-in-log", "no-secret-files", "no-env-files", "no-dynamic-code", "no-dynamic-require", "no-unsafe-commands", "no-script-privileges", "writes-in-storage"]
+  },
+  {
+    "id": "open",
+    "title": "It is free, and its code is public",
+    "checks": ["free-to-use", "source-public", "github-name", "github-version", "github-releases", "readable-code", "licence", "issues-enabled", "fork-differs"]
+  },
+  {
+    "id": "details",
+    "title": "Its information is complete",
+    "checks": ["homepage", "bugs-url", "extra-keywords", "transport-keywords"]
+  },
+  {
+    "id": "current",
+    "title": "It is kept up to date",
+    "checks": ["not-deprecated", "not-archived", "recent-version", "no-critical-vulnerabilities", "no-high-vulnerabilities"]
+  },
+  {
+    "id": "review",
+    "title": "Friendly review of the code",
+    "checks": ["code-review"]
+  }
+]

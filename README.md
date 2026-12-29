@@ -33,7 +33,7 @@ A plugin is **Certified by Homebridge** when it passed two steps: automatic chec
 | <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/problem-found.svg" width="24" height="24" align="top" alt=""> | **Problem found**           | The newest version has a problem, or the Homebridge team has put the plugin on hold.                       |
 |  <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/not-checked.svg" width="24" height="24" align="top" alt="">  | **Not checked**             | This does not mean that something is wrong.                                                                |
 
-The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, lists everything that is checked, and has the rules for forks.
+The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, shows [the 10 things that we look at](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#the-checks), and has the rules for forks. The [technical list](CHECKS.md) has every single check.
 
 ### For Plugin Developers
 

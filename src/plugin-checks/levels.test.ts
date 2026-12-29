@@ -43,6 +43,24 @@ describe('the list of checks', () => {
     // The scripts cannot read the list above
     expect(newMustFix).toEqual(ids.filter(id => CHECKS[id].newMustFix).toSorted())
   })
+
+  it('has each check in one line of the list that users see', () => {
+    const list = JSON.parse(readFileSync(join(import.meta.dirname, 'check-list.json'), 'utf8')) as Array<{ checks: string[] }>
+    expect(list.flatMap(x => x.checks).toSorted()).toEqual([...ids, 'code-review'].toSorted())
+  })
+})
+
+describe('checks without an answer', () => {
+  it('says which ones, so that nobody sees them as fine', () => {
+    const noAnswer = (changes: Parameters<typeof findings>[0]) => sortIntoLevels(findings(changes)).noAnswer
+    expect(noAnswer({})).toEqual([])
+    // These do not apply to every plugin
+    expect(noAnswer({ 'fork-alias': 'skipped', 'fork-differs': 'skipped' })).toEqual([])
+    expect(noAnswer({ 'loads': 'problem', 'starts-with-settings': null, 'survives-wrong-settings': 'error' }))
+      .toEqual(['starts-with-settings', 'survives-wrong-settings'])
+    // It cannot run there, so a check that was skipped says nothing about the plugin
+    expect(noAnswer({ 'runs-here': 'problem', 'survives-network-failure': 'skipped' })).toEqual(['survives-network-failure'])
+  })
 })
 
 describe('acceptFindings', () => {

@@ -11,6 +11,8 @@ export type Level = 'must' | 'person' | 'warning'
 interface Check {
   level: Level
   title: string
+  // An example or a tip, for `CHECKS.md`
+  more?: string
   // A warning that a new plugin has to fix before it gets on the list
   newMustFix?: true
   // A check that does not apply to every plugin, for `must` and `newMustFix`. When any other one was skipped, the checks did not finish
@@ -27,64 +29,135 @@ interface Check {
  * A check with `newMustFix` is in that list too, as it needs an answer and a plugin can get a pass for it.
  */
 export const CHECKS: Record<CheckId, Check> = {
-  'installs': { level: 'must', title: 'It installs', noPass: true },
-  'keyword': { level: 'must', title: 'It has the `homebridge-plugin` keyword, which Homebridge needs to load it' },
-  'no-install-scripts': { level: 'must', title: 'It runs no script when it is installed' },
-  'homebridge-version': { level: 'must', title: 'It supports the current Homebridge version' },
+  'installs': {
+    level: 'must',
+    title: 'It installs',
+    more: 'npm can install it, on a computer with a normal Homebridge.',
+    noPass: true,
+  },
+  'keyword': { level: 'must', title: 'It has the `homebridge-plugin` keyword, which Homebridge needs to load it', more: 'In `keywords` of `package.json`.' },
+  'no-install-scripts': { level: 'must', title: 'It runs no script when it is installed', more: 'No `preinstall`, `install` or `postinstall` in `package.json`.' },
+  'homebridge-version': { level: 'must', title: 'It supports the current Homebridge version', more: '`engines.homebridge` includes the current stable version.' },
   'loads': { level: 'must', title: 'Homebridge can load its code', noPass: true },
-  'no-bundled-homebridge': { level: 'must', title: 'It does not bring its own copy of Homebridge' },
-  'schema-exists': { level: 'must', title: 'It has a settings screen', noPass: true },
+  'no-bundled-homebridge': { level: 'must', title: 'It does not bring its own copy of Homebridge', more: '`homebridge` and `hap-nodejs` are not in `dependencies`. Put `homebridge` in `devDependencies`.' },
+  'schema-exists': {
+    level: 'must',
+    title: 'It has a settings screen',
+    more: 'A [`config.schema.json`](https://developers.homebridge.io/#/config-screen/schema), or its own custom one.',
+    noPass: true,
+  },
   'schema-valid': { level: 'must', title: 'The settings screen is valid' },
   'plugin-alias': { level: 'must', title: 'The settings screen has a `pluginAlias`', noPass: true },
   'alias-matches-code': { level: 'must', title: 'The `pluginAlias` matches the code', maySkip: true },
-  'platform-plugin': { level: 'must', title: 'It is a platform plugin', noPass: true },
-  'starts-without-settings': { level: 'must', title: 'Homebridge starts when the plugin has no settings' },
+  'platform-plugin': {
+    level: 'must',
+    title: 'It is a platform plugin',
+    more: 'See [platform plugins](https://developers.homebridge.io/#/api/platform-plugins).',
+    noPass: true,
+  },
+  'starts-without-settings': { level: 'must', title: 'Homebridge starts when the plugin has no settings', more: 'A missing or empty setting must not stop Homebridge.' },
   'starts-with-settings': { level: 'must', title: 'Homebridge starts when the plugin has settings' },
-  'survives-network-failure': { level: 'must', title: 'It does not crash without a network or internet', maySkip: true },
-  'survives-wrong-settings': { level: 'must', title: 'It does not crash when a setting is wrong', maySkip: true },
-  'no-secrets-in-log': { level: 'must', title: 'It does not write passwords or keys to the log', maySkip: true },
+  'survives-network-failure': {
+    level: 'must',
+    title: 'It does not crash without a network or internet',
+    more: 'Such as after a power cut, when the router is still starting.',
+    maySkip: true,
+  },
+  'survives-wrong-settings': {
+    level: 'must',
+    title: 'It does not crash when a setting is wrong',
+    more: 'Such as an address with a typing mistake. It can write an error to the log, and do nothing more.',
+    maySkip: true,
+  },
+  'no-secrets-in-log': {
+    level: 'must',
+    title: 'It does not write passwords or keys to the log',
+    more: 'Also not with debug on.',
+    maySkip: true,
+  },
   'frees-port': { level: 'must', title: 'It does not keep a port in use after a restart', maySkip: true },
   'source-public': { level: 'must', title: 'Its source code is public on GitHub', noPass: true },
   // Skipped when the file could not be read. Then `github-version` says why
-  'github-name': { level: 'must', title: 'GitHub has the code of this plugin, and not of another one', maySkip: true },
-  'not-a-beta': { level: 'must', title: 'Its normal version on npm is not a beta' },
-  'npm-dependencies': { level: 'must', title: 'The packages it uses come from npm' },
+  'github-name': {
+    level: 'must',
+    title: 'GitHub has the code of this plugin, and not of another one',
+    more: 'The `package.json` on GitHub has the same `name` as on npm. Is the plugin in a folder of the repository? Then set `repository.directory` to that folder.',
+    maySkip: true,
+  },
+  'not-a-beta': { level: 'must', title: 'Its normal version on npm is not a beta', more: 'Such as `2.0.0-beta.1`. Publish a beta with `npm publish --tag beta`.' },
+  'npm-dependencies': { level: 'must', title: 'The packages it uses come from npm', more: 'Not from a link to a website or a git repository.' },
   'fork-alias': { level: 'must', title: 'A fork has another `pluginAlias` than the original', maySkip: true },
 
-  'no-secret-files': { level: 'person', title: 'It does not read private keys, SSH files or other secrets' },
+  'no-secret-files': { level: 'person', title: 'It does not read private keys, SSH files or other secrets', more: 'Such as password files.' },
   'no-env-files': { level: 'person', title: 'It does not read `.env` files' },
   'no-dynamic-code': { level: 'person', title: 'It does not run text as code, such as with `eval()`' },
-  'no-dynamic-require': { level: 'person', title: 'It does not choose which code to load while it runs' },
+  'no-dynamic-require': { level: 'person', title: 'It does not choose which code to load while it runs', more: 'Such as with `require(name)`.' },
   'no-unsafe-commands': { level: 'person', title: 'It does not build commands from outside input' },
-  'readable-code': { level: 'person', title: 'All of its code can be read' },
-  'free-to-use': { level: 'person', title: 'All of its functions are free' },
-  'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights' },
-  'runs-here': { level: 'person', title: 'It can run on the computer that does these checks' },
+  'readable-code': { level: 'person', title: 'All of its code can be read', more: 'It has no ready-made program, and its code is not scrambled.' },
+  'free-to-use': { level: 'person', title: 'All of its functions are free', more: 'It has no licence key, trial or paid version. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use).' },
+  'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights', more: 'Such as with `sudo`.' },
+  'runs-here': { level: 'person', title: 'It can run on the computer that does these checks', more: 'Some plugins need Bluetooth or macOS, for example.' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
   // The plugin still works without these
   'licence': { level: 'warning', title: 'It has a licence', newMustFix: true },
-  'node-versions': { level: 'warning', title: 'It supports Node 22, 24 and 26', newMustFix: true },
-  'schema-required-list': { level: 'warning', title: '`required` is a list in the settings screen', newMustFix: true },
+  'node-versions': {
+    level: 'warning',
+    title: 'It supports Node 22, 24 and 26',
+    more: 'All [supported LTS versions](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js), in `engines.node`.',
+    newMustFix: true,
+  },
+  'schema-required-list': {
+    level: 'warning',
+    title: '`required` is a list in the settings screen',
+    more: 'On the parent object, and not `"required": true` on a single field.',
+    newMustFix: true,
+  },
   'issues-enabled': { level: 'warning', title: 'Users can report issues on GitHub', newMustFix: true },
-  'homepage': { level: 'warning', title: 'It has a `homepage`', newMustFix: true },
-  'bugs-url': { level: 'warning', title: 'It has a `bugs.url`', newMustFix: true },
-  'extra-keywords': { level: 'warning', title: 'It has more keywords, so users can find it', newMustFix: true },
-  'transport-keywords': { level: 'warning', title: 'It has the `supports-hap` or `supports-matter` keyword', newMustFix: true },
+  'homepage': {
+    level: 'warning',
+    title: 'It has a `homepage`',
+    more: 'In `package.json`. It starts with `https://`.',
+    newMustFix: true,
+  },
+  'bugs-url': {
+    level: 'warning',
+    title: 'It has a `bugs.url`',
+    more: 'In `package.json`. It starts with `https://`.',
+    newMustFix: true,
+  },
+  'extra-keywords': {
+    level: 'warning',
+    title: 'It has more keywords, so users can find it',
+    more: 'Next to `homebridge-plugin`, such as the brand.',
+    newMustFix: true,
+  },
+  'transport-keywords': {
+    level: 'warning',
+    title: 'It has the `supports-hap` or `supports-matter` keyword',
+    more: 'See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).',
+    newMustFix: true,
+  },
   'name-setting': { level: 'warning', title: 'It has a `name` setting', newMustFix: true },
   'github-releases': { level: 'warning', title: 'It has releases on GitHub', newMustFix: true },
-  'github-version': { level: 'warning', title: 'GitHub has the version that is on npm, or a newer one', newMustFix: true },
+  'github-version': {
+    level: 'warning',
+    title: 'GitHub has the version that is on npm, or a newer one',
+    more: 'A newer one is fine, such as a beta that you are preparing.',
+    newMustFix: true,
+  },
   'clean-shutdown': {
     level: 'warning',
     title: 'It stops in time when Homebridge stops',
+    more: 'Within 12 seconds.',
     maySkip: true,
     newMustFix: true,
   },
 
   // These can start or stop without a new version of the plugin
   'not-deprecated': { level: 'warning', title: 'It is not deprecated on npm' },
-  'recent-version': { level: 'warning', title: 'It had a new version in the last year' },
+  'recent-version': { level: 'warning', title: 'It had a new version in the last year', more: 'A beta also counts.' },
   'not-archived': { level: 'warning', title: 'Its GitHub repository is not archived' },
   'no-critical-vulnerabilities': { level: 'warning', title: 'Its dependencies have no critical security problems' },
   'no-high-vulnerabilities': { level: 'warning', title: 'Its dependencies have no serious security problems' },
@@ -105,6 +178,8 @@ export interface LevelsReport {
   warnings: Finding[]
   skipped: Finding[]
   unfinished: Array<{ check: CheckId, message: string }>
+  // Without an answer, whatever the reason. The list that users see must not show these as fine
+  noAnswer: CheckId[]
   passed: CheckId[]
 }
 
@@ -226,6 +301,8 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
         ]
   })
 
+  const isFine = (check: CheckId) => of(check, 'pass').length > 0 && !of(check, 'problem').length && !of(check, 'error').length
+
   return {
     result: mustFix.length
       ? 'failed'
@@ -239,9 +316,14 @@ export function sortIntoLevels(findings: Finding[]): LevelsReport {
     warnings: problems('warning'),
     skipped: checks.flatMap(([id]) => of(id, 'skipped')).filter(x => !unfinished.some(y => y.check === x.check)),
     unfinished,
-    passed: checks
-      .map(([id]) => id)
-      .filter(id => of(id, 'pass').length && !of(id, 'problem').length && !of(id, 'error').length),
+    noAnswer: checks
+      .filter(([id, { level, maySkip }]) => {
+        const mayNotApply = maySkip || level !== 'must'
+        const applies = !(mayNotApply && of(id, 'skipped').length) || (cannotRun && RUN_CHECKS.has(id))
+        return applies && !of(id, 'problem').length && !isFine(id)
+      })
+      .map(([id]) => id),
+    passed: checks.map(([id]) => id).filter(isFine),
   }
 }
 

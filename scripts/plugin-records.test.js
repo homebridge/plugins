@@ -306,6 +306,7 @@ describe('what the Homebridge UI gets', () => {
       warnings: [],
     })).toEqual({
       check: { version: '1.2.0', date: '2026-12-27', ok: true },
+      list: { review: 'unknown' },
     })
   })
 
@@ -350,6 +351,15 @@ describe('what the Homebridge UI gets', () => {
         why: ['loads'],
       },
       passed: { version: '1.2.0', date: '2026-12-27' },
+      // Homebridge could not load it, so nobody knows if it crashes
+      list: {
+        start: 'failed',
+        crash: 'unknown',
+        safe: 'unknown',
+        open: 'unknown',
+        current: 'warning',
+        review: 'unknown',
+      },
       warn: ['archived', 'old', 'security'],
     })
   })
@@ -413,8 +423,38 @@ describe('what the Homebridge UI gets', () => {
         ok: false,
         why: ['code-review'],
       },
+      list: { review: 'failed' },
     })
     expect(describeForUi(entry('1.3.0'), undefined, { version: '1.2.0' }).check.ok).toBe(true)
+  })
+
+  it('gives a line the colour of its worst check', () => {
+    const report = changes => recordReport({}, makeReport({ noAnswer: [], ...changes })).entry
+    const list = (changes, fine) => describeForUi(report(changes), undefined, undefined, fine).list
+    const of = (...checks) => checks.map(check => ({ check }))
+    const fine = { version: '1.2.0' }
+
+    expect(list({}, fine)).toEqual({})
+    expect(list({
+      warnings: of('node-versions'),
+    }, fine)).toEqual({ versions: 'warning' })
+    expect(list({
+      result: 'failed',
+      mustFix: of('homebridge-version'),
+      warnings: of('node-versions', 'homepage'),
+      needsPerson: of('no-dynamic-code'),
+    }, fine)).toEqual({ versions: 'failed', details: 'warning', safe: 'unknown' })
+    expect(list({
+      result: 'needs-person',
+      needsPerson: of('runs-here'),
+      noAnswer: ['survives-network-failure'],
+    }, fine)).toEqual({ start: 'unknown', crash: 'unknown' })
+  })
+
+  it('only has a tick for the friendly review of the version that was checked', () => {
+    const { entry } = recordReport({}, makeReport())
+    expect(describeForUi(entry, undefined, undefined, { version: '1.2.0' }).list).toEqual({})
+    expect(describeForUi(entry, undefined, undefined, { version: '1.1.0' }).list).toEqual({ review: 'unknown' })
   })
 
   it('has nothing to say about a plugin that was never checked', () => {
@@ -516,6 +556,8 @@ describe('the command', () => {
       },
     ])
     expect(load('plugin-holds.json')).toEqual({})
+    // The team only approves a plugin after reading its code
+    expect(load('plugin-friendly-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0' })
   })
 
   it('does not approve a plugin with a problem', () => {
@@ -569,6 +611,48 @@ describe('the command', () => {
     expect(load('plugin-code-reviews.json')[PLUGIN]).toMatchObject({ version: '1.2.0', by: 'someone' })
     expect(run(['review-fine', PLUGIN])).toMatchObject({ ok: true })
     expect(load('plugin-code-reviews.json')).toEqual({})
+  })
+
+  it('saves which versions were read and are fine, but never takes back a problem in that way', () => {
+    save('plugin-checks.json', {
+      'homebridge-a': {
+        last: { version: '1.0.0' },
+      },
+      'homebridge-b': {
+        last: { version: '2.0.0' },
+      },
+      '@b/homebridge-c': {
+        last: { version: '1.0.0' },
+      },
+    })
+    run([
+      'review-problem',
+      'homebridge-b',
+      '2.0.0',
+      'someone',
+    ])
+    expect(run([
+      'reviews-fine',
+      JSON.stringify([
+        'homebridge-a@1.0.0',
+        'homebridge-b@2.0.0',
+        '@b/homebridge-c@0.9.0',
+        'homebridge-not-listed@1.0.0',
+      ]),
+    ])).toMatchObject({ ok: true, saved: 1, skipped: 3 })
+    expect(load('plugin-friendly-reviews.json')).toMatchObject({
+      'homebridge-a': { version: '1.0.0' },
+    })
+    expect(Object.keys(load('plugin-code-reviews.json'))).toEqual(['homebridge-b'])
+
+    run([
+      'review-problem',
+      'homebridge-a',
+      '1.0.0',
+      'someone',
+    ])
+    expect(load('plugin-friendly-reviews.json')).toEqual({})
+    expect(run(['reviews-fine', 'x'])).toMatchObject({ ok: false })
   })
 
   it('gives a pass for one rule, and takes it back', () => {
