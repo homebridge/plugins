@@ -2377,14 +2377,14 @@
   },
   "homebridge-awattar": {
     "applied": "2026-12-07",
+    "certified": "2026-12-29",
     "issue": 1430,
     "version": "1.6.7",
     "checks": 5,
     "tested": "2026-12-29T17:08:30.038Z",
     "checked": "2026-12-29T17:08:30.038Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.6.7",
+    "open": []
   },
   "homebridge-away-mode": {
     "applied": "2020-05-12",
