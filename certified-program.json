@@ -3486,19 +3486,14 @@
   },
   "homebridge-dahua-vto": {
     "applied": "2026-07-19",
+    "certified": "2026-12-29",
     "issue": 1134,
     "version": "1.0.15",
     "checks": 5,
     "tested": "2026-12-29T20:40:56.178Z",
     "checked": "2026-12-29T20:40:56.178Z",
-    "codeProblem": {
-      "version": "1.0.14",
-      "by": "bwp91",
-      "date": "2026-12-29T16:39:23.198Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.15",
+    "open": []
   },
   "homebridge-daikin-cloud": {
     "applied": "2023-03-31",
