@@ -7551,13 +7551,13 @@
   "homebridge-mova": {
     "applied": "2026-08-23",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.4.0",
     "checks": 5,
     "tested": "2026-12-29T19:15:59.739Z",
     "checked": "2026-12-29T19:15:59.739Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.0",
+    "open": []
   },
   "homebridge-mova-ultra": {
     "applied": "2026-12-29",
@@ -7654,13 +7654,13 @@
   "homebridge-much-smarther": {
     "applied": "2026-11-08",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.2.2",
     "checks": 5,
     "tested": "2026-12-29T19:20:52.771Z",
     "checked": "2026-12-29T19:20:52.771Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.2.2",
+    "open": []
   },
   "homebridge-multiple-switch": {
     "applied": "2025-08-30",
@@ -7783,7 +7783,7 @@
     "checks": 5,
     "tested": "2026-12-29T19:22:57.891Z",
     "checked": "2026-12-29T19:22:57.891Z",
-    "codeRead": "4.5.2",
+    "codeRead": "4.5.3",
     "open": []
   },
   "homebridge-mylink": {
@@ -7967,7 +7967,7 @@
     "checks": 5,
     "tested": "2026-12-29T19:29:15.181Z",
     "checked": "2026-12-29T19:29:15.181Z",
-    "codeRead": "2.2.2",
+    "codeRead": "2.2.3",
     "open": []
   },
   "homebridge-neptun-smart": {
@@ -8320,13 +8320,13 @@
   "homebridge-octopus-energy-live": {
     "applied": "2026-08-09",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.6.5",
     "checks": 5,
     "tested": "2026-12-29T19:40:38.125Z",
     "checked": "2026-12-29T19:40:38.125Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.6.5",
+    "open": []
   },
   "homebridge-omlet": {
     "applied": "2026-02-18",
