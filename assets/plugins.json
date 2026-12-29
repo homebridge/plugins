@@ -9770,7 +9770,7 @@
   "homebridge-unifi-protect-alarm": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-unifi-protect-alarm.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
