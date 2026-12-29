@@ -5950,7 +5950,7 @@
   "homebridge-liebherr-smartdevice": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-liebherr-smartdevice.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
