@@ -10362,7 +10362,7 @@
   "homebridge-xiaomi-camera-native": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-xiaomi-camera-native.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
