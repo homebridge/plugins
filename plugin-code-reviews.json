@@ -319,6 +319,11 @@
     "by": "bwp91",
     "date": "2026-12-28T23:51:55.489Z"
   },
+  "homebridge-biocat": {
+    "version": "0.2.1",
+    "by": "bwp91",
+    "date": "2026-12-29T12:01:33.772Z"
+  },
   "homebridge-chargecore": {
     "version": "1.0.7",
     "by": "bwp91",
