@@ -10430,7 +10430,7 @@
   "homebridge-tuya-easy": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tuya-easy.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
