@@ -9770,6 +9770,23 @@
       ]
     }
   },
+  "homebridge-roborock-vacuum": {
+    "issue": 1129,
+    "checked": "2026-12-29T00:24:21.281Z",
+    "warnings": [],
+    "last": {
+      "version": "2.7.1",
+      "checks": 1,
+      "date": "2026-12-29T00:24:21.281Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "2.7.1",
+      "checks": 1,
+      "date": "2026-12-29T00:24:21.281Z"
+    }
+  },
   "homebridge-rointe-unofficial": {
     "checked": "2026-12-28T19:15:40.265Z",
     "warnings": [
