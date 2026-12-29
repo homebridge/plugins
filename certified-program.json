@@ -7819,8 +7819,12 @@
   "homebridge-mynest": {
     "applied": "2026-12-29",
     "issue": 1553,
+    "version": "3.0.5",
+    "checks": 5,
+    "tested": "2026-12-29T23:13:16.211Z",
+    "checked": "2026-12-29T23:13:16.211Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-myplace": {
