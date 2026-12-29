@@ -3213,14 +3213,14 @@
   "homebridge-concert": {
     "applied": "2026-08-05",
     "verified": true,
+    "certified": "2026-12-29",
     "issue": 1157,
     "version": "2.2.1",
     "checks": 5,
     "tested": "2026-12-29T17:29:09.840Z",
-    "checked": "2026-12-29T16:58:47.825Z",
-    "open": [
-      "code-review"
-    ]
+    "checked": "2026-12-29T17:29:09.840Z",
+    "codeRead": "2.2.1",
+    "open": []
   },
   "homebridge-config-ui-x": {
     "applied": "2021-02-14",
