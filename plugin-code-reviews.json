@@ -344,6 +344,11 @@
     "by": "bwp91",
     "date": "2026-12-29T12:13:40.201Z"
   },
+  "homebridge-bond": {
+    "version": "3.5.1",
+    "by": "bwp91",
+    "date": "2026-12-29T12:13:45.558Z"
+  },
   "homebridge-chargecore": {
     "version": "1.0.7",
     "by": "bwp91",
