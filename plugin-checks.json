@@ -7192,6 +7192,23 @@
       ]
     }
   },
+  "homebridge-mertik-wifi-fireplace": {
+    "issue": 1371,
+    "checked": "2026-12-29T00:23:54.793Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.2",
+      "checks": 1,
+      "date": "2026-12-29T00:23:54.793Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.2",
+      "checks": 1,
+      "date": "2026-12-29T00:23:54.793Z"
+    }
+  },
   "homebridge-messenger": {
     "checked": "2026-12-28T22:18:59.242Z",
     "warnings": [
