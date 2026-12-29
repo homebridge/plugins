@@ -3134,8 +3134,12 @@
     "applied": "2026-08-05",
     "verified": true,
     "issue": 1157,
+    "version": "2.2.1",
+    "checks": 5,
+    "tested": "2026-12-29T17:29:09.840Z",
+    "checked": "2026-12-29T17:29:09.840Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-config-ui-x": {
