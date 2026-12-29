@@ -7840,6 +7840,7 @@
   "homebridge-notify-switch": {
     "applied": "2026-10-18",
     "verified": true,
+    "issue": 1216,
     "open": [
       "first-check"
     ]
