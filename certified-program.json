@@ -462,13 +462,13 @@
   "@homebridge-plugins/homebridge-controlmyspa": {
     "applied": "2026-07-17",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.3.2",
     "checks": 5,
     "tested": "2026-12-29T15:36:18.360Z",
     "checked": "2026-12-29T15:36:18.360Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.3.2",
+    "open": []
   },
   "@homebridge-plugins/homebridge-ecoplugs": {
     "applied": "2026-03-07",
@@ -562,13 +562,13 @@
   "@homebridge-plugins/homebridge-hdhomerun": {
     "applied": "2026-11-14",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.5",
     "checks": 5,
     "tested": "2026-12-29T15:38:11.930Z",
     "checked": "2026-12-29T15:38:11.930Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.5",
+    "open": []
   },
   "@homebridge-plugins/homebridge-homepod-radio": {
     "applied": "2026-03-09",
@@ -609,13 +609,13 @@
   "@homebridge-plugins/homebridge-meater": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "2.2.5",
     "checks": 5,
     "tested": "2026-12-29T15:40:07.849Z",
     "checked": "2026-12-29T15:40:07.849Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.2.5",
+    "open": []
   },
   "@homebridge-plugins/homebridge-meross": {
     "applied": "2024-10-23",
@@ -636,14 +636,14 @@
   "@homebridge-plugins/homebridge-noip": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-29",
     "issue": 1491,
     "version": "4.2.10",
     "checks": 5,
     "tested": "2026-12-29T15:41:05.138Z",
     "checked": "2026-12-29T15:41:05.138Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "4.2.10",
+    "open": []
   },
   "@homebridge-plugins/homebridge-openeo": {
     "applied": "2026-11-14",
@@ -659,13 +659,13 @@
   "@homebridge-plugins/homebridge-printer": {
     "applied": "2026-11-14",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.0.4",
     "checks": 5,
     "tested": "2026-12-29T15:41:16.896Z",
     "checked": "2026-12-29T15:41:16.896Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.4",
+    "open": []
   },
   "@homebridge-plugins/homebridge-pura": {
     "applied": "2026-02-14",
@@ -816,13 +816,13 @@
   "@homebridge-plugins/homebridge-updater": {
     "applied": "2026-05-04",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "3.2.2",
     "checks": 5,
     "tested": "2026-12-29T15:46:42.061Z",
     "checked": "2026-12-29T15:46:42.061Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.2.2",
+    "open": []
   },
   "@homebridge-plugins/homebridge-virtual-accessories": {
     "applied": "2024-12-22",
