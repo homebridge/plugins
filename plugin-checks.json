@@ -135,19 +135,19 @@
     }
   },
   "@blckdvc/homebridge-diagral-eone": {
-    "checked": "2026-12-29T00:39:22.865Z",
+    "checked": "2026-12-29T08:08:40.591Z",
     "warnings": [],
     "last": {
       "version": "0.2.1",
-      "checks": 3,
-      "date": "2026-12-29T00:39:22.865Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:40.591Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.2.1",
-      "checks": 3,
-      "date": "2026-12-29T00:39:22.865Z"
+      "checks": 4,
+      "date": "2026-12-29T08:08:40.591Z"
     }
   },
   "@blckdvc/homebridge-tahoma": {
@@ -410,19 +410,19 @@
     }
   },
   "@homebridge-plugins/homebridge-air": {
-    "checked": "2026-12-29T00:35:24.808Z",
+    "checked": "2026-12-29T08:06:23.329Z",
     "warnings": [],
     "last": {
       "version": "2.3.5",
-      "checks": 3,
-      "date": "2026-12-29T00:35:24.808Z",
+      "checks": 4,
+      "date": "2026-12-29T08:06:23.329Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "2.3.5",
-      "checks": 3,
-      "date": "2026-12-29T00:35:24.808Z"
+      "checks": 4,
+      "date": "2026-12-29T08:06:23.329Z"
     }
   },
   "@homebridge-plugins/homebridge-aladdin-connect": {
@@ -476,19 +476,19 @@
     }
   },
   "@homebridge-plugins/homebridge-cloudflared-tunnel": {
-    "checked": "2026-12-29T01:04:44.713Z",
+    "checked": "2026-12-29T08:35:32.682Z",
     "warnings": [],
     "last": {
       "version": "2.1.8",
-      "checks": 3,
-      "date": "2026-12-29T01:04:44.713Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:32.682Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "2.1.8",
-      "checks": 3,
-      "date": "2026-12-29T01:04:44.713Z"
+      "checks": 4,
+      "date": "2026-12-29T08:35:32.682Z"
     }
   },
   "@homebridge-plugins/homebridge-controlmyspa": {
@@ -522,22 +522,22 @@
     }
   },
   "@homebridge-plugins/homebridge-ecovacs": {
-    "checked": "2026-12-29T00:55:43.466Z",
+    "checked": "2026-12-29T08:26:29.481Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "8.5.2",
-      "checks": 3,
-      "date": "2026-12-29T00:55:43.466Z",
+      "checks": 4,
+      "date": "2026-12-29T08:26:29.481Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "8.5.2",
-      "checks": 3,
-      "date": "2026-12-29T00:55:43.466Z"
+      "checks": 4,
+      "date": "2026-12-29T08:26:29.481Z"
     }
   },
   "@homebridge-plugins/homebridge-eufy": {
@@ -558,14 +558,14 @@
     }
   },
   "@homebridge-plugins/homebridge-eufy-security": {
-    "checked": "2026-12-29T00:34:48.615Z",
+    "checked": "2026-12-29T08:03:47.766Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "5.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:34:48.615Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:47.766Z",
       "result": "failed",
       "problems": [
         "github-name",
@@ -638,21 +638,21 @@
     }
   },
   "@homebridge-plugins/homebridge-lutron": {
-    "checked": "2026-12-29T00:35:48.558Z",
+    "checked": "2026-12-29T08:08:21.481Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "3.2.6",
-      "checks": 3,
-      "date": "2026-12-29T00:35:48.558Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:21.481Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "3.2.6",
-      "checks": 3,
-      "date": "2026-12-29T00:35:48.558Z"
+      "checks": 4,
+      "date": "2026-12-29T08:08:21.481Z"
     }
   },
   "@homebridge-plugins/homebridge-matter": {
@@ -688,19 +688,19 @@
     }
   },
   "@homebridge-plugins/homebridge-meross": {
-    "checked": "2026-12-29T00:35:13.537Z",
+    "checked": "2026-12-29T08:03:57.272Z",
     "warnings": [],
     "last": {
       "version": "10.23.1",
-      "checks": 3,
-      "date": "2026-12-29T00:35:13.537Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:57.272Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "10.23.1",
-      "checks": 3,
-      "date": "2026-12-29T00:35:13.537Z"
+      "checks": 4,
+      "date": "2026-12-29T08:03:57.272Z"
     }
   },
   "@homebridge-plugins/homebridge-noip": {
@@ -769,19 +769,19 @@
     }
   },
   "@homebridge-plugins/homebridge-rainbird": {
-    "checked": "2026-12-29T01:05:50.536Z",
+    "checked": "2026-12-29T08:36:14.909Z",
     "warnings": [],
     "last": {
       "version": "3.1.12",
-      "checks": 3,
-      "date": "2026-12-29T01:05:50.536Z",
+      "checks": 4,
+      "date": "2026-12-29T08:36:14.909Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "3.1.12",
-      "checks": 3,
-      "date": "2026-12-29T01:05:50.536Z"
+      "checks": 4,
+      "date": "2026-12-29T08:36:14.909Z"
     }
   },
   "@homebridge-plugins/homebridge-resideo": {
@@ -848,21 +848,21 @@
     }
   },
   "@homebridge-plugins/homebridge-smarthq": {
-    "checked": "2026-12-29T00:35:36.094Z",
+    "checked": "2026-12-29T08:08:11.098Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "0.11.2",
-      "checks": 3,
-      "date": "2026-12-29T00:35:36.094Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:11.098Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.11.2",
-      "checks": 3,
-      "date": "2026-12-29T00:35:36.094Z"
+      "checks": 4,
+      "date": "2026-12-29T08:08:11.098Z"
     }
   },
   "@homebridge-plugins/homebridge-tado": {
@@ -880,14 +880,14 @@
     }
   },
   "@homebridge-plugins/homebridge-tuya": {
-    "checked": "2026-12-29T01:04:35.568Z",
+    "checked": "2026-12-29T08:35:15.956Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "2.7.1",
-      "checks": 3,
-      "date": "2026-12-29T01:04:35.568Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:15.956Z",
       "result": "failed",
       "problems": [
         "fork-alias",
@@ -994,14 +994,14 @@
     }
   },
   "@jackietreeh0rn/homebridge-blink-security": {
-    "checked": "2026-12-29T00:44:40.984Z",
+    "checked": "2026-12-29T08:14:50.703Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "2.5.2",
-      "checks": 3,
-      "date": "2026-12-29T00:44:40.984Z",
+      "checks": 4,
+      "date": "2026-12-29T08:14:50.703Z",
       "result": "failed",
       "problems": [
         "transport-keywords"
@@ -1048,12 +1048,12 @@
     }
   },
   "@jerome71/homebridge-heatzy-platform": {
-    "checked": "2026-12-29T01:08:21.375Z",
+    "checked": "2026-12-29T08:38:45.485Z",
     "warnings": [],
     "last": {
       "version": "1.0.2",
-      "checks": 3,
-      "date": "2026-12-29T01:08:21.375Z",
+      "checks": 4,
+      "date": "2026-12-29T08:38:45.485Z",
       "result": "failed",
       "problems": [
         "node-versions"
@@ -1259,15 +1259,15 @@
     }
   },
   "@puchupala/homebridge-nature-remo-multi-toggle-light": {
-    "checked": "2026-12-29T00:52:13.932Z",
+    "checked": "2026-12-29T08:19:36.852Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "1.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:52:13.932Z",
+      "checks": 4,
+      "date": "2026-12-29T08:19:36.852Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -1473,12 +1473,12 @@
     }
   },
   "@vandubois/homebridge-virtual-switch": {
-    "checked": "2026-12-29T00:54:16.736Z",
+    "checked": "2026-12-29T08:23:55.794Z",
     "warnings": [],
     "last": {
       "version": "1.2.10",
-      "checks": 3,
-      "date": "2026-12-29T00:54:16.736Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:55.794Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -1591,12 +1591,12 @@
     }
   },
   "homebridge-actron-neo": {
-    "checked": "2026-12-29T01:09:09.590Z",
+    "checked": "2026-12-29T08:39:27.907Z",
     "warnings": [],
     "last": {
       "version": "0.1.26",
-      "checks": 3,
-      "date": "2026-12-29T01:09:09.590Z",
+      "checks": 4,
+      "date": "2026-12-29T08:39:27.907Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -1798,14 +1798,14 @@
     }
   },
   "homebridge-airconditioner-mitsubishi-au-nz": {
-    "checked": "2026-12-29T00:43:48.430Z",
+    "checked": "2026-12-29T08:14:07.122Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.2.6",
-      "checks": 3,
-      "date": "2026-12-29T00:43:48.430Z",
+      "checks": 4,
+      "date": "2026-12-29T08:14:07.122Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -1982,12 +1982,12 @@
     }
   },
   "homebridge-alexa-smarthome": {
-    "checked": "2026-12-29T00:35:39.226Z",
+    "checked": "2026-12-29T08:08:14.690Z",
     "warnings": [],
     "last": {
       "version": "2.5.2",
-      "checks": 3,
-      "date": "2026-12-29T00:35:39.226Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:14.690Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -2013,7 +2013,7 @@
     }
   },
   "homebridge-alphaess": {
-    "checked": "2026-12-29T00:51:00.027Z",
+    "checked": "2026-12-29T08:21:10.438Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
@@ -2021,8 +2021,8 @@
     ],
     "last": {
       "version": "2.133.0",
-      "checks": 3,
-      "date": "2026-12-29T00:51:00.027Z",
+      "checks": 4,
+      "date": "2026-12-29T08:21:10.438Z",
       "result": "failed",
       "problems": [
         "github-version",
@@ -2243,14 +2243,14 @@
     }
   },
   "homebridge-aqua-temp-connect": {
-    "checked": "2026-12-29T00:58:30.836Z",
+    "checked": "2026-12-29T08:28:08.042Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "1.0.3",
-      "checks": 3,
-      "date": "2026-12-29T00:58:30.836Z",
+      "checks": 4,
+      "date": "2026-12-29T08:28:08.042Z",
       "result": "failed",
       "problems": [
         "node-versions"
@@ -2765,12 +2765,12 @@
     }
   },
   "homebridge-bocco-notification": {
-    "checked": "2026-12-29T00:59:55.030Z",
+    "checked": "2026-12-29T08:30:40.988Z",
     "warnings": [],
     "last": {
       "version": "0.0.4",
-      "checks": 3,
-      "date": "2026-12-29T00:59:55.030Z",
+      "checks": 4,
+      "date": "2026-12-29T08:30:40.988Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -2976,7 +2976,7 @@
     }
   },
   "homebridge-browsercam": {
-    "checked": "2026-12-29T00:42:24.716Z",
+    "checked": "2026-12-29T08:10:29.826Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
@@ -2984,8 +2984,8 @@
     ],
     "last": {
       "version": "1.2.3",
-      "checks": 3,
-      "date": "2026-12-29T00:42:24.716Z",
+      "checks": 4,
+      "date": "2026-12-29T08:10:29.826Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -3569,14 +3569,14 @@
     }
   },
   "homebridge-dahua-alarm": {
-    "checked": "2026-12-29T00:37:42.251Z",
+    "checked": "2026-12-29T08:08:08.832Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.3.2",
-      "checks": 3,
-      "date": "2026-12-29T00:37:42.251Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:08.832Z",
       "result": "failed",
       "problems": [
         "github-version",
@@ -3674,12 +3674,12 @@
     }
   },
   "homebridge-daikin-local": {
-    "checked": "2026-12-29T01:06:55.957Z",
+    "checked": "2026-12-29T08:33:26.723Z",
     "warnings": [],
     "last": {
       "version": "1.6.2",
-      "checks": 3,
-      "date": "2026-12-29T01:06:55.957Z",
+      "checks": 4,
+      "date": "2026-12-29T08:33:26.723Z",
       "result": "failed",
       "problems": [
         "platform-plugin",
@@ -3830,14 +3830,14 @@
     }
   },
   "homebridge-delay-countdown-switch": {
-    "checked": "2026-12-29T00:56:00.332Z",
+    "checked": "2026-12-29T08:23:47.031Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.1.14",
-      "checks": 3,
-      "date": "2026-12-29T00:56:00.332Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:47.031Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -3983,19 +3983,19 @@
   },
   "homebridge-diffuser-spray": {
     "issue": 1495,
-    "checked": "2026-12-29T03:19:38.864Z",
+    "checked": "2026-12-29T08:04:04.483Z",
     "warnings": [],
     "last": {
-      "version": "0.2.5",
+      "version": "1.0.0",
       "checks": 4,
-      "date": "2026-12-29T03:19:38.864Z",
+      "date": "2026-12-29T08:04:04.483Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
-      "version": "0.2.5",
+      "version": "1.0.0",
       "checks": 4,
-      "date": "2026-12-29T03:19:38.864Z"
+      "date": "2026-12-29T08:04:04.483Z"
     }
   },
   "homebridge-digitalstrom-plugin": {
@@ -4096,14 +4096,14 @@
     }
   },
   "homebridge-dreamscreen-rm": {
-    "checked": "2026-12-29T00:37:05.368Z",
+    "checked": "2026-12-29T08:05:17.727Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.0.11",
-      "checks": 3,
-      "date": "2026-12-29T00:37:05.368Z",
+      "checks": 4,
+      "date": "2026-12-29T08:05:17.727Z",
       "result": "failed",
       "problems": [
         "platform-plugin",
@@ -4143,12 +4143,12 @@
     }
   },
   "homebridge-dune-hd": {
-    "checked": "2026-12-29T00:43:30.884Z",
+    "checked": "2026-12-29T08:14:05.024Z",
     "warnings": [],
     "last": {
       "version": "2.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:43:30.884Z",
+      "checks": 4,
+      "date": "2026-12-29T08:14:05.024Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -4411,12 +4411,12 @@
     }
   },
   "homebridge-electra-smart-v2": {
-    "checked": "2026-12-29T01:09:05.591Z",
+    "checked": "2026-12-29T08:39:27.535Z",
     "warnings": [],
     "last": {
       "version": "1.2.19",
-      "checks": 3,
-      "date": "2026-12-29T01:09:05.591Z",
+      "checks": 4,
+      "date": "2026-12-29T08:39:27.535Z",
       "result": "failed",
       "problems": [
         "no-secrets-in-log",
@@ -4426,14 +4426,14 @@
     }
   },
   "homebridge-electricitymaps": {
-    "checked": "2026-12-29T01:01:13.359Z",
+    "checked": "2026-12-29T08:31:19.009Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "2.0.2",
-      "checks": 3,
-      "date": "2026-12-29T01:01:13.359Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:19.009Z",
       "result": "failed",
       "problems": [
         "no-secrets-in-log",
@@ -4460,19 +4460,19 @@
     }
   },
   "homebridge-eliot-smart-control": {
-    "checked": "2026-12-29T00:39:34.189Z",
+    "checked": "2026-12-29T08:08:39.182Z",
     "warnings": [],
     "last": {
       "version": "1.15.8",
-      "checks": 3,
-      "date": "2026-12-29T00:39:34.189Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:39.182Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "1.15.8",
-      "checks": 3,
-      "date": "2026-12-29T00:39:34.189Z"
+      "checks": 4,
+      "date": "2026-12-29T08:08:39.182Z"
     }
   },
   "homebridge-elkm1": {
@@ -4582,12 +4582,12 @@
     }
   },
   "homebridge-enviroplus": {
-    "checked": "2026-12-29T00:51:00.070Z",
+    "checked": "2026-12-29T08:21:35.801Z",
     "warnings": [],
     "last": {
       "version": "2.2.11",
-      "checks": 3,
-      "date": "2026-12-29T00:51:00.070Z",
+      "checks": 4,
+      "date": "2026-12-29T08:21:35.801Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -4612,14 +4612,14 @@
     }
   },
   "homebridge-envisalink": {
-    "checked": "2026-12-29T00:42:39.962Z",
+    "checked": "2026-12-29T08:12:56.756Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.2.10",
-      "checks": 3,
-      "date": "2026-12-29T00:42:39.962Z",
+      "checks": 4,
+      "date": "2026-12-29T08:12:56.756Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -4773,12 +4773,12 @@
     }
   },
   "homebridge-fhem": {
-    "checked": "2026-12-29T00:46:42.454Z",
+    "checked": "2026-12-29T08:16:26.131Z",
     "warnings": [],
     "last": {
       "version": "0.5.54",
-      "checks": 3,
-      "date": "2026-12-29T00:46:42.454Z",
+      "checks": 4,
+      "date": "2026-12-29T08:16:26.131Z",
       "result": "failed",
       "problems": [
         "bugs-url",
@@ -4827,15 +4827,15 @@
     }
   },
   "homebridge-flair": {
-    "checked": "2026-12-29T01:07:37.291Z",
+    "checked": "2026-12-29T08:37:03.815Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "1.3.5",
-      "checks": 3,
-      "date": "2026-12-29T01:07:37.291Z",
+      "checks": 4,
+      "date": "2026-12-29T08:37:03.815Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -4874,14 +4874,14 @@
     }
   },
   "homebridge-fordpass": {
-    "checked": "2026-12-29T00:54:16.505Z",
+    "checked": "2026-12-29T08:23:36.316Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "2.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:54:16.505Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:36.316Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -4921,12 +4921,12 @@
     }
   },
   "homebridge-freeathome-local-api": {
-    "checked": "2026-12-29T00:59:52.107Z",
+    "checked": "2026-12-29T08:29:59.387Z",
     "warnings": [],
     "last": {
       "version": "1.26.0",
-      "checks": 3,
-      "date": "2026-12-29T00:59:52.107Z",
+      "checks": 4,
+      "date": "2026-12-29T08:29:59.387Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -4985,7 +4985,7 @@
     }
   },
   "homebridge-ftp-motion": {
-    "checked": "2026-12-29T00:50:20.346Z",
+    "checked": "2026-12-29T08:18:37.919Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
@@ -4993,8 +4993,8 @@
     ],
     "last": {
       "version": "2.1.1",
-      "checks": 3,
-      "date": "2026-12-29T00:50:20.346Z",
+      "checks": 4,
+      "date": "2026-12-29T08:18:37.919Z",
       "result": "failed",
       "problems": [
         "no-secrets-in-log",
@@ -5156,19 +5156,19 @@
     }
   },
   "homebridge-goodwe-es": {
-    "checked": "2026-12-29T00:50:09.815Z",
+    "checked": "2026-12-29T08:19:15.777Z",
     "warnings": [],
     "last": {
       "version": "1.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:50:09.815Z",
+      "checks": 4,
+      "date": "2026-12-29T08:19:15.777Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "1.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:50:09.815Z"
+      "checks": 4,
+      "date": "2026-12-29T08:19:15.777Z"
     }
   },
   "homebridge-google-nest-sdm": {
@@ -5222,19 +5222,19 @@
   },
   "homebridge-govee-scene-extractor": {
     "issue": 1242,
-    "checked": "2026-12-29T00:35:23.063Z",
+    "checked": "2026-12-29T08:03:40.884Z",
     "warnings": [],
     "last": {
       "version": "0.5.13",
-      "checks": 1,
-      "date": "2026-12-29T00:35:23.063Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:40.884Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.5.13",
-      "checks": 1,
-      "date": "2026-12-29T00:35:23.063Z"
+      "checks": 4,
+      "date": "2026-12-29T08:03:40.884Z"
     }
   },
   "homebridge-gpio-doorbell": {
@@ -5288,14 +5288,14 @@
     }
   },
   "homebridge-gpio-rgbw-ledstrip": {
-    "checked": "2026-12-29T01:03:50.265Z",
+    "checked": "2026-12-29T08:31:38.987Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.3.5",
-      "checks": 3,
-      "date": "2026-12-29T01:03:50.265Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:38.987Z",
       "result": "failed",
       "problems": [
         "platform-plugin",
@@ -5702,12 +5702,12 @@
     }
   },
   "homebridge-homeconnect": {
-    "checked": "2026-12-29T01:07:59.019Z",
+    "checked": "2026-12-29T08:35:45.561Z",
     "warnings": [],
     "last": {
       "version": "1.12.9",
-      "checks": 3,
-      "date": "2026-12-29T01:07:59.019Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:45.561Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -5801,12 +5801,12 @@
     }
   },
   "homebridge-homeworks": {
-    "checked": "2026-12-29T01:05:15.318Z",
+    "checked": "2026-12-29T08:34:59.409Z",
     "warnings": [],
     "last": {
       "version": "1.6.2",
-      "checks": 3,
-      "date": "2026-12-29T01:05:15.318Z",
+      "checks": 4,
+      "date": "2026-12-29T08:34:59.409Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -5886,15 +5886,15 @@
     }
   },
   "homebridge-http-garage-doors": {
-    "checked": "2026-12-29T00:42:47.113Z",
+    "checked": "2026-12-29T08:10:21.265Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "0.3.7",
-      "checks": 3,
-      "date": "2026-12-29T00:42:47.113Z",
+      "checks": 4,
+      "date": "2026-12-29T08:10:21.265Z",
       "result": "failed",
       "problems": [
         "github-version",
@@ -6013,14 +6013,14 @@
     }
   },
   "homebridge-hue-daylight-sync": {
-    "checked": "2026-12-29T00:47:12.396Z",
+    "checked": "2026-12-29T08:17:48.555Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "2.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:47:12.396Z",
+      "checks": 4,
+      "date": "2026-12-29T08:17:48.555Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -6061,14 +6061,14 @@
     }
   },
   "homebridge-hyperion-jub": {
-    "checked": "2026-12-29T00:59:26.433Z",
+    "checked": "2026-12-29T08:27:35.848Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.0.12",
-      "checks": 3,
-      "date": "2026-12-29T00:59:26.433Z",
+      "checks": 4,
+      "date": "2026-12-29T08:27:35.848Z",
       "result": "failed",
       "problems": [
         "homebridge-version",
@@ -6191,12 +6191,12 @@
     }
   },
   "homebridge-insnrg-pool": {
-    "checked": "2026-12-29T00:34:52.914Z",
+    "checked": "2026-12-29T08:03:41.134Z",
     "warnings": [],
     "last": {
       "version": "2.3.2",
-      "checks": 3,
-      "date": "2026-12-29T00:34:52.914Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:41.134Z",
       "result": "failed",
       "problems": [
         "node-versions"
@@ -6358,14 +6358,14 @@
     }
   },
   "homebridge-itho-daalderop-hue": {
-    "checked": "2026-12-29T00:47:02.923Z",
+    "checked": "2026-12-29T08:17:14.332Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "2.1.1",
-      "checks": 3,
-      "date": "2026-12-29T00:47:02.923Z",
+      "checks": 4,
+      "date": "2026-12-29T08:17:14.332Z",
       "result": "failed",
       "problems": [
         "fork-alias",
@@ -6437,15 +6437,15 @@
     }
   },
   "homebridge-juicebox": {
-    "checked": "2026-12-29T00:38:20.060Z",
+    "checked": "2026-12-29T08:06:57.739Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "1.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:38:20.060Z",
+      "checks": 4,
+      "date": "2026-12-29T08:06:57.739Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -6509,12 +6509,12 @@
     }
   },
   "homebridge-kdk-plugin": {
-    "checked": "2026-12-29T00:50:37.981Z",
+    "checked": "2026-12-29T08:20:39.547Z",
     "warnings": [],
     "last": {
       "version": "1.1.0",
-      "checks": 3,
-      "date": "2026-12-29T00:50:37.981Z",
+      "checks": 4,
+      "date": "2026-12-29T08:20:39.547Z",
       "result": "failed",
       "problems": [
         "transport-keywords"
@@ -6570,14 +6570,14 @@
     }
   },
   "homebridge-kiwigrid": {
-    "checked": "2026-12-29T00:41:08.039Z",
+    "checked": "2026-12-29T08:11:33.753Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.2.4",
-      "checks": 3,
-      "date": "2026-12-29T00:41:08.039Z",
+      "checks": 4,
+      "date": "2026-12-29T08:11:33.753Z",
       "result": "failed",
       "problems": [
         "github-releases",
@@ -6817,14 +6817,14 @@
     }
   },
   "homebridge-lennox": {
-    "checked": "2026-12-29T01:02:28.047Z",
+    "checked": "2026-12-29T08:31:19.297Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "0.1.2",
-      "checks": 3,
-      "date": "2026-12-29T01:02:28.047Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:19.297Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -6860,12 +6860,12 @@
     }
   },
   "homebridge-letpot": {
-    "checked": "2026-12-29T00:46:05.724Z",
+    "checked": "2026-12-29T08:14:52.700Z",
     "warnings": [],
     "last": {
       "version": "0.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:46:05.724Z",
+      "checks": 4,
+      "date": "2026-12-29T08:14:52.700Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -6874,14 +6874,14 @@
     }
   },
   "homebridge-level-sense": {
-    "checked": "2026-12-29T01:00:28.370Z",
+    "checked": "2026-12-29T08:30:18.601Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.3.2",
-      "checks": 3,
-      "date": "2026-12-29T01:00:28.370Z",
+      "checks": 4,
+      "date": "2026-12-29T08:30:18.601Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -6942,15 +6942,15 @@
     }
   },
   "homebridge-lg-thinq": {
-    "checked": "2026-12-29T00:48:22.953Z",
+    "checked": "2026-12-29T08:17:13.941Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "1.8.11",
-      "checks": 3,
-      "date": "2026-12-29T00:48:22.953Z",
+      "checks": 4,
+      "date": "2026-12-29T08:17:13.941Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -7022,19 +7022,19 @@
   },
   "homebridge-liebherr-smartdevice": {
     "issue": 1493,
-    "checked": "2026-12-29T00:27:20.744Z",
+    "checked": "2026-12-29T08:03:48.039Z",
     "warnings": [],
     "last": {
       "version": "0.1.2",
-      "checks": 1,
-      "date": "2026-12-29T00:27:20.744Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:48.039Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.1.2",
-      "checks": 1,
-      "date": "2026-12-29T00:27:20.744Z"
+      "checks": 4,
+      "date": "2026-12-29T08:03:48.039Z"
     }
   },
   "homebridge-lifx-plugin": {
@@ -7054,14 +7054,14 @@
     }
   },
   "homebridge-lighthouse": {
-    "checked": "2026-12-29T00:42:21.247Z",
+    "checked": "2026-12-29T08:12:06.680Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.1.4",
-      "checks": 3,
-      "date": "2026-12-29T00:42:21.247Z",
+      "checks": 4,
+      "date": "2026-12-29T08:12:06.680Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -7086,7 +7086,7 @@
     }
   },
   "homebridge-linak": {
-    "checked": "2026-12-29T01:01:54.647Z",
+    "checked": "2026-12-29T08:31:38.055Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
@@ -7094,8 +7094,8 @@
     ],
     "last": {
       "version": "1.1.2",
-      "checks": 3,
-      "date": "2026-12-29T01:01:54.647Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:38.055Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -7138,15 +7138,15 @@
     }
   },
   "homebridge-litter-robot-connect": {
-    "checked": "2026-12-29T00:38:34.962Z",
+    "checked": "2026-12-29T08:08:09.590Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "1.2.0",
-      "checks": 3,
-      "date": "2026-12-29T00:38:34.962Z",
+      "checks": 4,
+      "date": "2026-12-29T08:08:09.590Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -7210,14 +7210,14 @@
     }
   },
   "homebridge-loxone-control": {
-    "checked": "2026-12-29T01:09:00.335Z",
+    "checked": "2026-12-29T08:39:54.180Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "3.1.4",
-      "checks": 3,
-      "date": "2026-12-29T01:09:00.335Z",
+      "checks": 4,
+      "date": "2026-12-29T08:39:54.180Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -7486,12 +7486,12 @@
     }
   },
   "homebridge-mhi-wfrac": {
-    "checked": "2026-12-29T00:40:11.557Z",
+    "checked": "2026-12-29T08:10:46.628Z",
     "warnings": [],
     "last": {
       "version": "2.6.0",
-      "checks": 3,
-      "date": "2026-12-29T00:40:11.557Z",
+      "checks": 4,
+      "date": "2026-12-29T08:10:46.628Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -7716,12 +7716,12 @@
     }
   },
   "homebridge-monster-smart-lighting": {
-    "checked": "2026-12-29T00:50:25.922Z",
+    "checked": "2026-12-29T08:19:50.015Z",
     "warnings": [],
     "last": {
       "version": "0.2.10",
-      "checks": 3,
-      "date": "2026-12-29T00:50:25.922Z",
+      "checks": 4,
+      "date": "2026-12-29T08:19:50.015Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -7948,12 +7948,12 @@
     }
   },
   "homebridge-myhome-concept": {
-    "checked": "2026-12-29T00:55:35.916Z",
+    "checked": "2026-12-29T08:24:48.939Z",
     "warnings": [],
     "last": {
       "version": "2.0.2",
-      "checks": 3,
-      "date": "2026-12-29T00:55:35.916Z",
+      "checks": 4,
+      "date": "2026-12-29T08:24:48.939Z",
       "result": "failed",
       "problems": [
         "survives-wrong-settings"
@@ -7979,14 +7979,14 @@
     }
   },
   "homebridge-mylink": {
-    "checked": "2026-12-29T00:57:05.159Z",
+    "checked": "2026-12-29T08:27:38.875Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "2.0.5",
-      "checks": 3,
-      "date": "2026-12-29T00:57:05.159Z",
+      "checks": 4,
+      "date": "2026-12-29T08:27:38.875Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -8022,14 +8022,14 @@
     }
   },
   "homebridge-myq-camera": {
-    "checked": "2026-12-29T00:35:23.588Z",
+    "checked": "2026-12-29T08:04:19.216Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "0.4.0",
-      "checks": 3,
-      "date": "2026-12-29T00:35:23.588Z",
+      "checks": 4,
+      "date": "2026-12-29T08:04:19.216Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -8172,14 +8172,14 @@
     }
   },
   "homebridge-neptun-smart": {
-    "checked": "2026-12-29T00:45:50.426Z",
+    "checked": "2026-12-29T08:14:20.726Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.0.10",
-      "checks": 3,
-      "date": "2026-12-29T00:45:50.426Z",
+      "checks": 4,
+      "date": "2026-12-29T08:14:20.726Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -8210,12 +8210,12 @@
     }
   },
   "homebridge-nest": {
-    "checked": "2026-12-29T00:54:12.813Z",
+    "checked": "2026-12-29T08:23:02.698Z",
     "warnings": [],
     "last": {
       "version": "4.6.11",
-      "checks": 3,
-      "date": "2026-12-29T00:54:12.813Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:02.698Z",
       "result": "failed",
       "problems": [
         "bugs-url",
@@ -8620,15 +8620,15 @@
     }
   },
   "homebridge-open-sesame": {
-    "checked": "2026-12-29T00:37:59.245Z",
+    "checked": "2026-12-29T08:06:13.346Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "0.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:37:59.245Z",
+      "checks": 4,
+      "date": "2026-12-29T08:06:13.346Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -8654,14 +8654,14 @@
     }
   },
   "homebridge-openrgb": {
-    "checked": "2026-12-29T00:42:50.385Z",
+    "checked": "2026-12-29T08:13:14.759Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:42:50.385Z",
+      "checks": 4,
+      "date": "2026-12-29T08:13:14.759Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -8857,19 +8857,19 @@
     }
   },
   "homebridge-panamax-43xx": {
-    "checked": "2026-12-29T00:52:26.322Z",
+    "checked": "2026-12-29T08:22:59.390Z",
     "warnings": [],
     "last": {
       "version": "1.0.17",
-      "checks": 3,
-      "date": "2026-12-29T00:52:26.322Z",
+      "checks": 4,
+      "date": "2026-12-29T08:22:59.390Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "1.0.17",
-      "checks": 3,
-      "date": "2026-12-29T00:52:26.322Z"
+      "checks": 4,
+      "date": "2026-12-29T08:22:59.390Z"
     }
   },
   "homebridge-panasonic-ac-platform": {
@@ -9506,44 +9506,44 @@
     }
   },
   "homebridge-powerview-gen1-gen2": {
-    "checked": "2026-12-29T00:40:45.243Z",
+    "checked": "2026-12-29T08:10:37.824Z",
     "warnings": [],
     "last": {
       "version": "5.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:40:45.243Z",
+      "checks": 4,
+      "date": "2026-12-29T08:10:37.824Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "5.5.0",
-      "checks": 3,
-      "date": "2026-12-29T00:40:45.243Z"
+      "checks": 4,
+      "date": "2026-12-29T08:10:37.824Z"
     }
   },
   "homebridge-prana-local": {
-    "checked": "2026-12-29T00:34:58.407Z",
+    "checked": "2026-12-29T08:03:41.595Z",
     "warnings": [],
     "last": {
       "version": "0.1.3",
-      "checks": 3,
-      "date": "2026-12-29T00:34:58.407Z",
+      "checks": 4,
+      "date": "2026-12-29T08:03:41.595Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.1.3",
-      "checks": 3,
-      "date": "2026-12-29T00:34:58.407Z"
+      "checks": 4,
+      "date": "2026-12-29T08:03:41.595Z"
     }
   },
   "homebridge-prayer-times": {
-    "checked": "2026-12-29T00:55:36.791Z",
+    "checked": "2026-12-29T08:25:45.966Z",
     "warnings": [],
     "last": {
       "version": "1.0.6",
-      "checks": 3,
-      "date": "2026-12-29T00:55:36.791Z",
+      "checks": 4,
+      "date": "2026-12-29T08:25:45.966Z",
       "result": "failed",
       "problems": [
         "transport-keywords"
@@ -9610,7 +9610,7 @@
     }
   },
   "homebridge-prosegur": {
-    "checked": "2026-12-29T01:06:19.901Z",
+    "checked": "2026-12-29T08:35:25.678Z",
     "warnings": [
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
@@ -9618,8 +9618,8 @@
     ],
     "last": {
       "version": "1.1.3",
-      "checks": 3,
-      "date": "2026-12-29T01:06:19.901Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:25.678Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -9643,15 +9643,15 @@
     }
   },
   "homebridge-prusa-link": {
-    "checked": "2026-12-29T01:06:38.706Z",
+    "checked": "2026-12-29T08:33:10.596Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "2.1.0",
-      "checks": 3,
-      "date": "2026-12-29T01:06:38.706Z",
+      "checks": 4,
+      "date": "2026-12-29T08:33:10.596Z",
       "result": "failed",
       "problems": [
         "homebridge-version",
@@ -9781,12 +9781,12 @@
     }
   },
   "homebridge-rachio-irrigation": {
-    "checked": "2026-12-29T00:48:05.173Z",
+    "checked": "2026-12-29T08:18:35.878Z",
     "warnings": [],
     "last": {
       "version": "1.5.9",
-      "checks": 3,
-      "date": "2026-12-29T00:48:05.173Z",
+      "checks": 4,
+      "date": "2026-12-29T08:18:35.878Z",
       "result": "failed",
       "problems": [
         "no-secrets-in-log",
@@ -9814,12 +9814,12 @@
     }
   },
   "homebridge-radiora2": {
-    "checked": "2026-12-29T00:52:57.541Z",
+    "checked": "2026-12-29T08:23:06.967Z",
     "warnings": [],
     "last": {
       "version": "1.7.7",
-      "checks": 3,
-      "date": "2026-12-29T00:52:57.541Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:06.967Z",
       "result": "failed",
       "problems": [
         "bugs-url",
@@ -10166,19 +10166,19 @@
     }
   },
   "homebridge-rpc3control": {
-    "checked": "2026-12-29T00:57:58.150Z",
+    "checked": "2026-12-29T08:27:20.929Z",
     "warnings": [],
     "last": {
       "version": "0.1.6",
-      "checks": 3,
-      "date": "2026-12-29T00:57:58.150Z",
+      "checks": 4,
+      "date": "2026-12-29T08:27:20.929Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "0.1.6",
-      "checks": 3,
-      "date": "2026-12-29T00:57:58.150Z"
+      "checks": 4,
+      "date": "2026-12-29T08:27:20.929Z"
     }
   },
   "homebridge-rpi": {
@@ -10215,12 +10215,12 @@
     }
   },
   "homebridge-rti-inovattive": {
-    "checked": "2026-12-29T01:04:59.171Z",
+    "checked": "2026-12-29T08:35:14.463Z",
     "warnings": [],
     "last": {
       "version": "1.0.3",
-      "checks": 3,
-      "date": "2026-12-29T01:04:59.171Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:14.463Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -10577,12 +10577,12 @@
     }
   },
   "homebridge-shelly-3em": {
-    "checked": "2026-12-29T01:00:38.870Z",
+    "checked": "2026-12-29T08:31:28.409Z",
     "warnings": [],
     "last": {
       "version": "0.3.0",
-      "checks": 3,
-      "date": "2026-12-29T01:00:38.870Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:28.409Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -10607,14 +10607,14 @@
     }
   },
   "homebridge-shelly-ng": {
-    "checked": "2026-12-29T01:04:03.545Z",
+    "checked": "2026-12-29T08:34:54.091Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.6.0",
-      "checks": 3,
-      "date": "2026-12-29T01:04:03.545Z",
+      "checks": 4,
+      "date": "2026-12-29T08:34:54.091Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -10810,12 +10810,12 @@
     }
   },
   "homebridge-sleepme-dockpro": {
-    "checked": "2026-12-29T01:04:51.819Z",
+    "checked": "2026-12-29T08:35:39.732Z",
     "warnings": [],
     "last": {
       "version": "1.4.0",
-      "checks": 3,
-      "date": "2026-12-29T01:04:51.819Z",
+      "checks": 4,
+      "date": "2026-12-29T08:35:39.732Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -10850,12 +10850,12 @@
     }
   },
   "homebridge-sma-home-manager": {
-    "checked": "2026-12-29T01:02:02.038Z",
+    "checked": "2026-12-29T08:29:54.398Z",
     "warnings": [],
     "last": {
       "version": "1.2.0",
-      "checks": 3,
-      "date": "2026-12-29T01:02:02.038Z",
+      "checks": 4,
+      "date": "2026-12-29T08:29:54.398Z",
       "result": "failed",
       "problems": [
         "name-setting",
@@ -10965,14 +10965,14 @@
     }
   },
   "homebridge-smtp-motion": {
-    "checked": "2026-12-29T00:46:35.510Z",
+    "checked": "2026-12-29T08:15:57.461Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.2.1",
-      "checks": 3,
-      "date": "2026-12-29T00:46:35.510Z",
+      "checks": 4,
+      "date": "2026-12-29T08:15:57.461Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -11122,14 +11122,14 @@
     }
   },
   "homebridge-somfy-tahoma-screen": {
-    "checked": "2026-12-29T00:57:49.517Z",
+    "checked": "2026-12-29T08:26:58.588Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.1.2",
-      "checks": 3,
-      "date": "2026-12-29T00:57:49.517Z",
+      "checks": 4,
+      "date": "2026-12-29T08:26:58.588Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -11154,14 +11154,14 @@
     }
   },
   "homebridge-sonos": {
-    "checked": "2026-12-29T00:59:26.563Z",
+    "checked": "2026-12-29T08:26:30.737Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "0.4.0",
-      "checks": 3,
-      "date": "2026-12-29T00:59:26.563Z",
+      "checks": 4,
+      "date": "2026-12-29T08:26:30.737Z",
       "result": "failed",
       "problems": [
         "bugs-url",
@@ -11342,14 +11342,14 @@
     }
   },
   "homebridge-spruce-irrigation": {
-    "checked": "2026-12-29T01:01:15.534Z",
+    "checked": "2026-12-29T08:31:29.649Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.1.1",
-      "checks": 3,
-      "date": "2026-12-29T01:01:15.534Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:29.649Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -11360,14 +11360,14 @@
     }
   },
   "homebridge-ssh-platform": {
-    "checked": "2026-12-29T00:45:35.212Z",
+    "checked": "2026-12-29T08:15:01.939Z",
     "warnings": [
       "no-high-vulnerabilities"
     ],
     "last": {
       "version": "0.1.3",
-      "checks": 3,
-      "date": "2026-12-29T00:45:35.212Z",
+      "checks": 4,
+      "date": "2026-12-29T08:15:01.939Z",
       "result": "failed",
       "problems": [
         "no-bundled-homebridge",
@@ -11412,14 +11412,14 @@
     }
   },
   "homebridge-stagg-ekg-plus": {
-    "checked": "2026-12-29T00:57:08.071Z",
+    "checked": "2026-12-29T08:27:23.095Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.1.0",
-      "checks": 3,
-      "date": "2026-12-29T00:57:08.071Z",
+      "checks": 4,
+      "date": "2026-12-29T08:27:23.095Z",
       "result": "failed",
       "problems": [
         "github-releases",
@@ -11890,14 +11890,14 @@
     }
   },
   "homebridge-temperature-sensor-dht": {
-    "checked": "2026-12-29T01:03:44.550Z",
+    "checked": "2026-12-29T08:31:46.978Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.0.4",
-      "checks": 3,
-      "date": "2026-12-29T01:03:44.550Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:46.978Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -11955,14 +11955,14 @@
     }
   },
   "homebridge-tesmart": {
-    "checked": "2026-12-29T00:50:04.424Z",
+    "checked": "2026-12-29T08:19:25.064Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.13.4",
-      "checks": 3,
-      "date": "2026-12-29T00:50:04.424Z",
+      "checks": 4,
+      "date": "2026-12-29T08:19:25.064Z",
       "result": "failed",
       "problems": [
         "node-versions",
@@ -11990,12 +11990,12 @@
     }
   },
   "homebridge-tesvor-matter": {
-    "checked": "2026-12-29T01:02:23.054Z",
+    "checked": "2026-12-29T08:31:27.226Z",
     "warnings": [],
     "last": {
       "version": "2.0.4",
-      "checks": 3,
-      "date": "2026-12-29T01:02:23.054Z",
+      "checks": 4,
+      "date": "2026-12-29T08:31:27.226Z",
       "result": "failed",
       "problems": [
         "transport-keywords"
@@ -12017,12 +12017,12 @@
     }
   },
   "homebridge-texecom-connect": {
-    "checked": "2026-12-29T00:56:50.110Z",
+    "checked": "2026-12-29T08:27:46.280Z",
     "warnings": [],
     "last": {
       "version": "0.0.12",
-      "checks": 3,
-      "date": "2026-12-29T00:56:50.110Z",
+      "checks": 4,
+      "date": "2026-12-29T08:27:46.280Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -12188,14 +12188,14 @@
     }
   },
   "homebridge-tp-link-access-control": {
-    "checked": "2026-12-29T00:51:35.502Z",
+    "checked": "2026-12-29T08:22:06.309Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "1.0.7",
-      "checks": 3,
-      "date": "2026-12-29T00:51:35.502Z",
+      "checks": 4,
+      "date": "2026-12-29T08:22:06.309Z",
       "result": "failed",
       "problems": [
         "homepage",
@@ -12279,15 +12279,15 @@
     }
   },
   "homebridge-ttlock": {
-    "checked": "2026-12-29T00:54:22.470Z",
+    "checked": "2026-12-29T08:23:36.705Z",
     "warnings": [
       "no-high-vulnerabilities",
       "recent-version"
     ],
     "last": {
       "version": "1.1.0",
-      "checks": 3,
-      "date": "2026-12-29T00:54:22.470Z",
+      "checks": 4,
+      "date": "2026-12-29T08:23:36.705Z",
       "result": "failed",
       "problems": [
         "extra-keywords",
@@ -12785,19 +12785,19 @@
   },
   "homebridge-voiceiq-gen2": {
     "issue": 1492,
-    "checked": "2026-12-29T00:27:31.265Z",
+    "checked": "2026-12-29T08:04:17.606Z",
     "warnings": [],
     "last": {
       "version": "1.4.6",
-      "checks": 1,
-      "date": "2026-12-29T00:27:31.265Z",
+      "checks": 4,
+      "date": "2026-12-29T08:04:17.606Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "1.4.6",
-      "checks": 1,
-      "date": "2026-12-29T00:27:31.265Z"
+      "checks": 4,
+      "date": "2026-12-29T08:04:17.606Z"
     }
   },
   "homebridge-voltie-charger": {
@@ -12844,30 +12844,30 @@
     }
   },
   "homebridge-warmup4ie-v2": {
-    "checked": "2026-12-29T00:47:18.315Z",
+    "checked": "2026-12-29T08:17:52.058Z",
     "warnings": [],
     "last": {
       "version": "4.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:47:18.315Z",
+      "checks": 4,
+      "date": "2026-12-29T08:17:52.058Z",
       "result": "passed",
       "problems": []
     },
     "passed": {
       "version": "4.0.0",
-      "checks": 3,
-      "date": "2026-12-29T00:47:18.315Z"
+      "checks": 4,
+      "date": "2026-12-29T08:17:52.058Z"
     }
   },
   "homebridge-washingmachine-pow": {
-    "checked": "2026-12-29T00:33:13.503Z",
+    "checked": "2026-12-29T08:02:12.961Z",
     "warnings": [
       "recent-version"
     ],
     "last": {
       "version": "2.1.3",
-      "checks": 3,
-      "date": "2026-12-29T00:33:13.503Z",
+      "checks": 4,
+      "date": "2026-12-29T08:02:12.961Z",
       "result": "failed",
       "problems": [
         "homebridge-version",
@@ -12897,12 +12897,12 @@
     }
   },
   "homebridge-wattbox-ip": {
-    "checked": "2026-12-29T00:47:18.139Z",
+    "checked": "2026-12-29T08:16:29.651Z",
     "warnings": [],
     "last": {
       "version": "2.1.0",
-      "checks": 3,
-      "date": "2026-12-29T00:47:18.139Z",
+      "checks": 4,
+      "date": "2026-12-29T08:16:29.651Z",
       "result": "failed",
       "problems": [
         "bugs-url",
@@ -12930,12 +12930,12 @@
     }
   },
   "homebridge-weather-noaa": {
-    "checked": "2026-12-29T00:41:08.528Z",
+    "checked": "2026-12-29T08:11:50.728Z",
     "warnings": [],
     "last": {
       "version": "1.11.2",
-      "checks": 3,
-      "date": "2026-12-29T00:41:08.528Z",
+      "checks": 4,
+      "date": "2026-12-29T08:11:50.728Z",
       "result": "failed",
       "problems": [
         "schema-required-list",
@@ -13156,12 +13156,12 @@
     }
   },
   "homebridge-wol": {
-    "checked": "2026-12-29T00:42:14.478Z",
+    "checked": "2026-12-29T08:09:50.054Z",
     "warnings": [],
     "last": {
       "version": "7.1.0",
-      "checks": 3,
-      "date": "2026-12-29T00:42:14.478Z",
+      "checks": 4,
+      "date": "2026-12-29T08:09:50.054Z",
       "result": "failed",
       "problems": [
         "bugs-url",
