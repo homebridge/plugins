@@ -7756,6 +7756,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-myairthings": {
+    "applied": "2026-12-29",
+    "issue": 1550,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-myhome-concept": {
     "applied": "2026-12-11",
     "verified": true,
