@@ -16,6 +16,7 @@ import { getInstallEnv } from './install-env.js'
 import { choosePlugins } from './plugin-list.js'
 import { getLetterRelease, LETTER_RELEASES } from './releases.js'
 import { hasRoomForNewPlugin, RELEASE_ASSET_HEADROOM, RELEASE_ASSET_LIMIT, selectBundleToRemove } from './retention.js'
+import { findStatistics, isStatistics, replaceStatistics } from './statistics.js'
 
 const __dirname = import.meta.dirname
 
@@ -260,7 +261,7 @@ class PluginTarballs {
 
       for (const asset of release.assets) {
         // Ignore GitHub-specific assets
-        if (asset.name === 'download-statistics.json') {
+        if (isStatistics(asset)) {
           continue
         }
 
@@ -492,7 +493,7 @@ class PluginTarballs {
       this.releaseStats = {}
 
       const pluginBundleAssets = release.assets.filter(x => x.name.endsWith('.tar.gz'))
-      const releaseStatsAsset = release.assets.find(x => x.name === 'download-statistics.json')
+      const releaseStatsAsset = findStatistics(release.assets)
 
       if (releaseStatsAsset) {
         const response = await axios.get(`${releaseStatsAsset.browser_download_url}?date=${Date.now()}`)
@@ -525,23 +526,26 @@ class PluginTarballs {
         }
       }
 
-      // Remove the old download-statistics.json
-      if (releaseStatsAsset) {
-        await this.deleteAsset(releaseStatsAsset)
-      }
-
-      // Upload the new download-statistics.json
-      await this.octokit.request('POST /repos/{owner}/{repo}/releases/{release_id}/assets', {
-        owner: this.githubProjectOwner,
-        repo: this.githubProjectRepo,
-        url: release.upload_url,
-        release_id: release.id,
-        name: 'download-statistics.json',
-        label: 'download-statistics.json',
-        headers: {
-          'content-type': 'application/json',
-        },
-        data: JSON.stringify(this.releaseStats),
+      const repo = { owner: this.githubProjectOwner, repo: this.githubProjectRepo }
+      await replaceStatistics(release.assets, {
+        upload: async name => (await this.octokit.request('POST /repos/{owner}/{repo}/releases/{release_id}/assets', {
+          ...repo,
+          url: release.upload_url,
+          release_id: release.id,
+          name,
+          label: name,
+          headers: {
+            'content-type': 'application/json',
+          },
+          data: JSON.stringify(this.releaseStats),
+        })).data,
+        rename: (asset, name) => this.octokit.request('PATCH /repos/{owner}/{repo}/releases/assets/{asset_id}', {
+          ...repo,
+          asset_id: asset.id,
+          name,
+          label: name,
+        }),
+        remove: asset => this.deleteAsset(asset),
       })
 
       console.log(`Updated download-statistics.json for ${release.tag_name}...`)
@@ -549,7 +553,7 @@ class PluginTarballs {
   }
 
   /**
-   * Create a bundle for the verified plugins
+   * Create a bundle for the plugins on the list
    */
   private async bundlePlugins(): Promise<void> {
     console.log(`Generating update bundles for ${this.pluginMap.length} plugins...`)
