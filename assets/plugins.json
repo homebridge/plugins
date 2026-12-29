@@ -6754,7 +6754,7 @@
   "homebridge-myairthings": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-myairthings.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
