@@ -12870,6 +12870,23 @@
       "date": "2026-12-28T22:15:24.106Z"
     }
   },
+  "homebridge-yeelight-lan": {
+    "issue": 1417,
+    "checked": "2026-12-29T00:21:59.332Z",
+    "warnings": [],
+    "last": {
+      "version": "1.0.6",
+      "checks": 1,
+      "date": "2026-12-29T00:21:59.332Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "1.0.6",
+      "checks": 1,
+      "date": "2026-12-29T00:21:59.332Z"
+    }
+  },
   "homebridge-yeelighter": {
     "checked": "2026-12-28T20:54:53.283Z",
     "warnings": [
