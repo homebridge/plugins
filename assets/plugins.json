@@ -8190,7 +8190,7 @@
   "homebridge-sensibo-easy": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-sensibo-easy.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
