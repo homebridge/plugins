@@ -268,7 +268,11 @@ export async function start({ github, context, core }) {
     })
     await github.rest.issues.addLabels({
       ...target,
-      labels: [LABELS.changes],
+      labels: [
+        e.tryLater
+          ? LABELS.pending
+          : LABELS.changes,
+      ],
     })
   }
 }

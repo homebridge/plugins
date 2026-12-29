@@ -271,6 +271,29 @@ describe('starting the checks', () => {
     ])
   })
 
+  it.each([
+    [
+      'an error',
+      async () => new Response('', { status: 503 }),
+    ],
+    [
+      'no answer',
+      async () => {
+        throw new Error('timeout')
+      },
+    ],
+  ])('does not ask for changes when npm gives %s', async (_, answer) => {
+    vi.stubGlobal('fetch', answer)
+    const x = setUp()
+    await start(x)
+    expect(x.outputs.run).toBe('false')
+    expect(x.said()).toContain('please try again later')
+    expect(x.calls).toContainEqual([
+      'add',
+      ['pending'],
+    ])
+  })
+
   describe('on a closed request', () => {
     const check = login => ({
       id: 1,

@@ -76,14 +76,21 @@ export function isConfirmed(plugin) {
 // the org that owns the repo, or the person with the most commits in it. Maintainers of
 // this repo (AUTHOR_IS_MAINTAINER) may make requests for any plugin.
 export async function checkRequester(plugin) {
-  const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(plugin)}/latest`, {
-    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
-  })
+  // Not a problem with the request, so the requester has nothing to change
+  const tryLater = why => Object.assign(new RequestError(`Could not check \`${plugin}\` on npm (${why}); please try again later.`), { tryLater: true })
+  let res
+  try {
+    res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(plugin)}/latest`, {
+      signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+    })
+  } catch {
+    throw tryLater('no answer')
+  }
   if (res.status === 404) {
     throw new RequestError(`\`${plugin}\` was not found on npm. Please check the "Plugin Name" field.`)
   }
   if (!res.ok) {
-    throw new RequestError(`Could not check \`${plugin}\` on npm (HTTP ${res.status}); please try again later.`)
+    throw tryLater(`HTTP ${res.status}`)
   }
   const pkg = await res.json()
 
