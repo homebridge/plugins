@@ -6260,8 +6260,12 @@
   "homebridge-nest-climate-cntrl": {
     "applied": "2026-11-09",
     "issue": 1346,
+    "version": "0.6.28",
+    "checks": 5,
+    "tested": "2026-12-29T17:46:32.068Z",
+    "checked": "2026-12-29T17:46:32.068Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-netatmo-home-control": {
