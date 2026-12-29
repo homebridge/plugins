@@ -4482,14 +4482,12 @@
   "homebridge-envisalink-uno": {
     "applied": "2026-12-22",
     "issue": 1473,
-    "version": "1.0.11",
+    "version": "1.0.12",
     "checks": 5,
-    "tested": "2026-12-29T17:32:04.320Z",
-    "checked": "2026-12-29T17:32:04.320Z",
+    "tested": "2026-12-29T19:12:19.610Z",
+    "checked": "2026-12-29T19:12:19.610Z",
     "open": [
-      "code-review",
-      "schema-required-list",
-      "transport-keywords"
+      "code-review"
     ]
   },
   "homebridge-eosstb": {
