@@ -5933,8 +5933,12 @@
   "homebridge-tuya-plus": {
     "applied": "2026-05-06",
     "issue": 1028,
+    "version": "4.20.0",
+    "checks": 5,
+    "tested": "2026-12-29T15:54:09.902Z",
+    "checked": "2026-12-29T15:54:09.902Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-tuya-smartlife": {
