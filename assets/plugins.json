@@ -10230,7 +10230,7 @@
   "homebridge-winpc-tv": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-winpc-tv.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
