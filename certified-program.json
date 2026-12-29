@@ -1058,7 +1058,7 @@
     "checks": 5,
     "tested": "2026-12-29T17:37:56.520Z",
     "checked": "2026-12-29T17:37:56.520Z",
-    "codeRead": "1.20.1",
+    "codeRead": "1.20.2",
     "open": []
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
@@ -5493,9 +5493,8 @@
     "checks": 5,
     "tested": "2026-12-29T18:04:20.634Z",
     "checked": "2026-12-29T18:04:20.634Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.3.0",
+    "open": []
   },
   "homebridge-hive-thermostat": {
     "applied": "2026-07-13",
