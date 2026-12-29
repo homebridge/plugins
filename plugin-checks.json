@@ -6704,6 +6704,23 @@
       ]
     }
   },
+  "homebridge-lg-thinq-connect": {
+    "issue": 1398,
+    "checked": "2026-12-29T00:20:02.502Z",
+    "warnings": [],
+    "last": {
+      "version": "3.3.2",
+      "checks": 1,
+      "date": "2026-12-29T00:20:02.502Z",
+      "result": "passed",
+      "problems": []
+    },
+    "passed": {
+      "version": "3.3.2",
+      "checks": 1,
+      "date": "2026-12-29T00:20:02.502Z"
+    }
+  },
   "homebridge-lg-thinq-system-boiler": {
     "checked": "2026-12-28T23:44:30.834Z",
     "warnings": [],

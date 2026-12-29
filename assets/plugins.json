@@ -5275,6 +5275,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-lg-thinq-connect": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-lg-thinq-system-boiler": {
     "name": null,
     "hidden": false,
