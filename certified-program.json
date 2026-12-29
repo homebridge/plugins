@@ -3387,13 +3387,13 @@
   "homebridge-cuby-helios": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "1.1.1",
     "checks": 5,
     "tested": "2026-12-29T17:01:57.296Z",
     "checked": "2026-12-29T17:01:57.296Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.1",
+    "open": []
   },
   "homebridge-cync-app": {
     "applied": "2025-12-01",
@@ -4186,13 +4186,13 @@
   "homebridge-ecoflow-river-3-plus": {
     "applied": "2026-11-17",
     "verified": true,
+    "certified": "2026-12-29",
     "version": "0.12.1",
     "checks": 5,
     "tested": "2026-12-29T17:21:16.839Z",
     "checked": "2026-12-29T17:21:16.839Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.12.1",
+    "open": []
   },
   "homebridge-ecoforest-thermostat": {
     "applied": "2023-12-14",
