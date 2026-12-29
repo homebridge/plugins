@@ -276,7 +276,7 @@ jobs:
             } else {
               const resized = result.width === 100 && result.height === 100 ? '' : ` (resized from ${result.width} × ${result.height} px)`;
               body = `${result.updated ? 'Updated' : 'Added'} the icon for \`${result.plugin}\`${resized} in ${result.sha.slice(0, 7)}. `
-                + 'It should show in the Homebridge UI within the hour.\n\n'
+                + 'It should show in the Homebridge UI within a day, or after a restart of the UI.\n\n'
                 + `<img src="${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/raw/${result.sha}/${result.iconPath}" width="100" height="100" alt="${result.plugin} icon">`;
             }
             await github.rest.issues.createComment({ ...issue, body });
