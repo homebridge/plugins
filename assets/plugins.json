@@ -7767,6 +7767,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "homebridge-rozcom-door": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-rpc3control": {
     "name": null,
     "hidden": false,
