@@ -13001,8 +13001,12 @@
   "homebridge-whirlpool-laundry": {
     "applied": "2026-12-30",
     "issue": 1569,
+    "version": "1.0.0",
+    "checks": 6,
+    "tested": "2026-12-30T19:38:25.120Z",
+    "checked": "2026-12-30T19:38:25.120Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-whirlpool-sixth-sense": {
