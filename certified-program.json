@@ -1407,19 +1407,14 @@
   },
   "@viguza/homebridge-imou": {
     "applied": "2026-12-30",
+    "certified": "2026-12-30",
     "issue": 1561,
     "version": "1.0.0",
     "checks": 6,
     "tested": "2026-12-30T18:04:10.929Z",
     "checked": "2026-12-30T18:04:10.929Z",
-    "codeProblem": {
-      "version": "1.0.0",
-      "by": "bwp91",
-      "date": "2026-12-30T18:16:40.605Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.0",
+    "open": []
   },
   "@xenuiswatching/homebridge-hubspace": {
     "applied": "2024-09-22",

@@ -30,6 +30,7 @@ Plugin,Version,First certified,Link
 @rjames86/homebridge-opensprinkler,0.1.5,2026-12-29,https://www.npmjs.com/package/@rjames86/homebridge-opensprinkler
 @rygine/homebridge-omnilogic-local,1.2.0,2026-12-29,https://www.npmjs.com/package/@rygine/homebridge-omnilogic-local
 @tplnet/homebridge-heos-multiroom-audio,3.2.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio
+@viguza/homebridge-imou,1.0.0,2026-12-30,https://www.npmjs.com/package/@viguza/homebridge-imou
 homebridge-agent-atv,0.2.3,2026-12-29,https://www.npmjs.com/package/homebridge-agent-atv
 homebridge-airfi,2.2.0,2026-12-29,https://www.npmjs.com/package/homebridge-airfi
 homebridge-alorair-lite,1.0.12,2026-12-29,https://www.npmjs.com/package/homebridge-alorair-lite
