@@ -4253,6 +4253,13 @@
       "code-review"
     ]
   },
+  "homebridge-ecoqube": {
+    "applied": "2026-12-30",
+    "issue": 1570,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-ecowitt-weather-sensors": {
     "applied": "2024-09-22",
     "verified": true,
