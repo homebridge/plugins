@@ -7308,7 +7308,8 @@
     "open": [
       "code-review",
       "no-made-up-state"
-    ]
+    ],
+    "recheck": "2026-12-30T18:21:38.000Z"
   },
   "homebridge-messenger": {
     "applied": "2020-04-22",
@@ -8392,7 +8393,8 @@
     "open": [
       "code-review",
       "no-made-up-state"
-    ]
+    ],
+    "recheck": "2026-12-30T18:21:38.000Z"
   },
   "homebridge-nukiio": {
     "applied": "2020-07-28",
