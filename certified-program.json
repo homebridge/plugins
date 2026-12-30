@@ -3613,19 +3613,14 @@
   },
   "homebridge-daikin-one-hybrid": {
     "applied": "2026-12-23",
+    "certified": "2026-12-30",
     "issue": 1476,
     "version": "0.4.5",
     "checks": 6,
     "tested": "2026-12-30T12:45:59.751Z",
     "checked": "2026-12-30T12:45:59.751Z",
-    "codeProblem": {
-      "version": "0.4.4",
-      "by": "bwp91",
-      "date": "2026-12-29T17:41:43.550Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.4.5",
+    "open": []
   },
   "homebridge-daikin-oneplus": {
     "applied": "2022-06-24",
