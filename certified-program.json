@@ -1370,8 +1370,13 @@
   "@viguza/homebridge-imou": {
     "applied": "2026-12-30",
     "issue": 1561,
+    "version": "1.0.0",
+    "checks": 5,
+    "tested": "2026-12-30T00:57:09.189Z",
+    "checked": "2026-12-30T00:57:09.189Z",
     "open": [
-      "first-check"
+      "code-review",
+      "no-high-vulnerabilities"
     ]
   },
   "@xenuiswatching/homebridge-hubspace": {
