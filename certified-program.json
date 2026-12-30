@@ -5615,10 +5615,10 @@
     "applied": "2026-12-19",
     "verified": true,
     "issue": 1456,
-    "version": "2.2.1",
+    "version": "2.2.2",
     "checks": 6,
-    "tested": "2026-12-30T14:09:26.545Z",
-    "checked": "2026-12-30T14:09:26.545Z",
+    "tested": "2026-12-30T19:41:58.775Z",
+    "checked": "2026-12-30T19:41:58.775Z",
     "codeProblem": {
       "version": "2.2.1",
       "by": "bwp91",
