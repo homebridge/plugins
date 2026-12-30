@@ -1571,8 +1571,14 @@
     "checks": 5,
     "tested": "2026-12-29T18:26:38.528Z",
     "checked": "2026-12-29T18:26:38.528Z",
-    "codeRead": "0.10.7",
-    "open": []
+    "codeProblem": {
+      "version": "0.10.7",
+      "by": "bwp91",
+      "date": "2026-12-30T11:11:21.149Z"
+    },
+    "open": [
+      "code-review"
+    ]
   },
   "homebridge-adt-pulse": {
     "applied": "2020-04-30",
