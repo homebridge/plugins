@@ -6,3 +6,4 @@ src/**/*.js
 src/**/*.js.map
 src/**/*.d.ts
 test-area
+/src/plugin-checks/preview/

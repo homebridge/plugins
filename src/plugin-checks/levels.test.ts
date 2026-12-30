@@ -20,6 +20,30 @@ function findings(changes: Partial<Record<CheckId, Outcome | null>> = {}): Findi
     .map(id => finding(id, changes[id] ?? 'pass'))
 }
 
+describe('local previews', () => {
+  it('leaves out publication checks without counting them as passes or hiding missing runtime checks', () => {
+    const local = findings({ 'recent-version': null, 'github-version': null, 'fork-alias': null })
+    expect(sortIntoLevels(local).result).toBe('unfinished')
+    const report = sortIntoLevels(local, true)
+    expect(report.result).toBe('passed')
+    expect(report.passed).not.toContain('github-version')
+    expect(sortIntoLevels(local.filter(x => x.check !== 'installs'), true).result).toBe('unfinished')
+    expect(sortIntoLevels([
+      ...local,
+      finding('source-public', 'problem'),
+    ], true).result).toBe('failed')
+  })
+
+  it('does not promise a Homebridge review of a local archive', () => {
+    const report = sortIntoLevels(findings({ 'no-secret-files': 'problem' }), true)
+    expect(report.result).toBe('needs-person')
+    const text = formatLevels(report, '1.0.0', undefined, [], true)
+    expect(text).toContain('no-secret-files message')
+    expect(text).not.toContain('Homebridge team')
+    expect(text).not.toContain('A person from the team')
+  })
+})
+
 describe('the list of checks', () => {
   it('has a level for every check that is made, and no others', () => {
     const made = ['workspace/index.ts', 'github-repo.ts', 'fork.ts']

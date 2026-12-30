@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { join } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import process from 'node:process'
 
 import fs from 'fs-extra'
@@ -26,6 +26,20 @@ const runDocker: Docker = (args, { show, timeout } = {}) => execFileSync('docker
   timeout,
 }) ?? ''
 
+// Take one copy for both containers. Never give Docker a user-supplied path or mount the checkout.
+export async function copyPackage(input: string, folder: string): Promise<string> {
+  const file = await fs.realpath(resolve(input))
+  const path = relative(await fs.realpath('.'), file)
+  if (path.startsWith(`..${sep}`) || !file.endsWith('.tgz') || !(await fs.lstat(file)).isFile()) {
+    throw new Error('package-path must be a .tgz file inside the working directory')
+  }
+  const copy = join(folder, 'plugin.tgz')
+  await fs.copyFile(file, copy)
+  // docker cp preserves the mode. The unprivileged node user needs to read it.
+  await fs.chmod(copy, 0o644)
+  return copy
+}
+
 /**
  * Runs one step of the checks in a new container, and returns the files with its results, with null for one that is not
  * there.
@@ -35,7 +49,7 @@ const runDocker: Docker = (args, { show, timeout } = {}) => execFileSync('docker
  */
 export async function runStep(
   step: Step,
-  { image, plugin, folder }: { image: string, plugin: string, folder: string },
+  { image, plugin, folder, archive }: { image: string, plugin: string, folder: string, archive?: string },
   docker: Docker = runDocker,
 ): Promise<Array<string | null>> {
   const container = docker([
@@ -47,6 +61,9 @@ export async function runStep(
     `CHECK_STEP=${step}`,
     '-e',
     `HOMEBRIDGE_PLUGIN_NAME=${plugin}`,
+    ...(archive
+      ? ['-e', 'HOMEBRIDGE_PLUGIN_TARBALL=/plugin.tgz']
+      : []),
     image,
   ]).trim()
 
@@ -92,6 +109,9 @@ export async function runStep(
   let offline = ''
 
   try {
+    if (archive) {
+      docker(['cp', archive, `${container}:/plugin.tgz`])
+    }
     if (step === 'run') {
       docker([
         'cp',

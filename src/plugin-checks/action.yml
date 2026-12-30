@@ -7,6 +7,9 @@ inputs:
   plugin:
     description: The name of the plugin to check.
     required: true
+  package-path:
+    description: Preview a local .tgz from npm pack in the working directory instead of checking the published plugin.
+    required: false
 runs:
   using: node24
   main: index.js
