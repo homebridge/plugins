@@ -13232,10 +13232,10 @@
   "homebridge-xiaomi-mi": {
     "applied": "2026-10-22",
     "issue": 1291,
-    "version": "1.0.24",
-    "checks": 5,
-    "tested": "2026-12-29T21:59:06.802Z",
-    "checked": "2026-12-29T21:59:06.802Z",
+    "version": "1.0.25",
+    "checks": 6,
+    "tested": "2026-12-30T12:56:45.644Z",
+    "checked": "2026-12-30T12:56:45.644Z",
     "codeProblem": {
       "version": "1.0.24",
       "by": "bwp91",
