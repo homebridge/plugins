@@ -8072,13 +8072,12 @@
     "applied": "2025-07-11",
     "verified": true,
     "issue": 808,
-    "version": "0.4.4",
+    "version": "0.4.5",
     "checks": 5,
-    "tested": "2026-12-30T03:10:12.646Z",
-    "checked": "2026-12-30T03:10:12.646Z",
+    "tested": "2026-12-30T03:47:51.950Z",
+    "checked": "2026-12-30T03:47:51.950Z",
     "open": [
-      "code-review",
-      "no-secrets-in-log"
+      "code-review"
     ]
   },
   "homebridge-nest-climate-cntrl": {
