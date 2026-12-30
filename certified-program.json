@@ -6900,14 +6900,8 @@
     "checks": 6,
     "tested": "2026-12-30T21:37:54.950Z",
     "checked": "2026-12-30T21:37:54.950Z",
-    "codeProblem": {
-      "version": "2.12.3",
-      "by": "bwp91",
-      "date": "2026-12-30T19:54:31.088Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.12.4",
+    "open": []
   },
   "homebridge-lgwebos-tv": {
     "applied": "2020-03-30",
