@@ -46,7 +46,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      issues: read
+      contents: read
+      # To tell someone that `/check` was in a longer line
+      issues: write
     outputs:
       run: ${{ steps.load.outputs.run }}
       number: ${{ steps.load.outputs.number }}
@@ -56,6 +58,11 @@ jobs:
       team_check: ${{ steps.load.outputs.team_check }}
       confirmed_plugin: ${{ steps.load.outputs.confirmed_plugin }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: latest
+          persist-credentials: false
+
       - name: Load the issue
         id: load
         uses: actions/github-script@v9
@@ -68,13 +75,6 @@ jobs:
           script: |
             const repo = { owner: context.repo.owner, repo: context.repo.repo };
 
-            // A comment only counts when /check is on a line of its own
-            if (context.eventName === 'issue_comment'
-              && !context.payload.comment.body.split('\n').some(line => line.trim() === '/check')) {
-              core.setOutput('run', 'false');
-              return;
-            }
-
             // Always read the issue fresh, so the check sees its current body
             const number = Number(process.env.DISPATCH_ISSUE || context.issue.number);
             const { data: issue } = await github.rest.issues.get({ ...repo, issue_number: number });
@@ -84,6 +84,15 @@ jobs:
               core.info(`#${number} is not an open icon request; nothing to check.`);
               core.setOutput('run', 'false');
               return;
+            }
+
+            // A comment only counts when `/check` is on a line of its own
+            if (context.eventName === 'issue_comment') {
+              const { wantsCheck } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/check-request.js`);
+              if (!await wantsCheck({ github, context })) {
+                core.setOutput('run', 'false');
+                return;
+              }
             }
 
             const canWrite = async (username) => {

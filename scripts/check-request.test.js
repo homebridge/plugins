@@ -6,7 +6,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { SHIELDS } from './badges.js'
-import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start } from './check-request.js'
+import { authorize, buildComment, confirm, findReason, findReport, readCommand, readFork, report, start, wantsCheck } from './check-request.js'
 import { readProgram } from './plugin-records.js'
 
 const BODY = '### Plugin Name\n\nhomebridge-example\n\n### Based On Another Plugin (Optional)\n\nhomebridge-original\n\n### What Is Different (Optional)\n\nAdds fans'
@@ -399,7 +399,7 @@ describe('starting the checks', () => {
     })
     await start(x)
     expect(x.outputs.run).toBe('false')
-    expect(x.said()).toContain('have **not** started')
+    expect(x.said()).toContain('has **not** started')
     expect(x.calls).toHaveLength(1)
   })
 
@@ -433,6 +433,43 @@ describe('starting the checks', () => {
     ['See https://example.com/check and src/check/index.js, or /check-all', null],
   ])('reads %j as %s', (body, command) => {
     expect(readCommand(body)).toBe(command)
+  })
+
+  it.each([
+    ['/check', 'author', true, false],
+    [
+      'The icon is new, please run /check again',
+      'author',
+      false,
+      true,
+    ],
+    [
+      'The icon is new, please run /check again',
+      'helper',
+      false,
+      false,
+    ],
+    [
+      'The icon is new',
+      'author',
+      false,
+      false,
+    ],
+  ])('answers %j of %s on an icon request', async (body, login, wanted, explained) => {
+    const x = setUp({
+      labels: ['request-icon'],
+      comment: {
+        user: { login, type: 'User' },
+        body,
+      },
+    })
+    expect(await wantsCheck(x)).toBe(wanted)
+    expect(x.said().includes('has **not** started')).toBe(explained)
+  })
+
+  it('uses the same answer in the workflow for icons', () => {
+    const workflow = fs.readFileSync(path.join(import.meta.dirname, '../.github/workflows/icon-request-check.yml'), 'utf8')
+    expect(workflow).toContain('await wantsCheck({ github, context })')
   })
 
   it('does not say that the checks of an old request are running when they did not start', async () => {

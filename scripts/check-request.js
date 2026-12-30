@@ -190,6 +190,21 @@ export function readCommand(body) {
     : null
 }
 
+/** Does a comment ask for a new check? When the author of the request wrote it in a longer line, this tells them how to. */
+export async function wantsCheck({ github, context }) {
+  const { issue, comment } = context.payload
+  const command = comment.user.type === 'Bot'
+    ? null
+    : readCommand(comment.body)
+  if (command === 'unclear' && comment.user.login === issue.user.login) {
+    await github.rest.issues.createComment({
+      ...issueOf(context),
+      body: 'Do you want to run the check again? It has **not** started, as `/check` was in a longer line.\n\nPlease add a new comment with only `/check`.',
+    })
+  }
+  return command === 'check'
+}
+
 /** Decides if the checks have to run for a new issue or comment, and for which plugin. */
 export async function start({ github, context, core }) {
   core.setOutput('run', 'false')
@@ -202,16 +217,7 @@ export async function start({ github, context, core }) {
   }
   const target = issueOf(context)
   if (comment) {
-    const command = comment.user.type === 'Bot'
-      ? null
-      : readCommand(comment.body)
-    if (command === 'unclear' && comment.user.login === issue.user.login) {
-      await github.rest.issues.createComment({
-        ...target,
-        body: 'Do you want to check the plugin again? The checks have **not** started, as `/check` was in a longer line.\n\nPlease add a new comment with only `/check`.',
-      })
-    }
-    if (command !== 'check') {
+    if (!await wantsCheck({ github, context })) {
       return
     }
   }
