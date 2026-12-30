@@ -67,6 +67,7 @@ homebridge-govee-direct,0.3.7,2026-12-29,https://www.npmjs.com/package/homebridg
 homebridge-govee-scene-extractor,0.5.13,2026-12-29,https://www.npmjs.com/package/homebridge-govee-scene-extractor
 homebridge-grizzl-e,0.1.12,2026-12-29,https://www.npmjs.com/package/homebridge-grizzl-e
 homebridge-gruenbeck-softliq,0.3.0,2026-12-29,https://www.npmjs.com/package/homebridge-gruenbeck-softliq
+homebridge-ha-virtual-devices,2.0.3,2026-12-29,https://www.npmjs.com/package/homebridge-ha-virtual-devices
 homebridge-harmony-home-control,0.1.1,2026-12-29,https://www.npmjs.com/package/homebridge-harmony-home-control
 homebridge-hatch-control,0.3.2,2026-12-28,https://www.npmjs.com/package/homebridge-hatch-control
 homebridge-health-monitor,0.3.7,2026-12-29,https://www.npmjs.com/package/homebridge-health-monitor
