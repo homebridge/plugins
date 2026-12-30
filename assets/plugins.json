@@ -10654,7 +10654,7 @@
   "homebridge-tuya-without-developer-account": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tuya-without-developer-account.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,

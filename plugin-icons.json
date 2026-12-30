@@ -305,6 +305,7 @@
   "homebridge-tuya-easy": "icons/homebridge-tuya-easy.png",
   "homebridge-tuya-ir-hub": "icons/homebridge-tuya-ir-hub.png",
   "homebridge-tuya-matter": "icons/homebridge-tuya-matter.png",
+  "homebridge-tuya-without-developer-account": "icons/homebridge-tuya-without-developer-account.png",
   "homebridge-unifi-access": "icons/homebridge-unifi-access.png",
   "homebridge-unifi-protect": "icons/homebridge-unifi-protect.png",
   "homebridge-unifi-protect-alarm": "icons/homebridge-unifi-protect-alarm.png",
