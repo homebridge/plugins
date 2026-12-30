@@ -7016,15 +7016,8 @@
     "checks": 6,
     "tested": "2026-12-30T21:38:54.974Z",
     "checked": "2026-12-30T21:38:54.974Z",
-    "codeRead": "1.14.0",
-    "codeProblem": {
-      "version": "1.15.1",
-      "by": "bwp91",
-      "date": "2026-12-30T19:54:25.842Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.15.2",
+    "open": []
   },
   "homebridge-litter-robot-connect": {
     "applied": "2020-04-29",
