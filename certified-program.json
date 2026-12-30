@@ -8377,10 +8377,10 @@
   "homebridge-nuki-mqtt-events": {
     "applied": "2026-11-06",
     "issue": 1332,
-    "version": "1.21.1",
+    "version": "1.21.2",
     "checks": 6,
-    "tested": "2026-12-30T18:25:56.002Z",
-    "checked": "2026-12-30T18:25:56.002Z",
+    "tested": "2026-12-30T19:57:14.295Z",
+    "checked": "2026-12-30T19:57:14.295Z",
     "codeProblem": {
       "version": "1.21.1",
       "by": "bwp91",
