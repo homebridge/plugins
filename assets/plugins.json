@@ -2166,7 +2166,7 @@
   "homebridge-awattar": {
     "name": "Homebridge aWATTar",
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-awattar.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
