@@ -688,7 +688,7 @@
     "checks": 6,
     "tested": "2026-12-30T11:23:35.171Z",
     "checked": "2026-12-30T11:23:35.171Z",
-    "codeRead": "3.1.17",
+    "codeRead": "3.1.18",
     "open": []
   },
   "@homebridge-plugins/homebridge-resideo": {
