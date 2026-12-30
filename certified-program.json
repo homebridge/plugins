@@ -8620,7 +8620,7 @@
     "checks": 6,
     "tested": "2026-12-30T15:46:24.492Z",
     "checked": "2026-12-30T15:46:24.492Z",
-    "codeRead": "0.3.1",
+    "codeRead": "0.3.2",
     "open": []
   },
   "homebridge-oppo-udp": {
