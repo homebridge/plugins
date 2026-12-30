@@ -7,6 +7,7 @@ Plugin,Version,First certified,Link
 @bcourbage/homebridge-ambient-weather-sensors,2.1.0,2026-12-29,https://www.npmjs.com/package/@bcourbage/homebridge-ambient-weather-sensors
 @dylannlaw/homebridge-daikin-air-purifier,2.1.5,2026-12-29,https://www.npmjs.com/package/@dylannlaw/homebridge-daikin-air-purifier
 @flipped-energy/homebridge-flipped-energy,0.1.4,2026-12-29,https://www.npmjs.com/package/@flipped-energy/homebridge-flipped-energy
+@homebridge-plugins/homebridge-actronair-neo,1.4.2,2026-12-30,https://www.npmjs.com/package/@homebridge-plugins/homebridge-actronair-neo
 @homebridge-plugins/homebridge-air,2.3.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-air
 @homebridge-plugins/homebridge-august,3.5.8,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-august
 @homebridge-plugins/homebridge-cloudflared-tunnel,2.1.10,2026-12-30,https://www.npmjs.com/package/@homebridge-plugins/homebridge-cloudflared-tunnel

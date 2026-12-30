@@ -388,19 +388,14 @@
   },
   "@homebridge-plugins/homebridge-actronair-neo": {
     "applied": "2026-12-30",
+    "certified": "2026-12-30",
     "issue": 1523,
     "version": "1.4.2",
     "checks": 6,
     "tested": "2026-12-30T22:23:19.890Z",
     "checked": "2026-12-30T22:23:19.890Z",
-    "codeProblem": {
-      "version": "1.4.1",
-      "by": "bwp91",
-      "date": "2026-12-30T12:57:55.107Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.4.2",
+    "open": []
   },
   "@homebridge-plugins/homebridge-air": {
     "applied": "2024-11-01",
