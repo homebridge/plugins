@@ -12746,19 +12746,14 @@
   },
   "homebridge-virtual-matter-accessories": {
     "applied": "2026-10-02",
+    "certified": "2026-12-30",
     "issue": 1249,
     "version": "1.0.5",
     "checks": 6,
     "tested": "2026-12-30T15:24:33.998Z",
     "checked": "2026-12-30T15:24:33.998Z",
-    "codeProblem": {
-      "version": "1.0.5",
-      "by": "bwp91",
-      "date": "2026-12-30T00:16:06.490Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.5",
+    "open": []
   },
   "homebridge-voiceiq-gen2": {
     "applied": "2026-12-28",
