@@ -3590,10 +3590,10 @@
   "homebridge-daikin-one-hybrid": {
     "applied": "2026-12-23",
     "issue": 1476,
-    "version": "0.4.4",
-    "checks": 5,
-    "tested": "2026-12-29T17:07:07.839Z",
-    "checked": "2026-12-29T17:07:07.839Z",
+    "version": "0.4.5",
+    "checks": 6,
+    "tested": "2026-12-30T12:45:59.751Z",
+    "checked": "2026-12-30T12:45:59.751Z",
     "codeProblem": {
       "version": "0.4.4",
       "by": "bwp91",
