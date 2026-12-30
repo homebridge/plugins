@@ -1177,21 +1177,11 @@ describe('without internet', () => {
           { url: 'not an address %%', name: 'test-value' },
         ],
       },
-      {
-        platform: 'Example',
-        host: '192.168.1.100',
-        port: 8080,
-        name: 'test-value',
-        mode: 'fast',
-        lights: [
-          { url: 'https://user:FakeSecretLoginInurl@api.example.com', name: 'test-value' },
-        ],
-      },
     ])
     expect(outcomes(checker)).toEqual({
       'survives-network-failure': 'pass',
       'survives-wrong-settings': 'pass',
-      'no-secrets-in-log': 'pass',
+      'no-secrets-in-log': 'skipped',
       'no-made-up-state': 'skipped',
     })
   })
@@ -1298,6 +1288,11 @@ describe('without internet', () => {
       { type: 'string' },
       undefined,
     ],
+    // We make up an address for this one
+    [
+      { type: 'string', format: 'uri' },
+      undefined,
+    ],
   ])('puts a login in an address of the home (%#)', async (broker, expected) => {
     const checker = checkerFor({
       mqtt: {
@@ -1320,6 +1315,20 @@ describe('without internet', () => {
       expect(checker.findings.at(-1).message).toContain('the password in the address of `broker`')
       expect(checker.findings.at(-1).message).toContain('so we tried that')
     }
+  })
+
+  it('does not report a login that the plugin can never use', async () => {
+    const checker = checkerFor({
+      url: { type: 'string', placeholder: 'http://192.168.1.5:8089' },
+    }, {
+      'a login in an address': {
+        logs: ['STDOUT: Request cannot be constructed from a URL that includes credentials: http://user:FakeSecretLoginInurl@192.168.1.5:8089/\n'],
+      },
+    })
+    await checker.runWithoutInternet(started)
+
+    expect(checker.scenarios.at(-1).name).toBe('a login in an address')
+    expect(outcomes(checker)['no-secrets-in-log']).toBe('pass')
   })
 
   const closed = { what: 'contact sensor', says: 'closed' }

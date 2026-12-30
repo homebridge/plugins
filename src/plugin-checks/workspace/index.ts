@@ -611,7 +611,10 @@ export class CheckHomebridgePlugin {
       description: 'plugin should not write the login to the log',
       debug: true,
     })
-    this.findSecrets(logs)
+    // This is what `fetch` says. The plugin can't use such an address, so nobody has their password in it
+    if (!logs.join('').includes('URL that includes credentials')) {
+      this.findSecrets(logs)
+    }
   }
 
   /** The same settings, with a login in each address where people can have one, such as `mqtt://user:password@host`. */
@@ -628,8 +631,8 @@ export class CheckHomebridgePlugin {
     if (typeof value !== 'string' || value.includes(CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET)) {
       return value
     }
-    // An example says best what people type here
-    for (const address of [schema?.placeholder, value]) {
+    // Only the author can say that people type an address here. We made up the other ones, such as for the service of a maker
+    for (const address of [schema?.placeholder, schema?.default, schema?.examples].flat()) {
       const [start, scheme, host] = (typeof address === 'string' && address.match(RE_LOGIN_ADDRESS)) || []
       if (start && RE_HOME_ADDRESS.test(host)) {
         return `${scheme}user:${CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET}LoginIn${name.replace(/[\W_]/g, '')}@${host}${address.slice(start.length)}`
