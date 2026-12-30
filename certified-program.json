@@ -806,10 +806,10 @@
   "@homebridge-plugins/homebridge-unifi-protect-api": {
     "applied": "2026-12-30",
     "issue": 1524,
-    "version": "2.0.1",
+    "version": "2.0.2",
     "checks": 6,
-    "tested": "2026-12-30T12:53:43.162Z",
-    "checked": "2026-12-30T12:53:43.162Z",
+    "tested": "2026-12-30T22:22:25.647Z",
+    "checked": "2026-12-30T22:22:25.647Z",
     "codeProblem": {
       "version": "2.0.1",
       "by": "bwp91",
