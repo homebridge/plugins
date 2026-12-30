@@ -1890,7 +1890,8 @@
       "recent-version",
       "schema-required-list",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T13:07:45.000Z"
   },
   "homebridge-ajax-sia": {
     "applied": "2026-10-18",
@@ -2545,7 +2546,8 @@
       "code-review",
       "no-secrets-in-log",
       "survives-wrong-settings"
-    ]
+    ],
+    "recheck": "2026-12-30T13:07:45.000Z"
   },
   "homebridge-bgh-smartcontrol": {
     "applied": "2026-10-31",
@@ -5330,7 +5332,8 @@
     "codeRead": "2.0.3",
     "open": [
       "no-secrets-in-log"
-    ]
+    ],
+    "recheck": "2026-12-30T13:07:45.000Z"
   },
   "homebridge-haieracbridge-platform": {
     "applied": "2020-07-28",
