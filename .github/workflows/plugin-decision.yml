@@ -80,6 +80,7 @@ on:
           - no-env-files
           - no-high-vulnerabilities
           - no-install-scripts
+          - no-made-up-state
           - no-script-privileges
           - no-secret-files
           - no-secrets-in-log

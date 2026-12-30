@@ -27,7 +27,7 @@
   {
     "id": "safe",
     "title": "It is careful with passwords and your system",
-    "checks": ["no-secrets-in-log", "no-secret-files", "no-env-files", "no-dynamic-code", "no-dynamic-require", "no-unsafe-commands", "no-script-privileges", "writes-in-storage"]
+    "checks": ["no-secrets-in-log", "no-made-up-state", "no-secret-files", "no-env-files", "no-dynamic-code", "no-dynamic-require", "no-unsafe-commands", "no-script-privileges", "writes-in-storage"]
   },
   {
     "id": "open",

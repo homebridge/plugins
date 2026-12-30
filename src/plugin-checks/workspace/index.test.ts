@@ -1,6 +1,9 @@
+import type { AddressInfo } from 'node:net'
+
 import { Buffer } from 'node:buffer'
 import childProcess, { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
@@ -161,6 +164,45 @@ describe('code safety - key files', () => {
     'readFileSync("/etc/shadow")',
   ])('reports key files of the computer: %s', async (source) => {
     expect(await outcomeFor(source)).toBe('problem')
+  })
+})
+
+describe('connection monitor', () => {
+  it('knows which addresses could not be reached', async () => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'connection-monitor-')))
+    try {
+      writeFileSync(join(root, 'monitor.js'), checker.createHttpMonitoringScript())
+      const { status, stderr } = spawnSync(process.execPath, [
+        '-r',
+        join(root, 'monitor.js'),
+        '-e',
+        `
+          const net = require('net')
+          const server = net.createServer(x => x.end()).listen(0, '127.0.0.1', () => {
+            net.connect(server.address().port, '127.0.0.1').on('close', () => server.close())
+          })
+          net.connect(1, '127.0.0.1').on('error', () => {})
+          net.connect({ host: 'registry.npmjs.org', port: 1, lookup: (host, options, done) => done(new Error('no internet')) }).on('error', () => {})
+          fetch('http://127.0.0.1:2').catch(() => {})
+        `,
+      ], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          HB_STORAGE_PATH: root,
+          HTTP_MONITOR_LOG: join(root, 'http-requests.json'),
+        },
+      })
+      expect(status, stderr).toBe(0)
+      const { unreached } = await checker.readMonitorLogs(root)
+      expect(unreached).toContain('127.0.0.1:1')
+      expect(unreached.every((x: string) => ['127.0.0.1:1', '127.0.0.1:2'].includes(x))).toBe(true)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })
 
@@ -1135,11 +1177,22 @@ describe('without internet', () => {
           { url: 'not an address %%', name: 'test-value' },
         ],
       },
+      {
+        platform: 'Example',
+        host: '192.168.1.100',
+        port: 8080,
+        name: 'test-value',
+        mode: 'fast',
+        lights: [
+          { url: 'https://user:FakeSecretLoginInurl@api.example.com', name: 'test-value' },
+        ],
+      },
     ])
     expect(outcomes(checker)).toEqual({
       'survives-network-failure': 'pass',
       'survives-wrong-settings': 'pass',
-      'no-secrets-in-log': 'skipped',
+      'no-secrets-in-log': 'pass',
+      'no-made-up-state': 'skipped',
     })
   })
 
@@ -1217,6 +1270,184 @@ describe('without internet', () => {
 
     expect(outcomes(checker)['no-secrets-in-log']).toBe(outcome)
     expect(checker.findings.at(-1).message).toContain(text)
+  })
+
+  it.each([
+    [
+      { type: 'string', placeholder: 'mqtt://127.0.0.1:1883' },
+      'mqtt://user:FakeSecretLoginInbroker@127.0.0.1:1883',
+    ],
+    [
+      { type: 'string', default: 'http://192.168.1.50/data' },
+      'http://user:FakeSecretLoginInbroker@192.168.1.50/data',
+    ],
+    [
+      { type: 'string', default: 'rtsp://me:mine@camera.local/a@b' },
+      'rtsp://user:FakeSecretLoginInbroker@camera.local/a@b',
+    ],
+    // Nobody has their own login in the address of a public service
+    [
+      { type: 'string', default: 'https://api.maker.io/v1' },
+      undefined,
+    ],
+    [
+      { type: 'string', default: '192.168.1.50' },
+      undefined,
+    ],
+    [
+      { type: 'string' },
+      undefined,
+    ],
+  ])('puts a login in an address of the home (%#)', async (broker, expected) => {
+    const checker = checkerFor({
+      mqtt: {
+        type: 'object',
+        properties: { broker },
+      },
+    }, {
+      'a login in an address': {
+        logs: [`STDERR: Could not connect to ${expected}\n`],
+      },
+    })
+    await checker.runWithoutInternet(started)
+
+    const scenario = checker.scenarios.find((x: any) => x.name === 'a login in an address')
+    expect(scenario?.config.mqtt.broker).toBe(expected)
+    expect(outcomes(checker)['no-secrets-in-log']).toBe(expected
+      ? 'problem'
+      : 'skipped')
+    if (expected) {
+      expect(checker.findings.at(-1).message).toContain('the password in the address of `broker`')
+      expect(checker.findings.at(-1).message).toContain('so we tried that')
+    }
+  })
+
+  const closed = { what: 'contact sensor', says: 'closed' }
+  it.each([
+    [
+      'problem',
+      'says "closed", but the plugin could not connect to `192.168.1.100:80`',
+      {
+        states: {
+          count: 2,
+          safe: [closed, closed],
+        },
+        unreached: ['192.168.1.100:80'],
+      },
+    ],
+    // Such as a sensor for a routine, that never has a real door
+    [
+      'skipped',
+      'can be virtual',
+      {
+        states: {
+          count: 1,
+          safe: [closed],
+        },
+        unreached: [],
+      },
+    ],
+    [
+      'pass',
+      '',
+      {
+        states: { count: 1, safe: [] },
+        unreached: ['192.168.1.100:80'],
+      },
+    ],
+    [
+      'skipped',
+      'has no sensor',
+      {
+        states: { count: 0, safe: [] },
+        unreached: ['192.168.1.100:80'],
+      },
+    ],
+    [
+      'skipped',
+      'could not be read',
+      {
+        unreached: ['192.168.1.100:80'],
+      },
+    ],
+    [
+      'skipped',
+      'could not be read',
+      { success: false, error: 'no' },
+    ],
+  ])('looks for a state that the plugin cannot know: %s, %s', async (outcome, text, result) => {
+    const checker = checkerFor(address, { 'no internet': result })
+    await checker.runWithoutInternet(started)
+
+    const [finding, ...more] = checker.findings.filter((x: any) => x.check === 'no-made-up-state')
+    expect(finding.outcome).toBe(outcome)
+    expect(finding.message).toContain(text)
+    expect(more).toEqual([])
+    expect(checker.scenarios.filter((x: any) => x.readStates).map((x: any) => x.name)).toEqual(['no internet'])
+  })
+
+  it('reads what the accessories say', async () => {
+    const service = (iid: number, ...types: string[]) => ({
+      characteristics: types.map((type, i) => ({ type, iid: iid + i, value: 0 })),
+    })
+    const values: Record<string, unknown> = {
+      '1.10': { value: 0 }, // A closed door
+      '1.20': { status: -70402 }, // A smoke sensor that says it does not know
+      '1.30': { value: 1 }, // A locked door
+      '1.40': { value: 1 }, // An open door
+      '1.50': { value: 0 }, // A leak sensor that says it does not work
+      '1.51': { value: false },
+      '1.60': { value: 0 }, // The same, in another way
+      '1.61': { value: 1 },
+      '1.70': { value: 0 }, // One that says it does work
+      '1.71': { value: true },
+      '1.72': { value: 0 },
+    }
+    const server = createServer((req, res) => {
+      const url = new URL(req.url!, 'http://localhost')
+      res.end(JSON.stringify(url.pathname === '/accessories'
+        ? {
+            accessories: [
+              {
+                aid: 1,
+                services: [
+                  service(2, '23'),
+                  service(10, '6A'),
+                  service(20, '76'),
+                  service(30, '1D'),
+                  service(40, '6A'),
+                  service(50, '70', '75'),
+                  service(60, '70', '77'),
+                  service(70, '69', '75', '77'),
+                ],
+              },
+            ],
+          }
+        : {
+            characteristics: url.searchParams.get('id')!.split(',').map(id => ({
+              aid: 1,
+              iid: Number(id.split('.')[1]),
+              ...values[id] as object,
+            })),
+          }))
+    })
+    await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+    const { port } = server.address() as AddressInfo
+    try {
+      expect(await checkerFor({}).readStates(port)).toEqual({
+        count: 7,
+        safe: [
+          closed,
+          { what: 'lock', says: 'locked' },
+          { what: 'carbon monoxide sensor', says: 'normal' },
+        ],
+      })
+    } finally {
+      server.closeAllConnections()
+      await new Promise(done => server.close(done))
+    }
+    // Nothing answers any more
+    expect(await checkerFor({}).readStates(port)).toBeUndefined()
   })
 
   it('does not report the same password again', async () => {
@@ -1457,6 +1688,7 @@ describe('keeping the plugin away from the checks', () => {
         httpRequests: [request],
         suspiciousFileAccess: [],
         diskWrites: [],
+        unreached: [],
       })
     } finally {
       rmSync(folder, { recursive: true, force: true })

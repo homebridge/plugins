@@ -60,7 +60,8 @@ The name under each check, such as `installs`, is the one that our files and wor
 
 ## 6. It is careful with passwords and your system
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not write passwords or keys to the log**<br>`no-secrets-in-log`: Also not with debug on.
+- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not write passwords or keys to the log**<br>`no-secrets-in-log`: Also not with debug on, and not as a part of an address, such as `mqtt://user:password@192.168.1.10`.
+- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A sensor, lock or garage door does not say that all is safe when the plugin does not know**<br>`no-made-up-state`: Such as "no smoke" or "locked" without internet. An error is better: the Home app then shows "No Response". _If the script finds this, we look at it first._
 - <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read private keys, SSH files or other secrets**<br>`no-secret-files`: Such as password files. _If the script finds this, we look at it first._
 - <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read `.env` files**<br>`no-env-files`: _If the script finds this, we look at it first._
 - <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not run text as code, such as with `eval()`**<br>`no-dynamic-code`: _If the script finds this, we look at it first._

@@ -49,6 +49,7 @@ export type CheckId
     | 'survives-network-failure'
     | 'survives-wrong-settings'
     | 'no-secrets-in-log'
+    | 'no-made-up-state'
     | 'writes-in-storage'
     | 'clean-shutdown'
     | 'frees-port'

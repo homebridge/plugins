@@ -70,7 +70,7 @@ export const CHECKS: Record<CheckId, Check> = {
   'no-secrets-in-log': {
     level: 'must',
     title: 'It does not write passwords or keys to the log',
-    more: 'Also not with debug on.',
+    more: 'Also not with debug on, and not as a part of an address, such as `mqtt://user:password@192.168.1.10`.',
     maySkip: true,
   },
   'frees-port': { level: 'must', title: 'It does not keep a port in use after a restart', maySkip: true },
@@ -95,6 +95,11 @@ export const CHECKS: Record<CheckId, Check> = {
   'free-to-use': { level: 'person', title: 'All of its functions are free', more: 'It has no licence key, trial or paid version. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use).' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights', more: 'Such as with `sudo`.' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
+  'no-made-up-state': {
+    level: 'person',
+    title: 'A sensor, lock or garage door does not say that all is safe when the plugin does not know',
+    more: 'Such as "no smoke" or "locked" without internet. An error is better: the Home app then shows "No Response".',
+  },
   'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
 
   // Small things, which are just as needed
@@ -209,6 +214,7 @@ const RUN_CHECKS: ReadonlySet<CheckId> = new Set<CheckId>([
   'survives-network-failure',
   'survives-wrong-settings',
   'no-secrets-in-log',
+  'no-made-up-state',
   'writes-in-storage',
   'clean-shutdown',
   'frees-port',

@@ -1,5 +1,5 @@
 {
-  "number": 5,
+  "number": 6,
   "checks": [
     "alias-matches-code",
     "bugs-url",
@@ -27,6 +27,7 @@
     "no-env-files",
     "no-high-vulnerabilities",
     "no-install-scripts",
+    "no-made-up-state",
     "no-script-privileges",
     "no-secret-files",
     "no-secrets-in-log",
@@ -57,6 +58,7 @@
     "no-dynamic-code",
     "no-dynamic-require",
     "no-env-files",
+    "no-made-up-state",
     "no-script-privileges",
     "no-secret-files",
     "no-unsafe-commands",

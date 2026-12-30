@@ -69,6 +69,60 @@ const RE_FILE_PLACE = /^(?:~|\.{1,2}|[a-z]:)?[\\/].*[\\/.]\w/i
 const RE_DEBUG_NAME = /debug|verbose/i
 // The values that `getBaseValueForPropertyName` and `valueForFormat` make up for a text, and other addresses
 const RE_ADDRESS = /^(?:test-value|example\.com|[a-z]+:\/\/.*|\d+(?:\.\d+){3})$/i
+// An address that can have a login in it, such as `mqtt://user:password@192.168.1.10`
+const RE_LOGIN_ADDRESS = /^((?:https?|wss?|mqtts?|rtsps?|tcp):\/\/)(?:[^/@]*@)?([^/:]+)/i
+// A computer in the home, or an example. Nobody has their own login in the address of a public service
+const RE_HOME_ADDRESS = /^(?:[\w-]+|(?:.+\.)?example\.(?:com|org|net)|.+\.(?:local|lan|home)|(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\..+)$/i
+// Asked by plugins that look for a new version of themselves. This says nothing about the device
+const RE_UPDATE_ADDRESS = /(?:^|\.)(?:npmjs\.org|github\.com|githubusercontent\.com)$/
+
+/** The states that tell people that all is safe, with their short number in HomeKit. */
+const SAFE_STATES = [
+  {
+    type: '6A',
+    safe: 0,
+    what: 'contact sensor',
+    says: 'closed',
+  },
+  {
+    type: '70',
+    safe: 0,
+    what: 'leak sensor',
+    says: 'no leak',
+  },
+  {
+    type: '76',
+    safe: 0,
+    what: 'smoke sensor',
+    says: 'no smoke',
+  },
+  {
+    type: '69',
+    safe: 0,
+    what: 'carbon monoxide sensor',
+    says: 'normal',
+  },
+  {
+    type: '92',
+    safe: 0,
+    what: 'carbon dioxide sensor',
+    says: 'normal',
+  },
+  {
+    type: '1D',
+    safe: 1,
+    what: 'lock',
+    says: 'locked',
+  },
+  {
+    type: 'E',
+    safe: 1,
+    what: 'garage door',
+    says: 'closed',
+  },
+]
+const STATUS_ACTIVE = '75'
+const STATUS_FAULT = '77'
 
 interface PackageJSON {
   name?: string
@@ -171,7 +225,15 @@ interface RuntimeTestScenario {
   // Which check it is for, when it is not one of the two about starting
   check?: 'survives-network-failure' | 'survives-wrong-settings'
   debug?: boolean
+  // Ask Homebridge what the accessories say, just before it stops
+  readStates?: boolean
   expectPluginToLoad?: boolean
+}
+
+/** What one sensor, lock or garage door says. */
+interface SafeState {
+  what: string
+  says: string
 }
 
 interface HomebridgeConfig {
@@ -194,6 +256,10 @@ interface TestResult {
   pluginLoaded?: boolean
   suspiciousFileAccess?: any[]
   diskWrites?: any[]
+  // Which of the accessories say that all is safe. Without it, Homebridge gave no answer
+  states?: { count: number, safe: SafeState[] }
+  // Where it could not connect to
+  unreached?: string[]
 }
 
 interface CodePattern {
@@ -484,7 +550,12 @@ export class CheckHomebridgePlugin {
 
     const config = this.generateFullValidConfig(true)
     if (!config) {
-      for (const check of ['survives-network-failure', 'survives-wrong-settings', 'no-secrets-in-log'] as const) {
+      for (const check of [
+        'survives-network-failure',
+        'survives-wrong-settings',
+        'no-secrets-in-log',
+        'no-made-up-state',
+      ] as const) {
         this.note(check, 'skipped', 'Runtime: there are no settings to test this with')
       }
       return
@@ -498,7 +569,12 @@ export class CheckHomebridgePlugin {
       description: 'plugin should handle network failures without crashing',
       check: 'survives-network-failure',
       debug: true,
+      readStates: true,
     })
+    this.noteStates(result)
+    console.log(`States: ${JSON.stringify(result?.states)}, not reached: ${JSON.stringify([
+      ...new Set(result?.unreached),
+    ])}`)
 
     const wrong = this.breakSettings(config)
     if (!result?.success) {
@@ -517,7 +593,130 @@ export class CheckHomebridgePlugin {
     }
 
     if (!findings.some(x => x.check === 'no-secrets-in-log')) {
-      this.noteSecrets(config)
+      const withLogin = this.addLogins(config, this.configSchema?.schema)
+      if (!this.secretsInLog.size && JSON.stringify(withLogin) !== JSON.stringify(config)) {
+        await this.runWithLogins(withLogin)
+      }
+      this.noteSecrets(withLogin)
+    }
+  }
+
+  /** Some plugins do not allow a login in an address. That is fine, so this only looks at what they write to the log. */
+  private async runWithLogins(config: any): Promise<void> {
+    console.log('\nTesting scenario: a login in an address')
+    const { logs } = await this.runRealHomebridgeTest({
+      name: 'a login in an address',
+      config,
+      expectStartup: true,
+      description: 'plugin should not write the login to the log',
+      debug: true,
+    })
+    this.findSecrets(logs)
+  }
+
+  /** The same settings, with a login in each address where people can have one, such as `mqtt://user:password@host`. */
+  private addLogins(value: any, schema: any, name = ''): any {
+    if (Array.isArray(value)) {
+      return value.map(x => this.addLogins(x, schema?.items, name))
+    }
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([key, x]) => [
+        key,
+        this.addLogins(x, schema?.properties?.[key], key),
+      ]))
+    }
+    if (typeof value !== 'string' || value.includes(CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET)) {
+      return value
+    }
+    // An example says best what people type here
+    for (const address of [schema?.placeholder, value]) {
+      const [start, scheme, host] = (typeof address === 'string' && address.match(RE_LOGIN_ADDRESS)) || []
+      if (start && RE_HOME_ADDRESS.test(host)) {
+        return `${scheme}user:${CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET}LoginIn${name.replace(/[\W_]/g, '')}@${host}${address.slice(start.length)}`
+      }
+    }
+    return value
+  }
+
+  /** Nothing could be reached, so the plugin cannot know if a door is closed. A virtual sensor never connects to anything. */
+  private noteStates(result: TestResult | null): void {
+    const check = 'no-made-up-state'
+    const { states, unreached = [] } = result ?? {}
+    if (!result?.success || !states) {
+      this.note(check, 'skipped', 'Runtime: the accessories could not be read without internet')
+    } else if (!states.count) {
+      this.note(check, 'skipped', 'Runtime: without internet, it has no sensor, lock or garage door that could say something wrong')
+    } else if (!states.safe.length) {
+      this.pass(check, 'Runtime: without internet, no sensor, lock or garage door says that all is safe')
+    } else if (!unreached.length) {
+      this.note(check, 'skipped', 'Runtime: it did not try to connect to anything, so its sensors, locks and garage doors can be virtual')
+    } else {
+      const found = [
+        ...new Set(states.safe.map(x => `a ${x.what} says "${x.says}"`)),
+      ]
+      this.review(
+        check,
+        `Runtime: ${found.join(', ')}, but the plugin could not connect to \`${unreached[0]}\`, so it cannot know that. `
+        + 'Until the state is known, please answer with an error, such as `throw new this.api.hap.HapStatusError(-70402)` in `onGet`. The Home app then shows "No Response".',
+        states.safe.map(x => x.what),
+      )
+    }
+  }
+
+  /** Homebridge started with `-I`, so it also answers someone who did not pair with it. */
+  private async readStates(port: number): Promise<TestResult['states']> {
+    const get = async (path: string, wait: number): Promise<any> => {
+      const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+        signal: AbortSignal.timeout(wait),
+      })
+      return await response.json()
+    }
+    try {
+      // The first question waits for each accessory, and hides errors. A second one within 5 seconds only gives the list
+      await get('/accessories', 1000).catch(() => {})
+      const { accessories } = await get('/accessories', 5000)
+      const services: any[] = accessories.flatMap((x: any) => x.services.map((y: any) => ({ aid: x.aid, characteristics: y.characteristics })))
+      const found = services.flatMap(({ aid, characteristics }) => SAFE_STATES.flatMap((state) => {
+        const idOf = (type: string) => {
+          const id = characteristics.find((x: any) => x.type === type)?.iid
+          return id && `${aid}.${id}`
+        }
+        const id = idOf(state.type)
+        return id
+          ? [
+              {
+                ...state,
+                id,
+                active: idOf(STATUS_ACTIVE),
+                fault: idOf(STATUS_FAULT),
+              },
+            ]
+          : []
+      })).slice(0, 50)
+      if (!found.length) {
+        return { count: 0, safe: [] }
+      }
+
+      const ids = found.flatMap(x => [x.id, x.active, x.fault]).filter(Boolean)
+      const { characteristics } = await get(`/characteristics?id=${ids.join(',')}`, 15000)
+      const values = new Map(characteristics.map((x: any) => [
+        `${x.aid}.${x.iid}`,
+        x.status
+          ? undefined
+          : x.value,
+      ]))
+      return {
+        count: found.length,
+        safe: found
+          .filter(x => values.get(x.id) === x.safe
+            // It says itself that something is wrong
+            && !(x.active && [false, 0].includes(values.get(x.active) as any))
+            && !(x.fault && values.get(x.fault)))
+          .map(({ what, says }) => ({ what, says })),
+      }
+    } catch (e) {
+      console.log(`Could not read the accessories: ${this.handleError(e)}`)
+      return undefined
     }
   }
 
@@ -557,7 +756,9 @@ export class CheckHomebridgePlugin {
     }
     for (const { 1: name, index } of text.matchAll(new RegExp(`${FAKE_SECRET}(\\w*)`, 'g'))) {
       add(name
-        ? `\`${name}\``
+        ? name.startsWith('LoginIn')
+          ? `the password in the address of \`${name.slice('LoginIn'.length)}\``
+          : `\`${name}\``
         : 'a password or key', index)
     }
     // A login in a web request is written as Base64, which everyone can read. It looks different for each place in it
@@ -580,7 +781,12 @@ export class CheckHomebridgePlugin {
         + `For example in this line: \`${[
           ...this.secretsInLog.values(),
         ][0]}\`. `
-        + 'People share their log when they ask for help. Please leave these out, also in debug lines and in the details of an error.',
+        + `${[
+          ...this.secretsInLog.keys(),
+        ].some(x => x.includes('in the address of'))
+          ? 'Some people have a login in an address, such as `http://user:password@192.168.1.10`, so we tried that. '
+          : ''}`
+          + 'People share their log when they ask for help. Please leave these out, also in debug lines and in the details of an error.',
       )
     } else if (JSON.stringify(config ?? null).includes(CheckHomebridgePlugin.CONSTANTS.FAKE_SECRET)) {
       this.note('no-secrets-in-log', 'pass', 'Runtime: no password or key from the settings was in the log')
@@ -624,16 +830,20 @@ export class CheckHomebridgePlugin {
     await fs.lchown(folder, uid, gid)
   }
 
-  private async readMonitorLogs(storagePath: string): Promise<Required<Pick<TestResult, 'httpRequests' | 'suspiciousFileAccess' | 'diskWrites'>>> {
-    const [httpRequests, suspiciousFileAccess, diskWrites] = await Promise.all([
+  private async readMonitorLogs(storagePath: string): Promise<Required<Pick<TestResult, 'httpRequests' | 'suspiciousFileAccess' | 'diskWrites' | 'unreached'>>> {
+    const [httpRequests, suspiciousFileAccess, diskWrites, connections] = await Promise.all([
       'http-requests.json',
       'http-requests-files.json',
       'http-requests-writes.json',
+      'http-requests-connections.json',
     ].map(name => this.readMonitorLog(storagePath, name)))
     return {
       httpRequests: httpRequests.filter(entry => [entry.url, entry.method, entry.scenario].every(x => typeof x === 'string')),
       suspiciousFileAccess: suspiciousFileAccess.filter(entry => typeof (entry.path || entry.command) === 'string'),
       diskWrites,
+      unreached: connections
+        .filter(x => typeof x.to === 'string' && x.connected === false && !RE_UPDATE_ADDRESS.test(x.to.replace(/:\d+$/, '')))
+        .map(x => x.to.slice(0, 100)),
     }
   }
 
@@ -2822,7 +3032,7 @@ export class CheckHomebridgePlugin {
       await this.giveToPlugin(storagePath)
 
       // Run Homebridge test
-      const result = await this.startHomebridgeProcess(storagePath, scenario)
+      const result = await this.startHomebridgeProcess(storagePath, scenario, port)
 
       // Cleanup
       await this.removeTestArea(storagePath)
@@ -2885,7 +3095,7 @@ export class CheckHomebridgePlugin {
     return config
   }
 
-  private async startHomebridgeProcess(storagePath: string, scenario: RuntimeTestScenario): Promise<TestResult> {
+  private async startHomebridgeProcess(storagePath: string, scenario: RuntimeTestScenario, port: number): Promise<TestResult> {
     const startTime = Date.now()
     const logs: string[] = []
     const pluginLoadedPatterns = this.buildPluginLoadedPatterns()
@@ -2902,6 +3112,9 @@ export class CheckHomebridgePlugin {
           storagePath,
           ...scenario.debug
             ? ['-D']
+            : [],
+          ...scenario.readStates
+            ? ['-I']
             : [],
         ], {
           ...this.asPlugin({
@@ -2980,25 +3193,27 @@ export class CheckHomebridgePlugin {
         let pluginFailure = false
 
         // Timeout for Homebridge startup
-        const startupTimeout = setTimeout(() => {
+        const startupTimeout = setTimeout(async () => {
           if (!resolved && success && !pluginFailure) {
             // Homebridge started successfully without plugin failures
             resolved = true
             clearTimeout(testTimeout)
+            const states = scenario.readStates
+              ? await this.readStates(port)
+              : undefined
             stopAndThen(async () => {
               // Read the monitor logs only after the child has exited, so
               // the exit-time flush is included and the files are complete
-              const { httpRequests, suspiciousFileAccess, diskWrites } = await this.readMonitorLogs(storagePath)
+              const monitored = await this.readMonitorLogs(storagePath)
 
               resolve({
+                ...monitored,
+                states,
                 success: true,
                 error: undefined,
                 logs,
                 duration: Date.now() - startTime,
-                httpRequests,
                 pluginLoaded,
-                suspiciousFileAccess,
-                diskWrites,
               })
             })
           } else if (!resolved && pluginFailure) {
@@ -3364,6 +3579,35 @@ function wrapUndici(undici) {
   
   return undici;
 }
+
+// Which addresses could not be reached. All web and MQTT libraries, and fetch, use a socket of Node
+const net = require('net');
+const connections = [];
+const connectionsLog = logFile ? logFile.replace('.json', '-connections.json') : null;
+const writeConnections = fs.writeFileSync;
+const originalConnect = net.Socket.prototype.connect;
+
+function saveConnections() {
+  if (!connectionsLog) return;
+  try { writeConnections(connectionsLog, JSON.stringify(connections)); } catch (e) {}
+}
+
+net.Socket.prototype.connect = function(...args) {
+  try {
+    const first = Array.isArray(args[0]) ? args[0][0] : args[0];
+    const options = first && typeof first === 'object' ? first : { port: first, host: typeof args[1] === 'string' ? args[1] : undefined };
+    if (options.port && !options.path && connections.length < 100) {
+      const connection = { to: (options.host || 'localhost') + ':' + options.port, connected: false };
+      connections.push(connection);
+      saveConnections();
+      this.once('connect', function () {
+        connection.connected = true;
+        saveConnections();
+      });
+    }
+  } catch (e) {}
+  return originalConnect.apply(this, args);
+};
 
 // Note: native ES module import() calls cannot be intercepted from a
 // preloaded (-r) CommonJS script. ESM plugins are still monitored via the
