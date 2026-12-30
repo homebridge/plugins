@@ -4254,10 +4254,10 @@
   "homebridge-ecoqube": {
     "applied": "2026-12-30",
     "issue": 1570,
-    "version": "1.2.2",
+    "version": "1.2.3",
     "checks": 6,
-    "tested": "2026-12-30T21:58:47.814Z",
-    "checked": "2026-12-30T21:58:47.814Z",
+    "tested": "2026-12-30T22:01:57.329Z",
+    "checked": "2026-12-30T22:01:57.329Z",
     "codeProblem": {
       "version": "1.2.2",
       "by": "bwp91",
