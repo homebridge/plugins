@@ -110,6 +110,11 @@
     "switch": "4.0.0"
   },
   {
+    "from": "homebridge-philips-airctrl",
+    "to": "@homebridge-plugins/homebridge-philips-airctrl",
+    "switch": "1.0.2"
+  },
+  {
     "from": "homebridge-plugin-update-check",
     "to": "@homebridge-plugins/homebridge-plugin-update-check",
     "switch": "1.0.2"

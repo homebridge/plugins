@@ -646,6 +646,12 @@
     "codeRead": "1.0.4",
     "open": []
   },
+  "@homebridge-plugins/homebridge-philips-airctrl": {
+    "applied": "2026-12-30",
+    "open": [
+      "first-check"
+    ]
+  },
   "@homebridge-plugins/homebridge-printer": {
     "applied": "2026-11-14",
     "verified": true,

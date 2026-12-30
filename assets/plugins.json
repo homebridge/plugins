@@ -607,6 +607,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@homebridge-plugins/homebridge-philips-airctrl": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "ruaan-deysel",
+    "author": "ruaan-deysel",
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@homebridge-plugins/homebridge-plugin-update-check": {
     "name": null,
     "hidden": false,
@@ -7820,7 +7832,11 @@
     "hidden": false,
     "icon": null,
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "homebridge-philips-airctrl",
+      "to": "@homebridge-plugins/homebridge-philips-airctrl",
+      "switch": "1.0.2"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,
