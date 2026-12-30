@@ -11199,6 +11199,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-whirlpool-laundry": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-whirlpool-sixth-sense": {
     "name": null,
     "hidden": false,

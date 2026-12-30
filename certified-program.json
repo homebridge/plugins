@@ -12995,6 +12995,13 @@
       "no-secrets-in-log"
     ]
   },
+  "homebridge-whirlpool-laundry": {
+    "applied": "2026-12-30",
+    "issue": 1569,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-whirlpool-sixth-sense": {
     "applied": "2026-10-22",
     "certified": "2026-12-29",
