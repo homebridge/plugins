@@ -113,6 +113,7 @@ homebridge-neosmartblinds-revived,2.2.3,2026-12-29,https://www.npmjs.com/package
 homebridge-nest-climate-cntrl,0.6.29,2026-12-29,https://www.npmjs.com/package/homebridge-nest-climate-cntrl
 homebridge-notify-switch,1.3.6,2026-12-29,https://www.npmjs.com/package/homebridge-notify-switch
 homebridge-notion-honey,0.1.3,2026-12-29,https://www.npmjs.com/package/homebridge-notion-honey
+homebridge-nuki-mqtt-events,1.22.1,2026-12-30,https://www.npmjs.com/package/homebridge-nuki-mqtt-events
 homebridge-octopus-energy-live,0.6.5,2026-12-29,https://www.npmjs.com/package/homebridge-octopus-energy-live
 homebridge-opower,0.3.2,2026-12-29,https://www.npmjs.com/package/homebridge-opower
 homebridge-pagerduty,2.3.3,2026-12-29,https://www.npmjs.com/package/homebridge-pagerduty

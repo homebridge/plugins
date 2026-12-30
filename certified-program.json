@@ -8343,19 +8343,14 @@
   },
   "homebridge-nuki-mqtt-events": {
     "applied": "2026-11-06",
+    "certified": "2026-12-30",
     "issue": 1332,
     "version": "1.22.1",
     "checks": 6,
     "tested": "2026-12-30T21:56:24.541Z",
     "checked": "2026-12-30T21:56:24.541Z",
-    "codeProblem": {
-      "version": "1.22.0",
-      "by": "bwp91",
-      "date": "2026-12-30T21:43:36.449Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.22.1",
+    "open": []
   },
   "homebridge-nukiio": {
     "applied": "2020-07-28",
