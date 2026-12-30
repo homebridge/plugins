@@ -12988,6 +12988,7 @@
   "homebridge-whatsapp-israel-hebrew": {
     "applied": "2026-12-12",
     "verified": true,
+    "issue": 1440,
     "version": "1.3.5",
     "checks": 6,
     "tested": "2026-12-30T17:41:31.239Z",
