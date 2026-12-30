@@ -6996,6 +6996,7 @@
     "applied": "2026-11-08",
     "verified": true,
     "certified": "2026-12-29",
+    "issue": 1326,
     "version": "1.15.0",
     "checks": 6,
     "tested": "2026-12-30T17:54:06.130Z",
