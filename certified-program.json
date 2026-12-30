@@ -12989,13 +12989,12 @@
     "applied": "2026-12-12",
     "verified": true,
     "issue": 1440,
-    "version": "1.3.5",
+    "version": "1.3.6",
     "checks": 6,
-    "tested": "2026-12-30T17:41:31.239Z",
-    "checked": "2026-12-30T17:41:31.239Z",
+    "tested": "2026-12-30T19:41:59.448Z",
+    "checked": "2026-12-30T19:41:59.448Z",
     "open": [
-      "code-review",
-      "no-secrets-in-log"
+      "code-review"
     ]
   },
   "homebridge-whirlpool-laundry": {
