@@ -783,6 +783,18 @@
     "verified": false,
     "verifiedPlus": false
   },
+  "@homebridge-plugins/homebridge-unifi-protect-api": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "ruaan-deysel",
+    "author": "ruaan-deysel",
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@homebridge-plugins/homebridge-unifi-smartpower": {
     "name": null,
     "hidden": false,
@@ -10764,7 +10776,11 @@
     "hidden": false,
     "icon": null,
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "homebridge-unifi-protect-api",
+      "to": "@homebridge-plugins/homebridge-unifi-protect-api",
+      "switch": "2.0.1"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,

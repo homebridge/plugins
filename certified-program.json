@@ -792,6 +792,12 @@
       "schema-required-list"
     ]
   },
+  "@homebridge-plugins/homebridge-unifi-protect-api": {
+    "applied": "2026-12-30",
+    "open": [
+      "first-check"
+    ]
+  },
   "@homebridge-plugins/homebridge-unifi-smartpower": {
     "applied": "2026-03-21",
     "verified": true,

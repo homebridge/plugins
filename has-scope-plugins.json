@@ -145,6 +145,11 @@
     "switch": "6.0.14"
   },
   {
+    "from": "homebridge-unifi-protect-api",
+    "to": "@homebridge-plugins/homebridge-unifi-protect-api",
+    "switch": "2.0.1"
+  },
+  {
     "from": "homebridge-unifi-smartpower",
     "to": "@homebridge-plugins/homebridge-unifi-smartpower",
     "switch": "2.3.1"
