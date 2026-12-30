@@ -376,16 +376,14 @@
   "@hernas/homebridge-salus-sq610": {
     "applied": "2023-03-25",
     "verified": true,
-    "version": "2.0.4",
+    "version": "3.1.0",
     "checks": 6,
-    "tested": "2026-12-30T11:37:25.882Z",
-    "checked": "2026-12-30T11:37:25.882Z",
+    "tested": "2026-12-30T20:24:12.379Z",
+    "checked": "2026-12-30T20:24:12.379Z",
     "open": [
       "code-review",
       "name-setting",
-      "node-versions",
-      "schema-required-list",
-      "transport-keywords"
+      "schema-required-list"
     ]
   },
   "@homebridge-plugins/homebridge-actronair-neo": {
@@ -1410,10 +1408,10 @@
     "applied": "2026-12-30",
     "certified": "2026-12-30",
     "issue": 1561,
-    "version": "1.0.0",
+    "version": "1.0.1",
     "checks": 6,
-    "tested": "2026-12-30T18:29:08.582Z",
-    "checked": "2026-12-30T18:29:08.582Z",
+    "tested": "2026-12-30T20:23:40.324Z",
+    "checked": "2026-12-30T20:23:40.324Z",
     "codeRead": "1.0.0",
     "open": []
   },
@@ -4089,10 +4087,10 @@
   "homebridge-dyson-pure-cool": {
     "applied": "2020-04-07",
     "verified": true,
-    "version": "2.12.1",
+    "version": "2.13.0",
     "checks": 6,
-    "tested": "2026-12-30T13:22:51.769Z",
-    "checked": "2026-12-30T13:22:51.769Z",
+    "tested": "2026-12-30T20:24:00.852Z",
+    "checked": "2026-12-30T20:24:00.852Z",
     "open": [
       "bugs-url",
       "code-review",
@@ -4256,13 +4254,12 @@
   "homebridge-ecoqube": {
     "applied": "2026-12-30",
     "issue": 1570,
-    "version": "1.2.1",
+    "version": "1.2.2",
     "checks": 6,
-    "tested": "2026-12-30T20:21:01.688Z",
-    "checked": "2026-12-30T20:21:01.688Z",
+    "tested": "2026-12-30T20:23:35.975Z",
+    "checked": "2026-12-30T20:23:35.975Z",
     "open": [
-      "code-review",
-      "schema-required-list"
+      "code-review"
     ]
   },
   "homebridge-ecowitt-weather-sensors": {
@@ -8517,14 +8514,12 @@
   "homebridge-omnilogic-pool": {
     "applied": "2026-07-19",
     "verified": true,
-    "version": "1.1.0",
+    "version": "1.1.1",
     "checks": 6,
-    "tested": "2026-12-30T18:06:39.856Z",
-    "checked": "2026-12-30T18:06:39.856Z",
+    "tested": "2026-12-30T20:23:34.561Z",
+    "checked": "2026-12-30T20:23:34.561Z",
     "open": [
-      "code-review",
-      "node-versions",
-      "transport-keywords"
+      "code-review"
     ]
   },
   "homebridge-ondilo-ico": {
@@ -11205,10 +11200,10 @@
   "homebridge-sonos-multiroom": {
     "applied": "2020-04-07",
     "verified": true,
-    "version": "0.6.1",
+    "version": "0.7.0",
     "checks": 6,
-    "tested": "2026-12-30T16:50:27.495Z",
-    "checked": "2026-12-30T16:50:27.495Z",
+    "tested": "2026-12-30T20:23:49.042Z",
+    "checked": "2026-12-30T20:23:49.042Z",
     "open": [
       "bugs-url",
       "code-review",
