@@ -389,10 +389,10 @@
   "@homebridge-plugins/homebridge-actronair-neo": {
     "applied": "2026-12-30",
     "issue": 1523,
-    "version": "1.4.1",
+    "version": "1.4.2",
     "checks": 6,
-    "tested": "2026-12-30T12:09:25.158Z",
-    "checked": "2026-12-30T12:09:25.158Z",
+    "tested": "2026-12-30T22:23:19.890Z",
+    "checked": "2026-12-30T22:23:19.890Z",
     "codeProblem": {
       "version": "1.4.1",
       "by": "bwp91",
