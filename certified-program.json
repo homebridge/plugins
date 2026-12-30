@@ -12982,14 +12982,14 @@
   "homebridge-whatsapp-israel-hebrew": {
     "applied": "2026-12-12",
     "verified": true,
+    "certified": "2026-12-30",
     "issue": 1440,
     "version": "1.3.6",
     "checks": 6,
     "tested": "2026-12-30T19:41:59.448Z",
     "checked": "2026-12-30T19:41:59.448Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.3.6",
+    "open": []
   },
   "homebridge-whirlpool-laundry": {
     "applied": "2026-12-30",
