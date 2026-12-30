@@ -8854,14 +8854,14 @@
   },
   "homebridge-people-ultra": {
     "applied": "2026-07-11",
+    "certified": "2026-12-30",
     "issue": 1118,
     "version": "0.1.5",
     "checks": 5,
     "tested": "2026-12-30T06:39:58.655Z",
     "checked": "2026-12-30T06:39:58.655Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.5",
+    "open": []
   },
   "homebridge-persistent-alarm": {
     "applied": "2026-07-22",
