@@ -5614,6 +5614,7 @@
   "homebridge-homepod-israel-hebrew": {
     "applied": "2026-12-19",
     "verified": true,
+    "issue": 1456,
     "version": "2.2.1",
     "checks": 6,
     "tested": "2026-12-30T14:09:26.545Z",
