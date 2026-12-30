@@ -10060,8 +10060,14 @@
     "checks": 5,
     "tested": "2026-12-29T20:28:47.348Z",
     "checked": "2026-12-29T20:28:47.348Z",
-    "codeRead": "1.2.8",
-    "open": []
+    "codeProblem": {
+      "version": "1.2.8",
+      "by": "bwp91",
+      "date": "2026-12-30T11:11:36.287Z"
+    },
+    "open": [
+      "code-review"
+    ]
   },
   "homebridge-rpc3control": {
     "applied": "2026-10-18",
