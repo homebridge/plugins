@@ -804,6 +804,7 @@
   },
   "@homebridge-plugins/homebridge-unifi-protect-api": {
     "applied": "2026-12-30",
+    "issue": 1524,
     "version": "2.0.1",
     "checks": 6,
     "tested": "2026-12-30T12:53:43.162Z",
@@ -12471,24 +12472,6 @@
     "open": [
       "code-review",
       "transport-keywords"
-    ]
-  },
-  "homebridge-unifi-protect-api": {
-    "applied": "2026-12-29",
-    "issue": 1524,
-    "version": "2.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T17:59:46.621Z",
-    "checked": "2026-12-30T17:59:46.621Z",
-    "codeProblem": {
-      "version": "2.0.1",
-      "by": "bwp91",
-      "date": "2026-12-29T23:06:09.281Z"
-    },
-    "open": [
-      "code-review",
-      "free-to-use",
-      "github-name"
     ]
   },
   "homebridge-unifi-protect-camera-motion": {
