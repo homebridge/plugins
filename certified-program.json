@@ -652,7 +652,8 @@
     "codeRead": "1.0.4",
     "open": [
       "no-made-up-state"
-    ]
+    ],
+    "recheck": "2026-12-30T15:14:08.000Z"
   },
   "@homebridge-plugins/homebridge-philips-airctrl": {
     "applied": "2026-12-30",
@@ -1925,7 +1926,8 @@
       "code-review",
       "no-dynamic-code",
       "no-made-up-state"
-    ]
+    ],
+    "recheck": "2026-12-30T15:14:08.000Z"
   },
   "homebridge-alexa-player": {
     "applied": "2020-12-15",
@@ -2000,7 +2002,8 @@
       "schema-required-list",
       "starts-with-settings",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T15:14:08.000Z"
   },
   "homebridge-amazondash-mac": {
     "applied": "2021-04-10",
@@ -3022,7 +3025,8 @@
       "recent-version",
       "schema-required-list",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T15:14:08.000Z"
   },
   "homebridge-calendar-state": {
     "applied": "2026-07-19",
