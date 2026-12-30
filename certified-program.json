@@ -15,7 +15,8 @@
       "not-a-beta",
       "schema-required-list",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@2qt2bestr8/homebridge-awtrix-ng": {
     "applied": "2026-12-27",
@@ -460,7 +461,8 @@
     "open": [
       "code-review",
       "no-secrets-in-log"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@homebridge-plugins/homebridge-controlmyspa": {
     "applied": "2026-07-17",
@@ -563,7 +565,8 @@
     "codeRead": "1.0.5",
     "open": [
       "no-secrets-in-log"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@homebridge-plugins/homebridge-homepod-radio": {
     "applied": "2026-03-09",
@@ -778,7 +781,8 @@
       "no-secrets-in-log",
       "node-versions",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@homebridge-plugins/homebridge-tuya-web": {
     "applied": "2026-07-31",
@@ -1299,7 +1303,8 @@
       "no-secrets-in-log",
       "node-versions",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@tplnet/homebridge-heos-multiroom-audio": {
     "applied": "2026-11-23",
@@ -1359,7 +1364,8 @@
       "node-versions",
       "schema-required-list",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T12:08:46.000Z"
   },
   "@vandubois/homebridge-virtual-switch": {
     "applied": "2024-09-22",
