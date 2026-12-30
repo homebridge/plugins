@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { acceptFindings, CHECKS, findPasses, formatLevels, fromRunning, OPEN, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, CHECKS, findPasses, formatErrors, formatLevels, fromRunning, OPEN, parseFindings, sortIntoLevels } from './levels.js'
 
 const ids = Object.keys(CHECKS) as CheckId[]
 
@@ -42,6 +42,13 @@ describe('local previews', () => {
     expect(text).not.toContain('Homebridge team')
     expect(text).not.toContain('A person from the team')
   })
+
+  it('says first that it does not certify the plugin, also when nothing was checked', () => {
+    const first = /^\*\*This only tests the package .+ it does not certify the plugin\.\*\*\n\n### /
+    expect(formatLevels(sortIntoLevels(findings(), true), '1.0.0', undefined, [], true)).toMatch(first)
+    expect(formatErrors(['The file is wrong'], true)).toMatch(first)
+    expect(formatLevels(sortIntoLevels(findings()), '1.0.0')).toMatch(/^### /)
+  })
 })
 
 describe('the list of checks', () => {
@@ -57,6 +64,19 @@ describe('the list of checks', () => {
     ].map(x => x[1])
     expect(reported.length).toBeGreaterThan(50)
     expect(reported.filter(id => !Object.hasOwn(CHECKS, id))).toEqual([])
+  })
+
+  it('has the mark `publishedOnly` on every check that a local package does not get, and on no others', () => {
+    const readCode = (file: string) => readFileSync(join(import.meta.dirname, file), 'utf8')
+    // From the first npm check to the method after the last one. `index.ts` never uses the other two files for a local package
+    const npm = readCode('workspace/index.ts').match(/ private checkAge\([\s\S]+? private async testNpmPackage\([\s\S]+?\n {2}\}\n/)?.[0]
+    const skipped = [
+      npm,
+      readCode('github-repo.ts'),
+      readCode('fork.ts'),
+    ].join('\n')
+    // Without the mark, each local package gets "The checks did not finish"
+    expect(ids.filter(id => CHECKS[id].publishedOnly)).toEqual(ids.filter(id => skipped.includes(`'${id}'`)))
   })
 
   it('has a new number when a check was added', () => {
@@ -277,6 +297,11 @@ describe('formatLevels', () => {
     expect(text).toContain('### The checks did not finish')
     expect(text).toContain('It supports Node 22, 24 and 26: node-versions message')
     expect(text).not.toContain('Must be fixed')
+  })
+
+  it('only gives the reason when nothing was checked', () => {
+    expect(formatErrors(['Failed to create container', 'It did not start']))
+      .toBe('### The checks did not finish\n\nNothing was checked. This is the reason:\n\nFailed to create container\n\nIt did not start')
   })
 })
 

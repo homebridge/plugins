@@ -1,5 +1,7 @@
 import type { AddressInfo } from 'node:net'
 
+import type { CheckId } from './findings.ts'
+
 import { Buffer } from 'node:buffer'
 import childProcess, { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -12,6 +14,7 @@ import fs from 'fs-extra'
 import { request } from 'undici'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { CHECKS } from '../levels.js'
 import { CheckHomebridgePlugin, supports } from './index.ts'
 
 vi.mock('undici', () => ({
@@ -891,6 +894,8 @@ describe('the findings for the three levels', () => {
     })) as any)
     await checker.testNpmPackage()
     expect(outcomes()).toEqual({ 'not-a-beta': 'pass', 'not-deprecated': 'pass', 'recent-version': 'pass' })
+    // Without it, each local package gets "The checks did not finish"
+    expect(Object.keys(outcomes()).filter(id => !CHECKS[id as CheckId].publishedOnly)).toEqual([])
   })
 
   it.each([

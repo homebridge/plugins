@@ -19,6 +19,8 @@ interface Check {
   maySkip?: true
   // Without it, other checks have no answer either. So a plugin cannot get a pass for it
   noPass?: true
+  // It asks npm or GitHub about the published plugin, so there is no answer for a local package
+  publishedOnly?: true
 }
 
 /**
@@ -74,17 +76,33 @@ export const CHECKS: Record<CheckId, Check> = {
     maySkip: true,
   },
   'frees-port': { level: 'must', title: 'It does not keep a port in use after a restart', maySkip: true },
-  'source-public': { level: 'must', title: 'Its source code is public on GitHub', noPass: true },
+  'source-public': {
+    level: 'must',
+    publishedOnly: true,
+    title: 'Its source code is public on GitHub',
+    noPass: true,
+  },
   // Skipped when the file could not be read. Then `github-version` says why
   'github-name': {
     level: 'must',
+    publishedOnly: true,
     title: 'GitHub has the code of this plugin, and not of another one',
     more: 'The `package.json` on GitHub has the same `name` as on npm. Is the plugin in a folder of the repository? Then set `repository.directory` to that folder.',
     maySkip: true,
   },
-  'not-a-beta': { level: 'must', title: 'Its normal version on npm is not a beta', more: 'Such as `2.0.0-beta.1`. Publish a beta with `npm publish --tag beta`.' },
+  'not-a-beta': {
+    level: 'must',
+    publishedOnly: true,
+    title: 'Its normal version on npm is not a beta',
+    more: 'Such as `2.0.0-beta.1`. Publish a beta with `npm publish --tag beta`.',
+  },
   'npm-dependencies': { level: 'must', title: 'The packages it uses come from npm', more: 'Not from a link to a website or a git repository.' },
-  'fork-alias': { level: 'must', title: 'A fork has another `pluginAlias` than the original', maySkip: true },
+  'fork-alias': {
+    level: 'must',
+    publishedOnly: true,
+    title: 'A fork has another `pluginAlias` than the original',
+    maySkip: true,
+  },
 
   'no-secret-files': { level: 'person', title: 'It does not read private keys, SSH files or other secrets', more: 'Such as password files.' },
   'no-env-files': { level: 'person', title: 'It does not read `.env` files' },
@@ -100,7 +118,7 @@ export const CHECKS: Record<CheckId, Check> = {
     title: 'A sensor, lock or garage door does not say that all is safe when the plugin does not know',
     more: 'Such as "no smoke" or "locked" without internet. An error is better: the Home app then shows "No Response".',
   },
-  'fork-differs': { level: 'person', title: 'A fork is not almost the same as the original' },
+  'fork-differs': { level: 'person', publishedOnly: true, title: 'A fork is not almost the same as the original' },
 
   // Small things, which are just as needed
   'licence': { level: 'must', title: 'It has a licence' },
@@ -114,7 +132,7 @@ export const CHECKS: Record<CheckId, Check> = {
     title: '`required` is a list in the settings screen',
     more: 'On the parent object, and not `"required": true` on a single field.',
   },
-  'issues-enabled': { level: 'must', title: 'Users can report issues on GitHub' },
+  'issues-enabled': { level: 'must', publishedOnly: true, title: 'Users can report issues on GitHub' },
   'homepage': {
     level: 'must',
     title: 'It has a `homepage`',
@@ -136,9 +154,10 @@ export const CHECKS: Record<CheckId, Check> = {
     more: 'See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).',
   },
   'name-setting': { level: 'must', title: 'It has a `name` setting' },
-  'github-releases': { level: 'must', title: 'It has releases on GitHub' },
+  'github-releases': { level: 'must', publishedOnly: true, title: 'It has releases on GitHub' },
   'github-version': {
     level: 'must',
+    publishedOnly: true,
     title: 'GitHub has the version that is on npm, or a newer one',
     more: 'A newer one is fine, such as a beta that you are preparing.',
   },
@@ -149,14 +168,25 @@ export const CHECKS: Record<CheckId, Check> = {
     maySkip: true,
   },
 
-  'not-deprecated': { level: 'must', anytime: true, title: 'It is not deprecated on npm' },
+  'not-deprecated': {
+    level: 'must',
+    publishedOnly: true,
+    anytime: true,
+    title: 'It is not deprecated on npm',
+  },
   'recent-version': {
     level: 'must',
+    publishedOnly: true,
     anytime: true,
     title: 'It had a new version in the last year',
     more: 'A beta also counts.',
   },
-  'not-archived': { level: 'must', anytime: true, title: 'Its GitHub repository is not archived' },
+  'not-archived': {
+    level: 'must',
+    publishedOnly: true,
+    anytime: true,
+    title: 'Its GitHub repository is not archived',
+  },
   'no-critical-vulnerabilities': { level: 'must', anytime: true, title: 'Its dependencies have no critical security problems' },
   'no-high-vulnerabilities': { level: 'must', anytime: true, title: 'Its dependencies have no serious security problems' },
 
@@ -266,24 +296,9 @@ export function acceptFindings(findings: Finding[], accepted: Accepted[]): Findi
   })
 }
 
-// These describe the public release or repository, not the contents of an npm pack archive.
-const PUBLISHED_ONLY = new Set<CheckId>([
-  'not-a-beta',
-  'not-deprecated',
-  'recent-version',
-  'source-public',
-  'issues-enabled',
-  'not-archived',
-  'github-releases',
-  'github-version',
-  'github-name',
-  'fork-alias',
-  'fork-differs',
-])
-
 export function sortIntoLevels(findings: Finding[], local = false): LevelsReport {
   const checks = (Object.entries(CHECKS) as Array<[CheckId, Check]>)
-    .filter(([id]) => !local || !PUBLISHED_ONLY.has(id) || findings.some(x => x.check === id))
+    .filter(([id, { publishedOnly }]) => !local || !publishedOnly || findings.some(x => x.check === id))
   const of = (check: CheckId, outcome: Outcome) => findings.filter(x => x.check === check && x.outcome === outcome)
   const problems = (level: Level) => checks.filter(([, x]) => x.level === level).flatMap(([id]) => of(id, 'problem'))
 
@@ -353,6 +368,19 @@ const HEADINGS: Record<LevelsResult, string> = {
   'unfinished': 'The checks did not finish',
 }
 
+const LOCAL = '**This only tests the package from `npm pack`. It does not check your GitHub repository or your versions on npm, and it does not certify the plugin.**'
+
+/** The report when nothing was checked, such as with a wrong file or without Docker. Then only the reason helps. */
+export function formatErrors(errors: string[], local = false): string {
+  return [
+    ...(local
+      ? [LOCAL]
+      : []),
+    `### ${HEADINGS.unfinished}\n\nNothing was checked. This is the reason:`,
+    ...errors,
+  ].join('\n\n')
+}
+
 /** The report in Markdown. `describe` can replace the message of a finding with a longer explanation. */
 export function formatLevels(
   report: LevelsReport,
@@ -365,6 +393,9 @@ export function formatLevels(
     ? 'Points to review'
     : HEADINGS[report.result]
   const parts = [
+    ...(local
+      ? [LOCAL]
+      : []),
     `### ${heading}\n\n${version
       ? `Checked version: \`${version}\``
       : 'The version could not be read.'}`,

@@ -17,7 +17,7 @@ import fs from 'fs-extra'
 import { copyPackage, runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
-import { acceptFindings, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
+import { acceptFindings, findPasses, formatErrors, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
 import { describeRuntimeFailure } from './runtime-failure.js'
 
 const __dirname = import.meta.dirname
@@ -81,16 +81,18 @@ class PluginChecks {
       ? []
       : (await fs.readJson(resolve(__dirname, '../../accepted-findings.json')))[this.pluginName] ?? []
     const report = sortIntoLevels(acceptFindings(this.findings, decisions), local)
-    const text = formatLevels(report, this.version, (finding) => {
-      const failure = this.detailedFailures?.find(x => x.message === finding.message)
-      return failure
-        ? describeRuntimeFailure(failure).trimEnd()
-        : `- ${finding.message}`
-    }, findPasses(this.findings, decisions), local)
-    // Such as Docker not working. The report can only say that nothing was checked
+    // Such as Docker not working
     const errors = this.findings.length
       ? []
       : this.failed
+    const text = errors.length
+      ? formatErrors(errors, local)
+      : formatLevels(report, this.version, (finding) => {
+          const failure = this.detailedFailures?.find(x => x.message === finding.message)
+          return failure
+            ? describeRuntimeFailure(failure).trimEnd()
+            : `- ${finding.message}`
+        }, findPasses(this.findings, decisions), local)
 
     const { number } = await fs.readJson(resolve(__dirname, 'checks-number.json'))
     await fs.writeJson(resolve(this.folder, 'levels.json'), {
@@ -103,9 +105,7 @@ class PluginChecks {
       errors,
     }, { spaces: 2 })
     const comment = [
-      local && '**Local preview only. Published npm and GitHub metadata are excluded. This does not request certification.**',
       text,
-      ...errors,
       this.formatHttpRequestsSummary(),
     ].filter(Boolean).join('\n\n')
     // For the workflow that writes on GitHub. It runs later, on another computer than the plugin
