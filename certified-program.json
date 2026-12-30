@@ -4253,19 +4253,14 @@
   },
   "homebridge-ecoqube": {
     "applied": "2026-12-30",
+    "certified": "2026-12-30",
     "issue": 1570,
     "version": "1.2.3",
     "checks": 6,
     "tested": "2026-12-30T22:03:56.419Z",
     "checked": "2026-12-30T22:03:56.419Z",
-    "codeProblem": {
-      "version": "1.2.2",
-      "by": "bwp91",
-      "date": "2026-12-30T20:28:11.652Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.2.3",
+    "open": []
   },
   "homebridge-ecowitt-weather-sensors": {
     "applied": "2024-09-22",
