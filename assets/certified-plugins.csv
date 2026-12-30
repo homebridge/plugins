@@ -8,18 +8,17 @@ Plugin,Version,First certified,Link
 @dylannlaw/homebridge-daikin-air-purifier,2.1.5,2026-12-29,https://www.npmjs.com/package/@dylannlaw/homebridge-daikin-air-purifier
 @flipped-energy/homebridge-flipped-energy,0.1.4,2026-12-29,https://www.npmjs.com/package/@flipped-energy/homebridge-flipped-energy
 @homebridge-plugins/homebridge-air,2.3.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-air
-@homebridge-plugins/homebridge-august,3.5.7,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-august
+@homebridge-plugins/homebridge-august,3.5.8,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-august
 @homebridge-plugins/homebridge-controlmyspa,1.3.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-controlmyspa
 @homebridge-plugins/homebridge-ewelink,12.20.8,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-ewelink
 @homebridge-plugins/homebridge-govee,11.43.7,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-govee
-@homebridge-plugins/homebridge-hdhomerun,1.0.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-hdhomerun
 @homebridge-plugins/homebridge-matter,1.8.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-matter
 @homebridge-plugins/homebridge-meater,2.2.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meater
 @homebridge-plugins/homebridge-meross,10.23.3,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meross
 @homebridge-plugins/homebridge-noip,4.2.10,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-noip
 @homebridge-plugins/homebridge-openeo,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-openeo
 @homebridge-plugins/homebridge-printer,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-printer
-@homebridge-plugins/homebridge-rainbird,3.1.17,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-rainbird
+@homebridge-plugins/homebridge-rainbird,3.1.18,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-rainbird
 @homebridge-plugins/homebridge-sharkiq,1.6.12,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-sharkiq
 @homebridge-plugins/homebridge-shelly-energy,1.1.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-shelly-energy
 @homebridge-plugins/homebridge-smarthq,0.12.0,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-smarthq
@@ -28,7 +27,7 @@ Plugin,Version,First certified,Link
 @orenasher/homebridge-denon-soundmode,1.20.2,2026-12-29,https://www.npmjs.com/package/@orenasher/homebridge-denon-soundmode
 @rjames86/homebridge-opensprinkler,0.1.5,2026-12-29,https://www.npmjs.com/package/@rjames86/homebridge-opensprinkler
 @rygine/homebridge-omnilogic-local,1.2.0,2026-12-29,https://www.npmjs.com/package/@rygine/homebridge-omnilogic-local
-@tplnet/homebridge-heos-multiroom-audio,3.1.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio
+@tplnet/homebridge-heos-multiroom-audio,3.2.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio
 homebridge-agent-atv,0.2.3,2026-12-29,https://www.npmjs.com/package/homebridge-agent-atv
 homebridge-airfi,2.2.0,2026-12-29,https://www.npmjs.com/package/homebridge-airfi
 homebridge-alorair-lite,1.0.12,2026-12-29,https://www.npmjs.com/package/homebridge-alorair-lite
@@ -84,7 +83,7 @@ homebridge-ledvance-native,1.0.0,2026-12-29,https://www.npmjs.com/package/homebr
 homebridge-liebherr-smartdevice,0.4.2,2026-12-29,https://www.npmjs.com/package/homebridge-liebherr-smartdevice
 homebridge-lightwave-trv,1.2.4,2026-12-29,https://www.npmjs.com/package/homebridge-lightwave-trv
 homebridge-lindy-classic8,0.1.9,2026-12-29,https://www.npmjs.com/package/homebridge-lindy-classic8
-homebridge-linksys-velop,1.13.1,2026-12-29,https://www.npmjs.com/package/homebridge-linksys-velop
+homebridge-linksys-velop,1.14.0,2026-12-29,https://www.npmjs.com/package/homebridge-linksys-velop
 homebridge-loop-sensor,1.3.8,2026-12-29,https://www.npmjs.com/package/homebridge-loop-sensor
 homebridge-magic-home-pro,0.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-magic-home-pro
 homebridge-meaco,1.3.5,2026-12-29,https://www.npmjs.com/package/homebridge-meaco
@@ -116,7 +115,7 @@ homebridge-raspberry-monitor,1.0.1,2026-12-29,https://www.npmjs.com/package/home
 homebridge-read-your-meter-pro,1.0.5,2026-12-29,https://www.npmjs.com/package/homebridge-read-your-meter-pro
 homebridge-resideo-connect,0.9.4,2026-12-29,https://www.npmjs.com/package/homebridge-resideo-connect
 homebridge-resideo-native,1.0.3,2026-12-29,https://www.npmjs.com/package/homebridge-resideo-native
-homebridge-roborock-room-clean,1.22.2,2026-12-29,https://www.npmjs.com/package/homebridge-roborock-room-clean
+homebridge-roborock-room-clean,1.23.0,2026-12-29,https://www.npmjs.com/package/homebridge-roborock-room-clean
 homebridge-roomba-pro,0.1.6,2026-12-29,https://www.npmjs.com/package/homebridge-roomba-pro
 homebridge-rpc3control,0.1.6,2026-12-29,https://www.npmjs.com/package/homebridge-rpc3control
 homebridge-samsung-local,2.0.31,2026-12-29,https://www.npmjs.com/package/homebridge-samsung-local
