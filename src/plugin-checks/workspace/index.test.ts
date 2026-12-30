@@ -1331,7 +1331,7 @@ describe('without internet', () => {
     expect(outcomes(checker)['no-secrets-in-log']).toBe('pass')
   })
 
-  const closed = { what: 'contact sensor', says: 'closed' }
+  const closed = { what: 'garage door', says: 'closed' }
   it.each([
     [
       'problem',
@@ -1400,10 +1400,10 @@ describe('without internet', () => {
       characteristics: types.map((type, i) => ({ type, iid: iid + i, value: 0 })),
     })
     const values: Record<string, unknown> = {
-      '1.10': { value: 0 }, // A closed door
+      '1.10': { value: 0 }, // A contact sensor can be a signal that has nothing to do with a door
       '1.20': { status: -70402 }, // A smoke sensor that says it does not know
       '1.30': { value: 1 }, // A locked door
-      '1.40': { value: 1 }, // An open door
+      '1.40': { value: 1 }, // A smoke sensor with smoke
       '1.50': { value: 0 }, // A leak sensor that says it does not work
       '1.51': { value: false },
       '1.60': { value: 0 }, // The same, in another way
@@ -1424,7 +1424,7 @@ describe('without internet', () => {
                   service(10, '6A'),
                   service(20, '76'),
                   service(30, '1D'),
-                  service(40, '6A'),
+                  service(40, '76'),
                   service(50, '70', '75'),
                   service(60, '70', '77'),
                   service(70, '69', '75', '77'),
@@ -1444,9 +1444,8 @@ describe('without internet', () => {
     const { port } = server.address() as AddressInfo
     try {
       expect(await checkerFor({}).readStates(port)).toEqual({
-        count: 7,
+        count: 6,
         safe: [
-          closed,
           { what: 'lock', says: 'locked' },
           { what: 'carbon monoxide sensor', says: 'normal' },
         ],

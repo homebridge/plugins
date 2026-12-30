@@ -76,14 +76,11 @@ const RE_HOME_ADDRESS = /^(?:[\w-]+|(?:.+\.)?example\.(?:com|org|net)|.+\.(?:loc
 // Asked by plugins that look for a new version of themselves. This says nothing about the device
 const RE_UPDATE_ADDRESS = /(?:^|\.)(?:npmjs\.org|github\.com|githubusercontent\.com)$/
 
-/** The states that tell people that all is safe, with their short number in HomeKit. */
+/**
+ * The states that tell people that all is safe, with their short number in HomeKit. Not contact sensors, as plugins also
+ * use them as a signal, such as for an event in a calendar. The code review looks at those on a real door.
+ */
 const SAFE_STATES = [
-  {
-    type: '6A',
-    safe: 0,
-    what: 'contact sensor',
-    says: 'closed',
-  },
   {
     type: '70',
     safe: 0,
