@@ -17,6 +17,7 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-meater,2.2.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meater
 @homebridge-plugins/homebridge-meross,10.23.3,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meross
 @homebridge-plugins/homebridge-noip,4.2.10,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-noip
+@homebridge-plugins/homebridge-openeo,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-openeo
 @homebridge-plugins/homebridge-printer,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-printer
 @homebridge-plugins/homebridge-rainbird,3.1.18,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-rainbird
 @homebridge-plugins/homebridge-sharkiq,1.6.12,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-sharkiq
@@ -106,7 +107,7 @@ homebridge-nest-climate-cntrl,0.6.29,2026-12-29,https://www.npmjs.com/package/ho
 homebridge-notify-switch,1.3.6,2026-12-29,https://www.npmjs.com/package/homebridge-notify-switch
 homebridge-notion-honey,0.1.3,2026-12-29,https://www.npmjs.com/package/homebridge-notion-honey
 homebridge-octopus-energy-live,0.6.5,2026-12-29,https://www.npmjs.com/package/homebridge-octopus-energy-live
-homebridge-opower,0.3.1,2026-12-29,https://www.npmjs.com/package/homebridge-opower
+homebridge-opower,0.3.2,2026-12-29,https://www.npmjs.com/package/homebridge-opower
 homebridge-pagerduty,2.3.3,2026-12-29,https://www.npmjs.com/package/homebridge-pagerduty
 homebridge-peloton,1.0.5,2026-12-29,https://www.npmjs.com/package/homebridge-peloton
 homebridge-people-ultra,0.1.5,2026-12-30,https://www.npmjs.com/package/homebridge-people-ultra
