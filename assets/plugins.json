@@ -3234,7 +3234,7 @@
   "homebridge-daikin-one-hybrid": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-daikin-one-hybrid.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
