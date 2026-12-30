@@ -388,6 +388,7 @@
   },
   "@homebridge-plugins/homebridge-actronair-neo": {
     "applied": "2026-12-30",
+    "issue": 1523,
     "version": "1.4.1",
     "checks": 6,
     "tested": "2026-12-30T12:09:25.158Z",
@@ -1542,23 +1543,6 @@
       "recent-version",
       "schema-required-list",
       "transport-keywords"
-    ]
-  },
-  "homebridge-actronair-neo": {
-    "applied": "2026-12-29",
-    "issue": 1523,
-    "version": "1.4.1",
-    "checks": 6,
-    "tested": "2026-12-30T17:59:26.183Z",
-    "checked": "2026-12-30T17:59:26.183Z",
-    "codeProblem": {
-      "version": "1.4.1",
-      "by": "bwp91",
-      "date": "2026-12-29T23:06:03.526Z"
-    },
-    "open": [
-      "code-review",
-      "github-name"
     ]
   },
   "homebridge-adb": {
