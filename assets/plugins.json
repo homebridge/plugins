@@ -10270,7 +10270,7 @@
   "homebridge-tesy-native": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-tesy-native.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
