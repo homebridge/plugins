@@ -9534,7 +9534,7 @@
   "homebridge-somfy-protect": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-somfy-protect.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
