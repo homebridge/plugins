@@ -11406,7 +11406,7 @@
   "homebridge-xiaomi-mi": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-xiaomi-mi.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
