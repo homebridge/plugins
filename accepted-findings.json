@@ -30,6 +30,14 @@
       "date": "2026-12-29T10:00:29.915Z"
     }
   ],
+  "homebridge-gouly": [
+    {
+      "check": "readable-code",
+      "reason": "The .pyc files in python/vendor are compiled copies of tinytuya and pyaes. The readable source of both is in the same folder of the package.",
+      "by": "bwp91",
+      "date": "2026-12-30T10:54:55.815Z"
+    }
+  ],
   "homebridge-gsh": [
     {
       "check": "free-to-use",

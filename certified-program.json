@@ -5068,7 +5068,8 @@
     "open": [
       "code-review",
       "readable-code"
-    ]
+    ],
+    "recheck": "2026-12-30T10:54:55.818Z"
   },
   "homebridge-govee-direct": {
     "applied": "2026-12-01",
