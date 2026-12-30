@@ -11830,14 +11830,14 @@
   },
   "homebridge-tesy-native": {
     "applied": "2026-10-22",
+    "certified": "2026-12-30",
     "issue": 1295,
     "version": "1.0.3",
     "checks": 5,
     "tested": "2026-12-30T11:03:12.047Z",
     "checked": "2026-12-30T11:03:12.047Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.3",
+    "open": []
   },
   "homebridge-texecom-connect": {
     "applied": "2020-11-23",
