@@ -6974,7 +6974,14 @@
     "tested": "2026-12-30T11:23:56.584Z",
     "checked": "2026-12-30T11:23:56.584Z",
     "codeRead": "1.13.1",
-    "open": []
+    "codeProblem": {
+      "version": "1.14.0",
+      "by": "bwp91",
+      "date": "2026-12-30T12:15:28.874Z"
+    },
+    "open": [
+      "code-review"
+    ]
   },
   "homebridge-litter-robot-connect": {
     "applied": "2020-04-29",
