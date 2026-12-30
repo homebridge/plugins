@@ -57,6 +57,26 @@ You keep full control of your GitHub repository and npm package.
 
 If you no longer wish to maintain your plugin, please tell us. We can help to find a new owner, or take over the repository until there is a new maintainer.
 
+#### Try a fix before publishing
+
+You can run the package and runtime checks on a local archive as often as you like, without publishing another version to npm.
+Build your plugin and run `npm pack` in its folder. Copy the resulting `.tgz` into a checkout of this repository.
+
+From the root of this repository, with Node.js 24 or later and Docker running, use your plugin name and file name in these commands.
+
+```sh
+npm ci
+npm ci --prefix src/plugin-checks/workspace
+npm run plugin-checks:build
+env INPUT_PLUGIN=homebridge-example 'INPUT_PACKAGE-PATH=homebridge-example-1.0.0.tgz' node src/plugin-checks/index.js
+```
+
+For another attempt, replace the archive and repeat the last command. In GitHub Actions, pass `plugin` and `package-path` to the built action at `./src/plugin-checks`. The archive must be inside the working directory.
+
+Read `src/plugin-checks/preview/report.md` or `levels.json` in the same folder. A failed or unfinished preview exits with an error. Points that need a person's review are advisory.
+The preview needs internet access to install dependencies. It skips published npm and GitHub metadata and does not apply previous review decisions.
+It does not submit a request or change certification. Without `package-path`, the action checks the published plugin as usual.
+
 ### Verified By Homebridge
 
 **Certified by Homebridge** replaces the **Verified By Homebridge** program, where the Homebridge team reviewed plugins by hand. All [verified plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins) are in the new program. They start from the beginning, like all others: they are orange until they passed both steps. Their developers do not have to ask for this.

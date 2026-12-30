@@ -1,13 +1,13 @@
 /* eslint-disable no-console */
 import type { Docker, Step } from './containers.js'
 
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { runStep } from './containers.js'
+import { copyPackage, runStep } from './containers.js'
 
 describe('runStep', () => {
   let folder: string
@@ -27,7 +27,7 @@ describe('runStep', () => {
   })
 
   /** Docker with a container that saves results. `replace` changes what a command does. */
-  function run(step: Step, replace: Record<string, (args: string[]) => void> = {}): Promise<Array<string | null>> {
+  function run(step: Step, replace: Record<string, (args: string[]) => void> = {}, archive?: string): Promise<Array<string | null>> {
     const docker: Docker = (args) => {
       commands.push(args)
       if (replace[args[0]]) {
@@ -43,6 +43,7 @@ describe('runStep', () => {
       image: 'check',
       plugin: 'homebridge-example',
       folder,
+      archive,
     }, docker)
   }
 
@@ -50,6 +51,29 @@ describe('runStep', () => {
   const fail = () => {
     throw new Error('Command failed')
   }
+
+  it.each(['read', 'run'] as const)('copies the archive before starting the %s container', async (step) => {
+    const archive = join(folder, 'plugin.tgz')
+    await run(step, {}, archive)
+    expect(commands[0]).toContain('HOMEBRIDGE_PLUGIN_TARBALL=/plugin.tgz')
+    expect(commands[1]).toEqual(['cp', archive, 'container-1:/plugin.tgz'])
+    expect(names().filter(name => name === 'create')).toHaveLength(1)
+  })
+
+  it('takes one snapshot and refuses a link outside the working directory', async () => {
+    const input = mkdtempSync('input-')
+    const candidate = join(input, 'candidate.tgz')
+    try {
+      writeFileSync(candidate, 'first')
+      const copy = await copyPackage(candidate, folder)
+      writeFileSync(candidate, 'second')
+      expect(readFileSync(copy, 'utf8')).toBe('first')
+      symlinkSync(copy, join(input, 'outside.tgz'))
+      await expect(copyPackage(join(input, 'outside.tgz'), folder)).rejects.toThrow('package-path')
+    } finally {
+      rmSync(input, { recursive: true, force: true })
+    }
+  })
 
   it('copies the results out after the container has stopped, and removes it', async () => {
     expect(await run('read')).toEqual([

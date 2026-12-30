@@ -266,8 +266,24 @@ export function acceptFindings(findings: Finding[], accepted: Accepted[]): Findi
   })
 }
 
-export function sortIntoLevels(findings: Finding[]): LevelsReport {
-  const checks = Object.entries(CHECKS) as Array<[CheckId, Check]>
+// These describe the public release or repository, not the contents of an npm pack archive.
+const PUBLISHED_ONLY = new Set<CheckId>([
+  'not-a-beta',
+  'not-deprecated',
+  'recent-version',
+  'source-public',
+  'issues-enabled',
+  'not-archived',
+  'github-releases',
+  'github-version',
+  'github-name',
+  'fork-alias',
+  'fork-differs',
+])
+
+export function sortIntoLevels(findings: Finding[], local = false): LevelsReport {
+  const checks = (Object.entries(CHECKS) as Array<[CheckId, Check]>)
+    .filter(([id]) => !local || !PUBLISHED_ONLY.has(id) || findings.some(x => x.check === id))
   const of = (check: CheckId, outcome: Outcome) => findings.filter(x => x.check === check && x.outcome === outcome)
   const problems = (level: Level) => checks.filter(([, x]) => x.level === level).flatMap(([id]) => of(id, 'problem'))
 
@@ -343,9 +359,13 @@ export function formatLevels(
   version: string,
   describe: (finding: Finding) => string = finding => `- ${finding.message}`,
   passes: Accepted[] = [],
+  local = false,
 ): string {
+  const heading = local && report.result === 'needs-person'
+    ? 'Points to review'
+    : HEADINGS[report.result]
   const parts = [
-    `### ${HEADINGS[report.result]}\n\n${version
+    `### ${heading}\n\n${version
       ? `Checked version: \`${version}\``
       : 'The version could not be read.'}`,
   ]
@@ -358,9 +378,11 @@ export function formatLevels(
   }
 
   add('Must be fixed', report.mustFix.map(describe), OPEN)
-  add(report.result === 'failed'
-    ? 'A person from the team will look at this later, when the points above are fixed'
-    : 'A person from the team will look at this', report.needsPerson.map(describe), OPEN)
+  add(local
+    ? 'Points to review before submitting'
+    : report.result === 'failed'
+      ? 'A person from the team will look at this later, when the points above are fixed'
+      : 'A person from the team will look at this', report.needsPerson.map(describe), OPEN)
   add('Could not be checked. This is not a problem with the plugin', report.result === 'failed'
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))

@@ -1,5 +1,5 @@
 /**
- * Checks one plugin, and saves the result in the `results` folder. It never writes to GitHub: the workflows do that
+ * Saves published checks in `results` and local checks in `preview`. It never writes to GitHub: the workflows do that
  * later, on another computer than the plugin.
  */
 
@@ -8,12 +8,13 @@ import type { DetailedFailure } from './runtime-failure.js'
 import type { Finding } from './workspace/findings.js'
 
 import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
-import { getInput } from '@actions/core'
+import { getInput, setFailed } from '@actions/core'
 import fs from 'fs-extra'
 
-import { runStep } from './containers.js'
+import { copyPackage, runStep } from './containers.js'
 import { checkFork } from './fork.js'
 import { checkGitHubRepo, parseGitHubRepoTarget } from './github-repo.js'
 import { acceptFindings, findPasses, formatLevels, fromRunning, parseFindings, sortIntoLevels } from './levels.js'
@@ -40,6 +41,8 @@ interface CheckResults {
 class PluginChecks {
   private static readonly DOCKER_IMAGE_NAME = 'check'
 
+  private readonly packagePath = getInput('package-path')
+  private readonly folder = resolve(__dirname, this.packagePath ? 'preview' : 'results')
   private pluginName!: string
   private failed: string[] = []
   private version: string = ''
@@ -48,37 +51,50 @@ class PluginChecks {
   private findings: Finding[] = []
 
   async run() {
+    await fs.emptyDir(this.folder)
+    const temp = this.packagePath
+      ? await fs.mkdtemp(resolve(tmpdir(), 'plugin-check-'))
+      : undefined
     try {
       const pluginName = getInput('plugin', { required: true }).toLowerCase()
       console.log('**************************')
       console.log(`Running checks for plugin: ${pluginName}.`)
       console.log('**************************')
       this.pluginName = pluginName
-      await this.runTests()
+      await this.runTests(temp
+        ? await copyPackage(this.packagePath, temp)
+        : undefined)
     } catch (e) {
       this.failed.push(this.handleError(e))
+    } finally {
+      if (temp) {
+        await fs.remove(temp)
+      }
     }
 
     await this.reportLevels()
   }
 
   private async reportLevels(): Promise<void> {
-    const accepted = await fs.readJson(resolve(__dirname, '../../accepted-findings.json'))
-    const decisions = accepted[this.pluginName] ?? []
-    const report = sortIntoLevels(acceptFindings(this.findings, decisions))
+    const local = Boolean(this.packagePath)
+    const decisions = local
+      ? []
+      : (await fs.readJson(resolve(__dirname, '../../accepted-findings.json')))[this.pluginName] ?? []
+    const report = sortIntoLevels(acceptFindings(this.findings, decisions), local)
     const text = formatLevels(report, this.version, (finding) => {
       const failure = this.detailedFailures?.find(x => x.message === finding.message)
       return failure
         ? describeRuntimeFailure(failure).trimEnd()
         : `- ${finding.message}`
-    }, findPasses(this.findings, decisions))
+    }, findPasses(this.findings, decisions), local)
     // Such as Docker not working. The report can only say that nothing was checked
     const errors = this.findings.length
       ? []
       : this.failed
 
     const { number } = await fs.readJson(resolve(__dirname, 'checks-number.json'))
-    await fs.writeJson(resolve(__dirname, 'results', 'levels.json'), {
+    await fs.writeJson(resolve(this.folder, 'levels.json'), {
+      ...(local && { preview: true }),
       checks: number,
       plugin: this.pluginName,
       version: this.version,
@@ -87,20 +103,24 @@ class PluginChecks {
       errors,
     }, { spaces: 2 })
     const comment = [
+      local && '**Local preview only. Published npm and GitHub metadata are excluded. This does not request certification.**',
       text,
       ...errors,
       this.formatHttpRequestsSummary(),
     ].filter(Boolean).join('\n\n')
     // For the workflow that writes on GitHub. It runs later, on another computer than the plugin
-    await fs.writeFile(resolve(__dirname, 'results', 'report.md'), comment)
+    await fs.writeFile(resolve(this.folder, 'report.md'), comment)
     console.log(comment)
+    if (local && (report.result === 'unfinished' || report.result === 'failed')) {
+      setFailed('Local plugin checks did not pass. See the preview report above.')
+    }
     // Only for us: the author has nothing to do for these
     for (const { check, message } of report.skipped) {
       console.log(`Did not apply, ${check}: ${message}`)
     }
   }
 
-  async runTests() {
+  async runTests(archive?: string) {
     // create container
     try {
       execFileSync('docker', [
@@ -117,14 +137,11 @@ class PluginChecks {
       return
     }
 
-    const folder = resolve(__dirname, 'results')
-    // Never read the results of an earlier run
-    await fs.emptyDir(folder)
-
     const settings = {
       image: PluginChecks.DOCKER_IMAGE_NAME,
       plugin: this.pluginName,
-      folder,
+      folder: this.folder,
+      archive,
     }
 
     const [readFile] = await runStep('read', settings)
@@ -151,7 +168,7 @@ class PluginChecks {
 
     // The GitHub checks need the token, so they run here rather than in
     // the container, where the plugin's code could have read it
-    if (read.gitHub !== undefined) {
+    if (!archive && read.gitHub !== undefined) {
       const target = parseGitHubRepoTarget(read.gitHub, this.pluginName)
       if (target) {
         const gitHub = await checkGitHubRepo(target, getInput('token'))

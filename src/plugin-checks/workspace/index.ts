@@ -1,7 +1,7 @@
 /**
  * Checks the Homebridge plugin in two Docker containers, one for each `CHECK_STEP`:
  *
- * - `read` downloads the plugin and only reads its files. It never runs anything from the plugin, so the plugin cannot
+ * - `read` unpacks the plugin and only reads its files. It never runs anything from the plugin, so the plugin cannot
  *   change what is found, or hide something with an install script
  * - `run` installs and starts the plugin. The plugin's code runs as a user without any rights, so it cannot reach this
  *   script or the results. It can still lie about itself, for example in its log. The same container is then started
@@ -25,7 +25,7 @@ import { pathToFileURL } from 'node:url'
 import { stripVTControlCharacters } from 'node:util'
 
 import fs from 'fs-extra'
-import { prerelease, satisfies } from 'semver'
+import { prerelease, satisfies, valid } from 'semver'
 import { request } from 'undici'
 
 import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
@@ -347,6 +347,7 @@ export class CheckHomebridgePlugin {
   private detailedFailures: DetailedFailure[] = []
   private readonly packageName: string
   private packageVersion = ''
+  private readonly archive = process.env.HOMEBRIDGE_PLUGIN_TARBALL
   private npmLatestVersion = ''
   private testPath = ''
   // Only this script can add or replace folders in here, so a plugin cannot redirect what is written
@@ -454,7 +455,7 @@ export class CheckHomebridgePlugin {
         method: () => this.createTestArea(),
       },
       {
-        name: 'Downloaded Plugin',
+        name: this.archive ? 'Read Local Plugin' : 'Downloaded Plugin',
         method: () => this.download(),
       },
       {
@@ -462,7 +463,7 @@ export class CheckHomebridgePlugin {
         method: () => this.testPackageJson(),
       },
       {
-        name: 'Tested NPM Package',
+        name: this.archive ? 'Skipped published npm metadata' : 'Tested NPM Package',
         method: () => this.testNpmPackage(),
       },
       {
@@ -917,21 +918,30 @@ export class CheckHomebridgePlugin {
     const target = join(this.testPath, 'node_modules', this.packageName)
     await fs.mkdirp(target)
 
-    // The version comes from npm and not from the plugin's `package.json`. If those differ, the other step would run
-    // another version than the one that was read
-    this.packageVersion = this.npm(['view', this.packageName, 'dist-tags.latest']).trim()
-    await this.waitForFile()
-    this.npm(['pack', `${this.packageName}@${this.packageVersion}`])
-
-    const files = (await fs.readdir(this.testPath)).filter(file => file.endsWith('.tgz'))
+    let archive = this.archive
+    if (!archive) {
+      // Both steps must use the version from npm, even if package.json says something else.
+      this.packageVersion = this.npm(['view', this.packageName, 'dist-tags.latest']).trim()
+      await this.waitForFile()
+      this.npm(['pack', `${this.packageName}@${this.packageVersion}`])
+      const files = (await fs.readdir(this.testPath)).filter(file => file.endsWith('.tgz'))
+      archive = join(this.testPath, files[0])
+    }
     execFileSync('tar', [
       '-xzf',
-      join(this.testPath, files[0]),
+      archive,
       '-C',
       target,
       '--strip-components=1',
       '--no-same-owner',
     ])
+    if (this.archive) {
+      const { name, version } = await this.readPackageJson()
+      if (name !== this.packageName || !version || !valid(version)) {
+        throw new Error('The local archive must contain the requested plugin with a valid version')
+      }
+      this.packageVersion = version
+    }
   }
 
   /** npm lists a new version some minutes before its file can be downloaded. That is not a problem of the plugin. */
@@ -952,7 +962,7 @@ export class CheckHomebridgePlugin {
   private async install(): Promise<void> {
     await this.giveToPlugin(this.testPath)
     return new Promise<void>((resolve, reject) => {
-      const proc = spawn('npm', ['install', `${this.packageName}@${this.packageVersion}`], {
+      const proc = spawn('npm', ['install', this.archive ?? `${this.packageName}@${this.packageVersion}`], {
         ...this.asPlugin(),
         stdio: 'inherit',
       })
@@ -1333,6 +1343,9 @@ export class CheckHomebridgePlugin {
   }
 
   private async testNpmPackage(): Promise<void> {
+    if (this.archive) {
+      return
+    }
     try {
       const npmUrl = `${CheckHomebridgePlugin.CONSTANTS.URLS.NPM_REGISTRY}/${encodeURIComponent(this.packageName).replace(RE_ENCODED_AT, '@')}`
       const { body } = await request(npmUrl, {
@@ -1644,7 +1657,11 @@ export class CheckHomebridgePlugin {
     const folder = join(this.testPath, 'audit')
     await fs.outputJson(join(folder, 'package.json'), {
       private: true,
-      dependencies: { [this.packageName]: this.packageVersion },
+      dependencies: {
+        [this.packageName]: this.archive
+          ? `file:${this.archive}`
+          : this.packageVersion,
+      },
     })
     execFileSync('npm', [
       'install',

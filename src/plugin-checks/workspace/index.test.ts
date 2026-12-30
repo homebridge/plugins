@@ -1557,6 +1557,42 @@ describe('keeping the plugin away from the checks', () => {
     expect(() => new CheckHomebridgePlugin()).not.toThrow()
   })
 
+  it.each([
+    ['homebridge-example', '1.0.0-beta.2', true],
+    ['homebridge-other', '1.0.0', false],
+    ['homebridge-example', 'invalid', false],
+  ] as const)('checks the local archive for %s at %s without looking it up on npm', async (name, version, ok) => {
+    const root = mkdtempSync(join(tmpdir(), 'preview-'))
+    const archive = join(root, 'local.tgz')
+    try {
+      mkdirSync(join(root, 'package'))
+      writeFileSync(join(root, 'package', 'package.json'), JSON.stringify({ name, version }))
+      expect(spawnSync('tar', ['-czf', archive, '-C', root, 'package']).status).toBe(0)
+      vi.stubEnv('HOMEBRIDGE_PLUGIN_TARBALL', archive)
+      const checker = newChecker()
+      checker.testPath = join(root, 'test-area')
+      checker.npm = vi.fn()
+      if (ok) {
+        await checker.download()
+        expect(checker.packageVersion).toBe(version)
+        await checker.testNpmPackage()
+        expect(checker.findings).toEqual([])
+        vi.stubEnv('npm_config_offline', 'true')
+        vi.stubEnv('npm_config_cache', join(root, 'cache'))
+        const audit = await checker.lockDependencies()
+        const lock = fs.readJsonSync(join(audit, 'package-lock.json'))
+        expect(lock.packages[`node_modules/${name}`].version).toBe(version)
+      } else {
+        await expect(checker.download()).rejects.toThrow('local archive')
+        expect(checker.packageVersion).toBe('')
+      }
+      expect(checker.npm).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllEnvs()
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   it('reads and runs the version that npm calls the latest, whatever the plugin says', async () => {
     const checker = newChecker()
     const root = mkdtempSync(join(tmpdir(), 'download-'))
