@@ -5885,8 +5885,14 @@
     "checks": 5,
     "tested": "2026-12-29T18:13:50.271Z",
     "checked": "2026-12-29T18:13:50.271Z",
-    "codeRead": "0.8.3",
-    "open": []
+    "codeProblem": {
+      "version": "0.8.3",
+      "by": "bwp91",
+      "date": "2026-12-30T11:11:38.725Z"
+    },
+    "open": [
+      "code-review"
+    ]
   },
   "homebridge-hunter-hydrawise": {
     "applied": "2024-05-16",
