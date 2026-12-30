@@ -8071,6 +8071,7 @@
   "homebridge-nest-accfactory": {
     "applied": "2025-07-11",
     "verified": true,
+    "issue": 808,
     "version": "0.4.4",
     "checks": 5,
     "tested": "2026-12-29T19:30:36.981Z",
