@@ -10133,14 +10133,8 @@
     "checks": 6,
     "tested": "2026-12-30T19:40:56.093Z",
     "checked": "2026-12-30T19:40:56.093Z",
-    "codeProblem": {
-      "version": "1.2.8",
-      "by": "bwp91",
-      "date": "2026-12-30T11:11:36.287Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.2.9",
+    "open": []
   },
   "homebridge-rpc3control": {
     "applied": "2026-10-18",
