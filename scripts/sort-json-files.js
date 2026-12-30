@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 
 import { writeBadges } from './badges.js'
+import { writeCertifiedList } from './certified-list.js'
 import { describeDownloads } from './plugin-downloads.js'
 import { describeForUi, readProgram, writeProgram } from './plugin-records.js'
 
@@ -204,6 +205,7 @@ fs.writeFileSync('./assets/plugins.min.json', JSON.stringify(filteredJson))
 fs.writeFileSync('./assets/plugins-v2.min.json', JSON.stringify(filteredJsonV2))
 fs.writeFileSync('./assets/plugins-v3.min.json', JSON.stringify(filteredJsonV3))
 writeBadges('./assets/badges', filteredJsonV3)
+writeCertifiedList('./assets', filteredJsonV3, program)
 
 const fullArray = Object.values(fullJson)
 

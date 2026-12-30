@@ -28,6 +28,19 @@ describe('the files for the Homebridge UI', () => {
           codeRead: '1.0.0',
           open: ['licence'],
         },
+        'homebridge-green': {
+          applied: '2026-12-01',
+          certified: '2026-12-20',
+          version: '2.1.0',
+          tested: '2026-12-29T10:00:00.000Z',
+          codeRead: '2.1.0',
+          open: [],
+        },
+        // The checks do not fit the Homebridge UI itself
+        'homebridge-config-ui-x': {
+          applied: '2020-01-01',
+          open: [],
+        },
         'homebridge-applied': {
           applied: '2026-12-29',
           issue: 12,
@@ -54,6 +67,15 @@ describe('the files for the Homebridge UI', () => {
     ], { cwd: folder, stdio: 'pipe' })
   })
   afterEach(() => fs.rmSync(folder, { recursive: true, force: true }))
+
+  it('counts and lists the certified plugins', () => {
+    expect(load('assets/certified-stats.json')).toEqual({ certified: 1, awaiting: 3, total: 4 })
+    expect(fs.readFileSync(path.join(folder, 'assets/certified-plugins.csv'), 'utf8')).toBe([
+      'Plugin,Version,First certified,Link',
+      'homebridge-green,2.1.0,2026-12-20,https://www.npmjs.com/package/homebridge-green',
+      '',
+    ].join('\n'))
+  })
 
   it('says since when a plugin was verified or certified, also when something is open now', () => {
     const plugins = load('assets/plugins-v3.min.json')
