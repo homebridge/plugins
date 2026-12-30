@@ -335,6 +335,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@homebridge-plugins/homebridge-actronair-neo": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "ruaan-deysel",
+    "author": "ruaan-deysel",
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@homebridge-plugins/homebridge-air": {
     "name": null,
     "hidden": false,
@@ -1440,7 +1452,11 @@
     "hidden": false,
     "icon": null,
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "homebridge-actronair-neo",
+      "to": "@homebridge-plugins/homebridge-actronair-neo",
+      "switch": "1.4.1"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,

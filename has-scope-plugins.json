@@ -40,6 +40,11 @@
     "switch": "2.0.2-beta.3"
   },
   {
+    "from": "homebridge-actronair-neo",
+    "to": "@homebridge-plugins/homebridge-actronair-neo",
+    "switch": "1.4.1"
+  },
+  {
     "from": "homebridge-air",
     "to": "@homebridge-plugins/homebridge-air",
     "switch": "1.0.0"

@@ -391,6 +391,12 @@
       "transport-keywords"
     ]
   },
+  "@homebridge-plugins/homebridge-actronair-neo": {
+    "applied": "2026-12-30",
+    "open": [
+      "first-check"
+    ]
+  },
   "@homebridge-plugins/homebridge-air": {
     "applied": "2024-11-01",
     "verified": true,
