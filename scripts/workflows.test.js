@@ -11,3 +11,12 @@ it('does not cancel the approval of an icon when another issue gets a label', ()
   expect(group).toContain('github.event.issue.number')
   expect(group).toContain('github.event.label.name')
 })
+
+it('gives the workflow for developers no more than read rights, and always checks their own package', () => {
+  const workflow = read('check-plugin.yml')
+  expect(workflow.match(/^ *permissions:\n(?: .+\n)+/gm)).toEqual(['permissions:\n  contents: read\n'])
+  expect(workflow).not.toMatch(/secrets/)
+  // Without it, the published version is checked
+  // eslint-disable-next-line no-template-curly-in-string
+  expect(workflow).toContain('package-path: ${{ steps.pack.outputs.package }}')
+})

@@ -1,0 +1,72 @@
+name: Check Plugin
+
+# For developers: they call this from the repository of their plugin, to run the checks before they publish a version.
+# The README explains how, in "Test your plugin before you publish".
+#
+# It builds and packs the plugin, and checks that package. It can only read, needs no secret, and saves nothing here. So
+# it never certifies a plugin.
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: The folder of the plugin, when it is not in the main folder of the repository.
+        default: .
+        required: false
+        type: string
+      install_cmd:
+        description: Defines the install command to be run. Defaults to `npm install`.
+        default: npm install
+        required: false
+        type: string
+      build_cmd:
+        description: Defines the build command to be run. Defaults to `npm run build`, when the plugin has that script.
+        default: npm run build --if-present
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check Plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+          persist-credentials: false
+      # The checks of the same version as this workflow
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: checks
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: v24
+      - name: Install Plugin
+        working-directory: plugin/${{ inputs.directory }}
+        run: ${{ inputs.install_cmd }}
+      - name: Build Plugin
+        working-directory: plugin/${{ inputs.directory }}
+        run: ${{ inputs.build_cmd }}
+      - name: Pack Plugin
+        id: pack
+        env:
+          DIRECTORY: ${{ inputs.directory }}
+        run: checks/scripts/pack-plugin.sh "plugin/$DIRECTORY" package
+      - name: Install Checks
+        working-directory: checks
+        run: npm install && npm install --prefix src/plugin-checks/workspace && npm run plugin-checks:build
+      - name: Check Plugin
+        id: check
+        uses: ./checks/src/plugin-checks
+        with:
+          plugin: ${{ steps.pack.outputs.plugin }}
+          package-path: ${{ steps.pack.outputs.package }}
+      - name: Show Result
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        run: cat checks/src/plugin-checks/preview/report.md >> "$GITHUB_STEP_SUMMARY"

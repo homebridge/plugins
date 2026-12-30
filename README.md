@@ -57,12 +57,38 @@ You keep full control of your GitHub repository and npm package.
 
 If you no longer wish to maintain your plugin, please tell us. We can help to find a new owner, or take over the repository until there is a new maintainer.
 
-#### Try a fix before publishing
+#### Test Your Plugin Before You Publish
 
-You can run the package and runtime checks on a local archive as often as you like, without publishing another version to npm.
-Build your plugin and run `npm pack` in its folder. Copy the resulting `.tgz` into a checkout of this repository.
+You can run our automatic checks on your code before you publish a version. GitHub does the work, so you need nothing on your computer.
 
-From the root of this repository, with Node.js 24 or later and Docker running, use your plugin name and file name in these commands.
+1. Add this file to the repository of your plugin, as `.github/workflows/homebridge-checks.yml`:
+
+   ```yaml
+   name: Homebridge Checks
+
+   on: [push, workflow_dispatch]
+
+   permissions:
+     contents: read
+
+   jobs:
+     check:
+       uses: homebridge/plugins/.github/workflows/check-plugin.yml@latest
+   ```
+
+2. Push it. GitHub builds your plugin, packs it with `npm pack`, and runs the checks. This takes about 5 minutes.
+3. Open the run on the **Actions** page of your repository. The result is in its summary. The run is red when something must be fixed, or when the checks could not finish.
+
+Good to know:
+
+- Nothing is published, and your plugin is not certified by this. For that, open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request.
+- It cannot check what is only there after you publish, such as the version on npm and your releases on GitHub. For a fork, it does not compare the `pluginAlias` with the original.
+- It runs `npm install` and `npm run build`. Does your plugin need something else? Then add `with:` under the `uses:` line, with `install_cmd`, `build_cmd`, or `directory` for a plugin in a folder of the repository.
+
+<details>
+  <summary>On your own computer, with Docker</summary>
+
+You need Node.js 24 or later, and Docker has to run. Run `npm pack` in the folder of your plugin. Clone this repository, copy the `.tgz` file into it, and run this there, with your own names:
 
 ```sh
 npm ci
@@ -71,11 +97,9 @@ npm run plugin-checks:build
 env INPUT_PLUGIN=homebridge-example 'INPUT_PACKAGE-PATH=homebridge-example-1.0.0.tgz' node src/plugin-checks/index.js
 ```
 
-For another attempt, replace the archive and repeat the last command. In GitHub Actions, pass `plugin` and `package-path` to the built action at `./src/plugin-checks`. The archive must be inside the working directory.
+The result is also in `src/plugin-checks/preview/report.md`. For the next try, copy the new file and only run the last command again.
 
-Read `src/plugin-checks/preview/report.md` or `levels.json` in the same folder. A failed or unfinished preview exits with an error. Points that need a person's review are advisory.
-The preview needs internet access to install dependencies. It skips published npm and GitHub metadata and does not apply previous review decisions.
-It does not submit a request or change certification. Without `package-path`, the action checks the published plugin as usual.
+</details>
 
 ### Verified By Homebridge
 
