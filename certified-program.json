@@ -7782,7 +7782,7 @@
     "checks": 5,
     "tested": "2026-12-30T00:55:20.912Z",
     "checked": "2026-12-30T00:55:20.912Z",
-    "codeRead": "2.2.15",
+    "codeRead": "2.2.16",
     "open": []
   },
   "homebridge-myhome-concept": {
@@ -7831,7 +7831,7 @@
     "checks": 5,
     "tested": "2026-12-30T00:55:31.399Z",
     "checked": "2026-12-30T00:55:31.399Z",
-    "codeRead": "3.0.5",
+    "codeRead": "3.0.7",
     "open": []
   },
   "homebridge-myplace": {
@@ -7881,7 +7881,7 @@
     "checks": 5,
     "tested": "2026-12-30T00:55:21.751Z",
     "checked": "2026-12-30T00:55:21.751Z",
-    "codeRead": "2.1.7",
+    "codeRead": "2.1.8",
     "open": []
   },
   "homebridge-mysmartblinds-bridge": {
@@ -8545,7 +8545,7 @@
     "checks": 5,
     "tested": "2026-12-30T08:06:08.571Z",
     "checked": "2026-12-30T08:06:08.571Z",
-    "codeRead": "0.2.2",
+    "codeRead": "0.3.1",
     "open": []
   },
   "homebridge-oppo-udp": {
