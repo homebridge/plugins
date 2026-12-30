@@ -9,6 +9,7 @@ Plugin,Version,First certified,Link
 @flipped-energy/homebridge-flipped-energy,0.1.4,2026-12-29,https://www.npmjs.com/package/@flipped-energy/homebridge-flipped-energy
 @homebridge-plugins/homebridge-air,2.3.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-air
 @homebridge-plugins/homebridge-august,3.5.8,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-august
+@homebridge-plugins/homebridge-cloudflared-tunnel,2.1.10,2026-12-30,https://www.npmjs.com/package/@homebridge-plugins/homebridge-cloudflared-tunnel
 @homebridge-plugins/homebridge-controlmyspa,1.3.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-controlmyspa
 @homebridge-plugins/homebridge-ewelink,12.20.8,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-ewelink
 @homebridge-plugins/homebridge-govee,11.43.7,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-govee

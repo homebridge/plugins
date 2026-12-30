@@ -460,13 +460,13 @@
   "@homebridge-plugins/homebridge-cloudflared-tunnel": {
     "applied": "2024-11-01",
     "verified": true,
+    "certified": "2026-12-30",
     "version": "2.1.10",
     "checks": 6,
     "tested": "2026-12-30T17:11:57.564Z",
     "checked": "2026-12-30T17:11:57.564Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.1.10",
+    "open": []
   },
   "@homebridge-plugins/homebridge-controlmyspa": {
     "applied": "2026-07-17",
