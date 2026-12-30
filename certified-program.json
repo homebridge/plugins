@@ -417,12 +417,13 @@
   "@homebridge-plugins/homebridge-aladdin-connect": {
     "applied": "2025-02-25",
     "verified": true,
-    "version": "5.0.3",
+    "version": "5.0.4",
     "checks": 6,
-    "tested": "2026-12-30T11:36:25.160Z",
-    "checked": "2026-12-30T11:36:25.160Z",
+    "tested": "2026-12-30T18:26:20.943Z",
+    "checked": "2026-12-30T18:26:20.943Z",
     "open": [
       "code-review",
+      "github-version",
       "homepage",
       "schema-required-list",
       "transport-keywords"
@@ -7293,18 +7294,16 @@
     "issue": 1371,
     "version": "1.0.2",
     "checks": 6,
-    "tested": "2026-12-30T15:07:09.822Z",
-    "checked": "2026-12-30T15:07:09.822Z",
+    "tested": "2026-12-30T18:25:41.452Z",
+    "checked": "2026-12-30T18:25:41.452Z",
     "codeProblem": {
       "version": "1.0.2",
       "by": "bwp91",
       "date": "2026-12-29T19:23:43.211Z"
     },
     "open": [
-      "code-review",
-      "no-made-up-state"
-    ],
-    "recheck": "2026-12-30T18:21:38.000Z"
+      "code-review"
+    ]
   },
   "homebridge-messenger": {
     "applied": "2020-04-22",
@@ -8378,18 +8377,16 @@
     "issue": 1332,
     "version": "1.21.1",
     "checks": 6,
-    "tested": "2026-12-30T15:32:14.986Z",
-    "checked": "2026-12-30T15:32:14.986Z",
+    "tested": "2026-12-30T18:25:56.002Z",
+    "checked": "2026-12-30T18:25:56.002Z",
     "codeProblem": {
       "version": "1.21.1",
       "by": "bwp91",
       "date": "2026-12-29T20:07:40.560Z"
     },
     "open": [
-      "code-review",
-      "no-made-up-state"
-    ],
-    "recheck": "2026-12-30T18:21:38.000Z"
+      "code-review"
+    ]
   },
   "homebridge-nukiio": {
     "applied": "2020-07-28",
