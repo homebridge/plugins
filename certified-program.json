@@ -5081,13 +5081,13 @@
   "homebridge-gouly": {
     "applied": "2026-10-18",
     "verified": true,
+    "certified": "2026-12-30",
     "version": "1.0.6",
     "checks": 6,
     "tested": "2026-12-30T11:22:33.057Z",
     "checked": "2026-12-30T11:22:33.057Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.6",
+    "open": []
   },
   "homebridge-govee-direct": {
     "applied": "2026-12-01",

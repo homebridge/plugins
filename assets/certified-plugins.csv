@@ -60,6 +60,7 @@ homebridge-fake-homekey,0.2.1,2026-12-29,https://www.npmjs.com/package/homebridg
 homebridge-flologic,0.2.8,2026-12-29,https://www.npmjs.com/package/homebridge-flologic
 homebridge-fronius-ohmpilot,3.0.2,2026-12-29,https://www.npmjs.com/package/homebridge-fronius-ohmpilot
 homebridge-generac,1.1.0,2026-12-29,https://www.npmjs.com/package/homebridge-generac
+homebridge-gouly,1.0.6,2026-12-30,https://www.npmjs.com/package/homebridge-gouly
 homebridge-govee-direct,0.3.7,2026-12-29,https://www.npmjs.com/package/homebridge-govee-direct
 homebridge-govee-scene-extractor,0.5.13,2026-12-29,https://www.npmjs.com/package/homebridge-govee-scene-extractor
 homebridge-grizzl-e,0.1.12,2026-12-29,https://www.npmjs.com/package/homebridge-grizzl-e
