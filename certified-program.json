@@ -645,19 +645,14 @@
   },
   "@homebridge-plugins/homebridge-philips-airctrl": {
     "applied": "2026-12-30",
+    "certified": "2026-12-30",
     "issue": 1558,
     "version": "1.0.3",
     "checks": 6,
     "tested": "2026-12-30T22:21:45.072Z",
     "checked": "2026-12-30T22:21:45.072Z",
-    "codeProblem": {
-      "version": "1.0.2",
-      "by": "bwp91",
-      "date": "2026-12-30T12:58:01.598Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.3",
+    "open": []
   },
   "@homebridge-plugins/homebridge-printer": {
     "applied": "2026-11-14",
