@@ -468,7 +468,8 @@
     "open": [
       "code-review",
       "no-secrets-in-log"
-    ]
+    ],
+    "recheck": "2026-12-30T13:59:50.000Z"
   },
   "@homebridge-plugins/homebridge-controlmyspa": {
     "applied": "2026-07-17",
@@ -1382,7 +1383,8 @@
       "node-versions",
       "schema-required-list",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T13:59:50.000Z"
   },
   "@vandubois/homebridge-virtual-switch": {
     "applied": "2024-09-22",
@@ -3242,7 +3244,8 @@
       "schema-required-list",
       "schema-valid",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T13:59:50.000Z"
   },
   "homebridge-comelit-vedo-platform": {
     "applied": "2020-08-31",
@@ -4073,7 +4076,8 @@
       "schema-required-list",
       "survives-wrong-settings",
       "transport-keywords"
-    ]
+    ],
+    "recheck": "2026-12-30T13:59:50.000Z"
   },
   "homebridge-dyson-bp01": {
     "applied": "2022-09-22",
