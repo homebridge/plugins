@@ -2851,19 +2851,14 @@
   },
   "homebridge-broadlink-hub": {
     "applied": "2026-12-15",
+    "certified": "2026-12-30",
     "issue": 1450,
     "version": "0.4.3",
     "checks": 5,
     "tested": "2026-12-30T03:21:27.423Z",
     "checked": "2026-12-30T03:21:27.423Z",
-    "codeProblem": {
-      "version": "0.4.2",
-      "by": "bwp91",
-      "date": "2026-12-29T16:11:07.164Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.4.3",
+    "open": []
   },
   "homebridge-broadlink-rm-valve": {
     "applied": "2026-11-25",
