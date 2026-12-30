@@ -2602,7 +2602,7 @@
   "homebridge-broadlink-hub": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-broadlink-hub.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
