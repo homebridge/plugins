@@ -1327,6 +1327,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@viguza/homebridge-imou": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@xenuiswatching/homebridge-hubspace": {
     "name": null,
     "hidden": false,

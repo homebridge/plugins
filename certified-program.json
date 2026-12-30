@@ -1367,6 +1367,13 @@
       "transport-keywords"
     ]
   },
+  "@viguza/homebridge-imou": {
+    "applied": "2026-12-30",
+    "issue": 1561,
+    "open": [
+      "first-check"
+    ]
+  },
   "@xenuiswatching/homebridge-hubspace": {
     "applied": "2024-09-22",
     "verified": true,
