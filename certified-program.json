@@ -1050,7 +1050,7 @@
     "checks": 6,
     "tested": "2026-12-30T12:09:04.986Z",
     "checked": "2026-12-30T12:09:04.986Z",
-    "codeRead": "1.20.2",
+    "codeRead": "1.22.0",
     "open": []
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
