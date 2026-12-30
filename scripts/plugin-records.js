@@ -217,6 +217,8 @@ function resultOf(entry) {
  * same version. An entry with `recheck` also gets one, as the team changed what it asks of the plugin at that time. A
  * check from before that can still be on its way.
  *
+ * A report that is older than the last one changes nothing.
+ *
  * `change` is the new result when the author or the team has to know about it.
  */
 export function recordReport(entry, report, { again = false } = {}) {
@@ -224,6 +226,13 @@ export function recordReport(entry, report, { again = false } = {}) {
   if (report.result === 'unfinished') {
     return {
       entry: settle(entry, report.date),
+      change: null,
+    }
+  }
+  // A large run saves all its results at the end. Someone can have asked for a newer check of this plugin in that time
+  if (entry.checked > report.date) {
+    return {
+      entry,
       change: null,
     }
   }

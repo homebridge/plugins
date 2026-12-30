@@ -198,6 +198,13 @@ describe('recording a report', () => {
     })).change).toBe('failed')
   })
 
+  it('ignores a check that is older than the last one', () => {
+    const { entry } = recordReport(READ, makeReport({ version: '1.3.0', date: '2026-12-29T20:58:00.000Z' }))
+    const older = makeReport({ ...failed, date: '2026-12-29T20:45:00.000Z' })
+    expect(recordReport(entry, older)).toEqual({ entry, change: null })
+    expect(recordReport(entry, older, { again: true })).toEqual({ entry, change: null })
+  })
+
   it('ignores a check that did not finish', () => {
     const { entry } = recordReport({}, makeReport())
     expect(recordReport(entry, makeReport({ version: '1.3.0', result: 'unfinished' }))).toEqual({ entry, change: null })
