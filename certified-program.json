@@ -12360,19 +12360,14 @@
   },
   "homebridge-tuya-without-developer-account": {
     "applied": "2026-10-22",
+    "certified": "2026-12-30",
     "issue": 1290,
     "version": "1.1.10",
     "checks": 6,
     "tested": "2026-12-30T12:55:59.264Z",
     "checked": "2026-12-30T12:55:59.264Z",
-    "codeProblem": {
-      "version": "1.1.9",
-      "by": "bwp91",
-      "date": "2026-12-30T12:05:07.654Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.1.10",
+    "open": []
   },
   "homebridge-twinkly-plus": {
     "applied": "2023-03-26",
