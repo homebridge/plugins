@@ -2264,8 +2264,8 @@
     "issue": 1364,
     "version": "1.0.2",
     "checks": 6,
-    "tested": "2026-12-30T12:25:49.202Z",
-    "checked": "2026-12-30T12:25:49.202Z",
+    "tested": "2026-12-30T18:23:22.571Z",
+    "checked": "2026-12-30T18:23:22.571Z",
     "noAnswer": [
       "fork-alias",
       "fork-differs",
