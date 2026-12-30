@@ -24,7 +24,7 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-smarthq,0.12.0,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-smarthq
 @homebridge-plugins/homebridge-updater,3.2.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-updater
 @homebridge-plugins/homebridge-wemo,7.7.11,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-wemo
-@orenasher/homebridge-denon-soundmode,1.20.2,2026-12-29,https://www.npmjs.com/package/@orenasher/homebridge-denon-soundmode
+@orenasher/homebridge-denon-soundmode,1.22.0,2026-12-29,https://www.npmjs.com/package/@orenasher/homebridge-denon-soundmode
 @rjames86/homebridge-opensprinkler,0.1.5,2026-12-29,https://www.npmjs.com/package/@rjames86/homebridge-opensprinkler
 @rygine/homebridge-omnilogic-local,1.2.0,2026-12-29,https://www.npmjs.com/package/@rygine/homebridge-omnilogic-local
 @tplnet/homebridge-heos-multiroom-audio,3.2.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio
@@ -65,7 +65,6 @@ homebridge-govee-direct,0.3.7,2026-12-29,https://www.npmjs.com/package/homebridg
 homebridge-govee-scene-extractor,0.5.13,2026-12-29,https://www.npmjs.com/package/homebridge-govee-scene-extractor
 homebridge-grizzl-e,0.1.12,2026-12-29,https://www.npmjs.com/package/homebridge-grizzl-e
 homebridge-gruenbeck-softliq,0.3.0,2026-12-29,https://www.npmjs.com/package/homebridge-gruenbeck-softliq
-homebridge-ha-virtual-devices,2.0.3,2026-12-29,https://www.npmjs.com/package/homebridge-ha-virtual-devices
 homebridge-harmony-home-control,0.1.1,2026-12-29,https://www.npmjs.com/package/homebridge-harmony-home-control
 homebridge-hatch-control,0.3.2,2026-12-28,https://www.npmjs.com/package/homebridge-hatch-control
 homebridge-health-monitor,0.3.7,2026-12-29,https://www.npmjs.com/package/homebridge-health-monitor
