@@ -366,7 +366,6 @@ export function formatLevels(
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   add('Could not be tested on our computer. This is not a problem with the plugin', report.notes.map(describe))
   add('Not asked of this plugin. The Homebridge team decided this', passes.map(x => `- ${CHECKS[x.check as CheckId].title}: ${x.reason}`))
-  add('Did not apply', report.skipped.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {
     parts.push(`<details>\n<summary>${FINE} Checks that are fine: ${fine.length}</summary>\n\n${fine.map(x => `- ${CHECKS[x].title}`).join('\n')}\n\n</details>`)

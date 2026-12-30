@@ -191,6 +191,8 @@ describe('sortIntoLevels', () => {
 
     expect(report.result).toBe('passed')
     expect(report.skipped.map(x => x.check)).toEqual(['survives-network-failure'])
+    // The author has nothing to do for it
+    expect(formatLevels(report, '1.0.0')).not.toContain('survives-network-failure message')
   })
 
   it('does not stop a plugin that cannot run here, and says so', () => {

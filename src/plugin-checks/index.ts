@@ -94,6 +94,10 @@ class PluginChecks {
     // For the workflow that writes on GitHub. It runs later, on another computer than the plugin
     await fs.writeFile(resolve(__dirname, 'results', 'report.md'), comment)
     console.log(comment)
+    // Only for us: the author has nothing to do for these
+    for (const { check, message } of report.skipped) {
+      console.log(`Did not apply, ${check}: ${message}`)
+    }
   }
 
   async runTests() {
