@@ -430,7 +430,7 @@
     "checks": 6,
     "tested": "2026-12-30T11:23:17.601Z",
     "checked": "2026-12-30T11:23:17.601Z",
-    "codeRead": "3.5.7",
+    "codeRead": "3.5.8",
     "open": []
   },
   "@homebridge-plugins/homebridge-camera-ffmpeg": {
@@ -1314,7 +1314,7 @@
     "checks": 6,
     "tested": "2026-12-30T11:22:37.892Z",
     "checked": "2026-12-30T11:22:37.892Z",
-    "codeRead": "3.1.0",
+    "codeRead": "3.2.0",
     "open": []
   },
   "@tplnet/homebridge-tahoma": {
@@ -10037,7 +10037,7 @@
     "checks": 6,
     "tested": "2026-12-30T11:23:04.146Z",
     "checked": "2026-12-30T11:23:04.146Z",
-    "codeRead": "1.22.2",
+    "codeRead": "1.23.0",
     "open": []
   },
   "homebridge-roborock-vacuum": {
