@@ -12260,8 +12260,14 @@
     "checks": 5,
     "tested": "2026-12-29T18:28:39.473Z",
     "checked": "2026-12-29T18:28:39.473Z",
-    "codeRead": "4.21.0",
-    "open": []
+    "codeProblem": {
+      "version": "4.21.0",
+      "by": "bwp91",
+      "date": "2026-12-30T11:11:40.619Z"
+    },
+    "open": [
+      "code-review"
+    ]
   },
   "homebridge-tuya-smartlife": {
     "applied": "2026-07-01",
