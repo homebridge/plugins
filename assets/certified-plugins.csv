@@ -17,7 +17,6 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-meater,2.2.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meater
 @homebridge-plugins/homebridge-meross,10.23.3,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meross
 @homebridge-plugins/homebridge-noip,4.2.10,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-noip
-@homebridge-plugins/homebridge-openeo,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-openeo
 @homebridge-plugins/homebridge-printer,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-printer
 @homebridge-plugins/homebridge-rainbird,3.1.18,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-rainbird
 @homebridge-plugins/homebridge-sharkiq,1.6.12,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-sharkiq
