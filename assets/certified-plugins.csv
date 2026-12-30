@@ -127,6 +127,7 @@ homebridge-shelly-zepra,2.0.3,2026-12-29,https://www.npmjs.com/package/homebridg
 homebridge-siemens-rds,1.0.4,2026-12-29,https://www.npmjs.com/package/homebridge-siemens-rds
 homebridge-skyworth-airton,1.0.1,2026-12-29,https://www.npmjs.com/package/homebridge-skyworth-airton
 homebridge-solis-cloud-api,4.0.1,2026-12-29,https://www.npmjs.com/package/homebridge-solis-cloud-api
+homebridge-somfy-protect,2.2.1,2026-12-30,https://www.npmjs.com/package/homebridge-somfy-protect
 homebridge-sonos-control-pro,3.8.0,2026-12-29,https://www.npmjs.com/package/homebridge-sonos-control-pro
 homebridge-sony-adcp,1.1.0,2026-12-29,https://www.npmjs.com/package/homebridge-sony-adcp
 homebridge-stadler-form-noah,0.1.9,2026-12-29,https://www.npmjs.com/package/homebridge-stadler-form-noah
