@@ -501,6 +501,7 @@
   "@homebridge-plugins/homebridge-eufy": {
     "applied": "2026-11-15",
     "verified": true,
+    "issue": 1576,
     "version": "5.1.3",
     "checks": 6,
     "tested": "2026-12-30T11:38:22.158Z",
