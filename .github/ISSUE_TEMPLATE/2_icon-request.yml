@@ -9,6 +9,7 @@ body:
       value: |
         - The plugin must be [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge). Plugins that were verified before can also have an icon.
         - Icons can only be requested by the developer of a plugin.
+        - Please fill the whole square. Do not add rounded corners, a border or empty space (padding) around the icon. The Homebridge UI already adds the rounded corners and the border.
   - type: input
     id: plugin-name
     attributes:
