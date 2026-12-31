@@ -32,7 +32,7 @@ export function makeChecksPage() {
   const parts = list.map(({ id, title, checks }, i) => {
     const lines = checks.filter(x => CHECKS[x]).map(describeCheck)
     return `<a id="${id}"></a>\n\n## ${i + 1}. ${title}\n\n${lines.join('\n')
-      || `- ${SHIELD} **We found no serious problem in its code**<br>See [a friendly look at your code](${WIKI}#a-friendly-look-at-your-code).`}`
+      || `- ${SHIELD} **We found no serious problem in its code**<br>See [a friendly look at your code](${WIKI}#a-friendly-look-at-your-code), and [what we find most often](https://developers.homebridge.io/#/api/common-findings).`}`
   })
   return `<!-- Made by scripts/write-checks-page.js. Do not change it by hand. -->
 

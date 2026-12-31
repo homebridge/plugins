@@ -107,7 +107,7 @@ The name under each check, such as `installs`, is the one that our files and wor
 
 ## 10. Friendly review of the code
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **We found no serious problem in its code**<br>See [a friendly look at your code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code).
+- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **We found no serious problem in its code**<br>See [a friendly look at your code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code), and [what we find most often](https://developers.homebridge.io/#/api/common-findings).
 
 ## Plugins that our computer cannot start
 
