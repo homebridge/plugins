@@ -3027,8 +3027,12 @@
   "homebridge-carrier-infinity-plus": {
     "applied": "2026-12-31",
     "issue": 1580,
+    "version": "1.12.0",
+    "checks": 7,
+    "tested": "2026-12-31T20:11:57.559Z",
+    "checked": "2026-12-31T20:11:57.559Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-centri-mypropane": {
