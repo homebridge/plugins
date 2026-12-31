@@ -3026,19 +3026,16 @@
   },
   "homebridge-carrier-infinity-plus": {
     "applied": "2026-12-31",
+    "certified": "2026-12-31",
     "issue": 1580,
+    "forkOf": "homebridge-carrier-infinity",
+    "forkNote": "Fixes wrong Celsius setpoints, handles Carrier outages, and starts view-only until you allow changes",
     "version": "1.12.1",
     "checks": 7,
     "tested": "2026-12-31T21:10:23.846Z",
     "checked": "2026-12-31T21:10:23.846Z",
-    "codeProblem": {
-      "version": "1.12.0",
-      "by": "bwp91",
-      "date": "2026-12-31T20:16:35.983Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.12.1",
+    "open": []
   },
   "homebridge-centri-mypropane": {
     "applied": "2026-05-16",
