@@ -5713,13 +5713,8 @@
     "checks": 6,
     "tested": "2026-12-31T02:39:37.465Z",
     "checked": "2026-12-31T02:39:37.465Z",
-    "codeProblem": {
-      "version": "2.5.4",
-      "by": "bwp91",
-      "date": "2026-12-31T02:45:12.170Z"
-    },
+    "codeRead": "2.5.4",
     "open": [
-      "code-review",
       "no-dynamic-code",
       "no-dynamic-require"
     ]
