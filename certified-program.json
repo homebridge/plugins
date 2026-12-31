@@ -3027,10 +3027,10 @@
   "homebridge-carrier-infinity-plus": {
     "applied": "2026-12-31",
     "issue": 1580,
-    "version": "1.12.0",
+    "version": "1.12.1",
     "checks": 7,
-    "tested": "2026-12-31T20:11:57.559Z",
-    "checked": "2026-12-31T20:11:57.559Z",
+    "tested": "2026-12-31T21:10:23.846Z",
+    "checked": "2026-12-31T21:10:23.846Z",
     "codeProblem": {
       "version": "1.12.0",
       "by": "bwp91",
