@@ -2735,6 +2735,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-carrier-infinity-plus": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-centri-mypropane": {
     "name": null,
     "hidden": false,

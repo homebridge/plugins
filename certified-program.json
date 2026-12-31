@@ -3024,6 +3024,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-carrier-infinity-plus": {
+    "applied": "2026-12-31",
+    "issue": 1580,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-centri-mypropane": {
     "applied": "2026-05-16",
     "verified": true,
