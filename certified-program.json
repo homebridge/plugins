@@ -5709,10 +5709,10 @@
   "homebridge-http-advanced-accessory-zyao": {
     "applied": "2026-10-14",
     "issue": 1269,
-    "version": "2.5.1",
+    "version": "2.5.2",
     "checks": 6,
-    "tested": "2026-12-31T00:51:12.085Z",
-    "checked": "2026-12-31T00:51:12.085Z",
+    "tested": "2026-12-31T01:41:10.328Z",
+    "checked": "2026-12-31T01:41:10.328Z",
     "codeProblem": {
       "version": "2.5.1",
       "by": "bwp91",
