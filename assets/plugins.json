@@ -6950,7 +6950,7 @@
   "homebridge-namibridge32": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-namibridge32.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
