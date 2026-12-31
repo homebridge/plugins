@@ -9840,13 +9840,12 @@
   "homebridge-ring-intercom-filter": {
     "applied": "2026-12-13",
     "issue": 1443,
-    "version": "1.0.4",
-    "checks": 6,
-    "tested": "2026-12-31T10:07:52.058Z",
-    "checked": "2026-12-31T10:07:52.058Z",
+    "version": "1.0.5",
+    "checks": 7,
+    "tested": "2026-12-31T18:36:59.186Z",
+    "checked": "2026-12-31T18:36:59.186Z",
     "open": [
-      "code-review",
-      "no-high-vulnerabilities"
+      "code-review"
     ]
   },
   "homebridge-ring-secure-video": {
