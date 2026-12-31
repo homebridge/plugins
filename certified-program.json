@@ -9023,26 +9023,6 @@
       "code-review"
     ]
   },
-  "homebridge-philipstv-hue": {
-    "applied": "2026-11-13",
-    "issue": 1363,
-    "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T18:23:14.123Z",
-    "checked": "2026-12-30T18:23:14.123Z",
-    "noAnswer": [
-      "starts-with-settings"
-    ],
-    "open": [
-      "code-review",
-      "github-releases",
-      "issues-enabled",
-      "no-critical-vulnerabilities",
-      "platform-plugin",
-      "schema-required-list",
-      "transport-keywords"
-    ]
-  },
   "homebridge-philipstv-saphitvos": {
     "applied": "2024-09-22",
     "verified": true,
