@@ -8554,7 +8554,7 @@
   "homebridge-resideo-connect": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-resideo-connect.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
