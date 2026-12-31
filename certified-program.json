@@ -8757,13 +8757,13 @@
   "homebridge-panasonic-smart-app": {
     "applied": "2026-07-19",
     "verified": true,
+    "certified": "2026-12-31",
     "version": "2.2.2",
     "checks": 7,
     "tested": "2026-12-31T20:44:59.490Z",
     "checked": "2026-12-31T20:44:59.490Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.2.2",
+    "open": []
   },
   "homebridge-pax-calima": {
     "applied": "2026-10-28",
