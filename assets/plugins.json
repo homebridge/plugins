@@ -7410,7 +7410,7 @@
   "homebridge-omnilogic-pool": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-omnilogic-pool.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
