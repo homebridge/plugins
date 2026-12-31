@@ -57,7 +57,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:41:20.036Z",
     "checked": "2026-12-31T20:41:20.036Z",
-    "codeRead": "1.6.0",
+    "codeRead": "1.6.1",
     "open": []
   },
   "@350d/homebridge-http-lock": {
@@ -471,7 +471,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:41:20.432Z",
     "checked": "2026-12-31T20:41:20.432Z",
-    "codeRead": "1.3.2",
+    "codeRead": "1.4.0",
     "open": []
   },
   "@homebridge-plugins/homebridge-ecoplugs": {
@@ -557,7 +557,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:42:28.733Z",
     "checked": "2026-12-31T20:42:28.733Z",
-    "codeRead": "1.0.5",
+    "codeRead": "1.0.6",
     "open": []
   },
   "@homebridge-plugins/homebridge-homepod-radio": {
@@ -627,7 +627,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:41:13.869Z",
     "checked": "2026-12-31T20:41:13.869Z",
-    "codeRead": "4.2.10",
+    "codeRead": "4.3.1",
     "open": []
   },
   "@homebridge-plugins/homebridge-openeo": {
@@ -660,7 +660,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:41:17.177Z",
     "checked": "2026-12-31T20:41:17.177Z",
-    "codeRead": "1.0.4",
+    "codeRead": "1.0.5",
     "open": []
   },
   "@homebridge-plugins/homebridge-pura": {
@@ -867,7 +867,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:41:21.019Z",
     "checked": "2026-12-31T20:41:21.019Z",
-    "codeRead": "7.7.11",
+    "codeRead": "7.8.0",
     "open": []
   },
   "@jackietreeh0rn/homebridge-blink-security": {
@@ -1401,7 +1401,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:40:49.317Z",
     "checked": "2026-12-31T20:40:49.317Z",
-    "codeRead": "1.2.0",
+    "codeRead": "1.2.2",
     "open": []
   },
   "@xenuiswatching/homebridge-hubspace": {
@@ -7937,7 +7937,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:43:26.294Z",
     "checked": "2026-12-31T20:43:26.294Z",
-    "codeRead": "0.1.4",
+    "codeRead": "0.2.0",
     "open": []
   },
   "homebridge-nanit-pro": {
@@ -10123,7 +10123,7 @@
     "checks": 7,
     "tested": "2026-12-31T20:45:34.125Z",
     "checked": "2026-12-31T20:45:34.125Z",
-    "codeRead": "2.0.32",
+    "codeRead": "2.0.34",
     "open": []
   },
   "homebridge-samsung-tizen": {
