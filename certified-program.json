@@ -7915,6 +7915,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-namibridge32": {
+    "applied": "2026-12-31",
+    "issue": 1574,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-nanit-pro": {
     "applied": "2026-05-16",
     "verified": true,
