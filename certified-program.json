@@ -8544,9 +8544,9 @@
     "forkOf": "homebridge-evergy",
     "forkNote": "Adds support for more power utilities",
     "version": "0.3.2",
-    "checks": 6,
-    "tested": "2026-12-30T15:46:24.492Z",
-    "checked": "2026-12-30T15:46:24.492Z",
+    "checks": 7,
+    "tested": "2026-12-31T13:57:44.109Z",
+    "checked": "2026-12-31T13:57:44.109Z",
     "codeRead": "0.3.2",
     "open": []
   },
