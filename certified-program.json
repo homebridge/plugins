@@ -7918,8 +7918,12 @@
   "homebridge-namibridge32": {
     "applied": "2026-12-31",
     "issue": 1574,
+    "version": "0.1.3",
+    "checks": 7,
+    "tested": "2026-12-31T14:17:50.394Z",
+    "checked": "2026-12-31T14:17:50.394Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-nanit-pro": {
