@@ -7915,19 +7915,14 @@
   },
   "homebridge-namibridge32": {
     "applied": "2026-12-31",
+    "certified": "2026-12-31",
     "issue": 1574,
     "version": "0.1.4",
     "checks": 7,
     "tested": "2026-12-31T14:40:20.118Z",
     "checked": "2026-12-31T14:40:20.118Z",
-    "codeProblem": {
-      "version": "0.1.3",
-      "by": "bwp91",
-      "date": "2026-12-31T14:22:41.813Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.4",
+    "open": []
   },
   "homebridge-nanit-pro": {
     "applied": "2026-05-16",
