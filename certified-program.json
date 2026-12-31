@@ -2226,32 +2226,6 @@
       "transport-keywords"
     ]
   },
-  "homebridge-aristonaquawh": {
-    "applied": "2026-11-13",
-    "issue": 1364,
-    "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T18:23:22.571Z",
-    "checked": "2026-12-30T18:23:22.571Z",
-    "noAnswer": [
-      "fork-alias",
-      "fork-differs",
-      "github-name",
-      "github-releases",
-      "github-version",
-      "issues-enabled",
-      "not-archived",
-      "starts-with-settings"
-    ],
-    "open": [
-      "code-review",
-      "no-critical-vulnerabilities",
-      "platform-plugin",
-      "schema-required-list",
-      "source-public",
-      "transport-keywords"
-    ]
-  },
   "homebridge-aromadd-bluetooth": {
     "applied": "2026-12-23",
     "verified": true,
