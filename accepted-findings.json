@@ -1,4 +1,14 @@
 {
+  "@homebridge-plugins/homebridge-unifi-protect-api": [
+    {
+      "check": "free-to-use",
+      "where": [
+        "a trial"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-31T01:34:44.956Z"
+    }
+  ],
   "homebridge-alexa": [
     {
       "check": "free-to-use",

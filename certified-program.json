@@ -795,20 +795,14 @@
   },
   "@homebridge-plugins/homebridge-unifi-protect-api": {
     "applied": "2026-12-30",
+    "certified": "2026-12-31",
     "issue": 1524,
     "version": "2.0.3",
     "checks": 6,
     "tested": "2026-12-31T01:29:31.919Z",
     "checked": "2026-12-31T01:29:31.919Z",
-    "codeProblem": {
-      "version": "2.0.2",
-      "by": "bwp91",
-      "date": "2026-12-30T22:28:42.278Z"
-    },
-    "open": [
-      "code-review",
-      "free-to-use"
-    ]
+    "codeRead": "2.0.3",
+    "open": []
   },
   "@homebridge-plugins/homebridge-unifi-smartpower": {
     "applied": "2026-03-21",
