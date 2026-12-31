@@ -5,11 +5,36 @@ export interface DetailedFailure {
   scenario?: string
   isRuntimeFailure?: boolean
   isNetworkResilienceTest?: boolean
-  hasWrongSettings?: boolean
+  // Each mistake that stopped Homebridge. More than one setting when it only stops with these together
+  wrongSettings?: Array<{ settings: Array<{ setting: string, value: string | number, why: string }>, error: string }>
+}
+
+/** The author chose the name of a setting, so it must not end the code around it. */
+const code = (text: unknown) => `\`${String(text).replaceAll('`', '\'')}\``
+const indent = (text: string, spaces: number) => text.split('\n').map(line => `${' '.repeat(spaces)}${line}`).join('\n')
+
+function describeWrongSettings({ wrongSettings = [], config }: DetailedFailure): string {
+  const stops = wrongSettings.map(({ settings, error }) => {
+    const what = settings.map(x => `${code(x.setting)} is ${code(x.value)}`).join(', and ')
+    const why = [
+      ...new Set(settings.map(x => x.why)),
+    ].join(' ')
+    return `    - When ${what}. ${why}\n\n${indent(`\`\`\`\n${error.replaceAll('```', '\'\'\'')}\n\`\`\``, 6)}`
+  })
+  return [
+    '- Homebridge stops when a setting is wrong. People make mistakes when they type, so we tried some of them, one at a time. The settings screen accepts them:',
+    ...stops,
+    '    Then all other plugins stop too, and Homebridge starts again and again. Please change this:',
+    `    - Check the setting before you use it. If it is wrong, write an error to the log and do not use it. Homebridge has to keep running.\n    - You can also let the settings screen refuse it, such as with ${code('"maximum": 65535')} for a port in ${code('config.schema.json')}.`,
+    `    All other settings were like this:\n\n${indent(`\`\`\`json\n${JSON.stringify(config, null, 2)}\n\`\`\``, 4)}`,
+  ].join('\n\n')
 }
 
 /** What the author sees about a crash, in Markdown. */
 export function describeRuntimeFailure(failure: DetailedFailure): string {
+  if (failure.wrongSettings) {
+    return describeWrongSettings(failure)
+  }
   let comment = ''
   if (failure.isNetworkResilienceTest) {
     // Special handling for network resilience test failures
@@ -36,9 +61,7 @@ export function describeRuntimeFailure(failure: DetailedFailure): string {
   } else {
     // Standard configuration issue handling
     if (failure.config) {
-      comment += failure.hasWrongSettings
-        ? '- Plugin crashes when a setting is wrong. These have mistakes on purpose, such as an address that is not one, or a port that does not exist:\n\n'
-        : '- Plugin crashes when started with the following configuration:\n\n'
+      comment += '- Plugin crashes when started with the following configuration:\n\n'
       comment += '    ```json\n'
       const jsonLines = JSON.stringify(failure.config, null, 2).split('\n')
       comment += jsonLines.map(line => `    ${line}`).join('\n')

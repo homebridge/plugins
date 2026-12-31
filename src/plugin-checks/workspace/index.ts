@@ -15,6 +15,7 @@ import type { ChildProcess } from 'node:child_process'
 
 import type { CheckId, Finding, Outcome } from './findings.js'
 import type { LoadReport } from './load-plugin.js'
+import type { Mistake } from './wrong-settings.js'
 
 import { Buffer } from 'node:buffer'
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
@@ -29,6 +30,7 @@ import { prerelease, satisfies, valid } from 'semver'
 import { request } from 'undici'
 
 import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
+import { findMistakes, makeMistakes, TEST_VALUE } from './wrong-settings.js'
 
 const __dirname = import.meta.dirname
 const require = createRequire(import.meta.url)
@@ -67,8 +69,6 @@ const RE_SECRET_NAME = /pass(?:word|wd|code|phrase)?$|token$|secret$|(?:api|acce
 // The place of a file, such as `/var/lib/homebridge/key.pem`
 const RE_FILE_PLACE = /^(?:~|\.{1,2}|[a-z]:)?[\\/].*[\\/.]\w/i
 const RE_DEBUG_NAME = /debug|verbose/i
-// The values that `getBaseValueForPropertyName` and `valueForFormat` make up for a text, and other addresses
-const RE_ADDRESS = /^(?:test-value|example\.com|[a-z]+:\/\/.*|\d+(?:\.\d+){3})$/i
 // An address that can have a login in it, such as `mqtt://user:password@192.168.1.10`
 const RE_LOGIN_ADDRESS = /^((?:https?|wss?|mqtts?|rtsps?|tcp):\/\/)(?:[^/@]*@)?([^/:]+)/i
 // A computer in the home, or an example. Nobody has their own login in the address of a public service
@@ -211,7 +211,8 @@ interface DetailedFailure {
   scenario?: string
   isRuntimeFailure?: boolean
   isNetworkResilienceTest?: boolean
-  hasWrongSettings?: boolean
+  // Each mistake that stopped Homebridge, or more than one when it only stops with these together
+  wrongSettings?: Array<{ settings: Array<Pick<Mistake, 'setting' | 'value' | 'why'>>, error: string }>
 }
 
 interface RuntimeTestScenario {
@@ -220,7 +221,7 @@ interface RuntimeTestScenario {
   expectStartup: boolean
   description: string
   // Which check it is for, when it is not one of the two about starting
-  check?: 'survives-network-failure' | 'survives-wrong-settings'
+  check?: 'survives-network-failure'
   debug?: boolean
   // Ask Homebridge what the accessories say, just before it stops
   readStates?: boolean
@@ -301,12 +302,13 @@ function withoutTexts(schema: string): string {
 
 export class CheckHomebridgePlugin {
   private static readonly CONSTANTS = {
-    // What a setting gets when its name does not say what it needs
-    TEST_VALUE: 'test-value',
+    TEST_VALUE,
     // The start of every password and key in the settings, to find them in the log
     FAKE_SECRET: 'FakeSecret',
-    WRONG_ADDRESS: 'not an address %%',
-    WRONG_PORT: 99999,
+    // How many times Homebridge starts at the same moment, each time with another mistake in the settings
+    STARTS_AT_ONCE: 8,
+    // Only a few plugins have more mistakes to try. The rest then goes together in the last start
+    MAX_STARTS: 16,
     URLS: {
       NODE_DIST: 'https://nodejs.org/dist/index.json',
       NPM_REGISTRY: 'https://registry.npmjs.org',
@@ -362,6 +364,7 @@ export class CheckHomebridgePlugin {
   // Dedupe out-of-storage disk write findings across runtime scenarios.
   private readonly diskWritePaths = new Set<string>()
   private homebridgeInstalled = false
+  private lastTestId = 0
   private resultsPath: string = CheckHomebridgePlugin.CONSTANTS.RESULTS_PATH
   // Each password or key of the settings that was found in the log, with the line it was in
   private readonly secretsInLog = new Map<string, string>()
@@ -574,20 +577,10 @@ export class CheckHomebridgePlugin {
       ...new Set(result?.unreached),
     ])}`)
 
-    const wrong = this.breakSettings(config)
-    if (!result?.success) {
-      this.note('survives-wrong-settings', 'skipped', 'Runtime: this is only tested when the plugin can start without internet')
-    } else if (JSON.stringify(wrong) === JSON.stringify(config)) {
-      this.note('survives-wrong-settings', 'skipped', 'Runtime: it has no setting with an address, a port or a free text')
+    if (result?.success) {
+      await this.testWrongSettings(config)
     } else {
-      // The plugin can refuse the settings, so it does not have to load
-      await this.runHomebridgeTestScenario({
-        name: 'wrong settings',
-        config: wrong,
-        expectStartup: true,
-        description: 'plugin should not stop Homebridge when a setting is wrong',
-        check: 'survives-wrong-settings',
-      })
+      this.note('survives-wrong-settings', 'skipped', 'Runtime: this is only tested when the plugin can start without internet')
     }
 
     if (!findings.some(x => x.check === 'no-secrets-in-log')) {
@@ -721,25 +714,94 @@ export class CheckHomebridgePlugin {
     }
   }
 
-  /** The same settings with mistakes that people make when they type them, or change `config.json` themselves. */
-  private breakSettings(value: any, name = ''): any {
-    if (Array.isArray(value)) {
-      return value.map(x => this.breakSettings(x, name))
+  /** People make mistakes when they type a setting. The plugin can refuse it, but Homebridge must keep running. */
+  private async testWrongSettings(config: any): Promise<void> {
+    const check = 'survives-wrong-settings'
+    const { MAX_STARTS } = CheckHomebridgePlugin.CONSTANTS
+    const { alone, texts, ports } = findMistakes(config, this.configSchema?.schema)
+    const all = [
+      ...alone.map(x => [x]),
+      ...(texts.length
+        ? [texts]
+        : []),
+    ]
+    if (!all.length) {
+      this.note(check, 'skipped', 'Runtime: it has no setting with an address, a port, a path or a free text')
+      return
     }
-    if (value && typeof value === 'object') {
-      return Object.fromEntries(Object.entries(value).map(([key, x]) => [
-        key,
-        ['platform', 'name'].includes(key)
-          ? x
-          : this.breakSettings(x, key),
-      ]))
+    const stops = await this.findStops(config, all.length > MAX_STARTS
+      ? [
+          ...all.slice(0, MAX_STARTS - 1),
+          all.slice(MAX_STARTS - 1).flat(),
+        ]
+      : all, ports)
+    if (!stops.length) {
+      this.pass(check, 'Runtime: wrong settings - plugin should not stop Homebridge when a setting is wrong')
+      return
     }
-    if (typeof value === 'number' && name.toLowerCase().endsWith('port')) {
-      return CheckHomebridgePlugin.CONSTANTS.WRONG_PORT
+    const list = stops.map(x => x.mistakes.map(y => `\`${y.setting}\` is \`${y.value}\``).join(' and '))
+    const message = `Runtime: Homebridge stops when ${list.join(', and when ')} - ${stops[0].error.split('\n')[0]}`
+    this.fail(check, message)
+    this.detailedFailures.push({
+      message,
+      config,
+      scenario: 'wrong settings',
+      isRuntimeFailure: true,
+      wrongSettings: stops.map(({ mistakes, error }) => ({
+        settings: mistakes.map(({ setting, value, why }) => ({ setting, value, why })),
+        error,
+      })),
+    })
+  }
+
+  /**
+   * Starts Homebridge once with each group of mistakes, and returns the ones that stop it. When a larger group does, it
+   * looks which part of the group it is.
+   */
+  private async findStops(config: any, groups: Mistake[][], ports: Array<Mistake['path']>): Promise<Array<{ mistakes: Mistake[], error: string }>> {
+    const { STARTS_AT_ONCE } = CheckHomebridgePlugin.CONSTANTS
+    const start = async (mistakes: Mistake[], move = 0) => {
+      const result = await this.runRealHomebridgeTest({
+        name: 'wrong settings',
+        config: makeMistakes(config, mistakes, ports, move),
+        expectStartup: true,
+        description: 'plugin should not stop Homebridge when a setting is wrong',
+      })
+      this.findSecrets(result.logs)
+      console.log(`${mistakes.map(x => `${x.setting} = ${x.value}`).join(', ')}: ${result.success
+        ? 'PASSED'
+        : `STOPPED - ${result.error}`}`)
+      return result
     }
-    return typeof value === 'string' && RE_ADDRESS.test(value)
-      ? CheckHomebridgePlugin.CONSTANTS.WRONG_ADDRESS
-      : value
+
+    const stops: Array<{ mistakes: Mistake[], error: string }> = []
+    for (let i = 0; i < groups.length; i += STARTS_AT_ONCE) {
+      const batch = groups.slice(i, i + STARTS_AT_ONCE)
+      console.log(`\nTesting scenario: wrong settings, ${batch.length} at the same time`)
+      const results = await Promise.all(batch.map((x, j) => start(x, j * 20)))
+      for (const mistakes of batch.filter((_, j) => !results[j].success)) {
+        const size = Math.ceil(mistakes.length / STARTS_AT_ONCE)
+        const parts = mistakes.length > 1
+          ? Array.from({
+              length: Math.ceil(mistakes.length / size),
+            }, (_, j) => mistakes.slice(j * size, (j + 1) * size))
+          : []
+        const smaller = await this.findStops(config, parts, ports)
+        if (smaller.length) {
+          stops.push(...smaller)
+          continue
+        }
+        // The other starts can be the reason, such as when the plugin always uses the same port. So try it without them
+        const { success, error } = await start(mistakes)
+        if (!success) {
+          stops.push({
+            mistakes,
+            error: String(error),
+          })
+        }
+      }
+    }
+    return stops
   }
 
   /** Looks for the passwords and keys that our settings gave to the plugin. */
@@ -3009,7 +3071,6 @@ export class CheckHomebridgePlugin {
           scenario: scenario.name,
           isRuntimeFailure: true,
           isNetworkResilienceTest: check === 'survives-network-failure',
-          hasWrongSettings: check === 'survives-wrong-settings',
         })
 
         console.log(`${scenario.name}: FAILED - ${result.error}`)
@@ -3034,7 +3095,9 @@ export class CheckHomebridgePlugin {
   }
 
   private async runRealHomebridgeTest(scenario: RuntimeTestScenario): Promise<TestResult> {
-    const testId = Date.now()
+    // Many can start in the same millisecond, and each one needs its own port and folder
+    const testId = Math.max(Date.now(), this.lastTestId + 1)
+    this.lastTestId = testId
     const port = CheckHomebridgePlugin.CONSTANTS.HOMEBRIDGE_PORT_BASE + (testId % 1000)
     const storagePath = join(this.storageRoot, `homebridge-test-${testId}`)
 
@@ -3096,7 +3159,8 @@ export class CheckHomebridgePlugin {
     const config: HomebridgeConfig = {
       bridge: {
         name: 'Test Bridge',
-        username: 'CC:22:3D:E3:CE:30',
+        // Two bridges with the same one get in each other's way
+        username: `CC:22:3D:E3:CE:${(port % 256).toString(16).toUpperCase().padStart(2, '0')}`,
         port,
         pin: '031-45-154',
       },

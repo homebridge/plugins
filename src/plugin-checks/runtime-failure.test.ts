@@ -13,12 +13,31 @@ describe('describeRuntimeFailure', () => {
     expect(text).toContain('TypeError: no')
   })
 
-  it('says that the settings have mistakes on purpose', () => {
-    expect(describeRuntimeFailure({
-      message: 'Runtime: wrong settings - expected startup but failed - RangeError: no',
-      config: { port: 99999 },
-      hasWrongSettings: true,
-    })).toContain('mistakes on purpose')
+  it('says which setting and which value stopped Homebridge', () => {
+    const text = describeRuntimeFailure({
+      message: 'Runtime: Homebridge stops when a setting is wrong - RangeError: no',
+      config: { platform: 'Example', port: 8080 },
+      wrongSettings: [
+        {
+          settings: [
+            { setting: 'mqtt.port', value: 99999, why: 'The highest port is 65535.' },
+          ],
+          error: 'RangeError: no\n    at Socket.connect',
+        },
+        {
+          settings: [
+            { setting: 'mqtt.`host`', value: '192.168.1.100:99999', why: 'The port in it is too high.' },
+          ],
+          error: 'TypeError: no',
+        },
+      ],
+    })
+
+    expect(text).toContain('one at a time')
+    expect(text).toContain('    - When `mqtt.port` is `99999`. The highest port is 65535.\n\n      ```\n      RangeError: no\n          at Socket.connect\n      ```')
+    // The name of a setting cannot end the code around it
+    expect(text).toContain('    - When `mqtt.\'host\'` is `192.168.1.100:99999`. The port in it is too high.\n\n      ```\n      TypeError: no')
+    expect(text).toContain('"port": 8080')
   })
 
   it('works when the plugin had no settings', () => {

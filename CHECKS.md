@@ -40,7 +40,7 @@ The name under each check, such as `installs`, is the one that our files and wor
 ## 4. It does not crash when something goes wrong
 
 - <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash without a network or internet**<br>`survives-network-failure`: Such as after a power cut, when the router is still starting.
-- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash when a setting is wrong**<br>`survives-wrong-settings`: Such as an address with a typing mistake. It can write an error to the log, and do nothing more.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash when a setting is wrong**<br>`survives-wrong-settings`: Such as an address with a typing mistake, or a port that is too high. We try these one at a time, and only when the settings screen accepts them. The plugin can write an error to the log, and do nothing more.
 
 <a id="settings"></a>
 

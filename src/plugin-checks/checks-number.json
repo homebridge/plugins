@@ -1,5 +1,5 @@
 {
-  "number": 6,
+  "number": 7,
   "checks": [
     "alias-matches-code",
     "bugs-url",

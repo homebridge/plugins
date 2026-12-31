@@ -1140,10 +1140,11 @@ describe('without internet', () => {
     port: { type: 'integer' },
   }
 
-  it('starts the plugin with good settings, and then with wrong ones', async () => {
+  it('starts the plugin with good settings, and then once for each mistake', async () => {
     const checker = checkerFor({
       ...address,
       name: { type: 'string' },
+      topic: { type: 'string' },
       mode: {
         type: 'string',
         enum: ['fast', 'slow'],
@@ -1161,27 +1162,38 @@ describe('without internet', () => {
     })
     await checker.runWithoutInternet(started)
 
+    const good = {
+      platform: 'Example',
+      host: '192.168.1.100',
+      port: 8080,
+      name: 'test-value',
+      topic: 'test-value',
+      mode: 'fast',
+      lights: [
+        { url: 'https://api.example.com', name: 'test-value' },
+      ],
+    }
+    // They run at the same moment, so a port of the plugin itself is another one in each start
     expect(checker.scenarios.map((x: any) => x.config)).toEqual([
+      good,
+      { ...good, host: 'not an address %%' },
+      { ...good, port: 8100, host: '192.168.1.100:99999' },
+      { ...good, port: 99999 },
       {
-        platform: 'Example',
-        host: '192.168.1.100',
-        port: 8080,
-        name: 'test-value',
-        mode: 'fast',
-        lights: [
-          { url: 'https://api.example.com', name: 'test-value' },
-        ],
-      },
-      {
-        platform: 'Example',
-        host: 'not an address %%',
-        port: 99999,
-        name: 'test-value',
-        mode: 'fast',
+        ...good,
+        port: 8140,
         lights: [
           { url: 'not an address %%', name: 'test-value' },
         ],
       },
+      {
+        ...good,
+        port: 8160,
+        lights: [
+          { url: 'https://api.example.com:99999', name: 'test-value' },
+        ],
+      },
+      { ...good, port: 8180, topic: 'not an address %%' },
     ])
     expect(outcomes(checker)).toEqual({
       'survives-network-failure': 'pass',
@@ -1191,25 +1203,120 @@ describe('without internet', () => {
     })
   })
 
-  it.each([
-    [
-      'no internet',
-      { 'survives-network-failure': 'problem', 'survives-wrong-settings': 'skipped' },
-    ],
-    [
-      'wrong settings',
-      { 'survives-network-failure': 'pass', 'survives-wrong-settings': 'problem' },
-    ],
-  ])('reports a plugin that stops Homebridge with %s, only once', async (name, expected) => {
+  it('reports a plugin that stops Homebridge without internet, only once', async () => {
     const checker = checkerFor(address, {
-      [name]: { success: false, error: 'RangeError: no' },
+      'no internet': { success: false, error: 'RangeError: no' },
     })
     await checker.runWithoutInternet(started)
 
-    expect(outcomes(checker)).toMatchObject(expected)
+    expect(outcomes(checker)).toMatchObject({ 'survives-network-failure': 'problem', 'survives-wrong-settings': 'skipped' })
     expect(checker.detailedFailures).toMatchObject([
-      { scenario: name, hasWrongSettings: name === 'wrong settings' },
+      { scenario: 'no internet' },
     ])
+  })
+
+  /** A plugin that stops Homebridge when `stops` says so. It gets the settings, and how many starts there were before. */
+  function wrongSettings(properties: Record<string, unknown>, stops: (config: any, before: number) => boolean): any {
+    const checker = checkerFor(properties)
+    checker.runRealHomebridgeTest = async ({ config }: any) => {
+      checker.scenarios.push(config)
+      return stops(config, checker.scenarios.length - 1)
+        ? { success: false, error: 'RangeError: no', logs: [] }
+        : { success: true, pluginLoaded: true, logs: [] }
+    }
+    return checker
+  }
+
+  it('finds a wrong port that a wrong address hides, and says which setting it is', async () => {
+    const checker = wrongSettings({
+      mqtt: { type: 'object', properties: address },
+    }, ({ mqtt }) => /^[\d.]+$/.test(mqtt.host) && mqtt.port > 65535)
+    await checker.runWithoutInternet(started)
+
+    expect(outcomes(checker)['survives-wrong-settings']).toBe('problem')
+    expect(checker.findings.find((x: any) => x.check === 'survives-wrong-settings').message)
+      .toBe('Runtime: Homebridge stops when `mqtt.port` is `99999` - RangeError: no')
+    expect(checker.detailedFailures).toMatchObject([
+      {
+        wrongSettings: [
+          {
+            settings: [
+              { setting: 'mqtt.port', value: 99999 },
+            ],
+            error: 'RangeError: no',
+          },
+        ],
+      },
+    ])
+  })
+
+  it('does not blame a setting when only the other starts were in the way', async () => {
+    // Such as a port that the plugin always uses. The three starts after the good one are at the same moment
+    const checker = wrongSettings(address, (_config, before) => before >= 1 && before <= 3)
+    await checker.runWithoutInternet(started)
+
+    expect(checker.scenarios).toHaveLength(7)
+    expect(outcomes(checker)['survives-wrong-settings']).toBe('pass')
+  })
+
+  it('looks for the setting when a start with many wrong texts stops Homebridge', async () => {
+    const texts = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [
+      `text${i}`,
+      { type: 'string' },
+    ]))
+    const checker = wrongSettings(texts, config => config.text17.includes('%%'))
+    await checker.runWithoutInternet(started)
+
+    expect(checker.detailedFailures[0].wrongSettings).toMatchObject([
+      {
+        settings: [
+          { setting: 'text17', value: 'not an address %%' },
+        ],
+      },
+    ])
+  })
+
+  it('has a limit for the number of starts, and still tries every mistake', async () => {
+    const hosts = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [
+      `ip${i}`,
+      { type: 'string', default: '192.168.1.5' },
+    ]))
+    let atOnce = 0
+    let most = 0
+    const checker = wrongSettings(hosts, () => false)
+    const run = checker.runRealHomebridgeTest
+    checker.runRealHomebridgeTest = async (scenario: any) => {
+      most = Math.max(most, ++atOnce)
+      await new Promise(resolve => setTimeout(resolve, 1))
+      atOnce--
+      return await run(scenario)
+    }
+    await checker.runWithoutInternet(started)
+
+    expect(checker.scenarios).toHaveLength(17)
+    expect(most).toBe(8)
+    expect(Object.keys(hosts).filter(x => !checker.scenarios.some((y: any) => y[x] !== '192.168.1.5'))).toEqual([])
+  })
+
+  it('gives each start its own port, folder and bridge, also at the same moment', async () => {
+    process.env.HOMEBRIDGE_PLUGIN_NAME = 'homebridge-example'
+    const checker: any = new CheckHomebridgePlugin()
+    checker.storageRoot = mkdtempSync(join(tmpdir(), 'storage-'))
+    checker.giveToPlugin = async () => {}
+    const starts: any[] = []
+    checker.startHomebridgeProcess = async (folder: string, _scenario: unknown, port: number) => {
+      starts.push({ folder, port, username: JSON.parse(readFileSync(join(folder, 'config.json'), 'utf8')).bridge.username })
+      return { success: true, logs: [] }
+    }
+    try {
+      await Promise.all(Array.from({ length: 8 }, () => checker.runRealHomebridgeTest({ name: 'x' })))
+    } finally {
+      rmSync(checker.storageRoot, { recursive: true })
+    }
+
+    for (const key of ['folder', 'port', 'username']) {
+      expect(new Set(starts.map(x => x[key])).size).toBe(8)
+    }
   })
 
   it('has nothing to say when the plugin was never started', async () => {
