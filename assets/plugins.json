@@ -8138,7 +8138,7 @@
   "homebridge-polestar-c3": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-polestar-c3.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
