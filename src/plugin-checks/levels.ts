@@ -110,7 +110,7 @@ export const CHECKS: Record<CheckId, Check> = {
   'no-dynamic-require': { level: 'person', title: 'It does not choose which code to load while it runs', more: 'Such as with `require(name)`.' },
   'no-unsafe-commands': { level: 'person', title: 'It does not build commands from outside input' },
   'readable-code': { level: 'person', title: 'All of its code can be read', more: 'It has no ready-made program, and its code is not scrambled.' },
-  'free-to-use': { level: 'person', title: 'All of its functions are free', more: 'It has no licence key, trial or paid version. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use).' },
+  'free-to-use': { level: 'person', title: 'All of its functions are free', more: 'It has no licence key, trial or paid version. See [Free to use](https://developers.homebridge.io/#/certification/get-certified#free-to-use).' },
   'no-script-privileges': { level: 'person', title: 'Its scripts do not ask for more rights', more: 'Such as with `sudo`.' },
   'writes-in-storage': { level: 'person', title: 'It only writes files in the Homebridge storage folder' },
   'no-made-up-state': {

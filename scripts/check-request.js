@@ -24,6 +24,7 @@ const MAX_COMMENT = 60_000
 const MAX_FORK_NOTE = 140
 const REPO = 'https://github.com/homebridge/plugins'
 const AGAIN = 'comment `/check` on a line by itself'
+const DOCS = 'https://developers.homebridge.io/#/certification'
 const MOVED = `Homebridge now [checks plugins automatically](${REPO}/wiki/Certified-by-Homebridge#why-we-changed). This replaces the old verification by hand. Your request has moved to the new checks, so you do not need to open a new one.`
 const DEFAULT_REASON = 'The Homebridge team is looking at a problem with this plugin.'
 
@@ -59,7 +60,7 @@ function badges(plugin) {
 }
 
 /** For a plugin that is done with the checks, but whose code was not read yet: they are only the first half. */
-const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ${SHIELDS.fine} Step 1: the automatic checks\n- ${SHIELDS.open} Step 2: [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
+const STEPS = `**The plugin is not certified yet. This was step 1 of 2.**\n\n- ${SHIELDS.fine} Step 1: the automatic checks\n- ${SHIELDS.open} Step 2: [a friendly look at your code](${DOCS}/get-certified#a-friendly-look-at-your-code). We read this version, and then answer here. We certify the plugin, or tell you what we would like to see changed first.`
 
 /** If reading the code of this version found a problem, so the developer has to do something. On hold, the team does. */
 function hasCodeProblem(entry, version) {
@@ -73,7 +74,7 @@ function nextStep(report, { entry, saved = true }) {
   if (result === 'failed') {
     return `**What to do now**\n\n1. Fix the points under "Must be fixed". A certified plugin has none of these.\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${isRead
       ? '\n\nNew versions are also checked automatically, but that can take some hours.'
-      : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${REPO}/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.\n\n${badges(plugin)}`
+      : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${DOCS}/get-certified#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.\n\n${badges(plugin)}`
   }
   if (result === 'unfinished') {
     return `To try again, ${AGAIN}. Does it happen again? Then tell us here.`

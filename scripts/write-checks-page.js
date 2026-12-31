@@ -13,8 +13,9 @@ import { pathToFileURL } from 'node:url'
 import { CHECKS } from '../src/plugin-checks/levels.ts'
 
 const ROOT = path.join(import.meta.dirname, '..')
-const WIKI = 'https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge'
-const SHIELD = '<img src="assets/shields/certified.svg" width="18" height="18" align="top" alt="">'
+const DOCS = 'https://developers.homebridge.io/#/certification'
+// A full address, as the developer docs show this page too
+const SHIELD = '<img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt="">'
 
 function describeCheck(id) {
   const { level, title, more } = CHECKS[id]
@@ -32,15 +33,13 @@ export function makeChecksPage() {
   const parts = list.map(({ id, title, checks }, i) => {
     const lines = checks.filter(x => CHECKS[x]).map(describeCheck)
     return `<a id="${id}"></a>\n\n## ${i + 1}. ${title}\n\n${lines.join('\n')
-      || `- ${SHIELD} **We found no serious problem in its code**<br>See [a friendly look at your code](${WIKI}#a-friendly-look-at-your-code), and [what we find most often](https://developers.homebridge.io/#/api/common-findings).`}`
+      || `- ${SHIELD} **We found no serious problem in its code**<br>A script cannot do this one. See [a friendly look at your code](${DOCS}/get-certified#a-friendly-look-at-your-code), and [common mistakes](${DOCS}/common-mistakes).`}`
   })
   return `<!-- Made by scripts/write-checks-page.js. Do not change it by hand. -->
 
-# All checks for certified plugins
+# Automatic Checks
 
-This is the technical list, for developers. [Certified by Homebridge](${WIKI}) explains how it works.
-
-A plugin needs all of these to be certified.
+A plugin needs all of these points to be **Certified by Homebridge**. A script checks them, and we read the code for the last one. See [Get Certified](${DOCS}/get-certified) for how it works.
 
 The name under each check, such as \`installs\`, is the one that our files and workflows use.
 

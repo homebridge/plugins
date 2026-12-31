@@ -648,7 +648,7 @@ describe('showing the result', () => {
         { check: 'licence' },
       ],
     })
-    expect(buildComment(failed, '', { entry: NEW })).toContain('step 2 is [a friendly look at your code](https://github.com/homebridge/plugins/wiki/')
+    expect(buildComment(failed, '', { entry: NEW })).toContain('step 2 is [a friendly look at your code](https://developers.homebridge.io/#/certification/get-certified#')
     expect(buildComment(failed, '', { entry: CERTIFIED })).not.toContain('friendly look')
   })
 

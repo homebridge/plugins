@@ -24,7 +24,7 @@ More info on these topics can be found below.
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin is **Certified by Homebridge** when it meets [all our requirements](CHECKS.md). There are two steps: automatic checks, and [a friendly look at its code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
+A plugin is **Certified by Homebridge** when it meets [all our requirements](CHECKS.md). There are two steps: automatic checks, and [a friendly look at its code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
 
 |                                                                      Shield                                                                      | Result                      | Meaning                                                                                                          |
 | :----------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -32,11 +32,17 @@ A plugin is **Certified by Homebridge** when it meets [all our requirements](CHE
 |   <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/applied.svg" width="24" height="24" align="top" alt="">   | **Awaiting certification**  | The plugin is in the program. It waits for our checks, for a look at its code, or for a change by its developer. |
 | <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/not-applied.svg" width="24" height="24" align="top" alt=""> | **Not checked**             | Nobody asked us to certify this plugin. This does not mean that something is wrong.                              |
 
-The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, shows [the 10 things that we look at](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#the-checks), and has the rules for forks. The [technical list](CHECKS.md) has every single check.
+The [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) wiki page explains the shield, and shows [the 10 things that we look at](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#the-checks).
 
 ### For Plugin Developers
 
-Open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. There are two steps:
+The developer docs have everything about this:
+
+- [Get Certified](https://developers.homebridge.io/#/certification/get-certified): how it works, the badges, and the rules for forks
+- [Automatic Checks](https://developers.homebridge.io/#/certification/checks): every single check, also in [`CHECKS.md`](CHECKS.md)
+- [Common Mistakes](https://developers.homebridge.io/#/certification/common-mistakes): what we find most often when we read the code
+
+In short: open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. There are two steps:
 
 1. **Automatic checks.** They start by themselves, and you have the result after a few minutes.
 2. **A friendly look at your code.** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first. This can take a few days.
@@ -51,7 +57,7 @@ Certified plugins:
 - can show the [**Donate**](https://github.com/homebridge/homebridge/wiki/Donation-Links) heart
 - get a [bundle](#plugin-bundles), which makes installing them faster
 - can have their own [icon](https://github.com/homebridge/plugins/issues/new?template=2_icon-request.yml)
-- can show a [**Certified by Homebridge** badge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#badges) in their README
+- can show a [**Certified by Homebridge** badge](https://developers.homebridge.io/#/certification/get-certified#badges) in their README
 
 You keep full control of your GitHub repository and npm package.
 

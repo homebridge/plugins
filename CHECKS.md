@@ -1,10 +1,8 @@
 <!-- Made by scripts/write-checks-page.js. Do not change it by hand. -->
 
-# All checks for certified plugins
+# Automatic Checks
 
-This is the technical list, for developers. [Certified by Homebridge](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge) explains how it works.
-
-A plugin needs all of these to be certified.
+A plugin needs all of these points to be **Certified by Homebridge**. A script checks them, and we read the code for the last one. See [Get Certified](https://developers.homebridge.io/#/certification/get-certified) for how it works.
 
 The name under each check, such as `installs`, is the one that our files and workflows use.
 
@@ -12,102 +10,102 @@ The name under each check, such as `installs`, is the one that our files and wor
 
 ## 1. It installs without problems
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It installs**<br>`installs`: npm can install it, on a computer with a normal Homebridge.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has the `homebridge-plugin` keyword, which Homebridge needs to load it**<br>`keyword`: In `keywords` of `package.json`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It runs no script when it is installed**<br>`no-install-scripts`: No `preinstall`, `install` or `postinstall` in `package.json`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not bring its own copy of Homebridge**<br>`no-bundled-homebridge`: `homebridge` and `hap-nodejs` are not in `dependencies`. Put `homebridge` in `devDependencies`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The packages it uses come from npm**<br>`npm-dependencies`: Not from a link to a website or a git repository.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its normal version on npm is not a beta**<br>`not-a-beta`: Such as `2.0.0-beta.1`. Publish a beta with `npm publish --tag beta`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It installs**<br>`installs`: npm can install it, on a computer with a normal Homebridge.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has the `homebridge-plugin` keyword, which Homebridge needs to load it**<br>`keyword`: In `keywords` of `package.json`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It runs no script when it is installed**<br>`no-install-scripts`: No `preinstall`, `install` or `postinstall` in `package.json`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not bring its own copy of Homebridge**<br>`no-bundled-homebridge`: `homebridge` and `hap-nodejs` are not in `dependencies`. Put `homebridge` in `devDependencies`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The packages it uses come from npm**<br>`npm-dependencies`: Not from a link to a website or a git repository.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its normal version on npm is not a beta**<br>`not-a-beta`: Such as `2.0.0-beta.1`. Publish a beta with `npm publish --tag beta`.
 
 <a id="versions"></a>
 
 ## 2. It supports the current versions of Homebridge and Node.js
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It supports the current Homebridge version**<br>`homebridge-version`: `engines.homebridge` includes the current stable version.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It supports Node 22, 24 and 26**<br>`node-versions`: All [supported LTS versions](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js), in `engines.node`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It supports the current Homebridge version**<br>`homebridge-version`: `engines.homebridge` includes the current stable version.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It supports Node 22, 24 and 26**<br>`node-versions`: All [supported LTS versions](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js), in `engines.node`.
 
 <a id="start"></a>
 
 ## 3. Homebridge starts and stops normally with it
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge can load its code**<br>`loads`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It is a platform plugin**<br>`platform-plugin`: See [platform plugins](https://developers.homebridge.io/#/api/platform-plugins).
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge starts when the plugin has no settings**<br>`starts-without-settings`: A missing or empty setting must not stop Homebridge.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge starts when the plugin has settings**<br>`starts-with-settings`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not keep a port in use after a restart**<br>`frees-port`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It stops in time when Homebridge stops**<br>`clean-shutdown`: Within 12 seconds.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge can load its code**<br>`loads`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It is a platform plugin**<br>`platform-plugin`: See [platform plugins](https://developers.homebridge.io/#/api/platform-plugins).
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge starts when the plugin has no settings**<br>`starts-without-settings`: A missing or empty setting must not stop Homebridge.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Homebridge starts when the plugin has settings**<br>`starts-with-settings`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not keep a port in use after a restart**<br>`frees-port`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It stops in time when Homebridge stops**<br>`clean-shutdown`: Within 12 seconds.
 
 <a id="crash"></a>
 
 ## 4. It does not crash when something goes wrong
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash without a network or internet**<br>`survives-network-failure`: Such as after a power cut, when the router is still starting.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash when a setting is wrong**<br>`survives-wrong-settings`: Such as an address with a typing mistake. It can write an error to the log, and do nothing more.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash without a network or internet**<br>`survives-network-failure`: Such as after a power cut, when the router is still starting.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not crash when a setting is wrong**<br>`survives-wrong-settings`: Such as an address with a typing mistake. It can write an error to the log, and do nothing more.
 
 <a id="settings"></a>
 
 ## 5. Its settings are correctly defined
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a settings screen**<br>`schema-exists`: A [`config.schema.json`](https://developers.homebridge.io/#/config-screen/schema), or its own custom one.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The settings screen is valid**<br>`schema-valid`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **`required` is a list in the settings screen**<br>`schema-required-list`: On the parent object, and not `"required": true` on a single field.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The settings screen has a `pluginAlias`**<br>`plugin-alias`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The `pluginAlias` matches the code**<br>`alias-matches-code`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A fork has another `pluginAlias` than the original**<br>`fork-alias`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `name` setting**<br>`name-setting`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a settings screen**<br>`schema-exists`: A [`config.schema.json`](https://developers.homebridge.io/#/config-screen/schema), or its own custom one.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The settings screen is valid**<br>`schema-valid`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **`required` is a list in the settings screen**<br>`schema-required-list`: On the parent object, and not `"required": true` on a single field.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The settings screen has a `pluginAlias`**<br>`plugin-alias`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **The `pluginAlias` matches the code**<br>`alias-matches-code`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A fork has another `pluginAlias` than the original**<br>`fork-alias`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `name` setting**<br>`name-setting`
 
 <a id="safe"></a>
 
 ## 6. It is careful with passwords and your system
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not write passwords or keys to the log**<br>`no-secrets-in-log`: Also not with debug on, and not as a part of an address, such as `mqtt://user:password@192.168.1.10`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A sensor, lock or garage door does not say that all is safe when the plugin does not know**<br>`no-made-up-state`: Such as "no smoke" or "locked" without internet. An error is better: the Home app then shows "No Response". _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read private keys, SSH files or other secrets**<br>`no-secret-files`: Such as password files. _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read `.env` files**<br>`no-env-files`: _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not run text as code, such as with `eval()`**<br>`no-dynamic-code`: _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not choose which code to load while it runs**<br>`no-dynamic-require`: Such as with `require(name)`. _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not build commands from outside input**<br>`no-unsafe-commands`: _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its scripts do not ask for more rights**<br>`no-script-privileges`: Such as with `sudo`. _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It only writes files in the Homebridge storage folder**<br>`writes-in-storage`: _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not write passwords or keys to the log**<br>`no-secrets-in-log`: Also not with debug on, and not as a part of an address, such as `mqtt://user:password@192.168.1.10`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A sensor, lock or garage door does not say that all is safe when the plugin does not know**<br>`no-made-up-state`: Such as "no smoke" or "locked" without internet. An error is better: the Home app then shows "No Response". _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read private keys, SSH files or other secrets**<br>`no-secret-files`: Such as password files. _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not read `.env` files**<br>`no-env-files`: _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not run text as code, such as with `eval()`**<br>`no-dynamic-code`: _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not choose which code to load while it runs**<br>`no-dynamic-require`: Such as with `require(name)`. _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It does not build commands from outside input**<br>`no-unsafe-commands`: _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its scripts do not ask for more rights**<br>`no-script-privileges`: Such as with `sudo`. _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It only writes files in the Homebridge storage folder**<br>`writes-in-storage`: _If the script finds this, we look at it first._
 
 <a id="open"></a>
 
 ## 7. It is free, and its code is public
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **All of its functions are free**<br>`free-to-use`: It has no licence key, trial or paid version. See [Free to use](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#free-to-use). _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its source code is public on GitHub**<br>`source-public`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **GitHub has the code of this plugin, and not of another one**<br>`github-name`: The `package.json` on GitHub has the same `name` as on npm. Is the plugin in a folder of the repository? Then set `repository.directory` to that folder.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **GitHub has the version that is on npm, or a newer one**<br>`github-version`: A newer one is fine, such as a beta that you are preparing.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has releases on GitHub**<br>`github-releases`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **All of its code can be read**<br>`readable-code`: It has no ready-made program, and its code is not scrambled. _If the script finds this, we look at it first._
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a licence**<br>`licence`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Users can report issues on GitHub**<br>`issues-enabled`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A fork is not almost the same as the original**<br>`fork-differs`: _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **All of its functions are free**<br>`free-to-use`: It has no licence key, trial or paid version. See [Free to use](https://developers.homebridge.io/#/certification/get-certified#free-to-use). _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its source code is public on GitHub**<br>`source-public`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **GitHub has the code of this plugin, and not of another one**<br>`github-name`: The `package.json` on GitHub has the same `name` as on npm. Is the plugin in a folder of the repository? Then set `repository.directory` to that folder.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **GitHub has the version that is on npm, or a newer one**<br>`github-version`: A newer one is fine, such as a beta that you are preparing.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has releases on GitHub**<br>`github-releases`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **All of its code can be read**<br>`readable-code`: It has no ready-made program, and its code is not scrambled. _If the script finds this, we look at it first._
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a licence**<br>`licence`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Users can report issues on GitHub**<br>`issues-enabled`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **A fork is not almost the same as the original**<br>`fork-differs`: _If the script finds this, we look at it first._
 
 <a id="details"></a>
 
 ## 8. Its information is complete
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `homepage`**<br>`homepage`: In `package.json`. It starts with `https://`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `bugs.url`**<br>`bugs-url`: In `package.json`. It starts with `https://`.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has more keywords, so users can find it**<br>`extra-keywords`: Next to `homebridge-plugin`, such as the brand.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has the `supports-hap` or `supports-matter` keyword**<br>`transport-keywords`: See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `homepage`**<br>`homepage`: In `package.json`. It starts with `https://`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `bugs.url`**<br>`bugs-url`: In `package.json`. It starts with `https://`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has more keywords, so users can find it**<br>`extra-keywords`: Next to `homebridge-plugin`, such as the brand.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has the `supports-hap` or `supports-matter` keyword**<br>`transport-keywords`: See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).
 
 <a id="current"></a>
 
 ## 9. It is kept up to date
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It is not deprecated on npm**<br>`not-deprecated`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its GitHub repository is not archived**<br>`not-archived`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It had a new version in the last year**<br>`recent-version`: A beta also counts.
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its dependencies have no critical security problems**<br>`no-critical-vulnerabilities`
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its dependencies have no serious security problems**<br>`no-high-vulnerabilities`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It is not deprecated on npm**<br>`not-deprecated`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its GitHub repository is not archived**<br>`not-archived`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It had a new version in the last year**<br>`recent-version`: A beta also counts.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its dependencies have no critical security problems**<br>`no-critical-vulnerabilities`
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **Its dependencies have no serious security problems**<br>`no-high-vulnerabilities`
 
 <a id="review"></a>
 
 ## 10. Friendly review of the code
 
-- <img src="assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **We found no serious problem in its code**<br>See [a friendly look at your code](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge#a-friendly-look-at-your-code), and [what we find most often](https://developers.homebridge.io/#/api/common-findings).
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **We found no serious problem in its code**<br>A script cannot do this one. See [a friendly look at your code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code), and [common mistakes](https://developers.homebridge.io/#/certification/common-mistakes).
 
 ## Plugins that our computer cannot start
 
