@@ -12932,14 +12932,8 @@
     "checks": 6,
     "tested": "2026-12-31T05:20:52.117Z",
     "checked": "2026-12-31T05:20:52.117Z",
-    "codeProblem": {
-      "version": "2.11.2",
-      "by": "bwp91",
-      "date": "2026-12-31T04:57:47.652Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.11.3",
+    "open": []
   },
   "homebridge-winix-purifiers": {
     "applied": "2023-12-27",
