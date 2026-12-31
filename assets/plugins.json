@@ -2738,7 +2738,7 @@
   "homebridge-carrier-infinity-plus": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-carrier-infinity-plus.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
