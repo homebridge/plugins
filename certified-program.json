@@ -5708,16 +5708,14 @@
   },
   "homebridge-http-advanced-accessory-zyao": {
     "applied": "2026-10-14",
+    "certified": "2026-12-31",
     "issue": 1269,
     "version": "2.5.4",
     "checks": 6,
     "tested": "2026-12-31T02:39:37.465Z",
     "checked": "2026-12-31T02:39:37.465Z",
     "codeRead": "2.5.4",
-    "open": [
-      "no-dynamic-code",
-      "no-dynamic-require"
-    ]
+    "open": []
   },
   "homebridge-http-advanced-platform": {
     "applied": "2026-10-13",

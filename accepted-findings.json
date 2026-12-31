@@ -61,6 +61,25 @@
       "date": "2026-12-28T13:45:00.000Z"
     }
   ],
+  "homebridge-http-advanced-accessory-zyao": [
+    {
+      "check": "no-dynamic-code",
+      "where": [
+        "src/expression.js",
+        "src/mappers/script.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-31T03:07:01.485Z"
+    },
+    {
+      "check": "no-dynamic-require",
+      "where": [
+        "scripts/build-hap-names.js"
+      ],
+      "by": "bwp91",
+      "date": "2026-12-31T03:07:01.485Z"
+    }
+  ],
   "homebridge-mqttthing-ex": [
     {
       "check": "no-dynamic-code",
