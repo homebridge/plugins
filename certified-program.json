@@ -9877,10 +9877,10 @@
   "homebridge-ring-intercom-filter": {
     "applied": "2026-12-13",
     "issue": 1443,
-    "version": "1.0.3",
+    "version": "1.0.4",
     "checks": 6,
-    "tested": "2026-12-30T16:16:37.146Z",
-    "checked": "2026-12-30T16:16:37.146Z",
+    "tested": "2026-12-31T10:07:52.058Z",
+    "checked": "2026-12-31T10:07:52.058Z",
     "open": [
       "code-review",
       "no-high-vulnerabilities"
