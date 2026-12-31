@@ -113,6 +113,10 @@ export function buildComment(report, text, { fork = {}, ...options }) {
     result: report.result,
     mustFix: findings(report.mustFix),
     needsPerson: findings(report.needsPerson),
+    // Only for the review of the code. A hint never changes the result
+    ...(report.hints?.length && {
+      hints: findings(report.hints),
+    }),
     ...fork,
   })).toString('base64')
   // Only what was saved can say that the plugin is certified

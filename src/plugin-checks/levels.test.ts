@@ -81,7 +81,7 @@ describe('the list of checks', () => {
 
   it('has a new number when a check was added', () => {
     const { checks, person, anytime } = JSON.parse(readFileSync(join(import.meta.dirname, 'checks-number.json'), 'utf8'))
-    const now = ids.filter(id => CHECKS[id].level !== 'note').toSorted()
+    const now = ids.filter(id => ['must', 'person'].includes(CHECKS[id].level)).toSorted()
     // Does this fail? Change the list, and raise the number by one. Else older results stay as they are
     expect(checks).toEqual(now)
     // The scripts cannot read the list above
@@ -92,7 +92,7 @@ describe('the list of checks', () => {
   it('has each check in one line of the list that users see', () => {
     const list = JSON.parse(readFileSync(join(import.meta.dirname, 'check-list.json'), 'utf8')) as Array<{ checks: string[] }>
     expect(list.flatMap(x => x.checks).toSorted()).toEqual([
-      ...ids.filter(id => CHECKS[id].level !== 'note'),
+      ...ids.filter(id => ['must', 'person'].includes(CHECKS[id].level)),
       'code-review',
     ].toSorted())
   })
@@ -198,7 +198,7 @@ describe('sortIntoLevels', () => {
     const report = sortIntoLevels(findings())
 
     expect(report.result).toBe('passed')
-    expect(report.passed).toEqual(ids)
+    expect(report.passed).toEqual(ids.filter(id => CHECKS[id].level !== 'hint'))
   })
 
   it.each(ids.filter(id => CHECKS[id].level === 'must'))('fails on a problem with %s', (id) => {
@@ -260,6 +260,27 @@ describe('sortIntoLevels', () => {
       ...cannotRun,
       finding('schema-valid', 'problem'),
     ]).result).toBe('failed')
+  })
+
+  it.each(ids.filter(id => CHECKS[id].level === 'hint'))('only asks a question for %s, and changes nothing else', (id) => {
+    const report = sortIntoLevels(findings({ [id]: 'problem' }))
+
+    expect({ ...report, hints: [] }).toEqual(sortIntoLevels(findings()))
+    expect(report.hints.map(x => x.check)).toEqual([id])
+    const text = formatLevels(report, '1.0.0')
+    expect(text).toMatch(/^### Checks passed/)
+    expect(text).toContain(`the script can be wrong. We also look at it when we read the code**\n\n- ${id} message`)
+    expect(formatLevels(sortIntoLevels(findings({ [id]: 'problem' }), true), '1.0.0', undefined, [], true)).toContain(`the script can be wrong**\n\n- ${id} message`)
+    // It also stops nothing when it did not work, and it is never in the list of what is fine
+    for (const outcome of ['pass', 'error', 'skipped', null] as const) {
+      const { result, unfinished, noAnswer, passed } = sortIntoLevels(findings({ [id]: outcome }))
+      expect([
+        result,
+        unfinished,
+        noAnswer,
+        passed.includes(id),
+      ]).toEqual(['passed', [], [], false])
+    }
   })
 
   it('has no answer without any findings', () => {

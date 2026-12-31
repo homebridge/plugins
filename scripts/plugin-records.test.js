@@ -93,6 +93,22 @@ describe('what is open', () => {
     expect(entry).not.toHaveProperty('certified')
   })
 
+  it('never saves a hint, so that it cannot change a shield', () => {
+    const hints = [
+      {
+        check: 'stable-accessory-id',
+        where: ['index.js:1'],
+        message: 'x',
+      },
+    ]
+    expect(recordReport(READ, readReport(makeReport({ hints })))).toEqual(recordReport(READ, makeReport()))
+    expect(() => readReport(makeReport({
+      hints: [
+        { check: 1 },
+      ],
+    }))).toThrow('could not be read')
+  })
+
   it('is empty when all is fine, and then the plugin is certified', () => {
     const { entry } = recordReport(READ, makeReport())
     expect(entry.open).toEqual([])

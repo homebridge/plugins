@@ -29,6 +29,7 @@ import fs from 'fs-extra'
 import { prerelease, satisfies, valid } from 'semver'
 import { request } from 'undici'
 
+import { findChangingIds } from './accessory-ids.js'
 import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
 import { findMistakes, makeMistakes, TEST_VALUE } from './wrong-settings.js'
 
@@ -61,6 +62,8 @@ const RE_NOT_ON_NPM = /\b(?:E404|ETARGET|ENOVERSIONS)\b/
 // What a Bluetooth library says when the computer has no Bluetooth at all
 const RE_NO_BLUETOOTH = /\bEAFNOSUPPORT\b/
 const RE_CODE_FILE = /\.[cm]?js$/
+// The settings page and the tests of a plugin make no accessories
+const RE_NO_ACCESSORIES = /(?:^|\/)(?:homebridge-ui|public|tests?|__tests__|scripts|examples?)\/|\.(?:spec|test)\./
 const RE_SOURCE_FILE = /\.(?:[cm]?[jt]s|json)$/
 // A name on npm. Anything else, such as a link to a git repository, could make npm run code
 const RE_PACKAGE_NAME = /^(?:@[a-z\d~][\w.~-]*\/)?[a-z\d~][\w.~-]*$/i
@@ -338,6 +341,8 @@ export class CheckHomebridgePlugin {
     // Base port for test instances. Linux gives the ports from 32768 to outgoing connections, such as those of npm, so
     // a port in that range can be in use
     HOMEBRIDGE_PORT_BASE: 21826,
+    // How long to look for the IDs of accessories. The largest plugin so far takes less than a second
+    READ_IDS_TIMEOUT: 10000,
     OLD_AFTER: 365 * 24 * 60 * 60 * 1000,
     GRACEFUL_SHUTDOWN_TIMEOUT: 12000, // 12 seconds for a clean exit after SIGTERM
   } as const
@@ -484,6 +489,10 @@ export class CheckHomebridgePlugin {
       {
         name: 'Tested Code Safety',
         method: () => this.testCodeSafety(),
+      },
+      {
+        name: 'Read Accessory IDs',
+        method: () => this.readAccessoryIds(),
       },
       {
         name: 'Tested Open And Free',
@@ -2072,6 +2081,46 @@ export class CheckHomebridgePlugin {
       console.log('Could not scan for code safety:', this.handleError(e))
       this.note('no-secret-files', 'error', `Security: could not read the code as ${this.handleError(e)}`)
     }
+  }
+
+  /** Only a question for the developer. It never stops a plugin, also not when this does not work. */
+  private async readAccessoryIds(): Promise<void> {
+    const check = 'stable-accessory-id'
+    const folder = join(this.testPath, 'node_modules', this.packageName)
+    const until = Date.now() + CheckHomebridgePlugin.CONSTANTS.READ_IDS_TIMEOUT
+    const found: Array<{ place: string, line: string }> = []
+    for (const path of (await this.getAllCodeFiles(folder)).toSorted()) {
+      const file = path.slice(folder.length + 1)
+      if (!RE_CODE_FILE.test(file) || RE_NO_ACCESSORIES.test(file)) {
+        continue
+      }
+      try {
+        for (const { line, code } of findChangingIds(await fs.readFile(path, 'utf8'), until)) {
+          found.push({
+            place: `${file}:${line}`,
+            // The code can have a "`" in it, so there are two around it
+            line: `    - \`${file.replaceAll('`', '\'')}\`, line ${line}: \`\` ${code.replaceAll('``', '\'\'').slice(0, 150)} \`\``,
+          })
+        }
+      } catch (e) {
+        console.log(`Could not look for accessory IDs in ${file}: ${this.handleError(e)}`)
+      }
+    }
+    if (!found.length) {
+      this.note(check, 'pass', 'Code: found no accessory ID that is made from a name or an address')
+      return
+    }
+    this.note(check, 'problem', [
+      'Can the ID of an accessory change? It looks as if it is made from a name or an address here:',
+      ...found.slice(0, 3).map(x => x.line),
+      ...(found.length > 3
+        ? [`    - and ${found.length - 3} more`]
+        : []),
+      '',
+      '    When a user changes that name or address, the Home app gets a new accessory. The old one is gone, with its room and its automations. An ID that stays the same is better, such as one from the serial number. Is your plugin already in use? Then keep the old IDs for the accessories that are already there.',
+      '',
+      '    Please look at this. See [how to make an ID that stays the same](https://developers.homebridge.io/#/certification/common-mistakes#a-small-change-in-the-settings-makes-a-new-accessory).',
+    ].join('\n'), found.slice(0, 20).map(x => x.place))
   }
 
   private async testPermissions(): Promise<void> {

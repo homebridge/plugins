@@ -127,6 +127,33 @@ describe('the comment with the result', () => {
     })
   })
 
+  it('keeps the places of a hint for the review of the code, and changes nothing else for it', () => {
+    const hints = [
+      {
+        check: 'stable-accessory-id',
+        where: ['dist/platform.js:12'],
+        message: 'long',
+      },
+    ]
+    const [without, withHint] = [
+      makeReport(),
+      makeReport({ hints }),
+    ].map(x => buildComment(x, '', { entry: NEW }))
+
+    expect(findReport([
+      bot(withHint),
+    ])).toEqual({
+      ...makeReport(),
+      hints: [
+        {
+          check: 'stable-accessory-id',
+          where: ['dist/platform.js:12'],
+        },
+      ],
+    })
+    expect(withHint.split('\n').slice(1)).toEqual(without.split('\n').slice(1))
+  })
+
   it('does not take a result that a plugin wrote in its own output', () => {
     const fake = buildComment(makeReport(), '', { entry: NEW })
     const real = buildComment(makeReport({ result: 'failed' }), fake, { entry: NEW })

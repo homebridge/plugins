@@ -5,8 +5,13 @@ import type { CheckId, Finding, Outcome } from './workspace/findings.js'
  * - `must`: the author has to fix it
  * - `person`: this is not always wrong, so someone on the team looks at it first
  * - `note`: a limit of our test, and not a problem with the plugin. It never stops a plugin
+ * - `hint`: a question for the author about something in the code, and it can be wrong. It never stops a plugin. We
+ *   also look at it when we read the code
  */
-export type Level = 'must' | 'person' | 'note'
+export type Level = 'must' | 'person' | 'note' | 'hint'
+
+/** Only these can stop a plugin. */
+const isRule = (level: Level) => level === 'must' || level === 'person'
 
 interface Check {
   level: Level
@@ -196,6 +201,13 @@ export const CHECKS: Record<CheckId, Check> = {
     more: 'Some plugins need Bluetooth or macOS, for example.',
     noPass: true,
   },
+
+  'stable-accessory-id': {
+    level: 'hint',
+    title: 'The ID of an accessory is not made from a name or an address',
+    more: 'When a user changes that name or address, the Home app gets a new accessory, and the old one is gone with its room and automations. See [common mistakes](https://developers.homebridge.io/#/certification/common-mistakes#a-small-change-in-the-settings-makes-a-new-accessory).',
+    noPass: true,
+  },
 }
 
 /**
@@ -212,6 +224,8 @@ export interface LevelsReport {
   needsPerson: Finding[]
   // What our computer could not test. This never stops a plugin
   notes: Finding[]
+  // Questions for the author. These can be wrong, and never stop a plugin
+  hints: Finding[]
   skipped: Finding[]
   unfinished: Array<{ check: CheckId, message: string }>
   // Without an answer, whatever the reason. The list that users see must not show these as fine
@@ -308,7 +322,7 @@ export function sortIntoLevels(findings: Finding[], local = false): LevelsReport
 
   // A check that said nothing also has no answer, such as when the run stopped early. It must never look like a pass
   const unfinished = checks.flatMap(([check, { level, maySkip }]) => {
-    if (level === 'note' || of(check, 'problem').length) {
+    if (!isRule(level) || of(check, 'problem').length) {
       return []
     }
     // A person looks at it instead, when they read the code
@@ -343,16 +357,18 @@ export function sortIntoLevels(findings: Finding[], local = false): LevelsReport
     mustFix,
     needsPerson,
     notes: problems('note'),
+    hints: problems('hint'),
     skipped: checks.flatMap(([id]) => of(id, 'skipped')).filter(x => !unfinished.some(y => y.check === x.check)),
     unfinished,
     noAnswer: checks
       .filter(([id, { level, maySkip }]) => {
         const mayNotApply = maySkip || level !== 'must'
         const applies = !(mayNotApply && of(id, 'skipped').length) || (cannotRun && RUN_CHECKS.has(id))
-        return level !== 'note' && applies && !of(id, 'problem').length && !isFine(id)
+        return isRule(level) && applies && !of(id, 'problem').length && !isFine(id)
       })
       .map(([id]) => id),
-    passed: checks.map(([id]) => id).filter(isFine),
+    // Without a hint, there can still be something that the script did not see
+    passed: checks.filter(([id, { level }]) => level !== 'hint' && isFine(id)).map(([id]) => id),
   }
 }
 
@@ -418,6 +434,9 @@ export function formatLevels(
     ? []
     : report.unfinished.map(x => `- ${CHECKS[x.check].title}: ${x.message}`))
   add('Could not be tested on our computer. This is not a problem with the plugin', report.notes.map(describe))
+  add(`A question about the code. This does not count as a problem, and the script can be wrong${local
+    ? ''
+    : '. We also look at it when we read the code'}`, report.hints.map(describe))
   add('Not asked of this plugin. The Homebridge team decided this', passes.map(x => `- ${CHECKS[x.check as CheckId].title}: ${x.reason}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {

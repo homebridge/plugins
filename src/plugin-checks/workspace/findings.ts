@@ -42,6 +42,7 @@ export type CheckId
     | 'no-env-files'
     | 'readable-code'
     | 'free-to-use'
+    | 'stable-accessory-id'
   // Running it
     | 'runs-here'
     | 'starts-without-settings'

@@ -28,6 +28,14 @@ function describeCheck(id) {
   return `- ${SHIELD} **${title}**<br>\`${id}\`${text && `: ${text}`}`
 }
 
+/** What the script asks about, and what never stops a plugin. */
+function describeHints() {
+  return Object.entries(CHECKS)
+    .filter(([, x]) => x.level === 'hint')
+    .map(([id, { title, more }]) => `- **${title}**<br>\`${id}\`: ${more}`)
+    .join('\n')
+}
+
 export function makeChecksPage() {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/plugin-checks/check-list.json'), 'utf8'))
   const parts = list.map(({ id, title, checks }, i) => {
@@ -48,6 +56,12 @@ ${parts.join('\n\n')}
 ## Plugins that our computer cannot start
 
 Some plugins need Bluetooth or macOS, for example. The computer that does these checks does not have that, so it cannot start them. This is not a problem with the plugin, and it can still be certified. We look at this part when we read the code. In our files, this is \`runs-here\`.
+
+## Questions about the code
+
+The script also asks a question when it sees something in the code that is often a mistake. It can be wrong, so please look at it. A question never stops a plugin and does not change its shield. We also look at it when we read the code.
+
+${describeHints()}
 `
 }
 

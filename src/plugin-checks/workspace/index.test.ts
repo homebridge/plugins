@@ -425,6 +425,7 @@ describe('the findings for the three levels', () => {
     const pluginPath = join(root, 'node_modules', 'homebridge-example')
     mkdirSync(pluginPath, { recursive: true })
     for (const [name, content] of Object.entries(files)) {
+      mkdirSync(join(pluginPath, name, '..'), { recursive: true })
       writeFileSync(join(pluginPath, name), typeof content === 'string'
         ? content
         : JSON.stringify(content))
@@ -832,6 +833,52 @@ describe('the findings for the three levels', () => {
     // The old Verified checks do not have these
     expect(checker.failed).toEqual([])
     expect(checker.manualReview).toEqual([])
+  })
+
+  it('asks about IDs that can change, with the file and the line, and does not fail for it', async () => {
+    const text = '`lamp:$' + '{config.name}`'
+    const code = `log(api.hap.uuid.generate(${text}))\n`
+    const { checker, outcomes, clean } = checkerFor({
+      'dist/platform.js': `// Lamps\n${code}`,
+      'lib/a.js': `${code}${code}${code}`,
+      // These make no accessories
+      'homebridge-ui/server.js': code,
+      'test/platform.js': code,
+      'dist/platform.test.js': code,
+      'src/platform.ts': code,
+      // Nobody can read this one
+      'lib/broken.js': `${code}}}}`,
+      'lib/packed.js': `${code}${'a;'.repeat(6000)}`,
+    })
+    try {
+      await checker.readAccessoryIds()
+    } finally {
+      clean()
+    }
+
+    expect(outcomes()).toEqual({ 'stable-accessory-id': 'problem' })
+    const [{ message, where }] = checker.findings
+    expect(where).toEqual([
+      'dist/platform.js:2',
+      'lib/a.js:1',
+      'lib/a.js:2',
+      'lib/a.js:3',
+    ])
+    expect(message).toContain(`\n    - \`dist/platform.js\`, line 2: \`\` api.hap.uuid.generate(${text}) \`\`\n`)
+    expect(message).toContain('\n    - and 1 more\n')
+    expect(message).toContain('https://developers.homebridge.io/#/certification/common-mistakes#')
+    expect([checker.failed, checker.manualReview]).toEqual([[], []])
+  })
+
+  it('has no question when the ID of an accessory stays the same', async () => {
+    const { checker, outcomes, clean } = checkerFor({ 'index.js': 'uuid.generate(device.serialNumber)' })
+    try {
+      await checker.readAccessoryIds()
+    } finally {
+      clean()
+    }
+
+    expect(outcomes()).toEqual({ 'stable-accessory-id': 'pass' })
   })
 
   it('has nothing to say about a plugin that is open and free', async () => {

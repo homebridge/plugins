@@ -118,7 +118,7 @@ export function readReport(value) {
     // A number that is too high would mean that the plugin is never tested again
     || !(value.checks === undefined || (Number.isInteger(value.checks) && value.checks >= 1 && value.checks <= CHECKS_NUMBER))
     || !(VERSION.test(value.version) || (value.version === '' && value.result !== 'passed'))
-    || ![value.mustFix, value.needsPerson].every(isFindings)) {
+    || ![value.mustFix, value.needsPerson, value.hints ?? []].every(isFindings)) {
     throw new RequestError('The result of the checks could not be read.')
   }
   return value

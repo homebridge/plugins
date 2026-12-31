@@ -110,3 +110,9 @@ The name under each check, such as `installs`, is the one that our files and wor
 ## Plugins that our computer cannot start
 
 Some plugins need Bluetooth or macOS, for example. The computer that does these checks does not have that, so it cannot start them. This is not a problem with the plugin, and it can still be certified. We look at this part when we read the code. In our files, this is `runs-here`.
+
+## Questions about the code
+
+The script also asks a question when it sees something in the code that is often a mistake. It can be wrong, so please look at it. A question never stops a plugin and does not change its shield. We also look at it when we read the code.
+
+- **The ID of an accessory is not made from a name or an address**<br>`stable-accessory-id`: When a user changes that name or address, the Home app gets a new accessory, and the old one is gone with its room and automations. See [common mistakes](https://developers.homebridge.io/#/certification/common-mistakes#a-small-change-in-the-settings-makes-a-new-accessory).
