@@ -8105,19 +8105,14 @@
   "homebridge-nest-accfactory": {
     "applied": "2025-07-11",
     "verified": true,
+    "certified": "2026-12-31",
     "issue": 808,
     "version": "0.4.6",
     "checks": 6,
     "tested": "2026-12-31T01:14:53.737Z",
     "checked": "2026-12-31T01:14:53.737Z",
-    "codeProblem": {
-      "version": "0.4.5",
-      "by": "bwp91",
-      "date": "2026-12-30T11:00:35.157Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.4.6",
+    "open": []
   },
   "homebridge-nest-climate-cntrl": {
     "applied": "2026-11-09",
