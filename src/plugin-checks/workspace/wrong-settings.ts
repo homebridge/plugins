@@ -122,14 +122,19 @@ function wrongValues(name: string, value: unknown): Array<Pick<Mistake, 'value' 
     ]
   }
   if (RE_PATH.test(value) || (RE_PATH_NAME.test(name) && !value.endsWith('/'))) {
-    return [
-      {
-        value: value.includes('/')
-          ? `${value}/`
-          : `/usr/bin/${value || TEST_VALUE}/`,
-        why: 'The path ends in `/`, so it is a folder and not a file.',
-      },
-    ]
+    const paths = value.includes('/')
+      ? [`${value}/`]
+      : [
+          `/usr/bin/${value || TEST_VALUE}/`,
+          // Only the name of a program, such as `ffmpeg`. Some plugins check these in another way
+          ...(value && value !== TEST_VALUE
+            ? [`${value}/`]
+            : []),
+        ]
+    return paths.map(x => ({
+      value: x,
+      why: 'The path ends in `/`, so it is a folder and not a file.',
+    }))
   }
   return []
 }

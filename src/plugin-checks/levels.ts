@@ -71,7 +71,7 @@ export const CHECKS: Record<CheckId, Check> = {
   'survives-wrong-settings': {
     level: 'must',
     title: 'It does not crash when a setting is wrong',
-    more: 'Such as an address with a typing mistake, or a port that is too high. We try these one at a time, and only when the settings screen accepts them. The plugin can write an error to the log, and do nothing more.',
+    more: 'Such as an address with a typing mistake, or a port that is too high. We try these one at a time, and only when the limits in `config.schema.json` allow them. The plugin can write an error to the log, and do nothing more.',
     maySkip: true,
   },
   'no-secrets-in-log': {

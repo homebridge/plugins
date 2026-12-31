@@ -22,7 +22,7 @@ function describeWrongSettings({ wrongSettings = [], config }: DetailedFailure):
     return `    - When ${what}. ${why}\n\n${indent(`\`\`\`\n${error.replaceAll('```', '\'\'\'')}\n\`\`\``, 6)}`
   })
   return [
-    '- Homebridge stops when a setting is wrong. People make mistakes when they type, so we tried some of them, one at a time. The settings screen accepts them:',
+    '- Homebridge stops when a setting is wrong. People make mistakes when they type, so we tried some of them, one at a time. The limits in `config.schema.json` allow them:',
     ...stops,
     '    Then all other plugins stop too, and Homebridge starts again and again. Please change this:',
     `    - Check the setting before you use it. If it is wrong, write an error to the log and do not use it. Homebridge has to keep running.\n    - You can also let the settings screen refuse it, such as with ${code('"maximum": 65535')} for a port in ${code('config.schema.json')}.`,

@@ -87,7 +87,12 @@ describe('findMistakes', () => {
     [
       'ffmpegPath',
       'ffmpeg',
-      ['/usr/bin/ffmpeg/'],
+      ['/usr/bin/ffmpeg/', 'ffmpeg/'],
+    ],
+    [
+      'ffmpegPath',
+      'test-value',
+      ['/usr/bin/test-value/'],
     ],
     [
       'tool',
