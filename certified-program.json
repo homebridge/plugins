@@ -502,15 +502,12 @@
     "applied": "2026-11-15",
     "verified": true,
     "issue": 1576,
-    "version": "5.1.3",
-    "checks": 6,
-    "tested": "2026-12-30T11:38:22.158Z",
-    "checked": "2026-12-30T11:38:22.158Z",
+    "version": "5.1.4",
+    "checks": 7,
+    "tested": "2026-12-31T14:26:55.927Z",
+    "checked": "2026-12-31T14:26:55.927Z",
     "open": [
       "code-review",
-      "github-version",
-      "name-setting",
-      "no-high-vulnerabilities",
       "node-versions"
     ]
   },
