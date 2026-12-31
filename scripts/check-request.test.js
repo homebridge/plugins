@@ -210,7 +210,7 @@ describe('the comment with the result', () => {
         'src/plugin-checks/levels.ts',
         'src/plugin-checks/runtime-failure.ts',
         'scripts/check-request.js',
-        '.github/ISSUE_TEMPLATE/5_check-request.yml',
+        '.github/ISSUE_TEMPLATE/1_check-request.yml',
       ].map(x => fs.readFileSync(path.join(import.meta.dirname, '..', x), 'utf8')),
     ].join('\n')
     const files = [

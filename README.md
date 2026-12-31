@@ -42,7 +42,7 @@ The developer docs have everything about this:
 - [Automatic Checks](https://developers.homebridge.io/#/certification/checks): every single check, also in [`CHECKS.md`](CHECKS.md)
 - [Common Mistakes](https://developers.homebridge.io/#/certification/common-mistakes): what we find most often when we read the code
 
-In short: open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request. You only do this once. There are two steps:
+In short: open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=1_check-request.yml) request. You only do this once. There are two steps:
 
 1. **Automatic checks.** They start by themselves, and you have the result after a few minutes.
 2. **A friendly look at your code.** When the checks pass, we read the code. Then we certify the plugin, or tell you what we would like to see changed first. This can take a few days.
@@ -87,7 +87,7 @@ You can run our automatic checks on your code before you publish a version. GitH
 
 Good to know:
 
-- Nothing is published, and your plugin is not certified by this. For that, open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=5_check-request.yml) request.
+- Nothing is published, and your plugin is not certified by this. For that, open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=1_check-request.yml) request.
 - It cannot check what is only there after you publish, such as the version on npm and your releases on GitHub. For a fork, it does not compare the `pluginAlias` with the original.
 - It runs `npm install` and `npm run build`. Does your plugin need something else? Then add `with:` under the `uses:` line, with `install_cmd`, `build_cmd`, or `directory` for a plugin in a folder of the repository.
 

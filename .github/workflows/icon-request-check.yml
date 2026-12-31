@@ -217,7 +217,7 @@ jobs:
               body += (ready
                 ? '### ✅ This icon request is ready for review\n\n'
                 : '### ❌ This icon request needs changes\n\n'
-                  + `> \`${result.plugin}\` is not certified yet. Icons are only for certified plugins. Did you not ask for that yet? Then open a [Get Certified](${repoUrl}/issues/new?template=5_check-request.yml) request first.\n\n`)
+                  + `> \`${result.plugin}\` is not certified yet. Icons are only for certified plugins. Did you not ask for that yet? Then open a [Get Certified](${repoUrl}/issues/new?template=1_check-request.yml) request first.\n\n`)
                 + `- **Plugin:** \`${result.plugin}\`\n`
                 + `- **Requested by:** ${result.requester}\n`
                 + `- **Icon:** ${size}\n`
