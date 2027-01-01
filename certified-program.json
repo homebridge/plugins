@@ -3638,6 +3638,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-dashview": {
+    "applied": "2027-01-01",
+    "issue": 1597,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-davis-2": {
     "applied": "2026-07-26",
     "verified": true,
