@@ -798,8 +798,7 @@ class PluginTarballs {
 
       // Check if the plugin already has assets on the old release
       const existingTarGz = oldRelease.assets.find(x =>
-        (x.label ?? '').substring(0, (x.label ?? '').lastIndexOf('@')) === plugin.name && x.name.endsWith('.tar.gz'),
-      )
+        (x.label ?? '').substring(0, (x.label ?? '').lastIndexOf('@')) === plugin.name && x.name.endsWith('.tar.gz'))
       if (!existingTarGz) {
         console.log(`Skipping old release upload for ${plugin.name} — not present on ${oldRelease.tag_name}`)
         continue
@@ -812,8 +811,7 @@ class PluginTarballs {
 
           // Delete old version assets
           const oldAssets = oldRelease.assets.filter(x =>
-            (x.label ?? '').substring(0, (x.label ?? '').lastIndexOf('@')) === plugin.name && x.name.endsWith(assetType),
-          )
+            (x.label ?? '').substring(0, (x.label ?? '').lastIndexOf('@')) === plugin.name && x.name.endsWith(assetType))
           for (const oldAsset of oldAssets) {
             await this.deleteAsset(oldAsset)
           }

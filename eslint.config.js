@@ -34,7 +34,6 @@ export default antfu({
     'sort-imports': 'off',
     'style/brace-style': ['error', '1tbs'],
     'style/quote-props': ['error', 'consistent-as-needed'],
-    'test/no-only-tests': 'error',
     'unused-imports/no-unused-vars': [
       'error',
       { caughtErrors: 'none' },
