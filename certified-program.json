@@ -10916,6 +10916,7 @@
   "homebridge-sofabaton-x1s": {
     "applied": "2026-10-18",
     "verified": true,
+    "issue": 1601,
     "version": "0.3.5",
     "checks": 6,
     "tested": "2026-12-30T16:44:45.047Z",
