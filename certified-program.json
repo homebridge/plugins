@@ -12711,6 +12711,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-virtual-accessories": {
+    "applied": "2027-01-01",
+    "issue": 782,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-virtual-matter-accessories": {
     "applied": "2026-10-02",
     "certified": "2026-12-30",
