@@ -62,6 +62,7 @@ describe('checking the github repository from the action', () => {
       [`${base}/releases`]: reply(200, [
         { tag_name: 'v1.2.3' },
       ]),
+      [`${base}/private-vulnerability-reporting`]: reply(200, { enabled: true }),
     })
 
     const result = await checkGitHubRepo(target, 'secret', fetcher)
@@ -72,6 +73,7 @@ describe('checking the github repository from the action', () => {
       'GitHub Repo: repository is public',
       'GitHub Repo: repository is not archived',
       'GitHub Repo: issues are enabled',
+      'GitHub Repo: private vulnerability reporting is enabled',
       'GitHub Repo: contains releases',
     ])
     expect(calls.every(call => call.url.startsWith('https://api.github.com/'))).toBe(true)
@@ -190,6 +192,76 @@ describe('checking the github repository from the action', () => {
 
     expect(result.passed[0]).toBe('GitHub Repo: version sync check skipped (package not yet published to NPM)')
     expect(calls.some(call => call.url.includes('/contents/'))).toBe(false)
+  })
+})
+
+describe('reporting a security problem in private', () => {
+  const open = { private: false, archived: false, has_issues: true }
+
+  it.each([
+    [
+      'is on',
+      open,
+      reply(200, { enabled: true }),
+      'pass',
+    ],
+    [
+      'is off',
+      open,
+      reply(200, { enabled: false }),
+      'problem',
+    ],
+    // These are not a problem with the plugin
+    [
+      'has an answer that we do not know',
+      open,
+      reply(200, {}),
+      'error',
+    ],
+    [
+      'has no answer, as there were too many questions',
+      open,
+      reply(403),
+      'error',
+    ],
+    [
+      'has no answer, as GitHub has a problem',
+      open,
+      reply(500),
+      'error',
+    ],
+    // GitHub answers with 422 for these. `not-archived` and `source-public` report it
+    [
+      'is for an archived repository',
+      { ...open, archived: true },
+      reply(422),
+      'skipped',
+    ],
+    [
+      'is for a private repository',
+      { ...open, private: true },
+      reply(422),
+      'skipped',
+    ],
+  ])('%s', async (_, repo, answer, outcome) => {
+    const { calls, fetcher } = fakeGitHub({
+      [base]: reply(200, repo),
+      [`${base}/private-vulnerability-reporting`]: answer,
+    })
+    const { findings } = await checkGitHubRepo(target, 'secret', fetcher)
+
+    expect(findings.filter(x => x.check === 'security-reporting').map(x => x.outcome)).toEqual([outcome])
+    expect(calls.some(x => x.url.endsWith('/private-vulnerability-reporting'))).toBe(outcome !== 'skipped')
+  })
+
+  it('says where the developer can enable it', async () => {
+    const { fetcher } = fakeGitHub({
+      [base]: reply(200, open),
+      [`${base}/private-vulnerability-reporting`]: reply(200, { enabled: false }),
+    })
+    const { failed } = await checkGitHubRepo(target, 'secret', fetcher)
+
+    expect(failed.join()).toContain('https://github.com/owner/homebridge-example/settings/security_analysis')
   })
 })
 

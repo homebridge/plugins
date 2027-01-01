@@ -7,8 +7,9 @@ import type { CheckId, Finding, Outcome } from './workspace/findings.js'
  * - `note`: a limit of our test, and not a problem with the plugin. It never stops a plugin
  * - `hint`: a question for the author about something in the code, and it can be wrong. It never stops a plugin. We
  *   also look at it when we read the code
+ * - `tip`: something good that we do not ask for. It never stops a plugin
  */
-export type Level = 'must' | 'person' | 'note' | 'hint'
+export type Level = 'must' | 'person' | 'note' | 'hint' | 'tip'
 
 /** Only these can stop a plugin. */
 const isRule = (level: Level) => level === 'must' || level === 'person'
@@ -138,6 +139,15 @@ export const CHECKS: Record<CheckId, Check> = {
     more: 'On the parent object, and not `"required": true` on a single field.',
   },
   'issues-enabled': { level: 'must', publishedOnly: true, title: 'Users can report issues on GitHub' },
+  'security-reporting': {
+    level: 'must',
+    publishedOnly: true,
+    anytime: true,
+    title: 'People can report a security problem in private on GitHub',
+    more: 'In the settings of your repository, go to "Advanced Security" and enable "Private vulnerability reporting". It needs no new version.',
+    // GitHub has no answer for an archived repository, and another check finds that
+    maySkip: true,
+  },
   'homepage': {
     level: 'must',
     title: 'It has a `homepage`',
@@ -208,6 +218,14 @@ export const CHECKS: Record<CheckId, Check> = {
     more: 'When a user changes that name or address, the Home app gets a new accessory, and the old one is gone with its room and automations. See [common mistakes](https://developers.homebridge.io/#/certification/common-mistakes#a-small-change-in-the-settings-makes-a-new-accessory).',
     noPass: true,
   },
+
+  'npm-provenance': {
+    level: 'tip',
+    publishedOnly: true,
+    title: 'npm shows that the package was built from its public code',
+    more: 'This is called provenance. Then users know that nobody changed the package on the way to npm. You get it when a GitHub workflow publishes your plugin with [trusted publishing](https://docs.npmjs.com/trusted-publishers), and that also needs no npm token.',
+    noPass: true,
+  },
 }
 
 /**
@@ -226,6 +244,8 @@ export interface LevelsReport {
   notes: Finding[]
   // Questions for the author. These can be wrong, and never stop a plugin
   hints: Finding[]
+  // Good things that the author can do. These never stop a plugin
+  tips: Finding[]
   skipped: Finding[]
   unfinished: Array<{ check: CheckId, message: string }>
   // Without an answer, whatever the reason. The list that users see must not show these as fine
@@ -358,6 +378,7 @@ export function sortIntoLevels(findings: Finding[], local = false): LevelsReport
     needsPerson,
     notes: problems('note'),
     hints: problems('hint'),
+    tips: problems('tip'),
     skipped: checks.flatMap(([id]) => of(id, 'skipped')).filter(x => !unfinished.some(y => y.check === x.check)),
     unfinished,
     noAnswer: checks
@@ -437,6 +458,7 @@ export function formatLevels(
   add(`A question about the code. This does not count as a problem, and the script can be wrong${local
     ? ''
     : '. We also look at it when we read the code'}`, report.hints.map(describe))
+  add('A tip. You do not have to do this', report.tips.map(describe))
   add('Not asked of this plugin. The Homebridge team decided this', passes.map(x => `- ${CHECKS[x.check as CheckId].title}: ${x.reason}`))
   const fine = report.passed.filter(x => !passes.some(y => y.check === x))
   if (fine.length) {

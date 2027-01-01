@@ -88,6 +88,7 @@ The name under each check, such as `installs`, is the one that our files and wor
 
 - <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `homepage`**<br>`homepage`: In `package.json`. It starts with `https://`.
 - <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has a `bugs.url`**<br>`bugs-url`: In `package.json`. It starts with `https://`.
+- <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **People can report a security problem in private on GitHub**<br>`security-reporting`: In the settings of your repository, go to "Advanced Security" and enable "Private vulnerability reporting". It needs no new version.
 - <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has more keywords, so users can find it**<br>`extra-keywords`: Next to `homebridge-plugin`, such as the brand.
 - <img src="https://raw.githubusercontent.com/homebridge/plugins/latest/assets/shields/certified.svg" width="18" height="18" align="top" alt=""> **It has the `supports-hap` or `supports-matter` keyword**<br>`transport-keywords`: See [supported transports](https://github.com/homebridge/plugins#declaring-supported-transports).
 
@@ -116,3 +117,9 @@ Some plugins need Bluetooth or macOS, for example. The computer that does these 
 The script also asks a question when it sees something in the code that is often a mistake. It can be wrong, so please look at it. A question never stops a plugin and does not change its shield. We also look at it when we read the code.
 
 - **The ID of an accessory is not made from a name or an address**<br>`stable-accessory-id`: When a user changes that name or address, the Home app gets a new accessory, and the old one is gone with its room and automations. See [common mistakes](https://developers.homebridge.io/#/certification/common-mistakes#a-small-change-in-the-settings-makes-a-new-accessory).
+
+## Tips
+
+The script also gives a tip about these. They are good for your users, but you do not have to do them. A tip never stops a plugin and does not change its shield.
+
+- **npm shows that the package was built from its public code**<br>`npm-provenance`: This is called provenance. Then users know that nobody changed the package on the way to npm. You get it when a GitHub workflow publishes your plugin with [trusted publishing](https://docs.npmjs.com/trusted-publishers), and that also needs no npm token.

@@ -166,6 +166,12 @@ interface NPMPackageInfo {
   }
   'versions': Record<string, {
     deprecated?: string
+    // npm makes the proof itself, so a plugin cannot only say that it has it
+    dist?: {
+      attestations?: {
+        provenance?: object
+      }
+    }
   }>
   // When each version was published. It also has `created` and `modified`
   'time'?: Record<string, string>
@@ -1443,6 +1449,12 @@ export class CheckHomebridgePlugin {
         this.pass('not-deprecated', 'NPM Package: has not been deprecated')
       }
       this.checkAge(bodyJson)
+      const hasProvenance = !!bodyJson.versions[latestVersion]?.dist?.attestations?.provenance
+      this.note('npm-provenance', hasProvenance
+        ? 'pass'
+        : 'problem', hasProvenance
+        ? 'NPM Package: npm shows that it was built from its public code'
+        : `NPM Package: version ${latestVersion} has no provenance, so npm cannot show that it was built from your code on GitHub. You get it with [trusted publishing](https://docs.npmjs.com/trusted-publishers), when a GitHub workflow publishes the plugin`)
     } catch (e) {
       this.couldNotCheck('not-deprecated', `NPM Package: could not request information as ${this.handleError(e)}`)
       this.note('not-a-beta', 'error', 'NPM Package: could not find the normal version')

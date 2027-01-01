@@ -1,5 +1,5 @@
 {
-  "number": 7,
+  "number": 8,
   "checks": [
     "alias-matches-code",
     "bugs-url",
@@ -44,6 +44,7 @@
     "schema-exists",
     "schema-required-list",
     "schema-valid",
+    "security-reporting",
     "source-public",
     "starts-with-settings",
     "starts-without-settings",
@@ -70,6 +71,7 @@
     "no-high-vulnerabilities",
     "not-archived",
     "not-deprecated",
-    "recent-version"
+    "recent-version",
+    "security-reporting"
   ]
 }

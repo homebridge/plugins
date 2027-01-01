@@ -940,9 +940,55 @@ describe('the findings for the three levels', () => {
       },
     })) as any)
     await checker.testNpmPackage()
-    expect(outcomes()).toEqual({ 'not-a-beta': 'pass', 'not-deprecated': 'pass', 'recent-version': 'pass' })
+    expect(outcomes()).toEqual({
+      'not-a-beta': 'pass',
+      'not-deprecated': 'pass',
+      'npm-provenance': 'problem',
+      'recent-version': 'pass',
+    })
     // Without it, each local package gets "The checks did not finish"
     expect(Object.keys(outcomes()).filter(id => !CHECKS[id as CheckId].publishedOnly)).toEqual([])
+  })
+
+  it.each([
+    [
+      {
+        attestations: {
+          url: 'https://registry.npmjs.org/x',
+          provenance: { predicateType: 'https://slsa.dev/provenance/v1' },
+        },
+      },
+      'pass',
+    ],
+    // npm also has other proofs, and they do not say where the package was built
+    [
+      {
+        attestations: { url: 'https://registry.npmjs.org/x' },
+      },
+      'problem',
+    ],
+    [{}, 'problem'],
+    [undefined, 'problem'],
+  ])('looks if npm can show where the normal version was built (%#)', async (dist, outcome) => {
+    const { checker, outcomes, clean } = checkerFor()
+    clean()
+    vi.mocked(request).mockImplementation((async () => ({
+      body: {
+        json: async () => ({
+          'dist-tags': { latest: '1.0.0' },
+          'versions': {
+            '1.0.0': { dist },
+            '1.1.0-beta.0': {
+              dist: {
+                attestations: { provenance: {} },
+              },
+            },
+          },
+        }),
+      },
+    })) as any)
+    await checker.testNpmPackage()
+    expect(outcomes()['npm-provenance']).toBe(outcome)
   })
 
   it.each([

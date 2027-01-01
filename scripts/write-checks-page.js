@@ -28,10 +28,10 @@ function describeCheck(id) {
   return `- ${SHIELD} **${title}**<br>\`${id}\`${text && `: ${text}`}`
 }
 
-/** What the script asks about, and what never stops a plugin. */
-function describeHints() {
+/** What never stops a plugin: the questions (`hint`), or the tips (`tip`). */
+function describeOthers(level) {
   return Object.entries(CHECKS)
-    .filter(([, x]) => x.level === 'hint')
+    .filter(([, x]) => x.level === level)
     .map(([id, { title, more }]) => `- **${title}**<br>\`${id}\`: ${more}`)
     .join('\n')
 }
@@ -61,7 +61,13 @@ Some plugins need Bluetooth or macOS, for example. The computer that does these 
 
 The script also asks a question when it sees something in the code that is often a mistake. It can be wrong, so please look at it. A question never stops a plugin and does not change its shield. We also look at it when we read the code.
 
-${describeHints()}
+${describeOthers('hint')}
+
+## Tips
+
+The script also gives a tip about these. They are good for your users, but you do not have to do them. A tip never stops a plugin and does not change its shield.
+
+${describeOthers('tip')}
 `
 }
 

@@ -37,7 +37,7 @@
   {
     "id": "details",
     "title": "Its information is complete",
-    "checks": ["homepage", "bugs-url", "extra-keywords", "transport-keywords"]
+    "checks": ["homepage", "bugs-url", "security-reporting", "extra-keywords", "transport-keywords"]
   },
   {
     "id": "current",

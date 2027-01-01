@@ -283,6 +283,32 @@ describe('sortIntoLevels', () => {
     }
   })
 
+  it.each(ids.filter(id => CHECKS[id].level === 'tip'))('only gives a tip for %s, and changes nothing else', (id) => {
+    const fine = sortIntoLevels(findings())
+    const report = sortIntoLevels(findings({ [id]: 'problem' }))
+
+    expect(report).toEqual({
+      ...fine,
+      tips: [
+        finding(id, 'problem'),
+      ],
+      passed: fine.passed.filter(x => x !== id),
+    })
+    const text = formatLevels(report, '1.0.0')
+    expect(text).toMatch(/^### Checks passed/)
+    expect(text).toContain(`**A tip. You do not have to do this**\n\n- ${id} message`)
+    // It also stops nothing when it did not work
+    for (const outcome of ['error', 'skipped', null] as const) {
+      const { result, unfinished, noAnswer, tips } = sortIntoLevels(findings({ [id]: outcome }))
+      expect([
+        result,
+        unfinished,
+        noAnswer,
+        tips,
+      ]).toEqual(['passed', [], [], []])
+    }
+  })
+
   it('has no answer without any findings', () => {
     expect(sortIntoLevels([]).result).toBe('unfinished')
   })

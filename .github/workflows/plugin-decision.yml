@@ -94,6 +94,7 @@ on:
           - recent-version
           - schema-required-list
           - schema-valid
+          - security-reporting
           - starts-with-settings
           - starts-without-settings
           - survives-network-failure

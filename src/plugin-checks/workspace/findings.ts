@@ -24,6 +24,7 @@ export type CheckId
     | 'recent-version'
     | 'not-a-beta'
     | 'npm-dependencies'
+    | 'npm-provenance'
   // config.schema.json
     | 'schema-exists'
     | 'schema-valid'
@@ -57,6 +58,7 @@ export type CheckId
   // GitHub (these are checked outside the container)
     | 'source-public'
     | 'issues-enabled'
+    | 'security-reporting'
     | 'not-archived'
     | 'github-releases'
     | 'github-version'

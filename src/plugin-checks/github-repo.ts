@@ -124,6 +124,7 @@ export async function checkGitHubRepo(
 
   const headers = githubHeaders(token)
   const repoUrl = repoApiUrl(target.author, target.repo)
+  let hasSettings = true
 
   // When the repo has an older version than npm, the published code is not there. A newer one is only being prepared
   let gitHubName: unknown
@@ -184,7 +185,7 @@ export async function checkGitHubRepo(
     })
   }
 
-  // The repository itself: public, not archived, issues on, and with releases
+  // The repository itself: public, not archived, issues on, security reports on, and with releases
   try {
     const res = await fetcher(repoUrl, { headers })
     if (res.status !== 200) {
@@ -195,6 +196,7 @@ export async function checkGitHubRepo(
       return { passed, failed, findings }
     }
     const repoData = await res.json()
+    hasSettings = !repoData.private && !repoData.archived
 
     if (repoData.private) {
       fail('source-public', 'GitHub Repo: should not be private')
@@ -214,6 +216,29 @@ export async function checkGitHubRepo(
   } catch (e) {
     fail('source-public', `GitHub Repo: could not request information as ${handleError(e)}`, 'error')
     return { passed, failed, findings }
+  }
+
+  if (!hasSettings) {
+    findings.push({ check: 'security-reporting', outcome: 'skipped', message: 'GitHub Repo: GitHub only says this for a public repository that is not archived' })
+  } else {
+    try {
+      const res = await fetcher(`${repoUrl}/private-vulnerability-reporting`, { headers })
+      if (res.status !== 200) {
+        await res.text()
+        fail('security-reporting', `GitHub Repo: could not check private vulnerability reporting as ${describeGitHubApiError(res.status)}`, 'error')
+      } else {
+        const { enabled } = await res.json()
+        if (enabled === true) {
+          pass('security-reporting', 'GitHub Repo: private vulnerability reporting is enabled')
+        } else if (enabled === false) {
+          fail('security-reporting', `GitHub Repo: private vulnerability reporting is not enabled, so nobody can tell you about a security problem in private. Enable it in the [settings of your repository](https://github.com/${target.author}/${target.repo}/settings/security_analysis), under "Advanced Security". This needs no new version of the plugin`)
+        } else {
+          fail('security-reporting', 'GitHub Repo: could not read if private vulnerability reporting is enabled', 'error')
+        }
+      }
+    } catch (e) {
+      fail('security-reporting', `GitHub Repo: could not check private vulnerability reporting as ${handleError(e)}`, 'error')
+    }
   }
 
   try {
