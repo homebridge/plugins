@@ -4200,6 +4200,7 @@
   "homebridge-econet-rheem": {
     "applied": "2025-04-19",
     "verified": true,
+    "issue": 1585,
     "version": "1.9.1",
     "checks": 7,
     "tested": "2026-12-31T20:40:56.999Z",
