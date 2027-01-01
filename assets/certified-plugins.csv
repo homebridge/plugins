@@ -19,6 +19,7 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-meater,2.2.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meater
 @homebridge-plugins/homebridge-meross,10.23.3,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meross
 @homebridge-plugins/homebridge-noip,4.3.1,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-noip
+@homebridge-plugins/homebridge-omnilogic-pool,1.4.1,2027-01-01,https://www.npmjs.com/package/@homebridge-plugins/homebridge-omnilogic-pool
 @homebridge-plugins/homebridge-openeo,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-openeo
 @homebridge-plugins/homebridge-philips-airctrl,1.0.3,2026-12-30,https://www.npmjs.com/package/@homebridge-plugins/homebridge-philips-airctrl
 @homebridge-plugins/homebridge-printer,1.0.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-printer
