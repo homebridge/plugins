@@ -1072,6 +1072,13 @@
       "survives-wrong-settings"
     ]
   },
+  "@petro-kushchak/homebridge-homepod-radio": {
+    "applied": "2027-01-01",
+    "issue": 821,
+    "open": [
+      "first-check"
+    ]
+  },
   "@pietrolubini/homebridge-ecoflow": {
     "applied": "2024-09-22",
     "verified": true,
