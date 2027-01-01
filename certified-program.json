@@ -9854,19 +9854,14 @@
   },
   "homebridge-ring-intercom-filter": {
     "applied": "2026-12-13",
+    "certified": "2027-01-01",
     "issue": 1443,
     "version": "1.0.6",
     "checks": 7,
     "tested": "2027-01-01T00:37:33.699Z",
     "checked": "2027-01-01T00:37:33.699Z",
-    "codeProblem": {
-      "version": "1.0.5",
-      "by": "bwp91",
-      "date": "2026-12-31T18:41:14.464Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.6",
+    "open": []
   },
   "homebridge-ring-secure-video": {
     "applied": "2026-11-14",
