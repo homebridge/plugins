@@ -4772,6 +4772,7 @@
   "homebridge-flume": {
     "applied": "2021-11-23",
     "verified": true,
+    "issue": 1584,
     "version": "3.1.30",
     "checks": 6,
     "tested": "2026-12-30T13:47:51.471Z",
