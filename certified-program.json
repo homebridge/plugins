@@ -4128,6 +4128,7 @@
   "homebridge-easy-mqtt": {
     "applied": "2025-08-30",
     "verified": true,
+    "issue": 1583,
     "version": "2.3.3",
     "checks": 7,
     "tested": "2026-12-31T20:40:20.561Z",
