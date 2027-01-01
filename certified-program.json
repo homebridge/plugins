@@ -3128,6 +3128,13 @@
     "codeRead": "1.0.16",
     "open": []
   },
+  "homebridge-chromacomfort": {
+    "applied": "2027-01-01",
+    "issue": 1603,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-clearlight-sauna": {
     "applied": "2026-05-06",
     "verified": true,
