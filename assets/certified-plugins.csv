@@ -1,6 +1,5 @@
 Plugin,Version,First certified,Link
 @2qt2bestr8/homebridge-awtrix-ng,1.1.1,2026-12-29,https://www.npmjs.com/package/@2qt2bestr8/homebridge-awtrix-ng
-@2qt2bestr8/homebridge-fritz-platform,7.0.4,2026-12-29,https://www.npmjs.com/package/@2qt2bestr8/homebridge-fritz-platform
 @2qt2bestr8/homebridge-smart-sensors,1.0.0,2026-12-29,https://www.npmjs.com/package/@2qt2bestr8/homebridge-smart-sensors
 @2qt2bestr8/homebridge-tuya-auto,1.6.1,2026-12-29,https://www.npmjs.com/package/@2qt2bestr8/homebridge-tuya-auto
 @atdr/homebridge-philipsair-platform,2.4.1,2026-12-29,https://www.npmjs.com/package/@atdr/homebridge-philipsair-platform
@@ -19,7 +18,7 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-meater,2.2.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meater
 @homebridge-plugins/homebridge-meross,10.23.3,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-meross
 @homebridge-plugins/homebridge-noip,4.3.1,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-noip
-@homebridge-plugins/homebridge-omnilogic-pool,1.4.1,2027-01-01,https://www.npmjs.com/package/@homebridge-plugins/homebridge-omnilogic-pool
+@homebridge-plugins/homebridge-omnilogic-pool,1.4.2,2027-01-01,https://www.npmjs.com/package/@homebridge-plugins/homebridge-omnilogic-pool
 @homebridge-plugins/homebridge-openeo,1.0.4,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-openeo
 @homebridge-plugins/homebridge-philips-airctrl,1.0.3,2026-12-30,https://www.npmjs.com/package/@homebridge-plugins/homebridge-philips-airctrl
 @homebridge-plugins/homebridge-printer,1.0.5,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-printer
@@ -30,8 +29,6 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-unifi-protect-api,2.0.3,2026-12-31,https://www.npmjs.com/package/@homebridge-plugins/homebridge-unifi-protect-api
 @homebridge-plugins/homebridge-updater,3.2.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-updater
 @homebridge-plugins/homebridge-wemo,7.8.0,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-wemo
-@orenasher/homebridge-denon-soundmode,1.22.0,2026-12-29,https://www.npmjs.com/package/@orenasher/homebridge-denon-soundmode
-@rjames86/homebridge-opensprinkler,0.1.5,2026-12-29,https://www.npmjs.com/package/@rjames86/homebridge-opensprinkler
 @rygine/homebridge-omnilogic-local,1.2.0,2026-12-29,https://www.npmjs.com/package/@rygine/homebridge-omnilogic-local
 @tplnet/homebridge-heos-multiroom-audio,3.2.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio
 @viguza/homebridge-imou,1.2.2,2026-12-30,https://www.npmjs.com/package/@viguza/homebridge-imou
@@ -40,7 +37,6 @@ homebridge-airfi,2.2.0,2026-12-29,https://www.npmjs.com/package/homebridge-airfi
 homebridge-alorair-lite,1.0.12,2026-12-29,https://www.npmjs.com/package/homebridge-alorair-lite
 homebridge-anthemreceiver-plus,1.2.3,2026-12-29,https://www.npmjs.com/package/homebridge-anthemreceiver-plus
 homebridge-aromadd-bluetooth,0.0.4,2026-12-29,https://www.npmjs.com/package/homebridge-aromadd-bluetooth
-homebridge-awattar,1.6.7,2026-12-29,https://www.npmjs.com/package/homebridge-awattar
 homebridge-beautyrest-local,1.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-beautyrest-local
 homebridge-bluos,2.1.5,2026-12-29,https://www.npmjs.com/package/homebridge-bluos
 homebridge-brilliant-local,0.5.2,2026-12-29,https://www.npmjs.com/package/homebridge-brilliant-local
@@ -48,27 +44,15 @@ homebridge-broadlink-hub,0.4.3,2026-12-30,https://www.npmjs.com/package/homebrid
 homebridge-brother-printer,0.14.2,2026-12-29,https://www.npmjs.com/package/homebridge-brother-printer
 homebridge-busy-light,1.0.2,2026-12-29,https://www.npmjs.com/package/homebridge-busy-light
 homebridge-calendar-state,0.1.11,2027-01-01,https://www.npmjs.com/package/homebridge-calendar-state
-homebridge-carrier-infinity-plus,1.12.4,2026-12-31,https://www.npmjs.com/package/homebridge-carrier-infinity-plus
-homebridge-christie-projector,1.0.16,2026-12-29,https://www.npmjs.com/package/homebridge-christie-projector
+homebridge-carrier-infinity-plus,1.13.1,2026-12-31,https://www.npmjs.com/package/homebridge-carrier-infinity-plus
 homebridge-chromacomfort,1.0.0,2027-01-01,https://www.npmjs.com/package/homebridge-chromacomfort
-homebridge-cmdswitch3,1.0.0,2026-12-29,https://www.npmjs.com/package/homebridge-cmdswitch3
 homebridge-concert,2.2.2,2026-12-29,https://www.npmjs.com/package/homebridge-concert
-homebridge-connection-monitor,2.0.8,2026-12-29,https://www.npmjs.com/package/homebridge-connection-monitor
 homebridge-coway-iocare,1.6.0,2026-12-29,https://www.npmjs.com/package/homebridge-coway-iocare
-homebridge-cozylife-light,0.2.1,2026-12-29,https://www.npmjs.com/package/homebridge-cozylife-light
-homebridge-cuby-helios,1.1.1,2026-12-29,https://www.npmjs.com/package/homebridge-cuby-helios
 homebridge-dahua-vto,1.0.16,2026-12-29,https://www.npmjs.com/package/homebridge-dahua-vto
 homebridge-daikin-one-hybrid,0.4.5,2026-12-30,https://www.npmjs.com/package/homebridge-daikin-one-hybrid
-homebridge-dashview,1.2.0,2027-01-01,https://www.npmjs.com/package/homebridge-dashview
-homebridge-decent,0.1.9,2026-12-29,https://www.npmjs.com/package/homebridge-decent
-homebridge-delonghi-coffeelink,0.6.1,2026-12-29,https://www.npmjs.com/package/homebridge-delonghi-coffeelink
-homebridge-diffuser-spray,1.1.0,2026-12-29,https://www.npmjs.com/package/homebridge-diffuser-spray
-homebridge-dreame-mf10,1.0.1,2026-12-29,https://www.npmjs.com/package/homebridge-dreame-mf10
-homebridge-ecoflow-river-3-plus,0.12.1,2026-12-29,https://www.npmjs.com/package/homebridge-ecoflow-river-3-plus
+homebridge-dashview,1.2.1,2027-01-01,https://www.npmjs.com/package/homebridge-dashview
 homebridge-ecoqube,1.2.3,2026-12-30,https://www.npmjs.com/package/homebridge-ecoqube
 homebridge-electriq-dehumidifier,1.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-electriq-dehumidifier
-homebridge-eliot-smart-control,1.15.8,2026-12-29,https://www.npmjs.com/package/homebridge-eliot-smart-control
-homebridge-enbrighten,1.0.1,2026-12-29,https://www.npmjs.com/package/homebridge-enbrighten
 homebridge-envisalink-uno,1.0.15,2026-12-29,https://www.npmjs.com/package/homebridge-envisalink-uno
 homebridge-fake-homekey,0.2.1,2026-12-29,https://www.npmjs.com/package/homebridge-fake-homekey
 homebridge-flologic,0.2.8,2026-12-29,https://www.npmjs.com/package/homebridge-flologic
@@ -128,13 +112,11 @@ homebridge-notify-switch,1.3.7,2026-12-29,https://www.npmjs.com/package/homebrid
 homebridge-notion-honey,0.1.3,2026-12-29,https://www.npmjs.com/package/homebridge-notion-honey
 homebridge-nuki-mqtt-events,1.22.3,2026-12-30,https://www.npmjs.com/package/homebridge-nuki-mqtt-events
 homebridge-octopus-energy-live,0.6.5,2026-12-29,https://www.npmjs.com/package/homebridge-octopus-energy-live
-homebridge-omnilogic-pool,1.3.0,2026-12-31,https://www.npmjs.com/package/homebridge-omnilogic-pool
 homebridge-opower,0.3.3,2026-12-29,https://www.npmjs.com/package/homebridge-opower
 homebridge-pagerduty,2.3.3,2026-12-29,https://www.npmjs.com/package/homebridge-pagerduty
 homebridge-panasonic-smart-app,2.2.2,2026-12-31,https://www.npmjs.com/package/homebridge-panasonic-smart-app
 homebridge-peloton,1.0.6,2026-12-29,https://www.npmjs.com/package/homebridge-peloton
 homebridge-people-ultra,0.1.5,2026-12-30,https://www.npmjs.com/package/homebridge-people-ultra
-homebridge-playstation-controls,1.0.4,2027-01-01,https://www.npmjs.com/package/homebridge-playstation-controls
 homebridge-powerview-gen1-gen2,5.5.0,2026-12-29,https://www.npmjs.com/package/homebridge-powerview-gen1-gen2
 homebridge-probreeze-omnidry,1.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-probreeze-omnidry
 homebridge-pyrisco,0.1.4,2026-12-29,https://www.npmjs.com/package/homebridge-pyrisco
@@ -174,7 +156,6 @@ homebridge-trinnov-altitude,1.0.38,2026-12-29,https://www.npmjs.com/package/home
 homebridge-tuya-ceiling-fan,0.2.10,2026-12-29,https://www.npmjs.com/package/homebridge-tuya-ceiling-fan
 homebridge-tuya-easy,1.5.14,2026-12-29,https://www.npmjs.com/package/homebridge-tuya-easy
 homebridge-tuya-local-thermostat,1.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-tuya-local-thermostat
-homebridge-tuya-without-developer-account,1.1.10,2026-12-30,https://www.npmjs.com/package/homebridge-tuya-without-developer-account
 homebridge-unifi-protect-alarm,0.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-unifi-protect-alarm
 homebridge-v2c-trydan,0.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-v2c-trydan
 homebridge-virtual-matter-accessories,1.0.5,2026-12-30,https://www.npmjs.com/package/homebridge-virtual-matter-accessories

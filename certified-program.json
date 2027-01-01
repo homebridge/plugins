@@ -32,11 +32,13 @@
     "certified": "2026-12-29",
     "issue": 1458,
     "version": "7.0.4",
-    "checks": 6,
-    "tested": "2026-12-30T13:21:12.274Z",
-    "checked": "2026-12-30T13:21:12.274Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:26:28.626Z",
+    "checked": "2027-01-01T21:26:28.626Z",
     "codeRead": "7.0.4",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "@2qt2bestr8/homebridge-smart-sensors": {
     "applied": "2026-12-29",
@@ -502,10 +504,10 @@
     "applied": "2026-11-15",
     "verified": true,
     "issue": 1576,
-    "version": "5.2.0",
+    "version": "5.2.1",
     "checks": 8,
-    "tested": "2027-01-01T16:46:26.470Z",
-    "checked": "2027-01-01T16:46:26.470Z",
+    "tested": "2027-01-01T20:59:13.797Z",
+    "checked": "2027-01-01T20:59:13.797Z",
     "codeProblem": {
       "version": "5.2.0",
       "by": "bwp91",
@@ -638,10 +640,10 @@
     "applied": "2027-01-01",
     "certified": "2027-01-01",
     "issue": 1596,
-    "version": "1.4.1",
+    "version": "1.4.2",
     "checks": 8,
-    "tested": "2027-01-01T17:03:43.475Z",
-    "checked": "2027-01-01T17:03:43.475Z",
+    "tested": "2027-01-01T20:59:39.053Z",
+    "checked": "2027-01-01T20:59:39.053Z",
     "codeRead": "1.4.1",
     "open": []
   },
@@ -1057,12 +1059,14 @@
     "applied": "2026-11-06",
     "certified": "2026-12-29",
     "issue": 1329,
-    "version": "1.22.0",
-    "checks": 7,
-    "tested": "2026-12-31T21:19:47.006Z",
-    "checked": "2026-12-31T21:19:47.006Z",
+    "version": "1.22.1",
+    "checks": 8,
+    "tested": "2027-01-01T20:59:37.953Z",
+    "checked": "2027-01-01T20:59:37.953Z",
     "codeRead": "1.22.0",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
     "applied": "2026-12-19",
@@ -1227,11 +1231,13 @@
     "certified": "2026-12-29",
     "issue": 1265,
     "version": "0.1.5",
-    "checks": 6,
-    "tested": "2026-12-30T12:58:07.617Z",
-    "checked": "2026-12-30T12:58:07.617Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:06:14.221Z",
+    "checked": "2027-01-01T21:06:14.221Z",
     "codeRead": "0.1.5",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "@rsauget/homebridge-flexom": {
     "applied": "2022-01-02",
@@ -1631,15 +1637,16 @@
   "homebridge-adt-pulse": {
     "applied": "2020-04-30",
     "verified": true,
-    "version": "3.5.21",
-    "checks": 7,
-    "tested": "2027-01-01T08:40:54.793Z",
-    "checked": "2027-01-01T08:40:54.793Z",
+    "version": "3.5.23",
+    "checks": 8,
+    "tested": "2027-01-01T21:01:44.492Z",
+    "checked": "2027-01-01T21:01:44.492Z",
     "open": [
       "code-review",
       "no-dynamic-code",
       "no-high-vulnerabilities",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -2160,17 +2167,18 @@
   "homebridge-appliance-monitor": {
     "applied": "2026-10-18",
     "verified": true,
-    "version": "1.27.2",
-    "checks": 7,
-    "tested": "2027-01-01T08:55:21.004Z",
-    "checked": "2027-01-01T08:55:21.004Z",
+    "version": "1.28.0",
+    "checks": 8,
+    "tested": "2027-01-01T20:59:49.132Z",
+    "checked": "2027-01-01T20:59:49.132Z",
     "codeProblem": {
       "version": "1.27.2",
       "by": "bwp91",
       "date": "2026-12-29T17:03:47.841Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-aqara-ir-controller": {
@@ -2383,11 +2391,13 @@
     "certified": "2026-12-29",
     "issue": 1430,
     "version": "1.6.7",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:03.610Z",
-    "checked": "2026-12-30T13:15:03.610Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:20:58.948Z",
+    "checked": "2027-01-01T21:20:58.948Z",
     "codeRead": "1.6.7",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-away-mode": {
     "applied": "2020-05-12",
@@ -2895,13 +2905,14 @@
     "applied": "2026-11-25",
     "issue": 1396,
     "version": "4.4.21-valve.15",
-    "checks": 6,
-    "tested": "2026-12-30T12:53:53.238Z",
-    "checked": "2026-12-30T12:53:53.238Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:04:31.760Z",
+    "checked": "2027-01-01T21:04:31.760Z",
     "open": [
       "code-review",
       "no-dynamic-require",
-      "not-a-beta"
+      "not-a-beta",
+      "security-reporting"
     ]
   },
   "homebridge-brother-printer": {
@@ -2937,13 +2948,14 @@
     "applied": "2025-03-23",
     "verified": true,
     "version": "2.1.0",
-    "checks": 6,
-    "tested": "2026-12-30T12:57:34.554Z",
-    "checked": "2026-12-30T12:57:34.554Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:03:56.421Z",
+    "checked": "2027-01-01T21:03:56.421Z",
     "open": [
       "code-review",
       "node-versions",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -2962,14 +2974,15 @@
     "applied": "2022-09-22",
     "verified": true,
     "version": "1.3.3",
-    "checks": 6,
-    "tested": "2026-12-30T12:58:06.945Z",
-    "checked": "2026-12-30T12:58:06.945Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:05:54.859Z",
+    "checked": "2027-01-01T21:05:54.859Z",
     "open": [
       "code-review",
       "no-bundled-homebridge",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3026,9 +3039,9 @@
     "applied": "2020-10-23",
     "verified": true,
     "version": "5.0.27",
-    "checks": 6,
-    "tested": "2026-12-30T12:56:02.305Z",
-    "checked": "2026-12-30T12:56:02.305Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:02:00.540Z",
+    "checked": "2027-01-01T21:02:00.540Z",
     "open": [
       "code-review",
       "homebridge-version",
@@ -3038,6 +3051,7 @@
       "no-high-vulnerabilities",
       "recent-version",
       "schema-valid",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3045,9 +3059,9 @@
     "applied": "2021-06-10",
     "verified": true,
     "version": "1.7.1",
-    "checks": 6,
-    "tested": "2026-12-30T12:58:04.431Z",
-    "checked": "2026-12-30T12:58:04.431Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:05:16.380Z",
+    "checked": "2027-01-01T21:05:16.380Z",
     "open": [
       "code-review",
       "homepage",
@@ -3062,10 +3076,10 @@
     "issue": 1580,
     "forkOf": "homebridge-carrier-infinity",
     "forkNote": "Fixes wrong Celsius setpoints, handles Carrier outages, and starts view-only until you allow changes",
-    "version": "1.12.4",
-    "checks": 7,
-    "tested": "2027-01-01T08:38:04.139Z",
-    "checked": "2027-01-01T08:38:04.139Z",
+    "version": "1.13.1",
+    "checks": 8,
+    "tested": "2027-01-01T20:59:51.774Z",
+    "checked": "2027-01-01T20:59:51.774Z",
     "codeRead": "1.12.4",
     "open": []
   },
@@ -3073,12 +3087,13 @@
     "applied": "2026-05-16",
     "verified": true,
     "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T12:58:05.594Z",
-    "checked": "2026-12-30T12:58:05.594Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:05:46.586Z",
+    "checked": "2027-01-01T21:05:46.586Z",
     "open": [
       "code-review",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3086,27 +3101,29 @@
     "applied": "2026-10-18",
     "verified": true,
     "version": "1.3.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:00:02.508Z",
-    "checked": "2026-12-30T13:00:02.508Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:07:05.519Z",
+    "checked": "2027-01-01T21:07:05.519Z",
     "open": [
       "code-review",
       "no-high-vulnerabilities",
-      "node-versions"
+      "node-versions",
+      "security-reporting"
     ]
   },
   "homebridge-cgd-garage-door": {
     "applied": "2024-09-22",
     "verified": true,
     "version": "1.8.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:00:56.734Z",
-    "checked": "2026-12-30T13:00:56.734Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:07:43.606Z",
+    "checked": "2027-01-01T21:07:43.606Z",
     "open": [
       "code-review",
       "homebridge-version",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3114,12 +3131,13 @@
     "applied": "2026-10-31",
     "verified": true,
     "version": "1.0.7",
-    "checks": 6,
-    "tested": "2026-12-30T12:57:44.861Z",
-    "checked": "2026-12-30T12:57:44.861Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:03:48.943Z",
+    "checked": "2027-01-01T21:03:48.943Z",
     "open": [
       "code-review",
-      "no-high-vulnerabilities"
+      "no-high-vulnerabilities",
+      "security-reporting"
     ]
   },
   "homebridge-christie-projector": {
@@ -3127,11 +3145,13 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "1.0.16",
-    "checks": 6,
-    "tested": "2026-12-30T13:02:21.158Z",
-    "checked": "2026-12-30T13:02:21.158Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:08:53.591Z",
+    "checked": "2027-01-01T21:08:53.591Z",
     "codeRead": "1.0.16",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-chromacomfort": {
     "applied": "2027-01-01",
@@ -3148,12 +3168,13 @@
     "applied": "2026-05-06",
     "verified": true,
     "version": "2.1.10",
-    "checks": 6,
-    "tested": "2026-12-30T13:02:42.933Z",
-    "checked": "2026-12-30T13:02:42.933Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:09:45.310Z",
+    "checked": "2027-01-01T21:09:45.310Z",
     "open": [
       "code-review",
       "no-env-files",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3162,23 +3183,26 @@
     "certified": "2026-12-29",
     "issue": 1287,
     "version": "1.0.0",
-    "checks": 6,
-    "tested": "2026-12-30T12:59:44.140Z",
-    "checked": "2026-12-30T12:59:44.140Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:06:07.326Z",
+    "checked": "2027-01-01T21:06:07.326Z",
     "codeRead": "1.0.0",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-comed-hourlypricing": {
     "applied": "2024-09-22",
     "verified": true,
     "version": "2.0.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:01:45.389Z",
-    "checked": "2026-12-30T13:01:45.389Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:07:54.175Z",
+    "checked": "2027-01-01T21:07:54.175Z",
     "open": [
       "code-review",
       "no-high-vulnerabilities",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3186,9 +3210,9 @@
     "applied": "2026-11-12",
     "verified": true,
     "version": "2.11.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:02:56.262Z",
-    "checked": "2026-12-30T13:02:56.262Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:10:23.228Z",
+    "checked": "2027-01-01T21:10:23.228Z",
     "open": [
       "code-review",
       "free-to-use",
@@ -3199,9 +3223,9 @@
     "applied": "2020-09-17",
     "verified": true,
     "version": "2.7.0",
-    "checks": 6,
-    "tested": "2026-12-30T12:56:16.682Z",
-    "checked": "2026-12-30T12:56:16.682Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:02:15.630Z",
+    "checked": "2027-01-01T21:02:15.630Z",
     "open": [
       "bugs-url",
       "code-review",
@@ -3210,6 +3234,7 @@
       "no-secrets-in-log",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "starts-with-settings",
       "survives-network-failure",
       "transport-keywords"
@@ -3238,9 +3263,9 @@
     "applied": "2020-08-31",
     "verified": true,
     "version": "1.2.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:02:58.846Z",
-    "checked": "2026-12-30T13:02:58.846Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:11:07.268Z",
+    "checked": "2027-01-01T21:11:07.268Z",
     "open": [
       "bugs-url",
       "code-review",
@@ -3248,6 +3273,7 @@
       "no-high-vulnerabilities",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3275,24 +3301,27 @@
     "certified": "2026-12-29",
     "issue": 1322,
     "version": "2.0.8",
-    "checks": 6,
-    "tested": "2026-12-30T13:01:54.325Z",
-    "checked": "2026-12-30T13:01:54.325Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:07:26.703Z",
+    "checked": "2027-01-01T21:07:26.703Z",
     "codeRead": "2.0.8",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-connectlife-ac": {
     "applied": "2026-01-01",
     "verified": true,
     "version": "1.3.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:04:17.473Z",
-    "checked": "2026-12-30T13:04:17.473Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:10:23.339Z",
+    "checked": "2027-01-01T21:10:23.339Z",
     "open": [
       "code-review",
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3300,9 +3329,9 @@
     "applied": "2026-01-01",
     "verified": true,
     "version": "1.2.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:03:31.604Z",
-    "checked": "2026-12-30T13:03:31.604Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:09:56.073Z",
+    "checked": "2027-01-01T21:09:56.073Z",
     "open": [
       "code-review",
       "github-version",
@@ -3315,15 +3344,16 @@
     "applied": "2023-12-14",
     "verified": true,
     "version": "2.2.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:06:57.004Z",
-    "checked": "2026-12-30T13:06:57.004Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:14:09.762Z",
+    "checked": "2027-01-01T21:14:09.762Z",
     "open": [
       "code-review",
       "homepage",
       "name-setting",
       "node-versions",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3331,14 +3361,15 @@
     "applied": "2020-12-04",
     "verified": true,
     "version": "0.1.45",
-    "checks": 6,
-    "tested": "2026-12-30T13:05:51.689Z",
-    "checked": "2026-12-30T13:05:51.689Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:11:43.124Z",
+    "checked": "2027-01-01T21:11:43.124Z",
     "open": [
       "code-review",
       "homepage",
       "no-high-vulnerabilities",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3347,9 +3378,9 @@
     "certified": "2026-12-29",
     "issue": 1250,
     "version": "1.6.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:04:39.580Z",
-    "checked": "2026-12-30T13:04:39.580Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:10:54.708Z",
+    "checked": "2027-01-01T21:10:54.708Z",
     "codeRead": "1.6.0",
     "open": []
   },
@@ -3358,21 +3389,24 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "0.2.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:06:26.054Z",
-    "checked": "2026-12-30T13:06:26.054Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:13:05.285Z",
+    "checked": "2027-01-01T21:13:05.285Z",
     "codeRead": "0.2.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-crestron-home": {
     "applied": "2026-07-13",
     "verified": true,
     "version": "1.2.4",
-    "checks": 6,
-    "tested": "2026-12-30T13:07:24.099Z",
-    "checked": "2026-12-30T13:07:24.099Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:14:29.448Z",
+    "checked": "2027-01-01T21:14:29.448Z",
     "open": [
       "code-review",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3380,9 +3414,9 @@
     "applied": "2023-02-18",
     "verified": true,
     "version": "1.4.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:06:39.963Z",
-    "checked": "2026-12-30T13:06:39.963Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:13:08.978Z",
+    "checked": "2027-01-01T21:13:08.978Z",
     "open": [
       "code-review",
       "homepage",
@@ -3397,9 +3431,9 @@
     "applied": "2023-02-18",
     "verified": true,
     "version": "1.0.15",
-    "checks": 6,
-    "tested": "2026-12-30T13:04:50.871Z",
-    "checked": "2026-12-30T13:04:50.871Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:09:17.529Z",
+    "checked": "2027-01-01T21:09:17.529Z",
     "noAnswer": [
       "fork-alias",
       "fork-differs",
@@ -3407,7 +3441,8 @@
       "github-releases",
       "github-version",
       "issues-enabled",
-      "not-archived"
+      "not-archived",
+      "security-reporting"
     ],
     "open": [
       "bugs-url",
@@ -3426,22 +3461,25 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "1.1.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:06:39.336Z",
-    "checked": "2026-12-30T13:06:39.336Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:12:57.524Z",
+    "checked": "2027-01-01T21:12:57.524Z",
     "codeRead": "1.1.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-cync-app": {
     "applied": "2025-12-01",
     "verified": true,
     "version": "0.7.5",
-    "checks": 6,
-    "tested": "2026-12-30T13:07:10.114Z",
-    "checked": "2026-12-30T13:07:10.114Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:13:33.701Z",
+    "checked": "2027-01-01T21:13:33.701Z",
     "open": [
       "code-review",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3465,13 +3503,15 @@
     "applied": "2020-08-26",
     "verified": true,
     "version": "2.3.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:37.300Z",
-    "checked": "2026-12-30T13:10:37.300Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:16:47.719Z",
+    "checked": "2027-01-01T21:16:47.719Z",
     "open": [
       "code-review",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
+      "survives-wrong-settings",
       "transport-keywords"
     ]
   },
@@ -3479,9 +3519,9 @@
     "applied": "2024-12-29",
     "verified": true,
     "version": "1.3.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:08:57.832Z",
-    "checked": "2026-12-30T13:08:57.832Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:14:58.730Z",
+    "checked": "2027-01-01T21:14:58.730Z",
     "open": [
       "code-review",
       "github-version",
@@ -3489,6 +3529,7 @@
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3496,9 +3537,9 @@
     "applied": "2020-10-14",
     "verified": true,
     "version": "1.3.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:30.475Z",
-    "checked": "2026-12-30T13:10:30.475Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:16:15.294Z",
+    "checked": "2027-01-01T21:16:15.294Z",
     "open": [
       "code-review",
       "name-setting",
@@ -3506,6 +3547,7 @@
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3513,12 +3555,13 @@
     "applied": "2026-04-03",
     "verified": true,
     "version": "1.0.7",
-    "checks": 6,
-    "tested": "2026-12-30T13:11:00.980Z",
-    "checked": "2026-12-30T13:11:00.980Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:17:59.290Z",
+    "checked": "2027-01-01T21:17:59.290Z",
     "open": [
       "code-review",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3526,12 +3569,13 @@
     "applied": "2026-05-16",
     "verified": true,
     "version": "2.2.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:52.963Z",
-    "checked": "2026-12-30T13:10:52.963Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:16:48.204Z",
+    "checked": "2027-01-01T21:16:48.204Z",
     "open": [
       "code-review",
       "no-dynamic-require",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3539,9 +3583,9 @@
     "applied": "2026-02-15",
     "verified": true,
     "version": "2.1.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:58.485Z",
-    "checked": "2026-12-30T13:10:58.485Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:17:39.014Z",
+    "checked": "2027-01-01T21:17:39.014Z",
     "open": [
       "code-review",
       "transport-keywords"
@@ -3562,9 +3606,9 @@
     "applied": "2023-03-31",
     "verified": true,
     "version": "2.9.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:05:57.474Z",
-    "checked": "2026-12-30T13:05:57.474Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:09:24.641Z",
+    "checked": "2027-01-01T21:09:24.641Z",
     "open": [
       "code-review",
       "extra-keywords",
@@ -3574,6 +3618,7 @@
       "no-high-vulnerabilities",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "starts-with-settings",
       "survives-network-failure",
       "transport-keywords"
@@ -3582,10 +3627,10 @@
   "homebridge-daikin-local": {
     "applied": "2020-05-12",
     "verified": true,
-    "version": "1.6.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:06:24.669Z",
-    "checked": "2026-12-30T13:06:24.669Z",
+    "version": "1.6.3",
+    "checks": 8,
+    "tested": "2027-01-01T20:56:55.816Z",
+    "checked": "2027-01-01T20:56:55.816Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -3593,6 +3638,7 @@
       "code-review",
       "platform-plugin",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3600,12 +3646,13 @@
     "applied": "2024-03-16",
     "verified": true,
     "version": "2.3.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:11:34.905Z",
-    "checked": "2026-12-30T13:11:34.905Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:18:17.512Z",
+    "checked": "2027-01-01T21:18:17.512Z",
     "open": [
       "code-review",
-      "schema-required-list"
+      "schema-required-list",
+      "security-reporting"
     ]
   },
   "homebridge-daikin-one-hybrid": {
@@ -3623,14 +3670,15 @@
     "applied": "2022-06-24",
     "verified": true,
     "version": "4.3.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:21.668Z",
-    "checked": "2026-12-30T13:10:21.668Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:14:25.053Z",
+    "checked": "2027-01-01T21:14:25.053Z",
     "open": [
       "code-review",
       "homepage",
       "node-versions",
       "schema-required-list",
+      "security-reporting",
       "starts-with-settings",
       "transport-keywords"
     ]
@@ -3639,15 +3687,16 @@
     "applied": "2022-09-22",
     "verified": true,
     "version": "1.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:12:29.165Z",
-    "checked": "2026-12-30T13:12:29.165Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:19:09.476Z",
+    "checked": "2027-01-01T21:19:09.476Z",
     "open": [
       "code-review",
       "homepage",
       "no-high-vulnerabilities",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3655,9 +3704,9 @@
     "applied": "2021-01-12",
     "verified": true,
     "version": "1.6.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:08:23.966Z",
-    "checked": "2026-12-30T13:08:23.966Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:11:58.711Z",
+    "checked": "2027-01-01T21:11:58.711Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -3672,12 +3721,13 @@
     "applied": "2026-07-04",
     "issue": 1110,
     "version": "0.1.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:13:13.976Z",
-    "checked": "2026-12-30T13:13:13.976Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:20:04.612Z",
+    "checked": "2027-01-01T21:20:04.612Z",
     "open": [
       "code-review",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3685,10 +3735,10 @@
     "applied": "2027-01-01",
     "certified": "2027-01-01",
     "issue": 1597,
-    "version": "1.2.0",
+    "version": "1.2.1",
     "checks": 8,
-    "tested": "2027-01-01T16:55:36.060Z",
-    "checked": "2027-01-01T16:55:36.060Z",
+    "tested": "2027-01-01T20:59:14.364Z",
+    "checked": "2027-01-01T20:59:14.364Z",
     "codeRead": "1.2.0",
     "open": []
   },
@@ -3696,28 +3746,30 @@
     "applied": "2026-07-26",
     "verified": true,
     "version": "1.1.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:35.198Z",
-    "checked": "2026-12-30T13:15:35.198Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:21:37.029Z",
+    "checked": "2027-01-01T21:21:37.029Z",
     "codeProblem": {
       "version": "1.1.1",
       "by": "bwp91",
       "date": "2026-12-29T17:56:28.054Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-decaid": {
     "applied": "2026-09-02",
     "verified": true,
     "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:14:17.535Z",
-    "checked": "2026-12-30T13:14:17.535Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:20:32.541Z",
+    "checked": "2027-01-01T21:20:32.541Z",
     "open": [
       "code-review",
-      "node-versions"
+      "node-versions",
+      "security-reporting"
     ]
   },
   "homebridge-decent": {
@@ -3725,22 +3777,25 @@
     "certified": "2026-12-29",
     "issue": 1494,
     "version": "0.1.9",
-    "checks": 6,
-    "tested": "2026-12-30T13:10:42.243Z",
-    "checked": "2026-12-30T13:10:42.243Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:16:58.542Z",
+    "checked": "2027-01-01T21:16:58.542Z",
     "codeRead": "0.1.9",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-deconz": {
     "applied": "2022-02-16",
     "verified": true,
     "version": "1.3.8",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:23.448Z",
-    "checked": "2026-12-30T13:15:23.448Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:21:15.106Z",
+    "checked": "2027-01-01T21:21:15.106Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3748,14 +3803,15 @@
     "applied": "2020-09-18",
     "verified": true,
     "version": "2.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:42.546Z",
-    "checked": "2026-12-30T13:15:42.546Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:22:37.469Z",
+    "checked": "2027-01-01T21:22:37.469Z",
     "open": [
       "code-review",
       "name-setting",
       "no-critical-vulnerabilities",
       "no-high-vulnerabilities",
+      "security-reporting",
       "starts-with-settings",
       "transport-keywords"
     ]
@@ -3764,9 +3820,9 @@
     "applied": "2025-08-30",
     "verified": true,
     "version": "1.1.14",
-    "checks": 6,
-    "tested": "2026-12-30T13:12:00.614Z",
-    "checked": "2026-12-30T13:12:00.614Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:15:53.036Z",
+    "checked": "2027-01-01T21:15:53.036Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -3776,6 +3832,7 @@
       "platform-plugin",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3783,9 +3840,9 @@
     "applied": "2020-07-28",
     "verified": true,
     "version": "3.3.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:12:16.789Z",
-    "checked": "2026-12-30T13:12:16.789Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:16:03.707Z",
+    "checked": "2027-01-01T21:16:03.707Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -3795,6 +3852,7 @@
       "node-versions",
       "platform-plugin",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3803,22 +3861,25 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "0.6.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:17:09.232Z",
-    "checked": "2026-12-30T13:17:09.232Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:23:20.547Z",
+    "checked": "2027-01-01T21:23:20.547Z",
     "codeRead": "0.6.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-delonghi-comfort": {
     "applied": "2025-09-11",
     "verified": true,
     "version": "1.1.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:55.132Z",
-    "checked": "2026-12-30T13:15:55.132Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:21:55.966Z",
+    "checked": "2027-01-01T21:21:55.966Z",
     "open": [
       "code-review",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3826,9 +3887,9 @@
     "applied": "2020-04-29",
     "verified": true,
     "version": "2.9.7",
-    "checks": 6,
-    "tested": "2026-12-30T13:17:24.368Z",
-    "checked": "2026-12-30T13:17:24.368Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:24:09.912Z",
+    "checked": "2027-01-01T21:24:09.912Z",
     "open": [
       "code-review",
       "name-setting",
@@ -3842,11 +3903,12 @@
     "applied": "2020-03-30",
     "verified": true,
     "version": "6.7.5",
-    "checks": 6,
-    "tested": "2026-12-30T13:15:42.183Z",
-    "checked": "2026-12-30T13:15:42.183Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:21:11.816Z",
+    "checked": "2027-01-01T21:21:11.816Z",
     "open": [
       "code-review",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3854,9 +3916,9 @@
     "applied": "2021-04-10",
     "verified": true,
     "version": "1.0.5",
-    "checks": 6,
-    "tested": "2026-12-30T13:14:15.005Z",
-    "checked": "2026-12-30T13:14:15.005Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:18:36.196Z",
+    "checked": "2027-01-01T21:18:36.196Z",
     "open": [
       "code-review",
       "extra-keywords",
@@ -3865,6 +3927,7 @@
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "starts-with-settings",
       "survives-network-failure",
       "transport-keywords"
@@ -3874,14 +3937,15 @@
     "applied": "2022-03-06",
     "verified": true,
     "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:18:44.473Z",
-    "checked": "2026-12-30T13:18:44.473Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:25:01.318Z",
+    "checked": "2027-01-01T21:25:01.318Z",
     "open": [
       "code-review",
       "homepage",
       "name-setting",
       "recent-version",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3889,14 +3953,15 @@
     "applied": "2026-04-03",
     "verified": true,
     "version": "2.0.41",
-    "checks": 6,
-    "tested": "2026-12-30T13:18:24.089Z",
-    "checked": "2026-12-30T13:18:24.089Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:24:44.536Z",
+    "checked": "2027-01-01T21:24:44.536Z",
     "open": [
       "code-review",
       "github-name",
       "no-high-vulnerabilities",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3905,19 +3970,21 @@
     "certified": "2026-12-29",
     "issue": 1495,
     "version": "1.1.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:19:25.847Z",
-    "checked": "2026-12-30T13:19:25.847Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:26:13.699Z",
+    "checked": "2027-01-01T21:26:13.699Z",
     "codeRead": "1.1.0",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-digitalstrom-plugin": {
     "applied": "2025-03-23",
     "verified": true,
     "version": "0.11.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:18:46.234Z",
-    "checked": "2026-12-30T13:18:46.234Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:24:55.607Z",
+    "checked": "2027-01-01T21:24:55.607Z",
     "open": [
       "code-review",
       "schema-required-list",
@@ -3928,13 +3995,14 @@
     "applied": "2023-12-14",
     "verified": true,
     "version": "0.6.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:20:26.853Z",
-    "checked": "2026-12-30T13:20:26.853Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:26:05.030Z",
+    "checked": "2027-01-01T21:26:05.030Z",
     "open": [
       "code-review",
       "name-setting",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3955,9 +4023,9 @@
     "applied": "2020-08-29",
     "verified": true,
     "version": "1.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:21:15.866Z",
-    "checked": "2026-12-30T13:21:15.866Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:26:22.184Z",
+    "checked": "2027-01-01T21:26:22.184Z",
     "open": [
       "code-review",
       "github-releases",
@@ -3967,6 +4035,7 @@
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3974,13 +4043,14 @@
     "applied": "2025-08-30",
     "verified": true,
     "version": "3.1.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:21:48.949Z",
-    "checked": "2026-12-30T13:21:48.949Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:27:36.922Z",
+    "checked": "2027-01-01T21:27:36.922Z",
     "open": [
       "code-review",
       "node-versions",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -3989,19 +4059,21 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "1.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:20:48.874Z",
-    "checked": "2026-12-30T13:20:48.874Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:25:36.737Z",
+    "checked": "2027-01-01T21:25:36.737Z",
     "codeRead": "1.0.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-dreamscreen-rm": {
     "applied": "2021-12-27",
     "verified": true,
     "version": "1.0.11",
-    "checks": 6,
-    "tested": "2026-12-30T13:17:22.257Z",
-    "checked": "2026-12-30T13:17:22.257Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:20:38.354Z",
+    "checked": "2027-01-01T21:20:38.354Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -4010,6 +4082,7 @@
       "platform-plugin",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4017,12 +4090,13 @@
     "applied": "2023-04-26",
     "verified": true,
     "version": "5.1.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:21:49.761Z",
-    "checked": "2026-12-30T13:21:49.761Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:27:51.580Z",
+    "checked": "2027-01-01T21:27:51.580Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4045,12 +4119,13 @@
     "applied": "2022-05-10",
     "verified": true,
     "version": "2.0.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:22:38.104Z",
-    "checked": "2026-12-30T13:22:38.104Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:29:47.368Z",
+    "checked": "2027-01-01T21:29:47.368Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "survives-wrong-settings",
       "transport-keywords"
     ]
@@ -4081,9 +4156,9 @@
     "applied": "2022-09-22",
     "verified": true,
     "version": "1.11.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:17:34.686Z",
-    "checked": "2026-12-30T13:17:34.686Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:22:13.699Z",
+    "checked": "2027-01-01T21:22:13.699Z",
     "noAnswer": [
       "starts-with-settings"
     ],
@@ -4094,6 +4169,7 @@
       "platform-plugin",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4119,41 +4195,43 @@
     "applied": "2026-10-18",
     "verified": true,
     "version": "1.9.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:23:46.802Z",
-    "checked": "2026-12-30T13:23:46.802Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:29:11.337Z",
+    "checked": "2027-01-01T21:29:11.337Z",
     "codeProblem": {
       "version": "1.9.3",
       "by": "bwp91",
       "date": "2026-12-29T17:55:45.918Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-dyson-vis-nav": {
     "applied": "2026-09-17",
     "issue": 1229,
     "version": "1.5.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:25:41.284Z",
-    "checked": "2026-12-30T13:25:41.284Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:30:42.575Z",
+    "checked": "2027-01-01T21:30:42.575Z",
     "codeProblem": {
       "version": "1.5.0",
       "by": "bwp91",
       "date": "2026-12-29T17:41:51.527Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-e-note-ion": {
     "applied": "2026-12-25",
     "verified": true,
     "version": "0.2.4",
-    "checks": 6,
-    "tested": "2026-12-30T13:25:58.951Z",
-    "checked": "2026-12-30T13:25:58.951Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:30:52.455Z",
+    "checked": "2027-01-01T21:30:52.455Z",
     "codeProblem": {
       "version": "0.2.4",
       "by": "bwp91",
@@ -4167,13 +4245,14 @@
     "applied": "2023-02-18",
     "verified": true,
     "version": "1.2.6",
-    "checks": 6,
-    "tested": "2026-12-30T13:26:33.449Z",
-    "checked": "2026-12-30T13:26:33.449Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:30:53.644Z",
+    "checked": "2027-01-01T21:30:53.644Z",
     "open": [
       "code-review",
       "no-secrets-in-log",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4195,27 +4274,29 @@
     "applied": "2026-10-15",
     "issue": 1273,
     "version": "1.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:25:30.340Z",
-    "checked": "2026-12-30T13:25:30.340Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:29:23.660Z",
+    "checked": "2027-01-01T21:29:23.660Z",
     "open": [
       "code-review",
-      "node-versions"
+      "node-versions",
+      "security-reporting"
     ]
   },
   "homebridge-ecobee-status": {
     "applied": "2025-08-30",
     "verified": true,
     "version": "2.1.13",
-    "checks": 6,
-    "tested": "2026-12-30T13:27:08.486Z",
-    "checked": "2026-12-30T13:27:08.486Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:31:21.143Z",
+    "checked": "2027-01-01T21:31:21.143Z",
     "open": [
       "code-review",
       "no-secrets-in-log",
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4224,19 +4305,21 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "0.12.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:26:47.969Z",
-    "checked": "2026-12-30T13:26:47.969Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:30:29.086Z",
+    "checked": "2027-01-01T21:30:29.086Z",
     "codeRead": "0.12.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-ecoforest-thermostat": {
     "applied": "2023-12-14",
     "verified": true,
     "version": "2.0.6",
-    "checks": 6,
-    "tested": "2026-12-30T13:22:22.539Z",
-    "checked": "2026-12-30T13:22:22.539Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:26:16.129Z",
+    "checked": "2027-01-01T21:26:16.129Z",
     "open": [
       "code-review",
       "extra-keywords",
@@ -4245,6 +4328,7 @@
       "node-versions",
       "recent-version",
       "schema-valid",
+      "security-reporting",
       "starts-with-settings",
       "transport-keywords"
     ]
@@ -4281,13 +4365,14 @@
     "applied": "2024-09-22",
     "verified": true,
     "version": "2.13.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:27:48.975Z",
-    "checked": "2026-12-30T13:27:48.975Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:32:19.942Z",
+    "checked": "2027-01-01T21:32:19.942Z",
     "open": [
       "code-review",
       "no-dynamic-require",
       "schema-required-list",
+      "security-reporting",
       "survives-wrong-settings",
       "transport-keywords"
     ]
@@ -4296,13 +4381,15 @@
     "applied": "2020-07-28",
     "verified": true,
     "version": "3.0.12",
-    "checks": 6,
-    "tested": "2026-12-30T13:30:23.044Z",
-    "checked": "2026-12-30T13:30:23.044Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:34:59.959Z",
+    "checked": "2027-01-01T21:34:59.959Z",
     "open": [
       "code-review",
       "no-critical-vulnerabilities",
       "schema-required-list",
+      "security-reporting",
+      "survives-wrong-settings",
       "transport-keywords"
     ]
   },
@@ -4310,12 +4397,13 @@
     "applied": "2026-11-13",
     "issue": 1365,
     "version": "1.0.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:28:17.123Z",
-    "checked": "2026-12-30T13:28:17.123Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:33:33.594Z",
+    "checked": "2027-01-01T21:33:33.594Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4323,28 +4411,30 @@
     "applied": "2026-10-18",
     "verified": true,
     "version": "0.6.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:28:10.276Z",
-    "checked": "2026-12-30T13:28:10.276Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:32:04.729Z",
+    "checked": "2027-01-01T21:32:04.729Z",
     "codeProblem": {
       "version": "0.6.0",
       "by": "bwp91",
       "date": "2026-12-29T18:04:41.272Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-egreat-androidtv": {
     "applied": "2022-05-10",
     "verified": true,
     "version": "1.3.0",
-    "checks": 6,
-    "tested": "2026-12-30T13:30:04.715Z",
-    "checked": "2026-12-30T13:30:04.715Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:34:21.918Z",
+    "checked": "2027-01-01T21:34:21.918Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4352,13 +4442,14 @@
     "applied": "2026-02-02",
     "verified": true,
     "version": "1.2.19",
-    "checks": 6,
-    "tested": "2026-12-30T13:30:00.555Z",
-    "checked": "2026-12-30T13:30:00.555Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:33:31.628Z",
+    "checked": "2027-01-01T21:33:31.628Z",
     "open": [
       "code-review",
       "no-secrets-in-log",
       "node-versions",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4366,9 +4457,9 @@
     "applied": "2024-12-29",
     "verified": true,
     "version": "2.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:30:42.852Z",
-    "checked": "2026-12-30T13:30:42.852Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:34:41.284Z",
+    "checked": "2027-01-01T21:34:41.284Z",
     "open": [
       "code-review",
       "no-made-up-state",
@@ -4376,6 +4467,7 @@
       "node-versions",
       "recent-version",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4394,16 +4486,17 @@
     "applied": "2026-10-18",
     "verified": true,
     "version": "0.2.3",
-    "checks": 6,
-    "tested": "2026-12-30T13:36:03.237Z",
-    "checked": "2026-12-30T13:36:03.237Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:35:05.393Z",
+    "checked": "2027-01-01T21:35:05.393Z",
     "codeProblem": {
       "version": "0.2.3",
       "by": "bwp91",
       "date": "2026-12-29T18:04:22.768Z"
     },
     "open": [
-      "code-review"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-eliot-smart-control": {
@@ -4411,11 +4504,13 @@
     "verified": true,
     "certified": "2026-12-29",
     "version": "1.15.8",
-    "checks": 6,
-    "tested": "2026-12-30T13:35:34.422Z",
-    "checked": "2026-12-30T13:35:34.422Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:34:04.580Z",
+    "checked": "2027-01-01T21:34:04.580Z",
     "codeRead": "1.15.8",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-elkm1": {
     "applied": "2021-03-13",
@@ -4477,22 +4572,25 @@
     "certified": "2026-12-29",
     "issue": 1436,
     "version": "1.0.1",
-    "checks": 6,
-    "tested": "2026-12-30T13:36:02.072Z",
-    "checked": "2026-12-30T13:36:02.072Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:34:30.739Z",
+    "checked": "2027-01-01T21:34:30.739Z",
     "codeRead": "1.0.1",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-enphase-envoy": {
     "applied": "2020-07-28",
     "verified": true,
     "version": "10.8.10",
-    "checks": 6,
-    "tested": "2026-12-30T13:36:23.647Z",
-    "checked": "2026-12-30T13:36:23.647Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:36:17.330Z",
+    "checked": "2027-01-01T21:36:17.330Z",
     "open": [
       "code-review",
       "no-secrets-in-log",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -4731,10 +4829,10 @@
     "applied": "2026-12-17",
     "certified": "2026-12-29",
     "issue": 1459,
-    "version": "1.0.2",
-    "checks": 6,
-    "tested": "2026-12-30T13:45:22.109Z",
-    "checked": "2026-12-30T13:45:22.109Z",
+    "version": "1.0.3",
+    "checks": 8,
+    "tested": "2027-01-01T21:00:11.909Z",
+    "checked": "2027-01-01T21:00:11.909Z",
     "codeProblem": {
       "version": "1.0.2",
       "by": "bwp91",
@@ -6192,10 +6290,10 @@
   "homebridge-intercom-automation-hat": {
     "applied": "2021-04-10",
     "verified": true,
-    "version": "2.1.2",
-    "checks": 6,
-    "tested": "2026-12-30T14:26:03.868Z",
-    "checked": "2026-12-30T14:26:03.868Z",
+    "version": "2.1.3",
+    "checks": 8,
+    "tested": "2027-01-01T20:57:08.618Z",
+    "checked": "2027-01-01T20:57:08.618Z",
     "open": [
       "bugs-url",
       "code-review",
@@ -6203,8 +6301,7 @@
       "node-versions",
       "schema-required-list",
       "starts-with-settings",
-      "survives-network-failure",
-      "transport-keywords"
+      "survives-network-failure"
     ]
   },
   "homebridge-intesis-accloud": {
@@ -8528,12 +8625,14 @@
     "applied": "2026-07-19",
     "verified": true,
     "certified": "2026-12-31",
-    "version": "1.3.0",
-    "checks": 6,
-    "tested": "2026-12-31T08:06:43.797Z",
-    "checked": "2026-12-31T08:06:43.797Z",
+    "version": "1.4.0",
+    "checks": 8,
+    "tested": "2027-01-01T21:01:06.494Z",
+    "checked": "2027-01-01T21:01:06.494Z",
     "codeRead": "1.3.0",
-    "open": []
+    "open": [
+      "github-name"
+    ]
   },
   "homebridge-ondilo-ico": {
     "applied": "2025-09-06",
@@ -9282,12 +9381,14 @@
     "applied": "2027-01-01",
     "certified": "2027-01-01",
     "issue": 1593,
-    "version": "1.0.4",
-    "checks": 7,
-    "tested": "2027-01-01T11:42:22.987Z",
-    "checked": "2027-01-01T11:42:22.987Z",
+    "version": "1.2.0",
+    "checks": 8,
+    "tested": "2027-01-01T21:01:33.245Z",
+    "checked": "2027-01-01T21:01:33.245Z",
     "codeRead": "1.0.4",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-playstation-title-game": {
     "applied": "2026-07-13",
@@ -11161,13 +11262,14 @@
   "homebridge-sonos-control": {
     "applied": "2025-09-01",
     "verified": true,
-    "version": "1.5.0",
-    "checks": 6,
-    "tested": "2026-12-30T16:50:31.224Z",
-    "checked": "2026-12-30T16:50:31.224Z",
+    "version": "1.5.2",
+    "checks": 8,
+    "tested": "2027-01-01T21:03:34.389Z",
+    "checked": "2027-01-01T21:03:34.389Z",
     "open": [
       "code-review",
       "schema-required-list",
+      "security-reporting",
       "transport-keywords"
     ]
   },
@@ -12374,11 +12476,13 @@
     "certified": "2026-12-30",
     "issue": 1290,
     "version": "1.1.10",
-    "checks": 6,
-    "tested": "2026-12-30T12:55:59.264Z",
-    "checked": "2026-12-30T12:55:59.264Z",
+    "checks": 8,
+    "tested": "2027-01-01T21:03:43.155Z",
+    "checked": "2027-01-01T21:03:43.155Z",
     "codeRead": "1.1.10",
-    "open": []
+    "open": [
+      "security-reporting"
+    ]
   },
   "homebridge-twinkly-plus": {
     "applied": "2023-03-26",
