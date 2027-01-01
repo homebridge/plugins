@@ -8059,6 +8059,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-playstation-controls": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-playstation-title-game": {
     "name": null,
     "hidden": false,

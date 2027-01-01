@@ -9202,6 +9202,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-playstation-controls": {
+    "applied": "2027-01-01",
+    "issue": 1593,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-playstation-title-game": {
     "applied": "2026-07-13",
     "verified": true,
