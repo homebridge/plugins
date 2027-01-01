@@ -10533,10 +10533,10 @@
   "homebridge-shelly-digest-lock": {
     "applied": "2027-01-01",
     "issue": 1595,
-    "version": "2.0.0",
+    "version": "2.0.1",
     "checks": 8,
-    "tested": "2027-01-01T16:23:58.380Z",
-    "checked": "2027-01-01T16:23:58.380Z",
+    "tested": "2027-01-01T20:20:15.472Z",
+    "checked": "2027-01-01T20:20:15.472Z",
     "codeProblem": {
       "version": "2.0.0",
       "by": "bwp91",
