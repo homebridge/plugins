@@ -3976,6 +3976,7 @@
   "homebridge-dummy": {
     "applied": "2020-03-18",
     "verified": true,
+    "issue": 1582,
     "version": "2.1.8",
     "checks": 6,
     "tested": "2026-12-30T13:18:03.045Z",
