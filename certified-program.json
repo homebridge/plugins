@@ -644,7 +644,7 @@
     "checks": 8,
     "tested": "2027-01-01T20:59:39.053Z",
     "checked": "2027-01-01T20:59:39.053Z",
-    "codeRead": "1.4.1",
+    "codeRead": "1.4.2",
     "open": []
   },
   "@homebridge-plugins/homebridge-openeo": {
@@ -3080,7 +3080,7 @@
     "checks": 8,
     "tested": "2027-01-01T20:59:51.774Z",
     "checked": "2027-01-01T20:59:51.774Z",
-    "codeRead": "1.12.4",
+    "codeRead": "1.13.1",
     "open": []
   },
   "homebridge-centri-mypropane": {
@@ -3739,7 +3739,7 @@
     "checks": 8,
     "tested": "2027-01-01T20:59:14.364Z",
     "checked": "2027-01-01T20:59:14.364Z",
-    "codeRead": "1.2.0",
+    "codeRead": "1.2.1",
     "open": []
   },
   "homebridge-davis-2": {
