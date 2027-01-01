@@ -8905,6 +8905,7 @@
   "homebridge-persistent-alarm": {
     "applied": "2026-07-22",
     "verified": true,
+    "issue": 1599,
     "version": "0.1.8",
     "checks": 6,
     "tested": "2026-12-30T15:49:27.724Z",
