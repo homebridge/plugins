@@ -10454,6 +10454,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-shelly-digest-lock": {
+    "applied": "2027-01-01",
+    "issue": 1595,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-shelly-matter": {
     "applied": "2026-08-08",
     "verified": true,
