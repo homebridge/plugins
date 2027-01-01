@@ -8062,7 +8062,7 @@
   "homebridge-playstation-controls": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-playstation-controls.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
