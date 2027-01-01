@@ -9205,8 +9205,12 @@
   "homebridge-playstation-controls": {
     "applied": "2027-01-01",
     "issue": 1593,
+    "version": "1.0.4",
+    "checks": 7,
+    "tested": "2027-01-01T11:42:22.987Z",
+    "checked": "2027-01-01T11:42:22.987Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-playstation-title-game": {
