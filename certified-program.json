@@ -3131,8 +3131,13 @@
   "homebridge-chromacomfort": {
     "applied": "2027-01-01",
     "issue": 1603,
+    "version": "1.0.0",
+    "checks": 8,
+    "tested": "2027-01-01T20:12:20.790Z",
+    "checked": "2027-01-01T20:12:20.790Z",
     "open": [
-      "first-check"
+      "code-review",
+      "security-reporting"
     ]
   },
   "homebridge-clearlight-sauna": {
