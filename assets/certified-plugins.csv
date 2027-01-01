@@ -151,6 +151,7 @@ homebridge-samsung-local,2.0.35,2026-12-29,https://www.npmjs.com/package/homebri
 homebridge-script2,1.0.11,2026-12-29,https://www.npmjs.com/package/homebridge-script2
 homebridge-selve,4.1.0,2026-12-29,https://www.npmjs.com/package/homebridge-selve
 homebridge-sensibo-easy,1.3.2,2026-12-29,https://www.npmjs.com/package/homebridge-sensibo-easy
+homebridge-shelly-digest-lock,2.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-shelly-digest-lock
 homebridge-shelly-zepra,2.0.3,2026-12-29,https://www.npmjs.com/package/homebridge-shelly-zepra
 homebridge-siemens-rds,1.0.4,2026-12-29,https://www.npmjs.com/package/homebridge-siemens-rds
 homebridge-skyworth-airton,1.0.1,2026-12-29,https://www.npmjs.com/package/homebridge-skyworth-airton

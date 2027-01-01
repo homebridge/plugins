@@ -10532,19 +10532,14 @@
   },
   "homebridge-shelly-digest-lock": {
     "applied": "2027-01-01",
+    "certified": "2027-01-01",
     "issue": 1595,
     "version": "2.0.1",
     "checks": 8,
     "tested": "2027-01-01T20:20:15.472Z",
     "checked": "2027-01-01T20:20:15.472Z",
-    "codeProblem": {
-      "version": "2.0.0",
-      "by": "bwp91",
-      "date": "2027-01-01T15:23:46.346Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.0.1",
+    "open": []
   },
   "homebridge-shelly-matter": {
     "applied": "2026-08-08",
