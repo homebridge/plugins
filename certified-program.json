@@ -631,6 +631,7 @@
   },
   "@homebridge-plugins/homebridge-omnilogic-pool": {
     "applied": "2027-01-01",
+    "issue": 1596,
     "open": [
       "first-check"
     ]
