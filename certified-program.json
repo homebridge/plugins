@@ -4319,6 +4319,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-electriq-dehumidifier": {
+    "applied": "2027-01-01",
+    "issue": 1591,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-electrolux-live": {
     "applied": "2026-10-18",
     "verified": true,

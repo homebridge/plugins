@@ -3871,6 +3871,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "homebridge-electriq-dehumidifier": {
+    "name": null,
+    "hidden": false,
+    "icon": null,
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": false,
+    "author": null,
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "homebridge-electrolux-live": {
     "name": null,
     "hidden": false,
