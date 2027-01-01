@@ -9455,14 +9455,14 @@
   },
   "homebridge-probreeze-omnidry": {
     "applied": "2027-01-01",
+    "certified": "2027-01-01",
     "issue": 1590,
     "version": "1.0.1",
     "checks": 7,
     "tested": "2027-01-01T09:26:33.953Z",
     "checked": "2027-01-01T09:26:33.953Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.1",
+    "open": []
   },
   "homebridge-programmable-http-switch": {
     "applied": "2021-11-01",
