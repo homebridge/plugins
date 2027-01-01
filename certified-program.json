@@ -3979,14 +3979,13 @@
     "issue": 1582,
     "version": "2.1.8",
     "checks": 7,
-    "tested": "2027-01-01T02:28:43.514Z",
-    "checked": "2027-01-01T02:28:43.514Z",
+    "tested": "2027-01-01T04:23:46.055Z",
+    "checked": "2027-01-01T04:23:46.055Z",
     "open": [
       "code-review",
       "no-install-scripts",
       "schema-required-list",
-      "starts-with-settings",
-      "survives-network-failure"
+      "survives-wrong-settings"
     ]
   },
   "homebridge-dune-hd": {
