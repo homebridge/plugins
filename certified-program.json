@@ -3650,8 +3650,12 @@
   "homebridge-dashview": {
     "applied": "2027-01-01",
     "issue": 1597,
+    "version": "1.2.0",
+    "checks": 8,
+    "tested": "2027-01-01T16:55:36.060Z",
+    "checked": "2027-01-01T16:55:36.060Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-davis-2": {
