@@ -19,6 +19,7 @@
   "@homebridge-plugins/homebridge-meater": "bwp91",
   "@homebridge-plugins/homebridge-meross": "bwp91",
   "@homebridge-plugins/homebridge-noip": "bwp91",
+  "@homebridge-plugins/homebridge-omnilogic-pool": "kzaky",
   "@homebridge-plugins/homebridge-openeo": "bwp91",
   "@homebridge-plugins/homebridge-philips-airctrl": "ruaan-deysel",
   "@homebridge-plugins/homebridge-printer": "bwp91",

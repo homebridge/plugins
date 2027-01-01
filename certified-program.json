@@ -630,6 +630,12 @@
     "codeRead": "4.3.1",
     "open": []
   },
+  "@homebridge-plugins/homebridge-omnilogic-pool": {
+    "applied": "2027-01-01",
+    "open": [
+      "first-check"
+    ]
+  },
   "@homebridge-plugins/homebridge-openeo": {
     "applied": "2026-11-14",
     "verified": true,

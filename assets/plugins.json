@@ -595,6 +595,18 @@
     "verified": true,
     "verifiedPlus": false
   },
+  "@homebridge-plugins/homebridge-omnilogic-pool": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-omnilogic-pool.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "kzaky",
+    "author": "kzaky",
+    "changelog": null,
+    "verified": false,
+    "verifiedPlus": false
+  },
   "@homebridge-plugins/homebridge-openeo": {
     "name": "Homebridge OpenEO",
     "hidden": false,
@@ -7436,7 +7448,11 @@
     "hidden": false,
     "icon": "icons/homebridge-omnilogic-pool.png",
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "homebridge-omnilogic-pool",
+      "to": "@homebridge-plugins/homebridge-omnilogic-pool",
+      "switch": "1.4.0"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,

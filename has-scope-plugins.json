@@ -110,6 +110,11 @@
     "switch": "4.0.0"
   },
   {
+    "from": "homebridge-omnilogic-pool",
+    "to": "@homebridge-plugins/homebridge-omnilogic-pool",
+    "switch": "1.4.0"
+  },
+  {
     "from": "homebridge-philips-airctrl",
     "to": "@homebridge-plugins/homebridge-philips-airctrl",
     "switch": "1.0.2"
