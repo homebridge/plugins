@@ -4927,8 +4927,12 @@
   "homebridge-frontier-silicon-plugin": {
     "applied": "2027-01-01",
     "issue": 914,
+    "version": "2.2.0",
+    "checks": 8,
+    "tested": "2027-01-01T19:11:25.526Z",
+    "checked": "2027-01-01T19:11:25.526Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-ftp-motion": {
