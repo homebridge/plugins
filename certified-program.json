@@ -4924,6 +4924,13 @@
     "codeRead": "3.0.2",
     "open": []
   },
+  "homebridge-frontier-silicon-plugin": {
+    "applied": "2027-01-01",
+    "issue": 914,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-ftp-motion": {
     "applied": "2020-08-26",
     "verified": true,
