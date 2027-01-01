@@ -9452,8 +9452,12 @@
   "homebridge-probreeze-omnidry": {
     "applied": "2027-01-01",
     "issue": 1590,
+    "version": "1.0.1",
+    "checks": 7,
+    "tested": "2027-01-01T09:26:33.953Z",
+    "checked": "2027-01-01T09:26:33.953Z",
     "open": [
-      "first-check"
+      "code-review"
     ]
   },
   "homebridge-programmable-http-switch": {
