@@ -677,6 +677,9 @@ describe('showing the result', () => {
     })
     expect(buildComment(failed, '', { entry: NEW })).toContain('step 2 is [a friendly look at your code](https://developers.homebridge.io/#/certification/get-certified#')
     expect(buildComment(failed, '', { entry: CERTIFIED })).not.toContain('friendly look')
+    // A new rule can be why a plugin that passed before does not pass now
+    expect(buildComment(failed, '', { entry: CERTIFIED })).toContain('/wiki/Certified-Program-Updates')
+    expect(buildComment(failed, '', { entry: NEW })).not.toContain('Certified-Program-Updates')
   })
 
   it('does not say that a version is certified when the plugin is on hold, or when it was not saved', () => {

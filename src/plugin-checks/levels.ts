@@ -32,7 +32,7 @@ interface Check {
 /**
  * Did you add a `must` or `person` check, or make one stricter? Then raise the number in `checks-number.json` by one, and
  * change its list. Only then are the plugins that were already checked tested again, and the new result counts at once.
- * Try the new check on all plugins first.
+ * Try the new check on all plugins first. Also add a line to the wiki page `Certified-Program-Updates`, for developers.
  */
 export const CHECKS: Record<CheckId, Check> = {
   'installs': {

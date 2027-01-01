@@ -41,6 +41,7 @@ The developer docs have everything about this:
 - [Get Certified](https://developers.homebridge.io/#/certification/get-certified): how it works, the badges, and the rules for forks
 - [Automatic Checks](https://developers.homebridge.io/#/certification/checks): every single check, also in [`CHECKS.md`](CHECKS.md)
 - [Common Mistakes](https://developers.homebridge.io/#/certification/common-mistakes): what we find most often when we read the code
+- [Program Updates](https://github.com/homebridge/plugins/wiki/Certified-Program-Updates): new rules and other changes, with dates
 
 In short: open a [Get Certified](https://github.com/homebridge/plugins/issues/new?template=1_check-request.yml) request. You only do this once. There are two steps:
 

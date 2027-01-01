@@ -47,7 +47,7 @@ export function makeChecksPage() {
 
 # Automatic Checks
 
-A plugin needs all of these points to be **Certified by Homebridge**. A script checks them, and we read the code for the last one. See [Get Certified](${DOCS}/get-certified) for how it works.
+A plugin needs all of these points to be **Certified by Homebridge**. A script checks them, and we read the code for the last one. See [Get Certified](${DOCS}/get-certified) for how it works, and the [program updates](https://github.com/homebridge/plugins/wiki/Certified-Program-Updates) for what is new.
 
 The name under each check, such as \`installs\`, is the one that our files and workflows use.
 

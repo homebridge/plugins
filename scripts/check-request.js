@@ -73,7 +73,7 @@ function nextStep(report, { entry, saved = true }) {
   const isRead = !!entry?.codeRead && !entry.codeProblem
   if (result === 'failed') {
     return `**What to do now**\n\n1. Fix the points under "Must be fixed". A certified plugin has none of these.\n2. Did you change the plugin? Publish it to npm as a normal version, not as a beta. Some points only need a change on GitHub, and no new version.\n3. Then ${AGAIN}, to check it again.${isRead
-      ? '\n\nNew versions are also checked automatically, but that can take some hours.'
+      ? `\n\nNew versions are also checked automatically, but that can take some hours.\n\nDid this version pass before? Then a rule can be new. The [program updates](${REPO}/wiki/Certified-Program-Updates) say what changed.`
       : `\n\nThis is step 1 of 2. When the checks pass, step 2 is [a friendly look at your code](${DOCS}/get-certified#a-friendly-look-at-your-code). After that, the plugin can be certified.`}\n\nDo you have a question, or is a result wrong? Write it here.\n\n${badges(plugin)}`
   }
   if (result === 'unfinished') {
