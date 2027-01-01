@@ -2,6 +2,7 @@
   "homebridge-arlo",
   "homebridge-blinkcameras",
   "homebridge-davis",
+  "homebridge-intercom-automation-hat",
   "homebridge-mylink",
   "homebridge-mysmartblinds-bridge",
   "homebridge-opensprinkler-api",
