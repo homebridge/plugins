@@ -12154,6 +12154,13 @@
       "code-review"
     ]
   },
+  "homebridge-tuya-local-thermostat": {
+    "applied": "2027-01-01",
+    "issue": 1589,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-tuya-matter": {
     "applied": "2026-03-31",
     "verified": true,
