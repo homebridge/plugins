@@ -502,13 +502,12 @@
     "applied": "2026-11-15",
     "verified": true,
     "issue": 1576,
-    "version": "5.1.4",
-    "checks": 7,
-    "tested": "2026-12-31T14:26:55.927Z",
-    "checked": "2026-12-31T14:26:55.927Z",
+    "version": "5.2.0",
+    "checks": 8,
+    "tested": "2027-01-01T16:46:26.470Z",
+    "checked": "2027-01-01T16:46:26.470Z",
     "open": [
-      "code-review",
-      "node-versions"
+      "code-review"
     ]
   },
   "@homebridge-plugins/homebridge-eufy-security": {
