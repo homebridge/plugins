@@ -9442,6 +9442,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-probreeze-omnidry": {
+    "applied": "2027-01-01",
+    "issue": 1590,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-programmable-http-switch": {
     "applied": "2021-11-01",
     "verified": true,
