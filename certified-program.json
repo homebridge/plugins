@@ -6598,6 +6598,7 @@
   "homebridge-lametric-time-messenger": {
     "applied": "2026-07-17",
     "verified": true,
+    "issue": 1598,
     "version": "0.1.22",
     "checks": 6,
     "tested": "2026-12-30T14:41:21.525Z",
