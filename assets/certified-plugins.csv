@@ -161,6 +161,7 @@ homebridge-toniebox2,1.11.0,2026-12-29,https://www.npmjs.com/package/homebridge-
 homebridge-trinnov-altitude,1.0.38,2026-12-29,https://www.npmjs.com/package/homebridge-trinnov-altitude
 homebridge-tuya-ceiling-fan,0.2.10,2026-12-29,https://www.npmjs.com/package/homebridge-tuya-ceiling-fan
 homebridge-tuya-easy,1.5.14,2026-12-29,https://www.npmjs.com/package/homebridge-tuya-easy
+homebridge-tuya-local-thermostat,1.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-tuya-local-thermostat
 homebridge-tuya-without-developer-account,1.1.10,2026-12-30,https://www.npmjs.com/package/homebridge-tuya-without-developer-account
 homebridge-unifi-protect-alarm,0.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-unifi-protect-alarm
 homebridge-v2c-trydan,0.7.0,2026-12-29,https://www.npmjs.com/package/homebridge-v2c-trydan
