@@ -6609,13 +6609,13 @@
     "applied": "2026-07-17",
     "verified": true,
     "issue": 1598,
-    "version": "0.1.22",
-    "checks": 6,
-    "tested": "2026-12-30T14:41:21.525Z",
-    "checked": "2026-12-30T14:41:21.525Z",
+    "version": "0.1.23",
+    "checks": 8,
+    "tested": "2027-01-01T16:57:17.410Z",
+    "checked": "2027-01-01T16:57:17.410Z",
     "open": [
       "code-review",
-      "transport-keywords"
+      "security-reporting"
     ]
   },
   "homebridge-landroid-v2": {
