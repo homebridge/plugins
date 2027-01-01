@@ -5391,7 +5391,7 @@
     "name": null,
     "hidden": false,
     "icon": null,
-    "unmaintained": false,
+    "unmaintained": true,
     "newScope": false,
     "scoped": false,
     "author": null,
