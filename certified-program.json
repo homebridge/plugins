@@ -7238,14 +7238,8 @@
     "checks": 7,
     "tested": "2027-01-01T09:12:32.171Z",
     "checked": "2027-01-01T09:12:32.171Z",
-    "codeProblem": {
-      "version": "1.0.3",
-      "by": "bwp91",
-      "date": "2026-12-31T21:39:01.143Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "1.0.4",
+    "open": []
   },
   "homebridge-messenger": {
     "applied": "2020-04-22",
