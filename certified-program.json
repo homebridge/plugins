@@ -2970,6 +2970,7 @@
   "homebridge-calendar-state": {
     "applied": "2026-07-19",
     "verified": true,
+    "issue": 1600,
     "version": "0.1.10",
     "checks": 6,
     "tested": "2026-12-30T12:56:48.811Z",
