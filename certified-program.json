@@ -3028,7 +3028,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:38:04.139Z",
     "checked": "2027-01-01T08:38:04.139Z",
-    "codeRead": "1.12.1",
+    "codeRead": "1.12.4",
     "open": []
   },
   "homebridge-centri-mypropane": {
@@ -4940,7 +4940,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:38:09.022Z",
     "checked": "2027-01-01T08:38:09.022Z",
-    "codeRead": "1.1.0",
+    "codeRead": "1.1.1",
     "open": []
   },
   "homebridge-genie-aladdin-connect": {
@@ -8275,7 +8275,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:38:15.252Z",
     "checked": "2027-01-01T08:38:15.252Z",
-    "codeRead": "1.3.6",
+    "codeRead": "1.3.7",
     "open": []
   },
   "homebridge-notifyevents": {
@@ -8562,7 +8562,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:37:33.004Z",
     "checked": "2027-01-01T08:37:33.004Z",
-    "codeRead": "0.3.2",
+    "codeRead": "0.3.3",
     "open": []
   },
   "homebridge-oppo-udp": {
@@ -8795,7 +8795,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:37:31.654Z",
     "checked": "2027-01-01T08:37:31.654Z",
-    "codeRead": "1.0.5",
+    "codeRead": "1.0.6",
     "open": []
   },
   "homebridge-pentair-cloud": {
@@ -10108,7 +10108,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:38:38.705Z",
     "checked": "2027-01-01T08:38:38.705Z",
-    "codeRead": "2.0.34",
+    "codeRead": "2.0.35",
     "open": []
   },
   "homebridge-samsung-tizen": {
@@ -11806,7 +11806,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:38:05.855Z",
     "checked": "2027-01-01T08:38:05.855Z",
-    "codeRead": "1.0.3",
+    "codeRead": "1.0.4",
     "open": []
   },
   "homebridge-texecom-connect": {
@@ -12933,7 +12933,7 @@
     "checks": 7,
     "tested": "2027-01-01T08:42:10.559Z",
     "checked": "2027-01-01T08:42:10.559Z",
-    "codeRead": "0.6.7",
+    "codeRead": "0.7.0",
     "open": []
   },
   "homebridge-wiz-lan": {
