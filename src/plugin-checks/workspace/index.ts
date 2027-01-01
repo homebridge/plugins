@@ -31,6 +31,7 @@ import { request } from 'undici'
 
 import { findChangingIds } from './accessory-ids.js'
 import { findPayment, isProgram, isScrambled, notFromNpm } from './open-and-free.js'
+import { withoutReferences } from './references.js'
 import { findMistakes, makeMistakes, TEST_VALUE } from './wrong-settings.js'
 
 const __dirname = import.meta.dirname
@@ -1458,7 +1459,11 @@ export class CheckHomebridgePlugin {
 
     try {
       const configSchema = await fs.readJson(schemaPath) as ConfigSchema
-      this.configSchema = configSchema // Store for runtime testing
+      // For the step that runs the plugin. The checks of the schema itself look at the file as it is
+      this.configSchema = {
+        ...configSchema,
+        schema: withoutReferences(configSchema.schema),
+      }
       this.pass('schema-exists', 'Config Schema JSON: exists and is valid JSON')
 
       // Validate that it's a proper JSON Schema
@@ -2679,14 +2684,18 @@ export class CheckHomebridgePlugin {
       } // Already added
 
       const propSchema = properties[prop]
-      if (propSchema) {
-        config[prop] = this.getDefaultValueForProperty(propSchema, prop)
+      const value = propSchema
+        ? this.getDefaultValueForProperty(propSchema, prop)
+        : undefined
+      if (value !== undefined) {
+        config[prop] = value
       }
     }
 
     return config
   }
 
+  /** Nothing when the schema does not say what it is. The settings screen never saves `null` for that, so we don't either. */
   private getDefaultValueForProperty(propSchema: any, propName = ''): any {
     if (propSchema.default !== undefined) {
       return propSchema.default
@@ -2716,7 +2725,7 @@ export class CheckHomebridgePlugin {
       case 'object':
         return {}
       default:
-        return null
+        return undefined
     }
   }
 
@@ -2739,12 +2748,16 @@ export class CheckHomebridgePlugin {
         continue
       } // Already added
 
-      config[propName] = this.getFullValueForProperty(propSchema as any, propName, debug)
+      const value = this.getFullValueForProperty(propSchema as any, propName, debug)
+      if (value !== undefined) {
+        config[propName] = value
+      }
     }
 
     return config
   }
 
+  /** Nothing when the schema does not say what it is, as in `getDefaultValueForProperty`. */
   private getFullValueForProperty(propSchema: any, propName: string, debug = false): any {
     if (debug && propSchema.type === 'boolean' && RE_DEBUG_NAME.test(propName)) {
       return true
@@ -2818,7 +2831,9 @@ export class CheckHomebridgePlugin {
         // Generate a sample array with one item
         if (propSchema.items) {
           const sampleItem = this.getFullValueForProperty(propSchema.items, 'item', debug)
-          return [sampleItem]
+          return sampleItem === undefined
+            ? []
+            : [sampleItem]
         }
         return []
 
@@ -2827,14 +2842,17 @@ export class CheckHomebridgePlugin {
         if (propSchema.properties) {
           const obj: any = {}
           for (const [subPropName, subPropSchema] of Object.entries(propSchema.properties)) {
-            obj[subPropName] = this.getFullValueForProperty(subPropSchema as any, subPropName, debug)
+            const value = this.getFullValueForProperty(subPropSchema as any, subPropName, debug)
+            if (value !== undefined) {
+              obj[subPropName] = value
+            }
           }
           return obj
         }
         return {}
 
       default:
-        return null
+        return undefined
     }
   }
 
