@@ -3,6 +3,7 @@
  * Everything in a request is untrusted.
  */
 
+import fs from 'node:fs'
 import process from 'node:process'
 
 const DOWNLOAD_TIMEOUT_MS = 30_000
@@ -37,6 +38,17 @@ export function getPluginName(body) {
     // Quoted back on the issue, so keep it short and unable to break out of the code span
     const found = name.replace(/`/g, '').slice(0, 80) || 'nothing'
     throw new RequestError(`Could not read a valid plugin name from the "Plugin Name" field (found \`${found}\`).`)
+  }
+  return name
+}
+
+/** The name that a plugin has now. A plugin can move more than once, and an old request keeps the name of before. */
+export function getNewestName(plugin) {
+  const moves = JSON.parse(fs.readFileSync('has-scope-plugins.json', 'utf8'))
+  let name = plugin
+  // Each move counts once, so a mistake in the file cannot keep this going
+  for (let i = 0; i < moves.length; i++) {
+    name = moves.find(x => x.from.toLowerCase() === name)?.to.toLowerCase() ?? name
   }
   return name
 }

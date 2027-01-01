@@ -17,7 +17,7 @@ import process from 'node:process'
 
 import { badgeMarkdown, SHIELDS } from './badges.js'
 import { readProgram, readReport } from './plugin-records.js'
-import { checkRequester, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
+import { checkRequester, getNewestName, getPluginName, getSection, PLUGIN_NAME, RequestError } from './request-form.js'
 
 const MARKER = '<!-- plugin-check '
 const MAX_COMMENT = 60_000
@@ -53,6 +53,18 @@ export function readFork(body) {
         }),
       }
     : {}
+}
+
+/** The name in the request, when the plugin has moved to another name since. */
+function readOldName(body, plugin) {
+  try {
+    const name = getPluginName(body ?? '')
+    return name !== plugin && getNewestName(name) === plugin
+      ? name
+      : undefined
+  } catch {
+    // The text of the request was changed during the checks
+  }
 }
 
 function badges(plugin) {
@@ -123,7 +135,9 @@ export function buildComment(report, text, { fork = {}, ...options }) {
   const isCertified = options.saved !== false && options.entry?.open.length === 0
   const start = `${MARKER}${kept} -->\n## ${isCertified
     ? SHIELDS.certified
-    : SHIELDS.awaiting} \`${report.plugin}\`\n\n`
+    : SHIELDS.awaiting} \`${report.plugin}\`\n\n${options.oldName
+    ? `The name in this request is \`${options.oldName}\`. That plugin has moved, so we checked it under its new name. You do not need to change the request.\n\n`
+    : ''}`
   const end = `\n\n---\n\n${nextStep(report, options)}`
   const room = MAX_COMMENT - start.length - end.length
   if (room < 0) {
@@ -237,7 +251,7 @@ export async function start({ github, context, core }) {
     await removeLabel(github, target, LABELS.oldRequest)
   }
   try {
-    const plugin = getPluginName(issue.body ?? '')
+    const plugin = getNewestName(getPluginName(issue.body ?? ''))
     process.env.ISSUE_AUTHOR = issue.user.login
     // With `/check`, the team can also start the checks for someone who could not be confirmed as the developer
     process.env.AUTHOR_IS_MAINTAINER = String(await canWrite(github, context.repo, issue.user.login)
@@ -340,6 +354,7 @@ export async function report({ github, context }, folder, plugin, saved) {
     return
   }
   const entry = readProgram()[plugin]
+  const oldName = readOldName(context.payload.issue.body, plugin)
   if (saved && !entry) {
     // The request was closed during the checks, so the plugin left the program. Do not open it again
     await removeLabel(github, issue, LABELS.pending)
@@ -349,6 +364,7 @@ export async function report({ github, context }, folder, plugin, saved) {
     entry,
     saved,
     fork: readFork(context.payload.issue.body),
+    ...(oldName && { oldName }),
   })
 }
 
@@ -392,7 +408,7 @@ export async function authorize({ github, context, core }) {
 
   if (label.name === LABELS.hold) {
     // The author can change the text of the request later, so the name that was checked goes first
-    core.setOutput('plugin', findReport(comments)?.plugin ?? getPluginName(context.payload.issue.body ?? ''))
+    core.setOutput('plugin', findReport(comments)?.plugin ?? getNewestName(getPluginName(context.payload.issue.body ?? '')))
     core.setOutput('reason', findReason(comments, sender.login))
     core.setOutput('command', action === 'labeled'
       ? 'hold'

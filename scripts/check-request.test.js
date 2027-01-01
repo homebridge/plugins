@@ -299,6 +299,19 @@ describe('starting the checks', () => {
   })
 
   it.each([
+    ['homebridge-omnilogic-pool', '@homebridge-plugins/homebridge-omnilogic-pool'],
+    ['homebridge-eufy-security', '@homebridge-plugins/homebridge-eufy'],
+    ['@homebridge-plugins/homebridge-govee', '@homebridge-plugins/homebridge-govee'],
+  ])('checks a plugin that moved under its newest name: %s', async (name, newest) => {
+    npm('author')
+    const x = setUp({
+      body: BODY.replace('homebridge-example', name),
+    })
+    await start(x)
+    expect(x.outputs).toEqual({ run: 'true', plugin: newest })
+  })
+
+  it.each([
     [
       'an error',
       async () => new Response('', { status: 503 }),
@@ -641,6 +654,28 @@ describe('showing the result', () => {
     expect(calls.find(x => x[0] === 'add')?.[1][0]).toBe(label)
   })
 
+  it('says it when the plugin moved to another name after the request, and only then', async () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'check-request-'))
+    const plugin = '@homebridge-plugins/homebridge-omnilogic-pool'
+    fs.writeFileSync(path.join(folder, 'levels.json'), JSON.stringify(makeReport({ plugin })))
+    fs.writeFileSync(path.join(folder, 'report.md'), 'text')
+    const show = async (name) => {
+      const x = setUp({
+        body: BODY.replace('homebridge-example', name),
+      })
+      await report(x, folder, plugin)
+      return x.said()
+    }
+    const said = await show('homebridge-omnilogic-pool')
+    expect(said).toContain('The name in this request is `homebridge-omnilogic-pool`. That plugin has moved')
+    expect(findReport([
+      bot(said),
+    ]).plugin).toBe(plugin)
+    expect(await show(plugin)).not.toContain('has moved')
+    // The text of the request was changed during the checks
+    expect(await show('homebridge-other')).not.toContain('has moved')
+  })
+
   it('asks for every point, also a small one', async () => {
     const x = await run(makeReport({
       result: 'failed',
@@ -849,6 +884,17 @@ describe('the labels of the team', () => {
     })
     await authorize(x)
     expect(x.outputs.plugin).toBe('homebridge-example')
+  })
+
+  it('puts a plugin on hold under its newest name when it was not checked yet', async () => {
+    const x = setUp({
+      label: 'plugin-on-hold',
+      action: 'labeled',
+      permission: 'write',
+      body: BODY.replace('homebridge-example', 'homebridge-omnilogic-pool'),
+    })
+    await authorize(x)
+    expect(x.outputs.plugin).toBe('@homebridge-plugins/homebridge-omnilogic-pool')
   })
 
   it('closes the request after an approval, and not when it failed', async () => {
