@@ -9979,14 +9979,14 @@
   },
   "homebridge-reachy-mini": {
     "applied": "2027-01-02",
+    "certified": "2027-01-02",
     "issue": 1608,
     "version": "0.1.6",
     "checks": 8,
     "tested": "2027-01-02T10:09:36.143Z",
     "checked": "2027-01-02T10:09:36.143Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "0.1.6",
+    "open": []
   },
   "homebridge-read-your-meter-pro": {
     "applied": "2026-08-22",
