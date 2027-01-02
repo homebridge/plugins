@@ -3860,6 +3860,7 @@
     "applied": "2026-12-27",
     "verified": true,
     "certified": "2026-12-29",
+    "issue": 1604,
     "version": "0.6.1",
     "checks": 8,
     "tested": "2027-01-01T21:23:20.547Z",
