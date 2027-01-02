@@ -3442,7 +3442,7 @@
   "homebridge-delonghi-coffeelink": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-delonghi-coffeelink.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
