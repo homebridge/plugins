@@ -571,9 +571,9 @@
     "verified": true,
     "issue": 1607,
     "version": "3.2.16",
-    "checks": 7,
-    "tested": "2026-12-31T21:01:44.149Z",
-    "checked": "2026-12-31T21:01:44.149Z",
+    "checks": 8,
+    "tested": "2027-01-02T06:37:55.290Z",
+    "checked": "2027-01-02T06:37:55.290Z",
     "open": [
       "code-review",
       "survives-wrong-settings",
