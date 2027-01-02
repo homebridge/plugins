@@ -87,10 +87,12 @@ describe('the files for the Homebridge UI', () => {
     expect(plugins['homebridge-applied']).not.toHaveProperty('reviewed')
   })
 
-  it('only shows older versions of the Homebridge UI which plugins were verified', () => {
+  it('shows older versions of the Homebridge UI which plugins were verified or certified', () => {
     const plugins = load('assets/plugins-v2.min.json')
     expect(plugins['homebridge-verified']).toEqual({ v: 1 })
-    expect(plugins['homebridge-orange-again']).toEqual({})
-    expect(load('verified-plugins.json')).toEqual(['homebridge-verified'])
+    expect(plugins['homebridge-green']).toEqual({ v: 1 })
+    expect(plugins['homebridge-orange-again']).toEqual({ v: 1 })
+    expect(plugins['homebridge-applied']).toEqual({})
+    expect(load('verified-plugins.json').sort()).toEqual(['homebridge-green', 'homebridge-orange-again', 'homebridge-verified'])
   })
 })

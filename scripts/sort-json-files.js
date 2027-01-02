@@ -40,8 +40,9 @@ function sortObjectFile(file) {
 // The plugins of the "Certified by Homebridge" program, and what is still open for each
 const program = readProgram()
 writeProgram(program)
-// Only made from the program, for older Homebridge UI versions and for other projects that read this file
-const verified = Object.keys(program).filter(x => program[x].verified)
+// Only made from the program, for older Homebridge UI versions and for other projects that read this file. Those versions
+// only know "verified", so a plugin that was certified once is in it too, or it has no green shield and donation links there
+const verified = Object.keys(program).filter(x => program[x].verified || program[x].certified)
 fs.writeFileSync('verified-plugins.json', `${JSON.stringify(verified, null, 2)}\n`)
 const verifiedPlus = sortArrayFile('verified-plus-plugins.json')
 const hidden = sortArrayFile('hidden-plugins.json')

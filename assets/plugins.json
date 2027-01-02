@@ -32,7 +32,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@2qt2bestr8/homebridge-smart-sensors": {
@@ -44,7 +44,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@2qt2bestr8/homebridge-tuya-auto": {
@@ -56,7 +56,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@350d/homebridge-http-lock": {
@@ -116,7 +116,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@blckdvc/homebridge-diagral-eone": {
@@ -344,7 +344,7 @@
     "scoped": "ruaan-deysel",
     "author": "ruaan-deysel",
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@homebridge-plugins/homebridge-air": {
@@ -604,7 +604,7 @@
     "scoped": "kzaky",
     "author": "kzaky",
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@homebridge-plugins/homebridge-openeo": {
@@ -628,7 +628,7 @@
     "scoped": "ruaan-deysel",
     "author": "ruaan-deysel",
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@homebridge-plugins/homebridge-plugin-update-check": {
@@ -804,7 +804,7 @@
     "scoped": "ruaan-deysel",
     "author": "ruaan-deysel",
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@homebridge-plugins/homebridge-unifi-smartpower": {
@@ -1048,7 +1048,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@pellebot/homebridge-fritz-platform-hb2": {
@@ -1188,7 +1188,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@rsauget/homebridge-flexom": {
@@ -1384,7 +1384,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "@xenuiswatching/homebridge-hubspace": {
@@ -1544,7 +1544,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-adt-pulse": {
@@ -1944,7 +1944,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-aosmith-icomm": {
@@ -2212,7 +2212,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-away-mode": {
@@ -2584,7 +2584,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-brink-flair": {
@@ -2608,7 +2608,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-broadlink-rm-valve": {
@@ -2668,7 +2668,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-caddx-interlogix": {
@@ -2756,7 +2756,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-centri-mypropane": {
@@ -2828,7 +2828,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-clearlight-sauna": {
@@ -2868,7 +2868,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-comed-hourlypricing": {
@@ -2988,7 +2988,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-connectlife-ac": {
@@ -3048,7 +3048,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-cozylife-light": {
@@ -3216,7 +3216,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-daikin-cloud": {
@@ -3264,7 +3264,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-daikin-oneplus": {
@@ -3324,7 +3324,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-davis": {
@@ -3372,7 +3372,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-deconz": {
@@ -3532,7 +3532,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-digitalstrom-plugin": {
@@ -3820,7 +3820,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-ecowitt-weather-sensors": {
@@ -3916,7 +3916,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-electrolux-live": {
@@ -4000,7 +4000,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-enphase-envoy": {
@@ -4084,7 +4084,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-eosstb": {
@@ -4236,7 +4236,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-fibaro-hc3": {
@@ -4296,7 +4296,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-flume": {
@@ -4404,7 +4404,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-ftp-motion": {
@@ -4464,7 +4464,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-genie-aladdin-connect": {
@@ -4604,7 +4604,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-govee-scene-extractor": {
@@ -4616,7 +4616,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-gpio-doorbell": {
@@ -4772,7 +4772,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-haieracbridge-platform": {
@@ -4868,7 +4868,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-health-monitor": {
@@ -4940,7 +4940,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-hive-thermostat": {
@@ -5120,7 +5120,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-http-advanced-platform": {
@@ -5252,7 +5252,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-hunter-hydrawise": {
@@ -5600,7 +5600,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-kasa-hub": {
@@ -5792,7 +5792,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-la-marzocco": {
@@ -5900,7 +5900,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-legrand-radiant": {
@@ -6032,7 +6032,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-lg-thinq-system-boiler": {
@@ -6068,7 +6068,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-lgwebos-tv": {
@@ -6092,7 +6092,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-lifx-plugin": {
@@ -6212,7 +6212,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-loxone-control": {
@@ -6452,7 +6452,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-messenger": {
@@ -6704,7 +6704,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-mova": {
@@ -6728,7 +6728,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-mqtt-ceiling-fan-remote": {
@@ -6776,7 +6776,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-mqttthingplus": {
@@ -6884,7 +6884,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-myalarmcom": {
@@ -6896,7 +6896,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-myhome-concept": {
@@ -6944,7 +6944,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-myplace": {
@@ -6992,7 +6992,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-mysmartblinds-bridge": {
@@ -7028,7 +7028,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-nanit-pro": {
@@ -7124,7 +7124,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-neptun-smart": {
@@ -7184,7 +7184,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-netatmo-home-control": {
@@ -7392,7 +7392,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-nukiio": {
@@ -7588,7 +7588,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-oppo-udp": {
@@ -7840,7 +7840,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-persistent-alarm": {
@@ -8120,7 +8120,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-playstation-title-game": {
@@ -8144,7 +8144,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-plex-metadata": {
@@ -8340,7 +8340,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-programmable-http-switch": {
@@ -8448,7 +8448,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-qbittorrent-plugin": {
@@ -8584,7 +8584,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-read-your-meter-pro": {
@@ -8672,7 +8672,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-resideo-native": {
@@ -8684,7 +8684,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-rgb-ledstrip": {
@@ -8720,7 +8720,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-ring-secure-video": {
@@ -8732,7 +8732,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-rinnai-controlr": {
@@ -8804,7 +8804,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-roborock-vacuum": {
@@ -8816,7 +8816,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-rocket-smart-home-ui": {
@@ -8852,7 +8852,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-roomba2": {
@@ -8880,7 +8880,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-rpc3control": {
@@ -9168,7 +9168,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-sensit-tank-monitor": {
@@ -9256,7 +9256,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-shelly-matter": {
@@ -9652,7 +9652,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-somfy-protect-v2": {
@@ -9688,7 +9688,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-somfy-tahoma": {
@@ -10036,7 +10036,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-swidget-fans": {
@@ -10256,7 +10256,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-television-universal-control": {
@@ -10388,7 +10388,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-texecom-connect": {
@@ -10640,7 +10640,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-tuya-community": {
@@ -10664,7 +10664,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-tuya-ir": {
@@ -10700,7 +10700,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-tuya-matter": {
@@ -10748,7 +10748,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-tuya-smartlife": {
@@ -10784,7 +10784,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-twinkly-plus": {
@@ -10880,7 +10880,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-unifi-protect-alarm-hub": {
@@ -11108,7 +11108,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-voiceiq-gen2": {
@@ -11120,7 +11120,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-voltie-charger": {
@@ -11344,7 +11344,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-windy-camera": {
@@ -11356,7 +11356,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-winix-purifiers": {
@@ -11380,7 +11380,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-wisewell": {
@@ -11392,7 +11392,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-wiz-lan": {
@@ -11524,7 +11524,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-xiaomi-fan": {
@@ -11548,7 +11548,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-xiaomi-mi-air-purifier": {
@@ -11608,7 +11608,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-yamaha-receiver": {
@@ -11644,7 +11644,7 @@
     "scoped": false,
     "author": null,
     "changelog": null,
-    "verified": false,
+    "verified": true,
     "verifiedPlus": false
   },
   "homebridge-yeelighter": {
