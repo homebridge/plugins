@@ -10047,19 +10047,14 @@
   },
   "homebridge-ring-secure-video": {
     "applied": "2026-11-14",
+    "certified": "2027-01-02",
     "issue": 1367,
     "version": "2.1.1",
     "checks": 8,
     "tested": "2027-01-02T07:06:52.023Z",
     "checked": "2027-01-02T07:06:52.023Z",
-    "codeProblem": {
-      "version": "2.1.0",
-      "by": "bwp91",
-      "date": "2026-12-30T16:32:02.507Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.1.1",
+    "open": []
   },
   "homebridge-rinnai-controlr": {
     "applied": "2021-11-05",
