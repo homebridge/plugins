@@ -1430,7 +1430,7 @@
     "checks": 8,
     "tested": "2027-01-02T07:56:48.213Z",
     "checked": "2027-01-02T07:56:48.213Z",
-    "codeRead": "1.2.2",
+    "codeRead": "1.2.3",
     "open": []
   },
   "@xenuiswatching/homebridge-hubspace": {
@@ -3148,7 +3148,7 @@
     "checks": 8,
     "tested": "2027-01-02T07:57:03.007Z",
     "checked": "2027-01-02T07:57:03.007Z",
-    "codeRead": "1.0.0",
+    "codeRead": "1.0.1",
     "open": []
   },
   "homebridge-clearlight-sauna": {
@@ -3196,13 +3196,13 @@
   "homebridge-comelit-doorbell": {
     "applied": "2026-11-12",
     "verified": true,
+    "certified": "2027-01-02",
     "version": "2.11.3",
     "checks": 8,
     "tested": "2027-01-02T07:57:30.036Z",
     "checked": "2027-01-02T07:57:30.036Z",
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "2.11.3",
+    "open": []
   },
   "homebridge-comelit-platform": {
     "applied": "2020-09-17",
@@ -3850,7 +3850,7 @@
     "checks": 8,
     "tested": "2027-01-02T07:57:02.901Z",
     "checked": "2027-01-02T07:57:02.901Z",
-    "codeRead": "0.6.1",
+    "codeRead": "0.6.3",
     "open": []
   },
   "homebridge-delonghi-comfort": {
@@ -7113,7 +7113,7 @@
     "checks": 8,
     "tested": "2027-01-02T08:00:32.723Z",
     "checked": "2027-01-02T08:00:32.723Z",
-    "codeRead": "0.4.2",
+    "codeRead": "0.4.4",
     "open": []
   },
   "homebridge-lifx-plugin": {
