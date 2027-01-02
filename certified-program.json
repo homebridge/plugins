@@ -851,20 +851,14 @@
   "@homebridge-plugins/homebridge-virtual-accessories": {
     "applied": "2024-12-22",
     "verified": true,
+    "certified": "2027-01-02",
     "issue": 782,
     "version": "3.18.1",
     "checks": 8,
     "tested": "2027-01-02T06:23:20.969Z",
     "checked": "2027-01-02T06:23:20.969Z",
-    "codeProblem": {
-      "version": "3.18.0",
-      "by": "bwp91",
-      "date": "2027-01-01T20:54:32.839Z"
-    },
-    "open": [
-      "code-review",
-      "no-dynamic-code"
-    ]
+    "codeRead": "3.18.1",
+    "open": []
   },
   "@homebridge-plugins/homebridge-wattbox": {
     "applied": "2025-02-26",

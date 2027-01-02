@@ -28,6 +28,7 @@ Plugin,Version,First certified,Link
 @homebridge-plugins/homebridge-smarthq,0.12.0,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-smarthq
 @homebridge-plugins/homebridge-unifi-protect-api,2.0.3,2026-12-31,https://www.npmjs.com/package/@homebridge-plugins/homebridge-unifi-protect-api
 @homebridge-plugins/homebridge-updater,3.2.2,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-updater
+@homebridge-plugins/homebridge-virtual-accessories,3.18.1,2027-01-02,https://www.npmjs.com/package/@homebridge-plugins/homebridge-virtual-accessories
 @homebridge-plugins/homebridge-wemo,7.8.0,2026-12-29,https://www.npmjs.com/package/@homebridge-plugins/homebridge-wemo
 @rygine/homebridge-omnilogic-local,1.2.0,2026-12-29,https://www.npmjs.com/package/@rygine/homebridge-omnilogic-local
 @tplnet/homebridge-heos-multiroom-audio,3.2.0,2026-12-29,https://www.npmjs.com/package/@tplnet/homebridge-heos-multiroom-audio

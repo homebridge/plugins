@@ -9,6 +9,16 @@
       "date": "2026-12-31T01:34:44.956Z"
     }
   ],
+  "@homebridge-plugins/homebridge-virtual-accessories": [
+    {
+      "check": "no-dynamic-code",
+      "where": [
+        "test/config-schema.test.js"
+      ],
+      "by": "bwp91",
+      "date": "2027-01-02T09:53:39.346Z"
+    }
+  ],
   "homebridge-alexa": [
     {
       "check": "free-to-use",
