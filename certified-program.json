@@ -7040,14 +7040,8 @@
     "checks": 8,
     "tested": "2027-01-02T05:13:46.805Z",
     "checked": "2027-01-02T05:13:46.805Z",
-    "codeProblem": {
-      "version": "3.3.3",
-      "by": "bwp91",
-      "date": "2027-01-02T05:19:38.912Z"
-    },
-    "open": [
-      "code-review"
-    ]
+    "codeRead": "3.3.3",
+    "open": []
   },
   "homebridge-lg-thinq-system-boiler": {
     "applied": "2026-11-13",
