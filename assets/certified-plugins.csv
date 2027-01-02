@@ -118,6 +118,7 @@ homebridge-pagerduty,2.3.3,2026-12-29,https://www.npmjs.com/package/homebridge-p
 homebridge-panasonic-smart-app,2.2.2,2026-12-31,https://www.npmjs.com/package/homebridge-panasonic-smart-app
 homebridge-peloton,1.0.6,2026-12-29,https://www.npmjs.com/package/homebridge-peloton
 homebridge-people-ultra,0.1.5,2026-12-30,https://www.npmjs.com/package/homebridge-people-ultra
+homebridge-persistent-alarm,0.1.10,2027-01-02,https://www.npmjs.com/package/homebridge-persistent-alarm
 homebridge-powerview-gen1-gen2,5.5.0,2026-12-29,https://www.npmjs.com/package/homebridge-powerview-gen1-gen2
 homebridge-probreeze-omnidry,1.0.1,2027-01-01,https://www.npmjs.com/package/homebridge-probreeze-omnidry
 homebridge-pyrisco,0.1.4,2026-12-29,https://www.npmjs.com/package/homebridge-pyrisco
