@@ -9977,6 +9977,13 @@
       "transport-keywords"
     ]
   },
+  "homebridge-reachy-mini": {
+    "applied": "2027-01-02",
+    "issue": 1608,
+    "open": [
+      "first-check"
+    ]
+  },
   "homebridge-read-your-meter-pro": {
     "applied": "2026-08-22",
     "verified": true,
