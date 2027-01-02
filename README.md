@@ -24,7 +24,7 @@ More info on these topics can be found below.
 
 <img align="right" src="https://raw.githubusercontent.com/homebridge/branding/latest/logos/homebridge-certified.svg" width="96" alt="">
 
-A plugin is **Certified by Homebridge** when it meets [all our requirements](CHECKS.md). There are two steps: automatic checks, and [a friendly look at its code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.31.1:
+A plugin is **Certified by Homebridge** when it meets [all our requirements](CHECKS.md). There are two steps: automatic checks, and [a friendly look at its code](https://developers.homebridge.io/#/certification/get-certified#a-friendly-look-at-your-code). After that, each new version is checked automatically. The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) shows the result as a shield next to each plugin, from v5.32.0:
 
 |                                                                      Shield                                                                      | Result                      | Meaning                                                                                                          |
 | :----------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
