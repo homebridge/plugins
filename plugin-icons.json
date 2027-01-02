@@ -228,6 +228,7 @@
   "homebridge-nordpool-baltics": "icons/homebridge-nordpool-baltics.png",
   "homebridge-notify-alerts": "icons/homebridge-notify-alerts.png",
   "homebridge-notify-switch": "icons/homebridge-notify-switch.png",
+  "homebridge-nuki-mqtt-events": "icons/homebridge-nuki-mqtt-events.png",
   "homebridge-octopus-energy-live": "icons/homebridge-octopus-energy-live.png",
   "homebridge-omlet": "icons/homebridge-omlet.png",
   "homebridge-omnilink-platform": "icons/homebridge-omnilink-platform.png",

@@ -7402,7 +7402,7 @@
   "homebridge-nuki-mqtt-events": {
     "name": null,
     "hidden": false,
-    "icon": null,
+    "icon": "icons/homebridge-nuki-mqtt-events.png",
     "unmaintained": false,
     "newScope": false,
     "scoped": false,
