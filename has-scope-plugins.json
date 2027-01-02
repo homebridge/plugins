@@ -1,5 +1,10 @@
 [
   {
+    "from": "@chazepps/homebridge-hejhome",
+    "to": "@homebridge-plugins/homebridge-hejhome",
+    "switch": "4.0.5"
+  },
+  {
     "from": "@homebridge-plugins/homebridge-eufy-security",
     "to": "@homebridge-plugins/homebridge-eufy",
     "switch": "5.0.0"

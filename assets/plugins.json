@@ -196,7 +196,11 @@
     "hidden": false,
     "icon": "icons/homebridge-hejhome.png",
     "unmaintained": false,
-    "newScope": false,
+    "newScope": {
+      "from": "@chazepps/homebridge-hejhome",
+      "to": "@homebridge-plugins/homebridge-hejhome",
+      "switch": "4.0.5"
+    },
     "scoped": false,
     "author": null,
     "changelog": null,
@@ -505,6 +509,18 @@
     "author": "bwp91",
     "changelog": null,
     "verified": true,
+    "verifiedPlus": false
+  },
+  "@homebridge-plugins/homebridge-hejhome": {
+    "name": null,
+    "hidden": false,
+    "icon": "icons/homebridge-hejhome.png",
+    "unmaintained": false,
+    "newScope": false,
+    "scoped": "chazepps",
+    "author": "chazepps",
+    "changelog": null,
+    "verified": false,
     "verifiedPlus": false
   },
   "@homebridge-plugins/homebridge-homepod-radio": {
