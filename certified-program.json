@@ -569,6 +569,7 @@
   "@homebridge-plugins/homebridge-homepod-radio": {
     "applied": "2026-03-09",
     "verified": true,
+    "issue": 1607,
     "version": "3.2.16",
     "checks": 7,
     "tested": "2026-12-31T21:01:44.149Z",
